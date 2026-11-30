@@ -154,7 +154,7 @@
     "scripts/tcia_skill_version.py": "0906debce4bd061f404ae473eaaf8adbaa44f89e17d4603788616beec526484b",
     "scripts/tcia_snapshot.py": "52632672792ac15bbda6dc7f85801005d87f202db9e03fe79f0f3408925d21e7",
     "scripts/tcia_v2_audit.py": "abc81147c390924a8921862260ff20acc7a246f617ecd548f9758e992130c62f",
-    "scripts/tcia_v2_bundle.py": "d06e355718de285e48938d08be529b43eb9748ec98ef25170bcd78b6668f21ee",
+    "scripts/tcia_v2_bundle.py": "47d5f99207dc6105480322d1d5b5c5790bd1dd6faa912bc1e6f3a5fa2c258a81",
     "scripts/tcia_v2_checkpoint.py": "a25c2e0b7c88aa44d227fe11523bf16a822f8ac52259703fd4483b1efa375bda",
     "scripts/tcia_v2_parity.py": "0a651d86c0bce64ee82c0bb8da3e4fe848bf7738f6a305c4f65da37cbe9f7e69",
     "scripts/tcia_v2_staging.py": "4bda31866068ff8405c12a8b4f22dc25b441f23affc1845688260c81adc1dd0d",
@@ -191,12 +191,12 @@
     "scripts/tests/test_tcia_skill_version.py": "4e3deee4d08f065f67805d5fe782b1ffce22d5688be269e8a0492c3a42bb6b7f",
     "scripts/tests/test_tcia_snapshot.py": "d2ae614f2938ba58295d56f2d6f05fd0acbd3ff9577ac7ad9fa93a1cf63ef1f9",
     "scripts/tests/test_tcia_v2_audit.py": "e4348fd06f2c6bce13e6c31ce7f284b5948b900acb4a355d70d3273b3ce69e8a",
-    "scripts/tests/test_tcia_v2_bundle.py": "cd0da5036b6cddfd33c38db1329f4a147f719abf4ed1c196f82b11dd3eef0e1d",
+    "scripts/tests/test_tcia_v2_bundle.py": "7427c09c065af757593d38f60674e42d08b3cbaf090e2094e792331a4347246d",
     "scripts/tests/test_tcia_v2_checkpoint.py": "4553d2bb4688966bdc8af5cc05aac654a4687a79d8e1f2c1a9e5c64748fc7d28",
     "scripts/tests/test_tcia_v2_parity.py": "27f51ddd8bbc200eb85327cd716db37f2f7d12393bb25445ba4f5d6b6f8301ae",
     "scripts/tests/test_tcia_v2_staging.py": "e4c33f3dfd9b6d3ced7deecf8dc3fa6aa487737d42f90fe4522e39b40889bdf4"
   },
   "schema_version": 1,
-  "skill_version": "2026.11.27.1",
-  "updated_at_utc": "2026-11-27T17:46:16.720432+00:00"
+  "skill_version": "2026.11.30.1",
+  "updated_at_utc": "2026-11-30T21:15:01.228963+00:00"
 }

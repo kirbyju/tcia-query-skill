@@ -426,7 +426,11 @@ def validate_carried_component_health(
         and all(character in "0123456789abcdef" for character in diagnostic_warning_sha256)
     ):
         raise RuntimeError(f"Carried diagnostic warning digest is invalid: {component}")
-    return json.loads(canonical_json(health))
+    normalized = json.loads(canonical_json(health))
+    normalized["diagnostic_warning_count"] = diagnostic_warning_count
+    normalized["diagnostic_warning_sha256"] = diagnostic_warning_sha256
+    normalized.setdefault("warning_summary", {})
+    return normalized
 
 
 def materialize_reuse_manifests(

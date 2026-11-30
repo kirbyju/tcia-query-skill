@@ -349,6 +349,33 @@ class V2BundleTests(unittest.TestCase):
         with self.assertRaisesRegex(RuntimeError, "expired"):
             BUNDLE.validate_carried_component_health("clinical", health)
 
+    def test_legacy_carried_health_normalizes_optional_diagnostic_fields(self):
+        health = {
+            "status": "healthy",
+            "sources": {
+                "snapshot.component": {
+                    "status": "healthy",
+                    "mode": "validated_component",
+                }
+            },
+            "degraded_sources": [],
+            "unknown_sources": [],
+            "warning_count": 0,
+            "warnings": [],
+            "warning_summary": {},
+        }
+        summary = BUNDLE.summarize_bundle_health(
+            {"snapshot": {"carried_source_health": health}}, []
+        )
+        self.assertEqual(summary["diagnostic_warning_count"], 0)
+        self.assertEqual(summary["diagnostic_warning_components"], {})
+        self.assertEqual(
+            summary["components"]["snapshot"]["diagnostic_warning_count"], 0
+        )
+        self.assertEqual(
+            summary["components"]["snapshot"]["diagnostic_warning_sha256"], ""
+        )
+
     def test_stable_bundle_rejects_degraded_source_without_scoped_waiver(self):
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)
