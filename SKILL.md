@@ -17,7 +17,7 @@ Use the canonical TCIA Collection or Analysis Result page to establish whether T
 
 ### Browser-only fallback
 
-Start with [Browse Data](https://www.cancerimagingarchive.net/browse-data/) or search `site:cancerimagingarchive.net` by title, short title, or DOI. Open the actual `/collection/` or `/analysis-result/` page and check its Data Access, license, citation, and version information. Use [Browse Collections](https://www.cancerimagingarchive.net/browse-collections/) and [Browse Analysis Results](https://www.cancerimagingarchive.net/browse-analysis-results/) to check both record types and look for related annotations, segmentations, or labels. Cite the page and dataset DOI. State which claims remain unverified if the page, a download table, or a supporting file cannot be checked. Report page-level findings at that scope when archive-wide or participant-level coverage is unavailable.
+Start with the [TCIA Dataset Explorer](https://www.cancerimagingarchive.net/dataset-explorer/) to search Collections and Analysis Results. If the Explorer is unavailable or the browser cannot interact with it, search `site:cancerimagingarchive.net` by title, short title, or DOI. Open the canonical `/collection/` or `/analysis-result/` page and check its Data Access, license, citation, and version information. Check related Analysis Results for annotations, segmentations, and labels. Cite the canonical page and dataset DOI. State which claims remain unverified if a page, download table, or supporting file cannot be checked. Report page-level findings at that scope when archive-wide or participant-level coverage is unavailable.
 
 ## Check metadata freshness
 
@@ -29,7 +29,9 @@ Checking the skill instructions is separate. If asked to verify them, or before 
 
 ## Query and answer
 
-| Need | MCP tool | REST under `/v2` |
+Append the REST paths below to the base URL above.
+
+| Need | MCP tool | REST path |
 | --- | --- | --- |
 | Find or inspect datasets | `search_datasets`, `get_dataset` | `POST /datasets/search`, `GET /datasets/{short_title}` |
 | Check access and download requirements | `summarize_access`, `get_download_plan` | `GET /datasets/{short_title}/access`, `GET /datasets/{short_title}/download-plan` |
@@ -38,14 +40,14 @@ Checking the skill instructions is separate. If asked to verify them, or before 
 
 - Use visible TCIA records for discovery. Check related Analysis Results before concluding a Collection lacks annotations. For a shared short title, specify `collection` or `analysis_result` in single-dataset tools that accept `dataset_type`. Follow `next_cursor` with the same filters and limit while `has_more` is true.
 - Use the curated participant summary and its coverage notices. Use `human_participant_count` when asked about people. Keep participant identities scoped to the dataset and record type. Include every in-scope format and access level for inventories. Use `get_participant_assets` for detail and `get_dataset_participant_coverage` for completeness questions. Check original tables and ingestion or linkage coverage before interpreting blanks. Preserve recorded and inferred values with field-level provenance. Clinical participant search filters apply to Collections.
-- The [TCIA Publications bibliography](https://wiki.cancerimagingarchive.net/display/Public/Publications) identifies verified analytical use. Use [DataCite](https://commons.datacite.org/) for dataset DOI metadata and citation. Report source-specific metrics only for what they measure. For exact file locators, use `resolve_file_dois` or `POST /v2/files/resolve-dois` when supported. Preserve unmatched, ambiguous, or unavailable status. Never fetch supplied locator URLs or guess from filenames.
+- The [TCIA EndNote XML export](https://cancerimagingarchive.net/endnote/Pubs_basedon_TCIA.xml) is the source for publications that verifiably analyzed TCIA data. Use [DataCite](https://commons.datacite.org/) for dataset DOI metadata and citation. Report source-specific metrics only for what they measure. For exact file locators, use `resolve_file_dois` or the REST path `POST /files/resolve-dois` when supported. Preserve unmatched, ambiguous, or unavailable status. Never fetch supplied locator URLs or guess from filenames.
 - Cite the TCIA page and DOI where available. For discovery, give the record type, match reason, license, access route, and caveats. Label derived results as curated metadata and link original supporting files where relevant. Report the evidence and its limits without making medical, legal, or dataset suitability determinations.
 
 ## Access and downloads
 
 - Use dataset and download licenses to distinguish open, open noncommercial, mixed, and controlled access. Consult the [NIH Controlled Data Access Policy](https://www.cancerimagingarchive.net/nih-controlled-data-access-policy/). A public page or manifest gives no authorization for controlled files. Never construct public download or viewer links for controlled data.
-- For public DICOM detail and viewer links, use [NCI Imaging Data Commons](https://portal.imaging.datacommons.cancer.gov/) after verifying TCIA provenance. Request viewer links from IDC. Use NBIA v4 for series missing from IDC or when explicitly requested. For public non-DICOM detail, use the TCIA dataset page and available TCIA inventory. Use published PathDB or Aspera routes as provided. PathDB viewing copies may differ from submitter-provided Aspera packages.
-- Ask whether the user wants a portable manifest or a direct transfer before moving files. Use [TCIA Data Retriever](https://www.cancerimagingarchive.net/tcia-data-retriever/) for its supported routes. New tabular manifests use one route column (`SeriesInstanceUID`, `imageUrl`, or `drs_uri`). Controlled transfers require explicit instruction, an official TCIA/CRDC manifest, and a user-specified valid JSON key path. Keep credentials local and private. For public images from an existing participant cohort, use `get_participant_download_plan` or `POST /v2/participants/download-plan` and report unresolved coverage.
+- For public DICOM detail and viewer links, use [NCI Imaging Data Commons](https://portal.imaging.datacommons.cancer.gov/) after verifying TCIA provenance. Request viewer links from IDC. Use NBIA v4 for series missing from IDC or when explicitly requested. For public non-DICOM detail, use the TCIA dataset page and available TCIA inventory. Use published PathDB or Aspera routes as provided. For command-line browsing or downloading of a published Aspera Faspex package, see the [TCIA Aspera CLI notebook](https://github.com/kirbyju/TCIA_Notebooks/blob/main/TCIA_Aspera_CLI_Downloads.ipynb). PathDB viewing copies may differ from submitter-provided Aspera packages.
+- Ask whether the user wants a portable manifest or a direct transfer before moving files. Use [TCIA Data Retriever](https://www.cancerimagingarchive.net/tcia-data-retriever/) for its supported routes. New tabular manifests use one route column (`SeriesInstanceUID`, `imageUrl`, or `drs_uri`). Controlled transfers require explicit instruction, an official TCIA/CRDC manifest, and a user-specified valid JSON key path. Keep credentials local and private. For public images from an existing participant cohort, use `get_participant_download_plan` or the REST path `POST /participants/download-plan` and report unresolved coverage.
 
 ## Optional local guidance
 

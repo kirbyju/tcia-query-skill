@@ -3,7 +3,7 @@
     ".agents/skills/tcia-release-verification/SKILL.md": "4813cd18d31e45cf2536f5e80fcd74e81f66dbbfae1a97b341b659f517bc208d",
     "AGENTS.md": "25af7a2157ae17686d34c85d4b6becf38d00d38a741baadc59cdfbcbf322e4a8",
     "README.md": "1e3935ad9fb62987e2bea95fb716b66e326b0d0f0cae9324303c4ca94aa51c39",
-    "SKILL.md": "5831975a907b75f6f4aa4ddd6619776a5cf5950e3bccfae8e31d56a2fce24028",
+    "SKILL.md": "9d39b90490b90948530a042c55d356eb501aeb8c45191ec39420452f4fcb890d",
     "agents/openai.yaml": "ea107d3e983d86fd1c397f8a347b4202193bb3c987cd74514c6c20c4100581f0",
     "evals/README.md": "d1d3a3212ee938b2dd4fc775eb21c434e1aa0335620d36a1d410a82b380f0704",
     "evals/answer-rubric.schema.json": "881379b3384e81aa4faef8f4f826e09f4d48967ec6e81a077a482156224915c0",
@@ -197,6 +197,6 @@
     "scripts/tests/test_tcia_v2_staging.py": "e4c33f3dfd9b6d3ced7deecf8dc3fa6aa487737d42f90fe4522e39b40889bdf4"
   },
   "schema_version": 1,
-  "skill_version": "2026.12.01.3",
-  "updated_at_utc": "2026-12-01T18:50:38.154962+00:00"
+  "skill_version": "2026.12.01.4",
+  "updated_at_utc": "2026-12-01T19:25:07.447022+00:00"
 }
