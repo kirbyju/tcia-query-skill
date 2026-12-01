@@ -887,6 +887,32 @@ def contains_all_label_values(values: list[Any], requested: list[str]) -> bool:
     return all(item.strip().lower() in lowered for item in requested)
 
 
+def snapshot_has_label(value: Any, label: str) -> bool:
+    return contains_all_label_values(parse_json_array(value), [label])
+
+
+def source_collections_mention(value: Any, short_title: str) -> bool:
+    # WordPress can supply prose as well as lists. Keep hyphenated, dotted,
+    # and underscored titles intact so a prefix never counts as a match.
+    pattern = re.compile(rf"(?<![\w-])(?<!\w\.){re.escape(short_title)}(?![\w-]|\.\w)", re.IGNORECASE)
+    return any(
+        pattern.search(item) is not None
+        for item in parse_json_array(value)
+        if isinstance(item, str)
+    )
+
+
+def normalize_dataset_type(value: str, *, allow_both: bool = False) -> str:
+    if isinstance(value, str):
+        kind = " ".join(value.casefold().replace("_", " ").replace("-", " ").split())
+        if kind in {"collection", "collections", "analysis result", "analysis results"}:
+            return kind.removesuffix("s")
+        if allow_both and kind == "both":
+            return kind
+    options = "both, collection, or analysis_result" if allow_both else "collection or analysis_result"
+    raise InvalidRequestError(f"dataset_type must be {options}")
+
+
 def json_text_values(row: dict[str, Any], keys: list[str]) -> list[str]:
     values: list[str] = []
     for key in keys:
@@ -1047,7 +1073,10 @@ class TciaQueryService:
                 f"TCIA snapshot not found at {self.snapshot_db}. "
                 "Run `python scripts/tcia_v2_bundle.py install --profile research_core` from the skill root."
             )
-        return self._connect_read_only(self.snapshot_db)
+        conn = self._connect_read_only(self.snapshot_db)
+        conn.create_function("tcia_has_label", 2, snapshot_has_label, deterministic=True)
+        conn.create_function("tcia_source_collection", 2, source_collections_mention, deterministic=True)
+        return conn
 
     def _connect_controlled(self) -> sqlite3.Connection:
         if not self.controlled_db.exists():
@@ -1326,7 +1355,7 @@ class TciaQueryService:
         types = self._visible_types_for_title(short_title)
         if dataset_type:
             requested = dataset_type.strip().casefold()
-            if (requested, short_title.strip().casefold()) not in self._visible_dataset_keys():
+            if requested not in types:
                 raise NotFoundError(
                     f"No visible TCIA dataset found for dataset_type={dataset_type!r}, short_title={short_title!r}"
                 )
@@ -1726,10 +1755,13 @@ class TciaQueryService:
 
     def search_datasets(self, **filters: Any) -> dict[str, Any]:
         limit = coerce_limit(filters.get("limit"))
-        cursor_filters = self._cursor_filters(filters, "tcia_snapshot.sqlite.gz")
+        dataset_type = normalize_dataset_type(filters.get("dataset_type", "both"), allow_both=True)
+        cursor_filters = self._cursor_filters(
+            {**filters, "dataset_type": dataset_type, "_exact_labels": True},
+            "tcia_snapshot.sqlite.gz",
+        )
         offset = decode_cursor(filters.get("cursor"), cursor_filters)
         query = str(filters.get("query") or "").strip()
-        dataset_type = str(filters.get("dataset_type") or "both").strip().lower()
         short_titles = [item.lower() for item in as_list(filters.get("short_titles"))]
         access_levels = [item.lower() for item in as_list(filters.get("access_levels"))]
         modalities = as_list(filters.get("modalities"))
@@ -1746,10 +1778,9 @@ class TciaQueryService:
 
         sql = "SELECT * FROM agent_dataset_access_summary WHERE hidden = 0"
         params: list[Any] = []
-        if dataset_type in {"collection", "collections"}:
-            sql += " AND source = 'collections'"
-        elif dataset_type in {"analysis-result", "analysis-results", "analysis_result"}:
-            sql += " AND source = 'analysis-results'"
+        if dataset_type != "both":
+            sql += " AND lower(dataset_type) = ?"
+            params.append(dataset_type)
         if short_titles:
             sql += f" AND lower(short_title) IN ({','.join('?' for _ in short_titles)})"
             params.extend(short_titles)
@@ -1789,8 +1820,8 @@ class TciaQueryService:
                 if column not in columns:
                     continue
                 for value in requested:
-                    sql += f" AND lower(COALESCE({column}, '')) LIKE ?"
-                    params.append(f"%{value.lower()}%")
+                    sql += f" AND tcia_has_label({column}, ?)"
+                    params.append(value)
             if has_external_clinical_resource is not None:
                 if "has_external_clinical_resource" not in columns:
                     raise TciaServiceError(
@@ -1833,6 +1864,7 @@ class TciaQueryService:
                   AND EXISTS (
                     SELECT 1 FROM agent_dataset_access_summary AS s
                     WHERE s.hidden = 0
+                      AND s.source = d.parent_source AND s.id = d.parent_id
                       AND lower(s.dataset_type) = lower(d.dataset_type)
                       AND lower(s.short_title) = lower(d.short_title)
                   )
@@ -1846,11 +1878,11 @@ class TciaQueryService:
                 FROM agent_dataset_access_summary
                 WHERE hidden = 0
                   AND source = 'analysis-results'
-                  AND lower(COALESCE(source_collections, '')) LIKE ?
+                  AND tcia_source_collection(source_collections, ?)
                 ORDER BY lower(short_title)
                 LIMIT 25
                 """,
-                (f"%{title}%",),
+                (title,),
             ).fetchall()
         return {
             "datasets": [full_dataset(row) for row in rows],
@@ -2100,10 +2132,12 @@ class TciaQueryService:
 
     def get_dataset_v1_releases(self, **filters: Any) -> dict[str, Any]:
         limit = coerce_limit(filters.get("limit"), default=50, maximum=500)
-        cursor_filters = self._cursor_filters(filters, "tcia_snapshot.sqlite.gz")
+        dataset_type = normalize_dataset_type(filters.get("dataset_type", "both"), allow_both=True)
+        cursor_filters = self._cursor_filters(
+            {**filters, "dataset_type": dataset_type.replace(" ", "_")}, "tcia_snapshot.sqlite.gz"
+        )
         offset = decode_cursor(filters.get("cursor"), cursor_filters)
         short_titles = [item.lower() for item in as_list(filters.get("short_titles"))]
-        dataset_type = str(filters.get("dataset_type") or "both").strip().lower()
         released_since = str(filters.get("released_since") or "").strip()
         released_before = str(filters.get("released_before") or "").strip()
         with self._connect_snapshot() as conn:
@@ -2132,10 +2166,9 @@ class TciaQueryService:
             if short_titles:
                 sql += f" AND lower(short_title) IN ({','.join('?' for _ in short_titles)})"
                 params.extend(short_titles)
-            if dataset_type in {"collection", "collections"}:
-                sql += " AND source = 'collections'"
-            elif dataset_type in {"analysis-result", "analysis-results", "analysis_result"}:
-                sql += " AND source = 'analysis-results'"
+            if dataset_type != "both":
+                sql += " AND lower(r.dataset_type) = ?"
+                params.append(dataset_type)
             if released_since:
                 sql += " AND COALESCE(v1_release_date, '') >= ?"
                 params.append(released_since)
@@ -2168,7 +2201,7 @@ class TciaQueryService:
         limit = coerce_limit(filters.get("limit"))
         cursor_filters = {
             "short_title": title,
-            **self._cursor_filters(filters, "tcia_snapshot.sqlite.gz"),
+            **self._cursor_filters({**filters, "_exact_labels": True}, "tcia_snapshot.sqlite.gz"),
         }
         offset = decode_cursor(filters.get("cursor"), cursor_filters)
         access_levels = [item.lower() for item in as_list(filters.get("access_levels"))]
@@ -2195,8 +2228,8 @@ class TciaQueryService:
             ("file_types", file_types),
         ):
             for value in requested:
-                sql += f" AND lower(COALESCE({column}, '')) LIKE ?"
-                params.append(f"%{value.lower()}%")
+                sql += f" AND tcia_has_label(d.{column}, ?)"
+                params.append(value)
         sql += " ORDER BY download_id, download_title, download_row_id"
         if not requires_annotations:
             sql += " LIMIT ? OFFSET ?"
@@ -2212,6 +2245,27 @@ class TciaQueryService:
         result["short_title"] = short_title
         return result
 
+    def _single_dataset_downloads(
+        self, short_title: str, dataset_type: str | None
+    ) -> tuple[dict[str, Any], list[dict[str, Any]]]:
+        kind = normalize_dataset_type(dataset_type) if dataset_type is not None else None
+        detail = self.get_dataset(short_title)
+        candidates = detail["datasets"]
+        if kind is not None:
+            candidates = [row for row in candidates if row["dataset_type"].casefold() == kind]
+        if not candidates:
+            raise NotFoundError(
+                f"No visible TCIA dataset found for dataset_type={dataset_type!r}, short_title={short_title!r}"
+            )
+        if len(candidates) != 1:
+            raise InvalidRequestError("Choose dataset_type to resolve this short title unambiguously")
+        dataset = candidates[0]
+        rows = [
+            row for row in detail["current_downloads"]
+            if row["dataset_type"].casefold() == dataset["dataset_type"].casefold()
+        ]
+        return dataset, rows
+
     def get_download_plan(
         self,
         short_title: str,
@@ -2221,8 +2275,6 @@ class TciaQueryService:
         access_levels: list[str] | None = None,
     ) -> dict[str, Any]:
         """Return the complete selected metadata plan; never probe/download payloads."""
-        if dataset_type not in {None, "collection", "analysis_result"}:
-            raise InvalidRequestError("dataset_type must be collection or analysis_result")
         for name, values in (("download_ids", download_ids), ("access_levels", access_levels)):
             if values is not None and (
                 not isinstance(values, list)
@@ -2239,22 +2291,7 @@ class TciaQueryService:
             "review_needed",
         }:
             raise InvalidRequestError("Unrecognized access level")
-        detail = self.get_dataset(short_title)
-        candidates = detail["datasets"]
-        if dataset_type is not None:
-            candidates = [
-                r
-                for r in candidates
-                if str(r.get("dataset_type", "")).casefold().replace(" ", "_") == dataset_type
-            ]
-        if len(candidates) != 1:
-            raise InvalidRequestError("Choose dataset_type to resolve this short title unambiguously")
-        dataset = candidates[0]
-        rows = [
-            r
-            for r in detail["current_downloads"]
-            if str(r.get("dataset_type", "")).casefold() == str(dataset["dataset_type"]).casefold()
-        ]
+        dataset, rows = self._single_dataset_downloads(short_title, dataset_type)
         inventory_count = len(rows)
         if download_ids is not None:
             if set(download_ids) - {r["download_id"] for r in rows}:
@@ -2286,10 +2323,8 @@ class TciaQueryService:
             ],
         }
 
-    def summarize_access(self, short_title: str) -> dict[str, Any]:
-        dataset_payload = self.get_dataset(short_title)
-        dataset = dataset_payload["datasets"][0]
-        downloads = dataset_payload["current_downloads"]
+    def summarize_access(self, short_title: str, dataset_type: str | None = None) -> dict[str, Any]:
+        dataset, downloads = self._single_dataset_downloads(short_title, dataset_type)
         groups: dict[str, list[dict[str, Any]]] = {}
         for row in downloads:
             groups.setdefault(str(row.get("access_level") or "unknown"), []).append(row)
@@ -2388,7 +2423,7 @@ class TciaQueryService:
         limit = coerce_limit(filters.get("limit"), default=50, maximum=500)
         route_systems = [item.lower() for item in as_list(filters.get("route_systems"))]
         modalities = [item.upper() for item in as_list(filters.get("modalities"))]
-        file_types = [item.lower() for item in as_list(filters.get("file_types"))]
+        file_types = [item.strip().lower() for item in as_list(filters.get("file_types"))]
         body_part = str(filters.get("body_part") or "").strip().lower()
         participant_id = str(filters.get("participant_id") or "").strip().lower()
         patient_id = str(filters.get("patient_id") or "").strip().lower()
@@ -2409,9 +2444,6 @@ class TciaQueryService:
                 f"IN ({','.join('?' for _ in modalities)})"
             )
             params.extend(modalities)
-        for value in file_types:
-            sql += " AND lower(COALESCE(file_type, file_format, file_ext, '')) LIKE ?"
-            params.append(f"%{value}%")
         if body_part:
             sql += " AND lower(COALESCE(body_part_examined, '')) LIKE ?"
             params.append(f"%{body_part}%")
@@ -2423,11 +2455,16 @@ class TciaQueryService:
             params.append(patient_id)
         if has_drs_uri is not None:
             sql += " AND COALESCE(drs_uri, '') " + ("<> ''" if is_truthy(has_drs_uri) else "= ''")
-        sql += " ORDER BY route_system, participant_id, patient_id, series_instance_uid, file_name LIMIT ?"
-        params.append(limit)
-
         from .controlled_transfer import add_transfer_sizes
         with self._connect_controlled() as conn:
+            if file_types:
+                columns = self._columns(conn, "agent_controlled_files")
+                file_type = "file_type, file_format, file_ext" if "file_ext" in columns else "file_type, file_format"
+                for value in file_types:
+                    sql += f" AND lower(trim(COALESCE({file_type}, ''))) = ?"
+                    params.append(value)
+            sql += " ORDER BY route_system, participant_id, patient_id, series_instance_uid, file_name LIMIT ?"
+            params.append(limit)
             source_rows = [dict(row) for row in conn.execute(sql, params).fetchall()]
             try:
                 add_transfer_sizes(conn, source_rows)
@@ -2455,7 +2492,7 @@ class TciaQueryService:
 
         sql = (
             "SELECT d.* FROM agent_current_downloads AS d WHERE d.hidden = 0 "
-            "AND lower(COALESCE(d.file_types, '')) LIKE '%dicom%' AND EXISTS ("
+            "AND tcia_has_label(d.file_types, 'DICOM') AND EXISTS ("
             "SELECT 1 FROM agent_dataset_access_summary AS s WHERE s.hidden = 0 "
             "AND lower(s.dataset_type) = lower(d.dataset_type) "
             "AND lower(s.short_title) = lower(d.short_title))"
@@ -2468,8 +2505,8 @@ class TciaQueryService:
             sql += f" AND lower(COALESCE(access_level, '')) IN ({','.join('?' for _ in access_levels)})"
             params.extend(access_levels)
         for modality in modalities:
-            sql += " AND lower(COALESCE(data_types, '')) LIKE ?"
-            params.append(f"%{modality.lower()}%")
+            sql += " AND tcia_has_label(d.data_types, ?)"
+            params.append(modality)
         if query:
             like = f"%{query}%"
             sql += (
@@ -3163,9 +3200,7 @@ class TciaQueryService:
         self, short_titles: list[str] | None = None, dataset_type: str = "both"
     ) -> dict[str, Any]:
         """Count the release's curated index across visible selected datasets."""
-        kind = dataset_type.strip().casefold()
-        if kind not in {"both", "collection", "analysis result"}:
-            raise InvalidRequestError("dataset_type must be both, Collection, or Analysis Result")
+        kind = normalize_dataset_type(dataset_type, allow_both=True)
         visible = self._visible_dataset_keys()
         selected = {key for key in visible if kind == "both" or key[0] == kind}
         if short_titles is not None:
@@ -3209,6 +3244,8 @@ class TciaQueryService:
     def search_participants(self, **filters: Any) -> dict[str, Any]:
         """Search canonical dataset-scoped participants from the V2 research core."""
         from .participant_clinical import ClinicalParticipantSearch
+        dataset_type = normalize_dataset_type(filters.get("dataset_type", "both"), allow_both=True)
+        filters = {**filters, "dataset_type": dataset_type}
         clinical = ClinicalParticipantSearch(self, filters)
         limit = coerce_limit(filters.get("limit"), default=25, maximum=500)
         cursor_filters = self._cursor_filters(filters, "participant_inventory.sqlite.gz")
@@ -3217,7 +3254,6 @@ class TciaQueryService:
         offset = decode_cursor(filters.get("cursor"), cursor_filters)
         query = str(filters.get("query") or "").strip().lower()
         short_titles = [item.lower() for item in as_list(filters.get("short_titles"))]
-        dataset_type = str(filters.get("dataset_type") or "both").strip().lower()
         modalities = [item.lower() for item in as_list(filters.get("modalities"))]
         data_categories = [item.lower() for item in as_list(filters.get("data_categories"))]
         data_types = [item.lower() for item in as_list(filters.get("data_types"))]
@@ -3560,11 +3596,13 @@ class TciaQueryService:
             raise TciaServiceError(
                 "participant_key or both short_title and participant_id are required"
             )
+        kind = normalize_dataset_type(dataset_type) if dataset_type is not None else None
         with self._connect_participants() as conn:
             if participant_key:
                 row = conn.execute(
-                    "SELECT * FROM agent_participant_search WHERE participant_key = ?",
-                    (participant_key,),
+                    "SELECT * FROM agent_participant_search WHERE participant_key = ? "
+                    "AND (? IS NULL OR lower(dataset_type) = ?)",
+                    (participant_key, kind, kind),
                 ).fetchone()
             else:
                 rows = conn.execute(
@@ -3581,7 +3619,7 @@ class TciaQueryService:
                     ORDER BY lower(p.dataset_type)
                     LIMIT 2
                     """,
-                    (short_title, dataset_type, dataset_type, participant_id, participant_id),
+                    (short_title, kind, kind, participant_id, participant_id),
                 ).fetchall()
                 if len(rows) > 1:
                     raise TciaServiceError(
@@ -3705,10 +3743,11 @@ class TciaQueryService:
         title = short_title.strip()
         if not title:
             raise TciaServiceError("short_title is required")
-        self._require_visible_dataset(short_title, dataset_type)
+        kind = normalize_dataset_type(dataset_type) if dataset_type is not None else None
+        self._require_visible_dataset(short_title, kind)
         with self._connect_participants() as conn:
-            type_sql = " AND lower(dataset_type) = lower(?)" if dataset_type else ""
-            type_params: list[Any] = [dataset_type] if dataset_type else []
+            type_sql = " AND lower(dataset_type) = ?" if kind else ""
+            type_params: list[Any] = [kind] if kind else []
             participant_count_source = (
                 "participants"
                 if self._object_exists(conn, "participants")

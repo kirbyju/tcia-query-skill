@@ -29,6 +29,7 @@ from .models import (
     DataCiteDetailResponse,
     DataCiteSearchResponse,
     DatasetDetailResponse,
+    DatasetTypeFilter,
     DatasetImpactResponse,
     DatasetSearchResponse,
     DatasetVersionsResponse,
@@ -45,6 +46,7 @@ from .models import (
     ProblemDetail,
     V1ReleasesResponse,
     VerifiedPublicationsResponse,
+    SingleDatasetTypeFilter,
 )
 from .service import TciaQueryService, TciaServiceError
 
@@ -67,7 +69,7 @@ RETIRED_SIDECAR_DETAIL = (
 class SearchDatasetsRequest(BaseModel):
     query: str | None = None
     short_titles: list[str] | None = None
-    dataset_type: str = "both"
+    dataset_type: DatasetTypeFilter = "both"
     access_levels: list[str] | None = None
     modalities: list[str] | None = None
     data_types: list[str] | None = None
@@ -86,7 +88,7 @@ class SearchDatasetsRequest(BaseModel):
 
 class ParticipantSummaryRequest(BaseModel):
     short_titles: list[str] | None = None
-    dataset_type: str = "both"
+    dataset_type: DatasetTypeFilter = "both"
 
 
 class SearchParticipantsRequest(PublicModel):
@@ -95,7 +97,7 @@ class SearchParticipantsRequest(PublicModel):
     include_inferred: StrictBool = True
     query: str | None = None
     short_titles: list[str] | None = None
-    dataset_type: str = "both"
+    dataset_type: DatasetTypeFilter = "both"
     access_levels: list[str] | None = None
     data_categories: list[str] | None = None
     data_types: list[str] | None = None
@@ -263,7 +265,7 @@ def create_app(service: TciaQueryService | None = None) -> FastAPI:
     )
     def v2_get_download_plan(
         short_title: str,
-        dataset_type: Literal["collection", "analysis_result"] | None = None,
+        dataset_type: SingleDatasetTypeFilter | None = None,
         download_ids: Annotated[list[str] | None, Query()] = None,
         access_levels: Annotated[list[str] | None, Query()] = None,
     ) -> dict[str, Any]:
@@ -282,9 +284,14 @@ def create_app(service: TciaQueryService | None = None) -> FastAPI:
     def v2_participant_download_plan(request: ParticipantDownloadPlanRequest) -> dict[str, Any]:
         return S().get_participant_download_plan(**request.model_dump())
 
-    @app.get(f"{V2_API_PREFIX}/datasets/{{short_title}}/access", response_model=AccessSummaryResponse)
-    def v2_summarize_access(short_title: str) -> dict[str, Any]:
-        return S().summarize_access(short_title=short_title)
+    @app.get(
+        f"{V2_API_PREFIX}/datasets/{{short_title}}/access",
+        response_model=AccessSummaryResponse, responses=PROBLEM_RESPONSES,
+    )
+    def v2_summarize_access(
+        short_title: str, dataset_type: SingleDatasetTypeFilter | None = None
+    ) -> dict[str, Any]:
+        return S().summarize_access(short_title=short_title, dataset_type=dataset_type)
 
     @app.post(
         f"{V2_API_PREFIX}/participants/search", response_model=ParticipantsResponse,
@@ -333,7 +340,7 @@ def create_app(service: TciaQueryService | None = None) -> FastAPI:
 
     @app.get(f"{V2_API_PREFIX}/datasets/{{short_title}}/participant-coverage", response_model=CoverageResponse)
     def v2_get_dataset_participant_coverage(
-        short_title: str, dataset_type: str | None = None
+        short_title: str, dataset_type: SingleDatasetTypeFilter | None = None
     ) -> dict[str, Any]:
         return S().get_dataset_participant_coverage(short_title, dataset_type=dataset_type)
 
@@ -448,7 +455,7 @@ def create_app(service: TciaQueryService | None = None) -> FastAPI:
     @app.get(f"{V2_API_PREFIX}/release-history/v1-releases", response_model=V1ReleasesResponse)
     def v2_get_dataset_v1_releases(
         short_titles: Annotated[list[str] | None, Query()] = None,
-        dataset_type: str = "both",
+        dataset_type: DatasetTypeFilter = "both",
         released_since: str | None = None,
         released_before: str | None = None,
         cursor: str | None = None,
@@ -628,8 +635,10 @@ def create_app(service: TciaQueryService | None = None) -> FastAPI:
         )
 
     @app.get(f"{API_PREFIX}/datasets/{{short_title}}/access", include_in_schema=False)
-    def summarize_access(short_title: str) -> dict[str, Any]:
-        return S().summarize_access(short_title=short_title)
+    def summarize_access(
+        short_title: str, dataset_type: SingleDatasetTypeFilter | None = None
+    ) -> dict[str, Any]:
+        return S().summarize_access(short_title=short_title, dataset_type=dataset_type)
 
     @app.get(f"{API_PREFIX}/datasets/{{short_title}}/versions", include_in_schema=False)
     def get_dataset_versions(
@@ -644,7 +653,7 @@ def create_app(service: TciaQueryService | None = None) -> FastAPI:
     @app.get(f"{API_PREFIX}/release-history/v1-releases", include_in_schema=False)
     def get_dataset_v1_releases(
         short_titles: Annotated[list[str] | None, Query()] = None,
-        dataset_type: str = "both",
+        dataset_type: DatasetTypeFilter = "both",
         released_since: str | None = None,
         released_before: str | None = None,
         cursor: str | None = None,

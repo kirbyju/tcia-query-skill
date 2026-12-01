@@ -1,3 +1,4 @@
+import asyncio
 import json
 import tempfile
 import unittest
@@ -77,6 +78,66 @@ class DownloadPlanTests(unittest.TestCase):
         self.assertEqual(response.status_code, 422)
         self.assertIn("detail", response.json())
 
+    def test_access_summary_scopes_downloads_to_one_visible_dataset(self):
+        with connect(self.path) as conn:
+            conn.execute(
+                """INSERT INTO agent_dataset_access_summary
+                   SELECT * FROM agent_dataset_access_summary WHERE short_title='TCGA-BRCA'"""
+            )
+            conn.execute(
+                """UPDATE agent_dataset_access_summary SET dataset_type='Analysis Result',
+                   source='analysis-results', id='3', resolved_access_level='controlled'
+                   WHERE rowid=(SELECT MAX(rowid) FROM agent_dataset_access_summary)"""
+            )
+            for download_id, parent_id in (("analysis-download", "3"), ("orphan-download", "4")):
+                conn.execute(
+                    """INSERT INTO agent_current_downloads
+                       SELECT * FROM agent_current_downloads WHERE download_id='download-1'"""
+                )
+                conn.execute(
+                    """UPDATE agent_current_downloads SET dataset_type='Analysis Result',
+                       parent_source='analysis-results', parent_id=?, download_id=?, access_level='controlled'
+                       WHERE rowid=(SELECT MAX(rowid) FROM agent_current_downloads)""",
+                    (parent_id, download_id),
+                )
+        client = TestClient(create_app(self.service))
+        path = "/v2/datasets/TCGA-BRCA/access"
+        for params in ({}, {"dataset_type": "both"}):
+            response = client.get(path, params=params)
+            self.assertEqual(response.status_code, 422)
+            self.assertEqual(response.json()["code"], "invalid_request")
+        collection = client.get(path, params={"dataset_type": "collections"}).json()
+        self.assertEqual(collection["dataset"]["dataset_type"], "Collection")
+        self.assertEqual(
+            [row["download_id"] for row in collection["download_groups"]["open"]], ["download-1"]
+        )
+        result = client.get(path, params={"dataset_type": "analysis_result"})
+        self.assertEqual(result.status_code, 200)
+        analysis = result.json()
+        self.assertEqual(analysis["dataset"]["dataset_type"], "Analysis Result")
+        self.assertEqual(list(analysis["download_groups"]), ["controlled"])
+        self.assertEqual(
+            [row["download_id"] for row in analysis["download_groups"]["controlled"]],
+            ["analysis-download"],
+        )
+        missing = client.get("/v2/datasets/AAPM-RT-MAC/access", params={"dataset_type": "Analysis Result"})
+        self.assertEqual(missing.status_code, 404)
+
+        async def run():
+            async with Client(mcp) as client:
+                with patch("mcp_server.tcia_query_mcp.server.service", return_value=self.service):
+                    response = await client.call_tool(
+                        "summarize_access",
+                        {"short_title": "TCGA-BRCA", "dataset_type": "Analysis Result"},
+                    )
+                    ambiguous = await client.call_tool("summarize_access", {"short_title": "TCGA-BRCA"})
+            self.assertFalse(response.is_error)
+            self.assertEqual(response.structured_content, analysis)
+            self.assertTrue(ambiguous.is_error)
+            self.assertIn("invalid_request", ambiguous.content[0].text)
+
+        asyncio.run(run())
+
     def test_mcp_tool_has_same_structured_result(self):
         async def run():
             async with Client(mcp) as client:
@@ -88,8 +149,6 @@ class DownloadPlanTests(unittest.TestCase):
                 self.assertEqual(
                     response.structured_content, self.service.get_download_plan("TCGA-BRCA")
                 )
-
-        import asyncio
 
         asyncio.run(run())
 

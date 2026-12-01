@@ -1115,6 +1115,87 @@ class TciaQueryServiceTests(unittest.TestCase):
         self.assertEqual(result["current_downloads"][0]["data_types"], ["MR", "SEG"])
         self.assertEqual(result["datasets"][0]["summary"], "Breast MRI and CT data")
 
+    def test_catalog_labels_match_whole_values_in_both_snapshot_formats(self) -> None:
+        with connect(self.snapshot) as conn:
+            conn.execute(
+                """UPDATE agent_dataset_access_summary
+                   SET download_data_types='RTSTRUCT; Optical; MR',
+                       cancer_types='Breast, NOS; Cancer'
+                   WHERE short_title='TCGA-BRCA'"""
+            )
+            conn.execute(
+                """UPDATE agent_current_downloads SET data_types='["RTSTRUCT", "MR"]'
+                   WHERE download_id='download-1'"""
+            )
+        for label in ("CT", "PT", "%", "M_"):
+            with self.subTest(label=label):
+                result = self.service.search_datasets(short_titles=["TCGA-BRCA"], modalities=[label])
+                self.assertEqual(result["count"], 0)
+        result = self.service.search_datasets(
+            short_titles=["TCGA-BRCA"], modalities=[" mr ", "rtstruct"],
+            cancer_types=["breast, nos"],
+        )
+        self.assertEqual(result["count"], 1)
+        self.assertEqual(self.service.get_current_downloads("TCGA-BRCA", modalities=["CT"])["count"], 0)
+        self.assertEqual(self.service.get_current_downloads("TCGA-BRCA", modalities=["rtstruct"])["count"], 1)
+        scope = {"short_titles": ["TCGA-BRCA"], "modalities": ["rtstruct"]}
+        self.assertEqual(self.service.find_dicom_annotations(**scope)["count"], 1)
+        with connect(self.snapshot) as conn:
+            conn.execute("""UPDATE agent_current_downloads SET file_types='["Non-DICOM"]'
+                            WHERE download_id='download-1'""")
+        self.assertEqual(self.service.find_dicom_annotations(**scope)["count"], 0)
+
+    def test_related_results_match_whole_collection_titles_in_lists_and_prose(self) -> None:
+        with connect(self.snapshot) as conn:
+            for title, sources in (
+                ("ExactList", '["tcga-brca", "Other"]'),
+                ("ExactProse", "Derived from TCGA-BRCA."),
+                ("PrefixOnly", "Derived from TCGA-BRCA-Subset"),
+                ("SuffixOnly", "other_TCGA-BRCA"),
+                ("DottedSuffix", "TCGA-BRCA.2"),
+            ):
+                conn.execute(
+                    """INSERT INTO agent_dataset_access_summary
+                       SELECT * FROM agent_dataset_access_summary WHERE short_title='TCGA-BRCA'"""
+                )
+                conn.execute(
+                    """UPDATE agent_dataset_access_summary SET short_title=?, source_collections=?,
+                       source='analysis-results', dataset_type='Analysis Result'
+                       WHERE rowid=(SELECT max(rowid) FROM agent_dataset_access_summary)""",
+                    (title, sources),
+                )
+        result = self.service.get_dataset("TCGA-BRCA")
+        self.assertEqual(
+            [row["short_title"] for row in result["related_analysis_results"]],
+            ["ExactList", "ExactProse"],
+        )
+
+    def test_dataset_type_aliases_share_search_and_participant_scope(self) -> None:
+        self.install_curated_fixture()
+        with connect(self.participants) as conn:
+            conn.execute(
+                """INSERT INTO agent_participant_search
+                   SELECT * FROM agent_participant_search WHERE participant_key='participant-1'"""
+            )
+            conn.execute(
+                """UPDATE agent_participant_search SET participant_key='derived', short_title='Derived',
+                   dataset_type='Analysis Result'
+                   WHERE rowid=(SELECT max(rowid) FROM agent_participant_search)"""
+            )
+        for kind in ("analysis_result", "Analysis Result", "analysis-results"):
+            with self.subTest(kind=kind):
+                datasets = self.service.search_datasets(dataset_type=kind)["datasets"]
+                self.assertEqual([row["short_title"] for row in datasets], ["Derived"])
+                participants = self.service.search_participants(dataset_type=kind)["participants"]
+                self.assertEqual([row["participant_key"] for row in participants], ["derived"])
+                self.assertEqual(self.service.get_participant_summary(dataset_type=kind)["participant_count"], 1)
+                self.assertEqual(self.service.get_dataset_v1_releases(dataset_type=kind)["count"], 0)
+        client = TestClient(create_app(self.service))
+        for route in ("datasets/search", "participants/search", "participants/summary"):
+            response = client.post(f"/v2/{route}", json={"dataset_type": "unknown"})
+            self.assertEqual(response.status_code, 422)
+            self.assertEqual(response.json()["code"], "invalid_request")
+
     def test_search_cursor_is_stable_and_bound_to_filters(self) -> None:
         with connect(self.snapshot) as conn:
             conn.execute(
@@ -1311,10 +1392,13 @@ class TciaQueryServiceTests(unittest.TestCase):
         result = self.service.get_controlled_access_files(
             "AAPM-RT-MAC",
             modalities=["RTSTRUCT"],
+            file_types=[" dicom "],
             has_drs_uri=True,
         )
         self.assertEqual(result["count"], 1)
         self.assertEqual(result["files"][0]["drs_uri"], "drs://nci-crdc.datacommons.io/file-1")
+        partial = self.service.get_controlled_access_files("AAPM-RT-MAC", file_types=["ICOM"])
+        self.assertEqual(partial["count"], 0)
 
     def test_nifti_sidecar_queries(self) -> None:
         datasets = self.service.find_nifti_datasets(modalities=["MR"])

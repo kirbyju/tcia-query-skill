@@ -20,8 +20,7 @@ class ClinicalParticipantSearch:
         self.cte = ""
         if not self.active:
             return
-        kind = str(filters.get("dataset_type") or "both").strip().casefold().replace("_", " ")
-        if kind not in {"both", "collection"}:
+        if filters["dataset_type"] == "analysis result":
             raise InvalidRequestError("Clinical participant filters currently support Collections only")
         self.identities = self._identities()
         if len({value.split(":", 1)[0] for value in self.identities.values()}) != 1:

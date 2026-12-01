@@ -2,13 +2,21 @@
 
 from __future__ import annotations
 
-from typing import TypeAlias, Literal
+from typing import Annotated, TypeAlias, Literal
 
 from pydantic import BaseModel, ConfigDict, Field, JsonValue
 
 
 JsonScalar: TypeAlias = str | int | float | bool | None
 JsonObject: TypeAlias = dict[str, JsonValue]
+
+
+SingleDatasetTypeFilter = Annotated[str, Field(
+    description="collection or analysis_result. Legacy spellings such as Analysis Result are accepted."
+)]
+DatasetTypeFilter = Annotated[str, Field(
+    description="both, collection, or analysis_result. Legacy spellings such as Analysis Result are accepted."
+)]
 
 
 class PublicModel(BaseModel):

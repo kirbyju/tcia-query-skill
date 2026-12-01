@@ -1,5 +1,22 @@
 # API Upgrade Notes
 
+## Dataset filters and access summaries
+
+Catalog labels match whole values, ignoring case and surrounding spaces. The
+free-text `query` still supports partial search. Related Analysis Results match
+whole Collection short titles in the source-collection field.
+
+Use `collection` or `analysis_result` wherever a tool or route takes
+`dataset_type`. Search and aggregate operations also accept `both`. Legacy
+spellings such as `Analysis Result` and `analysis-results` remain valid. Invalid
+types return an invalid-request error.
+
+For a short title shared by a Collection and an Analysis Result, pass
+`dataset_type` to `summarize_access` or
+`GET /v2/datasets/{short_title}/access`. The response groups only the selected
+record's downloads. Restart pagination for dataset and download searches when
+switching to the exact-match implementation.
+
 ## MCP Python SDK 2 And Protocol 2026-07-28
 
 The MCP adapter now uses MCP Python SDK 2.x. One Streamable HTTP endpoint serves

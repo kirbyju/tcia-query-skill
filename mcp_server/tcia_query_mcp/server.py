@@ -37,6 +37,7 @@ from .models import (
     DataCiteDetailResponse,
     DataCiteSearchResponse,
     DatasetDetailResponse,
+    DatasetTypeFilter,
     DatasetImpactResponse,
     DatasetSearchResponse,
     DatasetVersionsResponse,
@@ -51,6 +52,7 @@ from .models import (
     CoverageResponse,
     V1ReleasesResponse,
     VerifiedPublicationsResponse,
+    SingleDatasetTypeFilter,
 )
 from .service import CONTROLLED_ACCESS_POLICY_URL, TciaQueryService, TciaServiceError
 
@@ -270,7 +272,7 @@ def get_snapshot_info() -> BundleResponse:
 @mcp.tool(annotations=QUERY_ANNOTATIONS, meta={"snapshot_local": True}, structured_output=True)
 @guard
 def get_participant_summary(
-    short_titles: list[str] | None = None, dataset_type: str = "both"
+    short_titles: list[str] | None = None, dataset_type: DatasetTypeFilter = "both"
 ) -> ParticipantSummaryResponse:
     """Return curated participant totals for the archive or selected datasets, with species counts."""
     return service().get_participant_summary(short_titles=short_titles, dataset_type=dataset_type)
@@ -284,7 +286,7 @@ def search_participants(
     primary_site: str | None = None,
     include_inferred: bool = True,
     short_titles: list[str] | None = None,
-    dataset_type: str = "both",
+    dataset_type: DatasetTypeFilter = "both",
     access_levels: list[str] | None = None,
     data_categories: list[str] | None = None,
     data_types: list[str] | None = None,
@@ -325,7 +327,7 @@ def get_participant(
     participant_key: str | None = None,
     short_title: str | None = None,
     participant_id: str | None = None,
-    dataset_type: str | None = None,
+    dataset_type: SingleDatasetTypeFilter | None = None,
 ) -> ParticipantDetailResponse:
     """Return one canonical participant and every retained source identifier spelling."""
     return service().get_participant(
@@ -366,7 +368,7 @@ def get_participant_assets(
 @mcp.tool(annotations=QUERY_ANNOTATIONS, meta={"snapshot_local": True}, structured_output=True)
 @guard
 def get_dataset_participant_coverage(
-    short_title: str, dataset_type: str | None = None
+    short_title: str, dataset_type: SingleDatasetTypeFilter | None = None
 ) -> CoverageResponse:
     """Report participant counts, unlinked assets, source coverage, and link issues."""
     return service().get_dataset_participant_coverage(short_title, dataset_type=dataset_type)
@@ -426,7 +428,7 @@ def find_public_non_dicom_assets(
 def search_datasets(
     query: str | None = None,
     short_titles: list[str] | None = None,
-    dataset_type: str = "both",
+    dataset_type: DatasetTypeFilter = "both",
     access_levels: list[str] | None = None,
     modalities: list[str] | None = None,
     data_types: list[str] | None = None,
@@ -553,7 +555,7 @@ def get_dataset_versions(short_title: str, limit: int = 100) -> DatasetVersionsR
 @guard
 def get_dataset_v1_releases(
     short_titles: list[str] | None = None,
-    dataset_type: str = "both",
+    dataset_type: DatasetTypeFilter = "both",
     released_since: str | None = None,
     released_before: str | None = None,
     cursor: str | None = None,
@@ -607,7 +609,7 @@ def get_current_downloads(
 @guard
 def get_download_plan(
     short_title: str,
-    dataset_type: Literal["collection", "analysis_result"] | None = None,
+    dataset_type: SingleDatasetTypeFilter | None = None,
     download_ids: list[str] | None = None,
     access_levels: list[str] | None = None,
 ) -> DownloadPlanResponse:
@@ -647,10 +649,12 @@ def get_participant_download_plan(
 
 @mcp.tool(annotations=QUERY_ANNOTATIONS, meta={"snapshot_local": True}, structured_output=True)
 @guard
-def summarize_access(short_title: str) -> AccessSummaryResponse:
-    """Summarize dataset/download access and split open, noncommercial, controlled, and mixed routes."""
+def summarize_access(
+    short_title: str, dataset_type: SingleDatasetTypeFilter | None = None
+) -> AccessSummaryResponse:
+    """Summarize the access routes for one dataset. Specify dataset_type for shared short titles."""
 
-    return service().summarize_access(short_title=short_title)
+    return service().summarize_access(short_title=short_title, dataset_type=dataset_type)
 
 
 @mcp.tool(annotations=QUERY_ANNOTATIONS, meta={"snapshot_local": True}, structured_output=True)
