@@ -169,7 +169,12 @@ identity checks describe one input generation.
 
 The resume workflow accepts an optional `semantic_review_commit` after the
 retained full candidate fails its late semantic gate. It verifies the candidate
-run's producer, workflow, and failed conclusion, and permits only a descendant
+run's producer, workflow, and failed conclusion. Stable builds follow successful
+source runs on `main` in this repository. Dispatch resumes from `main` using
+a producer in its history. Resume compares the retained semantic report and
+baseline manifest with the current stable release before replay. If the report
+lacks the baseline fingerprint or stable has advanced, start a fresh build.
+The workflow permits only a descendant
 review commit whose changed paths are the exact-explanation file, its count
 test, skill manifest, this runbook, and the resume workflow. Existing approvals
 must remain byte-equivalent JSON declarations; only exact semantic declarations

@@ -29,6 +29,7 @@ concurrency:
 
 jobs:
   resume:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     env:
       PRODUCER_SHA: ${{ inputs.producer_sha }}
@@ -40,9 +41,12 @@ jobs:
           fetch-depth: 0
 
       - name: Verify producer identity
+        env:
+          MAIN_WORKFLOW_SHA: ${{ github.sha }}
         run: |
           set -euo pipefail
           test "$(git rev-parse HEAD)" = "$PRODUCER_SHA"
+          git merge-base --is-ancestor "$PRODUCER_SHA" "$MAIN_WORKFLOW_SHA"
 
       - name: Verify retained candidate producer and workflow
         env:
@@ -82,6 +86,31 @@ jobs:
           plan = json.load(open('dist/tcia_selective_release_plan.json'))
           assert plan['current_producer_commit'] == os.environ['PRODUCER_SHA'], 'Candidate producer mismatch'
           assert plan['mode'] == 'full', 'Only complete rebuilt candidates may be resumed'
+          PY
+
+      - name: Reject candidates based on a superseded release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          # Build and resume share the same concurrency group through publication.
+          gh release download tcia-metadata-v2-latest \
+            --pattern tcia_metadata_v2_bundle_manifest.json --dir resume-latest
+          python - <<'PY'
+          import json
+          import re
+          from pathlib import Path
+
+          manifest_name = 'tcia_metadata_v2_bundle_manifest.json'
+          baseline = json.loads(Path('dist', manifest_name).read_text()).get('release_fingerprint')
+          report = json.loads(Path('cache/reports/metadata_change_report_final.json').read_text())
+          if not isinstance(baseline, str) or not re.fullmatch(r'[0-9a-f]{64}', baseline):
+              raise SystemExit('Candidate has no valid baseline fingerprint; start a fresh build.')
+          if report.get('baseline_release_fingerprint') != baseline:
+              raise SystemExit('Candidate semantic report does not match its baseline manifest; start a fresh build.')
+          latest = json.loads(Path('resume-latest', manifest_name).read_text()).get('release_fingerprint')
+          if latest != baseline:
+              raise SystemExit(f'Candidate baseline {baseline} differs from stable latest {latest}; start a fresh build.')
           PY
 
       - name: Import optional append-only exact semantic review

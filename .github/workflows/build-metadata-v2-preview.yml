@@ -4,6 +4,7 @@ on:
   workflow_run:
     workflows: ["Build TCIA metadata V2 source inputs"]
     types: [completed]
+    branches: [main]
 
 permissions:
   actions: read
@@ -17,7 +18,9 @@ concurrency:
 
 jobs:
   build:
-    if: github.event.workflow_run.conclusion == 'success'
+    if: >-
+      github.event.workflow_run.conclusion == 'success' &&
+      github.event.workflow_run.head_repository.full_name == github.repository
     runs-on: ubuntu-latest
     env:
       PRODUCER_SHA: ${{ github.event.workflow_run.head_sha }}
@@ -506,13 +509,10 @@ jobs:
       - name: Generate exact semantic change report
         if: steps.selective.outputs.mode != 'fast'
         run: |
-          report_args=()
-          if [ -s previous-v2/tcia_metadata_v2_bundle_manifest.json ]; then
-            report_args+=(
-              --baseline-fingerprint
-              "$(jq -r '.release_fingerprint' previous-v2/tcia_metadata_v2_bundle_manifest.json)"
-            )
-          fi
+          set -euo pipefail
+          # This manifest was validated with the SQLite baselines used below.
+          baseline_fingerprint="$(python -c 'import json; print(json.load(open("dist/tcia_metadata_v2_bundle_manifest.json"))["release_fingerprint"])')"
+          [[ "$baseline_fingerprint" =~ ^[0-9a-f]{64}$ ]]
           python scripts/tcia_metadata_change_report.py \
             --public-new cache/public_non_dicom_metadata.sqlite \
             --public-old cache/public_non_dicom_baseline.sqlite \
@@ -520,7 +520,7 @@ jobs:
             --participant-old cache/participant_inventory_baseline.sqlite \
             --explanations-db cache/tcia_correction_registry.sqlite \
             --geometry-refresh-report cache/reports/public_non_dicom_geometry_refresh.json \
-            "${report_args[@]}" \
+            --baseline-fingerprint "$baseline_fingerprint" \
             --github-actions \
             --markdown-out cache/reports/metadata_change_report_final.md \
             --json-out cache/reports/metadata_change_report_final.json

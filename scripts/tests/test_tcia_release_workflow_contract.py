@@ -1,4 +1,10 @@
+import json
 import re
+import shlex
+import subprocess
+import sys
+import tempfile
+import textwrap
 import unittest
 from pathlib import Path
 
@@ -7,9 +13,104 @@ ROOT = Path(__file__).resolve().parents[2]
 WORKFLOW = ROOT / ".github" / "workflows" / "build-metadata-v2-preview.yml"
 SOURCE_WORKFLOW = ROOT / ".github" / "workflows" / "update-snapshot.yml"
 RESUME_WORKFLOW = ROOT / ".github" / "workflows" / "resume-metadata-v2-release.yml"
+BUNDLE_MANIFEST = "tcia_metadata_v2_bundle_manifest.json"
+
+
+def run_workflow_step(
+    workflow: Path, name: str, directory: Path, setup: str = ""
+) -> subprocess.CompletedProcess[str]:
+    step = workflow.read_text().split(f"      - name: {name}\n", 1)[1]
+    shell = step.split("\n      - name:", 1)[0].split("        run: |\n", 1)[1]
+    python = shlex.quote(sys.executable)
+    script = f"python() {{ {python} \"$@\"; }}\n{setup}\n{textwrap.dedent(shell)}"
+    return subprocess.run(
+        ["bash", "-c", script], cwd=directory, capture_output=True, text=True
+    )
 
 
 class ReleaseWorkflowContractTests(unittest.TestCase):
+    def test_stable_publication_is_scoped_to_main(self) -> None:
+        build = WORKFLOW.read_text()
+        trigger = build.split("  workflow_run:\n", 1)[1].split("\npermissions:", 1)[0]
+        self.assertIn("    branches: [main]", trigger)
+        self.assertIn("github.event.workflow_run.conclusion == 'success'", build)
+        self.assertIn("github.event.workflow_run.head_repository.full_name == github.repository", build)
+        resume = RESUME_WORKFLOW.read_text()
+        self.assertIn("if: github.ref == 'refs/heads/main'", resume)
+        self.assertIn('git merge-base --is-ancestor "$PRODUCER_SHA" "$MAIN_WORKFLOW_SHA"', resume)
+        self.assertIn("group: tcia-metadata-v2", build)
+        self.assertIn("group: tcia-metadata-v2", resume)
+        guard = resume.index("Reject candidates based on a superseded release")
+        self.assertLess(guard, resume.index("Attest resumed validated"))
+        self.assertLess(guard, resume.index("Publish immutable"))
+
+    def test_semantic_report_uses_the_captured_manifest(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            for directory, digest in (("dist", "a" * 64), ("previous-v2", "b" * 64)):
+                (root / directory).mkdir()
+                (root / directory / BUNDLE_MANIFEST).write_text(
+                    json.dumps({"release_fingerprint": digest})
+                )
+            setup = f"""
+                python() {{
+                    if [ "$1" = scripts/tcia_metadata_change_report.py ]; then
+                        printf '%s\\n' "$@"
+                    else
+                        {shlex.quote(sys.executable)} "$@"
+                    fi
+                }}
+            """
+            result = run_workflow_step(WORKFLOW, "Generate exact semantic change report", root, setup)
+            self.assertEqual(result.returncode, 0, result.stderr)
+            args = result.stdout.splitlines()
+            self.assertEqual(args[args.index("--baseline-fingerprint") + 1], "a" * 64)
+            (root / "dist" / BUNDLE_MANIFEST).unlink()
+            result = run_workflow_step(WORKFLOW, "Generate exact semantic change report", root, setup)
+            self.assertNotEqual(result.returncode, 0)
+            self.assertEqual(result.stdout, "")
+
+    def test_resume_requires_current_latest_and_a_matching_report(self) -> None:
+        baseline = "a" * 64
+        for report, latest, expected_error in (
+            (baseline, baseline, ""),
+            (baseline, "b" * 64, "differs from stable latest"),
+            ("b" * 64, baseline, "does not match its baseline manifest"),
+            ("", baseline, "does not match its baseline manifest"),
+            (baseline, None, "latest unavailable"),
+        ):
+            with self.subTest(report=report, latest=latest), tempfile.TemporaryDirectory() as tmp:
+                root = Path(tmp)
+                for directory in ("dist", "cache/reports", "resume-latest"):
+                    (root / directory).mkdir(parents=True)
+                (root / "dist" / BUNDLE_MANIFEST).write_text(
+                    json.dumps({"release_fingerprint": baseline})
+                )
+                (root / "cache/reports/metadata_change_report_final.json").write_text(
+                    json.dumps({"baseline_release_fingerprint": report})
+                )
+                if latest is not None:
+                    (root / "resume-latest" / BUNDLE_MANIFEST).write_text(
+                        json.dumps({"release_fingerprint": latest})
+                    )
+                setup = f"""
+                    gh() {{
+                        [ "$*" = "release download tcia-metadata-v2-latest --pattern {BUNDLE_MANIFEST} --dir resume-latest" ] || return 2
+                        if [ ! -f resume-latest/{BUNDLE_MANIFEST} ]; then
+                            echo "latest unavailable" >&2
+                            return 1
+                        fi
+                    }}
+                """
+                result = run_workflow_step(
+                    RESUME_WORKFLOW, "Reject candidates based on a superseded release", root, setup
+                )
+                if expected_error:
+                    self.assertNotEqual(result.returncode, 0)
+                    self.assertIn(expected_error, result.stderr)
+                else:
+                    self.assertEqual(result.returncode, 0, result.stderr)
+
     def test_collection_coverage_floor_uses_reviewed_nlst_imaging_scope(self) -> None:
         workflow = WORKFLOW.read_text(encoding="utf-8")
         self.assertIn("removes 35,449 clinical-only", workflow)
