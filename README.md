@@ -77,8 +77,9 @@ pinned-release reproducibility, and operating another server.
 See [API upgrade notes](./references/api-upgrade-notes.md) for compatibility,
 migration, and client-visible protocol changes.
 
-See [mcp_server/README.md](./mcp_server/README.md) for the tool surface and
-instructions for running your own MCP/REST server.
+See [mcp_server/README.md](./mcp_server/README.md) for the REST and MCP surface,
+and the [REST and MCP deployment guide](./mcp_server/DEPLOYMENT.md) for running
+both interfaces on your own server.
 
 ## Install Or Use Locally
 

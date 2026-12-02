@@ -1,29 +1,88 @@
-# TCIA Query MCP Deployment
+# TCIA Query REST and MCP Deployment
 
-This guide is written for Linux operators who want to host the TCIA query MCP
-server, with or without the companion REST API. It uses generic paths; choose a
-runtime root that fits your server. If the root partition is small, put the
-runtime root on a larger mounted volume.
+This guide is written for Linux operators who want to host the TCIA query REST
+API and MCP endpoint. They are equal, read-only interfaces over the same service
+layer and validated release bundle: REST supports ordinary HTTP clients and
+OpenAPI tooling, while MCP supports MCP-capable agents. A production host can
+run either interface, but the examples below install and verify both.
 
-## 1. Choose A Runtime Root
+## How The Deployment Works
 
-Pick a directory for the Git checkout, virtual environment, pip cache, logs, and
-SQLite snapshots:
+Both services answer most requests by reading local SQLite databases. A JSON
+manifest describes the installed metadata bundle, including its fingerprint and
+component versions. GitHub Actions runs the scheduled metadata refresh and
+publishes a new bundle to GitHub Releases when validation passes.
+
+Your server updates on its own schedule. Use cron, a systemd timer, or your
+configuration-management system to bring the installed bundle up to the intended
+release. Review application code and locked dependency updates separately and
+deploy them when needed. A metadata-only refresh can use the existing code when
+it supports the new bundle. After a change, restart both services and verify
+that they serve the intended fingerprint and agree on a sample query.
+
+The `mcp_server/` directory name is the existing Python package/import path; it
+contains both REST and MCP code. The neutral runtime directory used below is an
+operator-selected server path and does not require renaming that package.
+
+Use Python 3.12 to match repository CI. The host also needs Git, Python virtual
+environment support, current CA certificates, systemd, and a reverse proxy or
+gateway for shared access. It uses generic paths; choose a runtime root that
+fits your server. If the root partition is small, put the runtime root on a
+larger mounted volume.
+
+### Size the runtime volume
+
+Start with **25 GiB available for this deployment** for `research_detail` and
+check the estimate against the release you plan to install. As a reference,
+the [December 2, 2026 release](https://github.com/kirbyju/tcia-query-skill/releases/tag/tcia-metadata-v2-2026.12.02-ed076126214e)
+downloads about 0.9 GiB for that profile. A prior
+local `research_detail` installation measured about 5 GiB on disk. SQLite
+databases are decompressed during installation, so the GitHub asset sizes
+estimate download traffic rather than installed size.
+
+To size a volume, budget for three installed generations (active, rollback,
+and incoming), plus the largest compressed SQLite asset being unpacked. Add
+space for the checkout, virtual environment, pip cache, and growth. Budget for
+logs wherever journald stores them. The installer may share unchanged files
+between generations, but sizing for full copies leaves room when they change.
+Recalculate for `audit_support` or if you retain more generations.
+
+Before each update, check `df -h "$TCIA_V2_INSTALL_DIR"` once the install
+directory exists. With the active and rollback copies already on disk, free
+space should cover the incoming installed generation plus its largest compressed
+SQLite asset, with room for growth. Track current usage with
+`sudo -u tcia-query du -sh "$TCIA_V2_INSTALL_DIR"`, and measure the new profile in a test install if the
+release is substantially larger or the volume is close to its limit.
+
+## 1. Create A Service Account And Runtime Root
+
+From the operator account that will perform updates, create a directory for
+the Git checkout, virtual environment, pip cache, and SQLite snapshots:
 
 ```bash
-export TCIA_MCP_ROOT=/srv/tcia-query-mcp
-mkdir -p "$TCIA_MCP_ROOT"/{cache,pip-cache,logs}
+sudo useradd --system --user-group --home-dir /srv/tcia-query-service \
+  --shell /usr/sbin/nologin tcia-query
+sudo install -d -o "$(id -un)" -g tcia-query -m 2750 \
+  /srv/tcia-query-service /srv/tcia-query-service/pip-cache
+sudo install -d -o tcia-query -g tcia-query -m 0750 /srv/tcia-query-service/cache
+umask 0027
+export TCIA_QUERY_ROOT=/srv/tcia-query-service
 ```
 
-`/srv/tcia-query-mcp` is only an example. On storage-constrained hosts, use a
-path on a larger data partition.
+Adapt the account-creation command to the Linux distribution and local identity
+management policy. `/srv/tcia-query-service` is only an example. On
+storage-constrained hosts, use a path on a larger data partition. Run checkout,
+environment, and dependency installation commands as the operator. Run the
+bundle installer as the service account, which must be able to read the
+checkout and write to the bundle directory. The running systemd units mount
+that directory read-only.
 
 ## 2. Check Out The Repo
 
 ```bash
-cd "$TCIA_MCP_ROOT"
+cd "$TCIA_QUERY_ROOT"
 git clone https://github.com/kirbyju/tcia-query-skill.git
-cd "$TCIA_MCP_ROOT/tcia-query-skill"
+cd "$TCIA_QUERY_ROOT/tcia-query-skill"
 ```
 
 If your organization mirrors or forks this repo, clone that URL instead.
@@ -33,11 +92,11 @@ If your organization mirrors or forks this repo, clone that URL instead.
 Keep the virtual environment and pip cache under the runtime root:
 
 ```bash
-python3 -m venv "$TCIA_MCP_ROOT/.venv"
-export PIP_CACHE_DIR="$TCIA_MCP_ROOT/pip-cache"
-"$TCIA_MCP_ROOT/.venv/bin/python" -m pip install --upgrade pip
-"$TCIA_MCP_ROOT/.venv/bin/python" -m pip install --require-hashes \
-  -r "$TCIA_MCP_ROOT/tcia-query-skill/requirements-server.lock"
+python3.12 -m venv "$TCIA_QUERY_ROOT/.venv"
+export PIP_CACHE_DIR="$TCIA_QUERY_ROOT/pip-cache"
+"$TCIA_QUERY_ROOT/.venv/bin/python" -m pip install --upgrade pip
+"$TCIA_QUERY_ROOT/.venv/bin/python" -m pip install --require-hashes \
+  -r "$TCIA_QUERY_ROOT/tcia-query-skill/requirements-server.lock"
 ```
 
 ## 4. Install the V2 Release Contract
@@ -45,7 +104,7 @@ export PIP_CACHE_DIR="$TCIA_MCP_ROOT/pip-cache"
 Set one server-local V2 installation directory:
 
 ```bash
-export TCIA_V2_INSTALL_DIR="$TCIA_MCP_ROOT/cache/tcia-metadata-v2-latest"
+export TCIA_V2_INSTALL_DIR="$TCIA_QUERY_ROOT/cache/tcia-metadata-v2-latest"
 export TCIA_SNAPSHOT_DB="$TCIA_V2_INSTALL_DIR/tcia_snapshot.sqlite"
 export TCIA_PARTICIPANT_INVENTORY_DB="$TCIA_V2_INSTALL_DIR/participant_inventory.sqlite"
 export TCIA_PUBLIC_NON_DICOM_METADATA_DB="$TCIA_V2_INSTALL_DIR/public_non_dicom_metadata.sqlite"
@@ -57,8 +116,8 @@ export TCIA_V2_BUNDLE_MANIFEST="$TCIA_V2_INSTALL_DIR/tcia_metadata_v2_bundle_man
 Install and verify the research core plus file-grain detail:
 
 ```bash
-cd "$TCIA_MCP_ROOT/tcia-query-skill"
-"$TCIA_MCP_ROOT/.venv/bin/python" scripts/tcia_v2_bundle.py install \
+cd "$TCIA_QUERY_ROOT/tcia-query-skill"
+sudo -u tcia-query "$TCIA_QUERY_ROOT/.venv/bin/python" scripts/tcia_v2_bundle.py install \
   --profile research_detail --install-dir "$TCIA_V2_INSTALL_DIR"
 ```
 
@@ -69,7 +128,7 @@ verified prior generation are retained; inspect them with `prune` and roll back
 without downloading with:
 
 ```bash
-"$TCIA_MCP_ROOT/.venv/bin/python" scripts/tcia_v2_bundle.py rollback \
+sudo -u tcia-query "$TCIA_QUERY_ROOT/.venv/bin/python" scripts/tcia_v2_bundle.py rollback \
   --install-dir "$TCIA_V2_INSTALL_DIR"
 ```
 
@@ -93,21 +152,23 @@ The MCP server advertises its supported tools, including `resolve_file_dois`. Do
 NIfTI or pathology databases for the streamlined public service; those domains
 are provided by the unified public non-DICOM detail artifact.
 
-## 5. Smoke Test
+## 5. Smoke Test REST And MCP
 
 Run the MCP HTTP endpoint locally:
 
 ```bash
-cd "$TCIA_MCP_ROOT/tcia-query-skill"
-"$TCIA_MCP_ROOT/.venv/bin/python" -m mcp_server \
+cd "$TCIA_QUERY_ROOT/tcia-query-skill"
+sudo -u tcia-query env TCIA_V2_INSTALL_DIR="$TCIA_V2_INSTALL_DIR" \
+  "$TCIA_QUERY_ROOT/.venv/bin/python" -m mcp_server \
   --transport http --host 127.0.0.1 --port 8765
 ```
 
-In another terminal, run the REST API if you want ordinary HTTP endpoints too:
+In another terminal, run the REST API:
 
 ```bash
-cd "$TCIA_MCP_ROOT/tcia-query-skill"
-"$TCIA_MCP_ROOT/.venv/bin/python" -m mcp_server.tcia_query_mcp.rest \
+cd "$TCIA_QUERY_ROOT/tcia-query-skill"
+sudo -u tcia-query env TCIA_V2_INSTALL_DIR="$TCIA_V2_INSTALL_DIR" \
+  "$TCIA_QUERY_ROOT/.venv/bin/python" -m mcp_server.tcia_query_mcp.rest \
   --host 127.0.0.1 --port 8766
 ```
 
@@ -131,24 +192,34 @@ http://127.0.0.1:8765/mcp
 The MCP server also supports stdio for local desktop/client use:
 
 ```bash
-"$TCIA_MCP_ROOT/.venv/bin/python" -m mcp_server --transport stdio
+sudo -u tcia-query env TCIA_V2_INSTALL_DIR="$TCIA_V2_INSTALL_DIR" \
+  "$TCIA_QUERY_ROOT/.venv/bin/python" -m mcp_server --transport stdio
 ```
 
-## 6. Install Systemd Services
+## 6. Install Both Systemd Services
 
-Copy the example unit and edit every path, user, group, port, and environment
-value for your server:
+Copy the shared environment example and both service units. Edit every path,
+user, group, port, and environment value for your server:
 
 ```bash
+sudo install -d -o root -g tcia-query -m 0750 /etc/tcia-query
+sudo install -o root -g tcia-query -m 0640 \
+  mcp_server/systemd/tcia-query.env.example \
+  /etc/tcia-query/tcia-query.env
 sudo cp mcp_server/systemd/tcia-query-mcp.service.example \
   /etc/systemd/system/tcia-query-mcp.service
+sudo cp mcp_server/systemd/tcia-query-rest.service.example \
+  /etc/systemd/system/tcia-query-rest.service
+sudo editor /etc/tcia-query/tcia-query.env
 sudo editor /etc/systemd/system/tcia-query-mcp.service
+sudo editor /etc/systemd/system/tcia-query-rest.service
 sudo systemctl daemon-reload
-sudo systemctl enable --now tcia-query-mcp
+sudo systemctl enable --now tcia-query-mcp tcia-query-rest
 ```
 
-If you also want REST as a persistent service, copy and edit
-`mcp_server/systemd/tcia-query-rest.service.example` the same way.
+The examples send process logs to journald. Verify startup with
+`systemctl status` and `journalctl -u` for
+each unit. Keep the shared environment file server-local and out of Git.
 
 ## 7. Put A Gateway In Front
 
@@ -170,17 +241,37 @@ TCIA_MCP_ALLOWED_HOSTS=mcp.example.org
 TCIA_MCP_ALLOWED_ORIGINS=https://mcp.example.org
 ```
 
-## 8. Refresh the V2 Bundle
+## 8. Update REST And MCP
 
-Refresh snapshots with the same environment variables used by the service:
+For a metadata refresh, use the same install directory as the running services.
+Use `--tag` with an immutable GitHub release tag to deploy a specific reviewed
+bundle. Without `--tag`, the installer uses the moving latest release.
 
 ```bash
-cd "$TCIA_MCP_ROOT/tcia-query-skill"
-"$TCIA_MCP_ROOT/.venv/bin/python" scripts/tcia_v2_bundle.py install \
-  --profile research_detail --install-dir "$TCIA_V2_INSTALL_DIR"
-sudo systemctl restart tcia-query-mcp
-sudo systemctl restart tcia-query-rest
+cd "$TCIA_QUERY_ROOT/tcia-query-skill"
+sudo -u tcia-query "$TCIA_QUERY_ROOT/.venv/bin/python" scripts/tcia_v2_bundle.py install \
+  --profile research_detail --install-dir "$TCIA_V2_INSTALL_DIR" &&
+  sudo systemctl restart tcia-query-mcp tcia-query-rest
 ```
+
+### Schedule updates and handle failures
+
+Use the installer in this repository as the update command for a standalone
+REST/MCP deployment. An existing generation that matches the requested bundle
+can be revalidated and reused without downloading its payloads. The installer
+validates a new generation before switching the active pointer, so a failed
+download or validation leaves the existing generation in service. It retains a
+verified prior generation when available. These generations support bundle
+rollback. Keep the previous code revision and its dependency environment
+available separately for application rollback.
+
+Have your scheduled job prevent overlapping updates, log failures, and alert the
+operator if a refresh fails. Restart only after successful installation and
+when the active bundle or application changed. If checks fail after activation,
+restore the prior bundle or application revision as appropriate, restart both
+services, and repeat the checks below. Automatic recovery after a failed service
+check belongs in the host's update job. The bundle installer validates the
+artifacts and switches the active pointer.
 
 ### Existing operator upgrade answer
 
@@ -195,6 +286,10 @@ fingerprint and source-health summary after restart. Rollback is optional and
 uses the command above; restart and reconnect after selecting the prior
 generation.
 
+The neutral `/srv/tcia-query-service` path and `tcia-query` account in this
+guide are examples. Existing deployments using `/srv/tcia-query-mcp`,
+`TCIA_MCP_ROOT`, or a `tcia-mcp` account do not need to rename or migrate them.
+
 Compatibility aliases are restored for installer-managed paths recorded by a
 valid receipt. This is not a promise to preserve arbitrary operator-created
 files or symlinks in the install directory.
@@ -203,11 +298,6 @@ Set the repository Actions variable `TCIA_V2_DEPLOYED_INFO_URL` to the deployed
 snapshot/bundle-info JSON endpoint if release jobs should compare the published
 fingerprint with the deployed fingerprint. This check reports lag but does not
 perform deployment.
-
-Use a systemd timer, cron, or your configuration-management system for scheduled
-refreshes. Avoid committing snapshots or copying stale local caches between
-servers; use the bundle installer so the top-level fingerprint, component
-hashes, decompressed SQLite hashes, and integrity checks are verified together.
 
 ### Installer validation and progress
 
@@ -224,31 +314,22 @@ files and their identity, size, mode, modification time, and change time remain
 unchanged. Other generations and separate commands validate independently.
 There is no persistent verification bypass or SQLite cache-size override.
 
-### Combined deployment with Participant Explorer
+## 9. Verify REST And MCP Parity
 
-For a host running MCP, REST, and Participant Explorer together, the companion
-[tcia-cohort-builder repository](https://github.com/kirbyju/tcia-cohort-builder)
-provides a generic
-[`update_server.sh`](https://github.com/kirbyju/tcia-cohort-builder/blob/main/update_server.sh)
-and an
-[environment example](https://github.com/kirbyju/tcia-cohort-builder/blob/main/update_server.env.example).
-That updater coordinates code and dependency updates, tests, bundle reuse or
-installation, service compatibility checks, atomic activation, restarts, health
-checks, and rollback. It calls this repository's installer; the two scripts have
-different responsibilities.
+After installation or update, require both interfaces to report the intended
+release before declaring the deployment complete:
 
-Keep the tracked generic updater current. Supply hostnames, paths, and service
-settings through a protected server-local environment file. If a private
-launcher is useful, have it set configuration and execute the tracked updater
-rather than maintaining a second copy of its deployment logic. Run
-`--preflight` before deployment. Use `--code-only` for a code/dependency update
-that intentionally retains the active metadata bundle.
+- REST: check `/v2/live`, `/v2/ready`, `/v2/bundle`, and `/v2/openapi.json`, then
+  run one bounded `POST /v2/datasets/search` request.
+- MCP: initialize or discover the server, list tools, call
+  `get_snapshot_info`, and run the equivalent bounded dataset search.
+- Confirm REST and MCP return the same release fingerprint and equivalent query
+  result. Restarted MCP clients may need to reconnect because sessions can cache
+  server state.
 
-After an isolated installer experiment, preserve its logs and remove only the
-identified test installation after confirming that neither service settings nor
-the active bundle pointer reference it. Use the supported `prune` command for
-installer-managed generations; retain the active bundle and verified rollback
-rather than deleting cache directories indiscriminately.
+For rollback, select the prior installer-managed generation, restart both
+services, reconnect MCP clients, and repeat the same fingerprint and bounded
+query checks.
 
 ## Repository Vs Server State
 
@@ -269,13 +350,16 @@ Keep these server-local:
 - TLS certificates, auth config, firewall rules, domains, and secrets
 
 
-## Query API 0.6: participant image planning
+## Optional Network Access For Public DICOM Download Plans
 
-This is a service-code update; it does not require rebuilding the metadata bundle.
-Update source/dependencies and restart the REST/MCP processes using the normal
-operator procedure. Verify `POST /v2/participants/download-plan` in `/v2/openapi.json`
-and call a bounded public DICOM and non-DICOM plan before enabling the a9 notebook.
-Public DICOM planning needs outbound HTTPS to `api.imaging.datacommons.cancer.gov`;
-other snapshot-backed queries remain independent. Provider failures return 503.
-The service reads public metadata only and never accepts transfer credentials or
-proxies imaging payloads. Existing controlled-download authorization is unchanged.
+If clients need download plans for public DICOM images for selected participants,
+allow outbound HTTPS from the server to `api.imaging.datacommons.cancer.gov`
+(TCP 443). The REST route `POST /v2/participants/download-plan` and MCP tool
+`get_participant_download_plan` use the Imaging Data Commons API to look up
+current image-series metadata. The lookup does not transfer image files.
+
+If your deployment only needs snapshot-backed queries such as dataset search
+and participant summaries, no firewall change for IDC is needed. Without IDC
+access, requests that need this live lookup fail while snapshot-backed queries
+continue to work. This runtime access is separate from the outbound GitHub
+access used during installation and updates.

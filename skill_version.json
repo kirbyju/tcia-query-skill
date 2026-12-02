@@ -2,13 +2,13 @@
   "files": {
     ".agents/skills/tcia-release-verification/SKILL.md": "4813cd18d31e45cf2536f5e80fcd74e81f66dbbfae1a97b341b659f517bc208d",
     "AGENTS.md": "25af7a2157ae17686d34c85d4b6becf38d00d38a741baadc59cdfbcbf322e4a8",
-    "README.md": "1e3935ad9fb62987e2bea95fb716b66e326b0d0f0cae9324303c4ca94aa51c39",
+    "README.md": "12dfd6619a1e3c60a7289f3bc6c792fa12f4da867712f81bae3459c9441ae852",
     "SKILL.md": "9d39b90490b90948530a042c55d356eb501aeb8c45191ec39420452f4fcb890d",
     "agents/openai.yaml": "ea107d3e983d86fd1c397f8a347b4202193bb3c987cd74514c6c20c4100581f0",
     "evals/README.md": "d1d3a3212ee938b2dd4fc775eb21c434e1aa0335620d36a1d410a82b380f0704",
     "evals/answer-rubric.schema.json": "881379b3384e81aa4faef8f4f826e09f4d48967ec6e81a077a482156224915c0",
     "evals/prompts.csv": "7b73647621d05fa43bdc8f817ee9dd244210dd2895248d3e1d0fc160e7472d03",
-    "mcp_server/DEPLOYMENT.md": "e6adf845e9846c6daaa278b845a23f599fbf21ece9aac6b0a26288744949adb6",
+    "mcp_server/DEPLOYMENT.md": "01f85534b892c58be364ba58a6b92d2dba6c81708774f3a24d532317058a4ad3",
     "mcp_server/IMPLEMENTATION_PLAN.md": "40127cbb9e542d9b9173452175fce181878989afad4274fe7303f23b0ebca73c",
     "mcp_server/README.md": "302980cbb94051bc7edb17613cace6c09f639492050192270af76cd70ef95bdf",
     "mcp_server/__init__.py": "3531af790b6241d93749e07d49d8193c10816c02d542f7f953e43539a7decb1b",
@@ -197,6 +197,6 @@
     "scripts/tests/test_tcia_v2_staging.py": "e4c33f3dfd9b6d3ced7deecf8dc3fa6aa487737d42f90fe4522e39b40889bdf4"
   },
   "schema_version": 1,
-  "skill_version": "2026.12.01.4",
-  "updated_at_utc": "2026-12-01T19:25:07.447022+00:00"
+  "skill_version": "2026.12.02.1",
+  "updated_at_utc": "2026-12-02T15:16:48.029430+00:00"
 }
