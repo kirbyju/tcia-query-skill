@@ -9,7 +9,7 @@
     "evals/answer-rubric.schema.json": "881379b3384e81aa4faef8f4f826e09f4d48967ec6e81a077a482156224915c0",
     "evals/prompts.csv": "7b73647621d05fa43bdc8f817ee9dd244210dd2895248d3e1d0fc160e7472d03",
     "mcp_server/DEPLOYMENT.md": "01f85534b892c58be364ba58a6b92d2dba6c81708774f3a24d532317058a4ad3",
-    "mcp_server/IMPLEMENTATION_PLAN.md": "40127cbb9e542d9b9173452175fce181878989afad4274fe7303f23b0ebca73c",
+    "mcp_server/IMPLEMENTATION_PLAN.md": "c427e80fe6f22a6721793b24dc099808991dfeb5bc0014bbe9227470d769713b",
     "mcp_server/README.md": "302980cbb94051bc7edb17613cace6c09f639492050192270af76cd70ef95bdf",
     "mcp_server/__init__.py": "3531af790b6241d93749e07d49d8193c10816c02d542f7f953e43539a7decb1b",
     "mcp_server/__main__.py": "1c4a072b5351c80fd38b3e76d558ed25ad75ccb17d13876e2c3c59ff5a851366",
@@ -197,6 +197,6 @@
     "scripts/tests/test_tcia_v2_staging.py": "e4c33f3dfd9b6d3ced7deecf8dc3fa6aa487737d42f90fe4522e39b40889bdf4"
   },
   "schema_version": 1,
-  "skill_version": "2026.12.02.1",
-  "updated_at_utc": "2026-12-02T15:16:48.029430+00:00"
+  "skill_version": "2026.12.02.2",
+  "updated_at_utc": "2026-12-02T15:34:02.638129+00:00"
 }

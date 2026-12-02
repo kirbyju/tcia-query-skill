@@ -1,4 +1,8 @@
-# TCIA Query MCP/REST Implementation Plan
+# TCIA Query REST and MCP Implementation Plan (Historical)
+
+This historical plan records the original design. For current information, see
+the [REST and MCP reference](./README.md) and the
+[REST and MCP deployment guide](./DEPLOYMENT.md).
 
 ## Goals
 
