@@ -5,6 +5,8 @@ API and MCP endpoint. They are equal, read-only interfaces over the same service
 layer and validated release bundle: REST supports ordinary HTTP clients and
 OpenAPI tooling, while MCP supports MCP-capable agents. A production host can
 run either interface, but the examples below install and verify both.
+For connection URLs, supported MCP tools, and REST behavior, see the
+[REST and MCP client reference](./README.md).
 
 ## How The Deployment Works
 
@@ -136,8 +138,10 @@ The first install after this feature automatically migrates a valid legacy
 flat directory. It does not change `TCIA_V2_INSTALL_DIR` or any individual
 database environment variable.
 
-`research_detail` includes its required `research_core` dependency. It adds the
-unified public non-DICOM, controlled-access, and clinical detail artifacts.
+`research_core` includes the base snapshot and Participant Inventory. Use
+`--profile research_core` for an installation that only needs those components.
+`research_detail` includes the core and adds unified public non-DICOM,
+controlled-access, and clinical detail. Install the selected profile once.
 NIfTI and pathology discovery are provided by the unified public non-DICOM
 artifact; the streamlined release does not publish standalone NIfTI or pathology
 SQLite files. Do not export `TCIA_NIFTI_METADATA_DB` or
@@ -147,10 +151,6 @@ Install `audit_support` only when the host needs verbose audit databases or the
 full correction registry. That profile includes `research_detail`; the compact
 correction decision-set digest, counts, and source-health status remain visible
 in the top bundle manifest without installing the registry SQLite.
-
-The MCP server advertises its supported tools, including `resolve_file_dois`. Do not configure standalone
-NIfTI or pathology databases for the streamlined public service; those domains
-are provided by the unified public non-DICOM detail artifact.
 
 ## 5. Smoke Test REST And MCP
 
@@ -347,6 +347,7 @@ Keep these server-local:
 - downloaded SQLite files and manifests
 - logs
 - actual `/etc/systemd/system/*.service` files
+- the configured systemd environment file
 - TLS certificates, auth config, firewall rules, domains, and secrets
 
 

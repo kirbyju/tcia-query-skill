@@ -1,32 +1,29 @@
-# TCIA Query MCP And REST Server
+# TCIA Query REST and MCP Client Reference
 
-This directory contains a read-only server surface for the TCIA query skill. It
-follows the same separation used by IDC-REST-MCP: one shared query service over
-SQLite release snapshots, plus thin protocol adapters for MCP and REST. Public participant image planning
-also makes bounded, version-checked reads of IDC metadata. No image payloads or
-credentials pass through this service.
+The read-only REST API and MCP tools share a query service backed by TCIA's
+published metadata snapshots. Participant download planning can also look up
+public DICOM series metadata in IDC. The service handles metadata only.
 
-```text
-tcia_query_mcp/service.py  # TCIA snapshot and sidecar query logic
-tcia_query_mcp/server.py   # MCP tools/resources for LLM clients
-tcia_query_mcp/rest.py     # FastAPI routes for scripts, checks, and apps
-```
+## Connect to REST or MCP
 
-The server defaults to the manifest-pinned research core and optional detail
-profiles:
+| Interface | Hosted demo | Path on your server |
+| --- | --- | --- |
+| REST interactive docs | [Swagger UI](https://tcia.duckdns.org/v2/docs) | `/v2/docs` |
+| REST machine-readable schema | [OpenAPI](https://tcia.duckdns.org/v2/openapi.json) | `/v2/openapi.json` |
+| MCP streamable HTTP | [MCP endpoint](https://tcia.duckdns.org/mcp) | `/mcp` |
 
-- `tcia_snapshot.sqlite`: required TCIA WordPress/DataCite/PathDB snapshot, including TCIA's EndNote-backed verified analytical-use records.
-- `participant_inventory.sqlite`: required dataset-scoped participant availability.
-- `public_non_dicom_metadata.sqlite`: optional public non-DICOM file-grain detail.
-- `controlled_access_metadata.sqlite`: optional controlled-access file-grain public metadata.
-- `clinical_metadata.sqlite`: optional patient-level resolved clinical facts, provenance, and conflicts.
+Use `/v2/` for new REST integrations. Configure the MCP endpoint in an
+MCP-capable client using streamable HTTP. Local MCP clients can also use stdio.
 
-The streamlined release does not contain standalone NIfTI or pathology
-databases. Their research detail is unified in `public_non_dicom_metadata.sqlite`;
-specialized source rows and QC evidence are retained in its audit companion.
+The same MCP endpoint supports both protocol versions:
 
-It does not expose arbitrary SQL, shell commands, live WordPress scraping, or
-direct controlled-data downloads.
+- `2026-07-28` uses stateless requests and `server/discover`.
+- `2025-11-25` and earlier supported revisions use the compatibility handshake.
+
+Let clients negotiate the protocol version automatically.
+
+For self-hosting, including local smoke tests, see the
+[REST and MCP deployment guide](./DEPLOYMENT.md).
 
 ## Tool Surface
 
@@ -78,7 +75,7 @@ filters for public non-DICOM assets rather than the primary user-facing model.
 Use `modalities` and `geometry_statuses` on `find_public_non_dicom_assets` for
 file-grain geometry review.
 
-The default REST documentation is under `/v2/docs`. The REST routes cover dataset and
+The REST routes cover dataset and
 release history, participants, public non-DICOM detail, controlled-access public
 metadata, clinical detail, DataCite DOI metadata/citations, verified analytical
 publications, dataset impact, and TCIA DICOM annotation-download signals. Public
@@ -109,8 +106,6 @@ Each `clinical_match` includes labels, separate inference flags, diagnosis/site
 evidence scopes and whether any patient-level clinical evidence exists.
 Missing clinical metadata returns 503. Cursors bind all three source components.
 Unknown REST search fields are rejected. See [clinical guidance](../references/clinical.md).
-Server 0.7.0 uses the existing clinical artifacts: update source and restart both
-services; no artifact rebuild is required.
 
 ## Controlled-file transfer sizes
 
@@ -129,8 +124,7 @@ DICOM series metadata can describe uncompressed content, whereas the authorized
 file is a compressed ZIP. Clients must not use that series size to validate the
 ZIP byte count. Unknown exact sizes remain null; transfer engines still validate
 response Content-Length and supplied checksums. No credentials or signed URLs
-are obtained by this projection. It uses existing manifest/metadata provenance,
-so a source update and service restart are sufficient; no bundle rebuild is needed.
+are obtained by this projection.
 
 ## Public Contract
 
@@ -157,145 +151,14 @@ so a source update and service restart are sufficient; no bundle rebuild is need
   All return `Deprecation`, `Sunset`, and migration `Link` headers.
 
 See [API upgrade notes](../references/api-upgrade-notes.md) for intentional
-client-visible changes in server 0.4.0.
+client-visible changes.
 
 MCP resources:
 
 - `tcia://guide`
 - `tcia://snapshot/info`
 
-## Install
-
-From the skill repository root:
-
-```bash
-python3 -m venv .venv
-.venv/bin/python -m pip install --upgrade pip
-.venv/bin/python -m pip install --require-hashes -r requirements-server.lock
-```
-
-For production, create the virtual environment, pip cache, logs, and SQLite
-snapshots in a server-local runtime directory rather than inside the Git
-checkout. See `DEPLOYMENT.md`.
-
-## Configure Release Artifacts
-
-Install the research core first. The bundle manifest pins the base snapshot and
-Participant Inventory to one release fingerprint:
-
-```bash
-python3 scripts/tcia_v2_bundle.py install --profile research_core
-python3 scripts/tcia_v2_bundle.py install --profile research_detail
-```
-
-`research_detail` already includes `research_core`; production hosts that need
-detail can run only the second command.
-
-Installs use fingerprinted generations behind an atomic `current` pointer.
-The traditional paths below remain compatibility symlinks, so existing server
-configuration does not change. A valid pre-generation flat install is migrated
-automatically. At least one verified prior generation is retained and can be
-selected with `python3 scripts/tcia_v2_bundle.py rollback` before restarting
-MCP/REST.
-
-By default the service prefers validated files under
-`cache/tcia-metadata-v2-latest/`. Production deployments can set
-`TCIA_V2_INSTALL_DIR`, or
-set the individual streamlined paths explicitly:
-
-```bash
-export TCIA_V2_INSTALL_DIR=/path/to/cache/tcia-metadata-v2-latest
-export TCIA_SNAPSHOT_DB="$TCIA_V2_INSTALL_DIR/tcia_snapshot.sqlite"
-export TCIA_PARTICIPANT_INVENTORY_DB="$TCIA_V2_INSTALL_DIR/participant_inventory.sqlite"
-export TCIA_PUBLIC_NON_DICOM_METADATA_DB="$TCIA_V2_INSTALL_DIR/public_non_dicom_metadata.sqlite"
-export TCIA_V2_BUNDLE_MANIFEST="$TCIA_V2_INSTALL_DIR/tcia_metadata_v2_bundle_manifest.json"
-```
-
-## Run MCP
-
-Stdio mode is for local MCP clients:
-
-```bash
-python3 -m mcp_server --transport stdio
-```
-
-HTTP mode is for hosted/shared MCP clients:
-
-```bash
-python3 -m mcp_server --transport http --host 127.0.0.1 --port 8765
-```
-
-The HTTP MCP endpoint is:
-
-```text
-http://127.0.0.1:8765/mcp
-```
-
-A public read-only reference implementation backed by the current release bundle is
-available at [https://tcia.duckdns.org/mcp](https://tcia.duckdns.org/mcp).
-This is a streamable HTTP MCP protocol endpoint, not a normal web page.
-
-The server uses MCP Python SDK 2.x and serves both protocol eras from the same
-endpoint:
-
-- `2026-07-28`: stateless requests with `server/discover` and no initialization
-  handshake or protocol session.
-- `2025-11-25` and earlier supported revisions: the compatibility handshake used
-  by existing clients.
-
-Clients should negotiate automatically. Deployments should not pin callers to a
-single protocol revision unless a compatibility test specifically requires it.
-
-Keep the process bound to `127.0.0.1` unless it is running only on a private
-network. Put HTTPS, authentication, and access controls in front of it with a
-reverse proxy or platform gateway.
-
-## Run REST
-
-The REST API uses the same service layer and is useful for health checks,
-scripts, dashboards, or non-MCP clients:
-
-```bash
-python3 -m mcp_server.tcia_query_mcp.rest --host 127.0.0.1 --port 8766
-```
-
-The current REST interface is documented under `/v2/`. Interactive docs are available at:
-
-```text
-http://127.0.0.1:8766/v2/docs
-```
-
-The OpenAPI document is available at
-`http://127.0.0.1:8766/v2/openapi.json`. New clients should use only `/v2/`
-routes.
-
-## Source Control Boundary
-
-Commit reusable source, templates, and docs:
-
-- `mcp_server/tcia_query_mcp/`
-- `mcp_server/__main__.py`
-- `mcp_server/requirements.txt`
-- `requirements-server.lock`
-- `mcp_server/tests/`
-- `mcp_server/README.md`
-- `mcp_server/DEPLOYMENT.md`
-- `mcp_server/IMPLEMENTATION_PLAN.md`
-- `mcp_server/systemd/*.service.example`
-
-Do not commit runtime state:
-
-- Python virtual environments
-- pip caches
-- logs
-- downloaded SQLite snapshots or manifests
-- actual systemd units under `/etc/systemd/system`
-- reverse-proxy config, TLS material, domains, auth secrets, or firewall rules
-
-The repository `.gitignore` excludes `cache/`, `dist/`, `*.sqlite`,
-`*.sqlite.gz`, and `*_manifest.json`.
-
-### Curated participant counts
+## Curated participant counts
 
 Call `get_participant_summary` or `POST /v2/participants/summary` with optional
 `short_titles` and `dataset_type` (`both`, `Collection`, or `Analysis Result`).
@@ -327,8 +190,7 @@ Unknown requested IDs fail; explicit access filters define a subset and its coun
 No payloads, local manifests, keys, or signed URLs are handled by this service.
 Collection search also returns `data_categories` directly. The schema-9 builder
 persists the compact codes and four shared software definitions; earlier snapshots
-use the same resolver for compatibility. New source code and rebuilt artifacts
-must be published/installed and the service restarted before claiming deployment.
+use the same resolver for compatibility.
 
 
 Public non-DICOM whole-slide file responses now carry explicit `imageUrl` and
@@ -389,17 +251,6 @@ time. Missing components/indexes produce per-locator `unavailable` results,
 allowing other kinds in a mixed batch to succeed. Malformed requests return
 422 Problem Details. Changing database generations during a query returns 503.
 
-No new artifact is introduced. The existing controlled SQLite adds a file-ID
-index. The existing public non-DICOM SQLite adds a partial PathDB `access_url`
-index on `public_non_dicom_locations`; asset publication identities are joined
-through the existing asset table and base snapshot. This supports both assembly
-and compact research storage. Indexes are created during fresh and baseline
-builds and retained by the normal research projection. Servers do not mutate
-installed snapshots to create indexes at request time.
-
-Deployment requires both server 0.8.0 and rebuilt `research_detail` artifacts.
-DRS/series lookups can use existing indexes; URL/file-ID lookups explicitly report
-unavailable on old artifacts missing the new indexes. Publish the normal atomic
-bundle, install it, then deploy/restart the service through the normal process.
-The addition is index-only: no extra inventory, endpoint crawling, file content,
-clinical data, or standalone locator-mapping artifact is produced.
+URL and file-ID lookups require server 0.8.0 or later and the corresponding
+indexes in the `research_detail` bundle. Older artifacts can still support
+DRS and series lookups.
