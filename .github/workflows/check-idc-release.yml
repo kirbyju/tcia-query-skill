@@ -1,0 +1,57 @@
+name: Check IDC build dependency freshness
+
+on:
+  schedule:
+    - cron: "41 14 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check-idc-release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+
+      - name: Compare the bundle build lock with IDC releases on PyPI
+        run: |
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          import re
+          from urllib.request import urlopen
+
+          def exact_pin(contents, package):
+              match = re.search(rf"(?m)^{re.escape(package)}==([^\s;]+)", contents)
+              if not match:
+                  raise SystemExit(f"Missing exact pin for {package}")
+              return match[1]
+
+          def latest_release(package):
+              with urlopen(f"https://pypi.org/pypi/{package}/json", timeout=20) as response:
+                  return json.load(response)["info"]
+
+          lock = Path("requirements-build.lock").read_text()
+          declared = exact_pin(Path("requirements-build.txt").read_text(), "idc-index")
+          locked_client = exact_pin(lock, "idc-index")
+          locked_data = exact_pin(lock, "idc-index-data")
+          if declared != locked_client:
+              raise SystemExit("IDC client pin and build lock disagree. Regenerate requirements-build.lock.")
+
+          client_release = latest_release("idc-index")
+          latest_client = client_release["version"]
+          paired_data = exact_pin("\n".join(client_release.get("requires_dist") or []), "idc-index-data")
+          latest_data = latest_release("idc-index-data")["version"]
+          print(f"Build lock: idc-index {locked_client}, idc-index-data {locked_data}")
+          print(f"Latest PyPI client: idc-index {latest_client}, requires idc-index-data {paired_data}")
+          print(f"Latest PyPI data release: idc-index-data {latest_data}")
+          if (locked_client, locked_data) != (latest_client, paired_data):
+              raise SystemExit(
+                  "Review the IDC release, update requirements-build.txt and regenerate "
+                  "requirements-build.lock. Validate imaging and clinical metadata before publishing."
+              )
+          if paired_data != latest_data:
+              raise SystemExit("Review the newer IDC data release. The current client pins a different data version.")
+          PY

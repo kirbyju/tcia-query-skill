@@ -104,8 +104,8 @@
     "references/ucsd_bmets_study_inventory_v1.json": "c33d001590373e226a0d3d4f4132a309a219243000be7dcd6218f967546b34dc",
     "references/visualization.md": "20760c11eff73b7d76dc2a79aaf0645ae2269a96a3b196d30513dadb366cae1d",
     "references/web-browser-llms.md": "bea5eed6c6db41e1a9e0f517dcc0483ee9e3eb684b5694a17d172b3fa13600b4",
-    "requirements-build.lock": "dc2c73da1ec1ecf9537208371567271879397b6a0dd1f9727321ed51e24c1561",
-    "requirements-build.txt": "33c93448824701b39aa08bd0c750f206c5931fc1357a9039d518da875be59e5a",
+    "requirements-build.lock": "60759e2716d4d890ce00ebf7a6a6cb22d65da2c7f959652c6f96e6814500048d",
+    "requirements-build.txt": "740aa335cc9906ba68ed496eb2a43414f210c2c640a3533e71b39c9cced4e041",
     "requirements-ci.txt": "d05a0eee4f102b68d00abeca7cee8dd70b88faea71e707bbae10151d6828dcfc",
     "requirements-server.lock": "ef0f196c2cff0acc14b9827244873b74016320dac3e0995dbed3e18efce51000",
     "scripts/build_cptac_gbm_codex_inventory.py": "5260c0aa801068faf3c163fa38968c6784fc773a6b79523cc5fcf24035656877",
@@ -197,6 +197,6 @@
     "scripts/tests/test_tcia_v2_staging.py": "e4c33f3dfd9b6d3ced7deecf8dc3fa6aa487737d42f90fe4522e39b40889bdf4"
   },
   "schema_version": 1,
-  "skill_version": "2026.12.03.1",
-  "updated_at_utc": "2026-12-03T16:36:48.090930+00:00"
+  "skill_version": "2026.12.03.2",
+  "updated_at_utc": "2026-12-03T19:04:25.474255+00:00"
 }

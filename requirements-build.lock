@@ -262,13 +262,13 @@ httpx==0.28.1 \
     --hash=sha256:75e98c5f16b0f35b567856f597f06ff2270a374470a5c2392242528e3e3e42fc \
     --hash=sha256:d909fcccc110f8c7faf814ca82a9a4d816bc5a6dbfea25d6591d6985b8ba59ad
     # via cda-client
-idc-index==0.12.5 \
-    --hash=sha256:01818520b8e986e3f80cdb9f72c4a230eb38d51b1ad6979ebed6e468758b10d3 \
-    --hash=sha256:ae3a276f7b0e26b573493541a6dd4f43c7c664ed7572fae61ce8e54430945ddc
+idc-index==0.13.5 \
+    --hash=sha256:6f4cfd6b3d6d9ddedbc292e3ce6870465f846bbdbe656c2543ef864b5b209850 \
+    --hash=sha256:c6bd7171cf7f065cbb0ba8646c5d030d50874a43c84a75c410bafafd6c7b6d92
     # via -r requirements-build.txt
-idc-index-data==24.2.2 \
-    --hash=sha256:79ac3a43665077b16cc09e16875c9762ce646257ed0c75900a8c636a54456c62 \
-    --hash=sha256:ca94c5f524a9bc6832556227c2a3bc955037c9ba9125cfc77d94f7a1d92de528
+idc-index-data==25.0.5 \
+    --hash=sha256:1ea4ec812688759b71798249b6488eb2bce7178aabb3dccb00366b7a555de25c \
+    --hash=sha256:a7ac0f81f995dc3880cc9c9825afeb4b26afa0e2c32290b3f0255cc1d855ae4a
     # via idc-index
 idna==3.19 \
     --hash=sha256:5e0811a4383b21dc5838069f801c4fb62113b7447663d2530d2bd6e77b49bf15 \
