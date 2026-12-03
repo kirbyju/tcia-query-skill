@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import unittest
+from pathlib import Path
 
 from mcp import Client
 
@@ -12,6 +13,16 @@ from mcp_server.tcia_query_mcp.server import (
 
 
 class McpToolSurfaceTests(unittest.IsolatedAsyncioTestCase):
+    def test_client_reference_documents_the_complete_public_tool_surface(self) -> None:
+        readme = (Path(__file__).resolve().parents[1] / "README.md").read_text()
+        self.assertIn(
+            f"contains these {len(PUBLIC_V2_TOOL_NAMES)} supported tools",
+            readme,
+        )
+        for name in PUBLIC_V2_TOOL_NAMES:
+            with self.subTest(tool=name):
+                self.assertIn(f"`{name}`", readme)
+
     async def test_default_surface_advertises_only_supported_v2_tools(self) -> None:
         tools = await mcp.list_tools()
         names = tuple(tool.name for tool in tools)

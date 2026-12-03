@@ -35,6 +35,7 @@ PROFILES = {
         TableSpec(
             "agent_current_downloads",
             ("dataset_type", "short_title", "download_id"),
+            nonsemantic_columns=("download_row_id",),
         ),
         TableSpec(
             "agent_datacite_dois",
@@ -50,6 +51,7 @@ PROFILES = {
         TableSpec(
             "controlled_downloads",
             ("short_title", "download_id", "route_system"),
+            nonsemantic_columns=("download_row_id",),
         ),
         TableSpec("controlled_files"),
         TableSpec("manifest_rows"),

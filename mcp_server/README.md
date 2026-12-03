@@ -49,6 +49,7 @@ Core MCP tools:
 - `get_participant_assets`
 - `get_dataset_participant_coverage`
 - `find_participant_link_issues`
+- `resolve_file_dois` — resolve supplied file locators to DOI records without fetching them
 
 Optional detail tools:
 
@@ -60,7 +61,7 @@ Optional detail tools:
 - `get_clinical_facts`
 - `get_clinical_conflicts`
 
-The default public MCP surface contains these 27 supported tools. NIfTI,
+The default public MCP surface contains these 28 supported tools. NIfTI,
 pathology, and other public non-DICOM discovery uses
 `find_public_non_dicom_assets`. Set `requires_annotations=true` to select
 non-DICOM `segmentation`, `annotation`, and `annotation_snapshot` roles. This

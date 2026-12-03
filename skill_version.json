@@ -10,7 +10,7 @@
     "evals/prompts.csv": "7b73647621d05fa43bdc8f817ee9dd244210dd2895248d3e1d0fc160e7472d03",
     "mcp_server/DEPLOYMENT.md": "f46718d0de3d7eab61a3292de0c10ea13d468174689fecfc00b8de045292e9bd",
     "mcp_server/IMPLEMENTATION_PLAN.md": "c427e80fe6f22a6721793b24dc099808991dfeb5bc0014bbe9227470d769713b",
-    "mcp_server/README.md": "35c400917efd78c961fbbeb2c86f24bb69d3f4c895cddfa57c14d34e3c6643c7",
+    "mcp_server/README.md": "cb0117289d221017729a65e95038d8bee6060c300dc7107132b6ed359cc3e0b6",
     "mcp_server/__init__.py": "3531af790b6241d93749e07d49d8193c10816c02d542f7f953e43539a7decb1b",
     "mcp_server/__main__.py": "1c4a072b5351c80fd38b3e76d558ed25ad75ccb17d13876e2c3c59ff5a851366",
     "mcp_server/requirements.txt": "a089e9661a8e555d00aaf9a7cb37122f3f4d83069274d0914247af0b4803f70f",
@@ -32,7 +32,7 @@
     "mcp_server/tests/test_participant_downloads.py": "c705cdf74c36099bb77a3978c9ef36294f3c981822f094ee876f33e3db07a908",
     "mcp_server/tests/test_public_slide_downloads.py": "2469c1531d64725b0d60c94bb4449a12d07b1c37cf364ac732c113b8cbddff11",
     "mcp_server/tests/test_rest.py": "9ea2229afc085b6688475af7f7572e1c7f0416b3016c81d15415a0426b5dd70a",
-    "mcp_server/tests/test_server.py": "a91dd92bceac87f0364d87b5ac34547849c4637fed8a662a0ccde2ae1ddb6734",
+    "mcp_server/tests/test_server.py": "7ae625feab8a642154bcb3dc7c961bdcf19d53bda1823b62119a1d1b2a202b2b",
     "mcp_server/tests/test_service.py": "ff38c853ce9025389d288bf1956c5d9f3585dc249136743cb0af3235a26d6d0a",
     "references/README.md": "eacd2b25548cc91c21946e0d20b41809d738bc08161d7b1d0b2700e39e8ae428",
     "references/api-upgrade-notes.md": "ebab3e373174ca7b35c82d4cbcf8af73017a166896d21131c7375cf8552c3f56",
@@ -136,7 +136,7 @@
     "scripts/tcia_local_build_cache.py": "41bd7fcecf99aec57fb6403a687e2149bac709083265d823b4ad498bf441549d",
     "scripts/tcia_locator_indexes.py": "729ef875188697ed526ec945418cb4c5c6a516cf978b90cf7bbaa3a0fb5efb01",
     "scripts/tcia_manifest_series_uids.py": "2899cd84ec7f2e057e909db1ca39d43a1f89e0e29287acb4069bcc2d6d1dd9e5",
-    "scripts/tcia_metadata_change_report.py": "f9e49fdd15d6d4f4481bb721e9a44b5890d01a42fe605eb2ec8f9fd143f07ff5",
+    "scripts/tcia_metadata_change_report.py": "6b4c58643d653b57b0b4f402054306d94ff684550f3bcb1413c7a3c0e824342d",
     "scripts/tcia_missing_inventory_repairs.py": "f45993137625c6584dc2b9968ae906d82865d2ab9aacae19724202b552d72ee9",
     "scripts/tcia_nifti_metadata.py": "1416b6f1dc899c6d47b06a1def5621e4fd72724aee689462a38699478ea2b42d",
     "scripts/tcia_nifti_metadata_harvest.py": "9cdf60b2a00c0e0419dee7e5d202e1af6d73d6b700bf8225d5d9f165e3e323b0",
@@ -178,7 +178,7 @@
     "scripts/tests/test_tcia_local_build_cache.py": "712bc1aeb42486e9e6dad2ad135a1b445c37dfc5bedd139f06d7b9af0bd61c2f",
     "scripts/tests/test_tcia_locator_indexes.py": "8045ba1b9e0e38da1c6080ed7ef2a8b761434f7fcc2cb83a3f1d7830bffce881",
     "scripts/tests/test_tcia_manifest_participant_links.py": "1238bb87bf7616e3b17acef6d29ce6922d66243dada2325e3c2d9a6145c23db5",
-    "scripts/tests/test_tcia_metadata_change_report.py": "87a0fb07b0ad5405896f6afdf23cba938c22754af1e45b4bc3ae90ffcb62c6b1",
+    "scripts/tests/test_tcia_metadata_change_report.py": "656f5705683f5ef96495ee93c039da06a68ca81bd86633a4e50f4f77b798b0d9",
     "scripts/tests/test_tcia_missing_inventory_repairs.py": "1cae81b3666e3363dbd09e0471dafaa18fe903781319cd27e3c1101d30418ad5",
     "scripts/tests/test_tcia_nifti_metadata_harvest.py": "50c4ad58e86cdd736893f4264731e095246d47ed4781eae32ae30136b27c2bed",
     "scripts/tests/test_tcia_nlst_payload_integrity.py": "aaab6b5206303f8e2e319090573760c31b3f537dd010e2a871e6fd6104a8e8cc",
@@ -197,6 +197,6 @@
     "scripts/tests/test_tcia_v2_staging.py": "e4c33f3dfd9b6d3ced7deecf8dc3fa6aa487737d42f90fe4522e39b40889bdf4"
   },
   "schema_version": 1,
-  "skill_version": "2026.12.02.3",
-  "updated_at_utc": "2026-12-02T15:37:06.782509+00:00"
+  "skill_version": "2026.12.03.1",
+  "updated_at_utc": "2026-12-03T16:36:48.090930+00:00"
 }

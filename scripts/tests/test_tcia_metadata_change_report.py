@@ -163,6 +163,79 @@ class MetadataChangeReportTest(unittest.TestCase):
                 )
             self.assertEqual((added, removed, modified), (0, 0, 1))
 
+    def test_download_row_ordinals_are_nonsemantic_but_routing_fields_are_not(self) -> None:
+        cases = (
+            (
+                "snapshot",
+                change_report.PROFILES["snapshot"][1],
+                "dataset_type TEXT, short_title TEXT, download_id TEXT",
+                ("Collection", "DEMO", "123"),
+            ),
+            (
+                "controlled",
+                change_report.PROFILES["controlled"][0],
+                "short_title TEXT, download_id TEXT, route_system TEXT",
+                ("DEMO", "123", "General Commons"),
+            ),
+        )
+        for label, spec, identity_columns, identity_values in cases:
+            with (
+                self.subTest(profile=label),
+                tempfile.TemporaryDirectory() as directory,
+            ):
+                old = Path(directory) / "old.sqlite"
+                new = Path(directory) / "new.sqlite"
+                columns = (
+                    f"{identity_columns}, download_row_id INTEGER, "
+                    "source_url TEXT, license_status TEXT, access_level TEXT"
+                )
+                placeholders = ",".join("?" for _ in range(len(identity_values) + 4))
+                for path, row_id in ((old, 10), (new, 15)):
+                    with sqlite3.connect(path) as conn:
+                        conn.execute(f"CREATE TABLE {spec.name} ({columns})")
+                        conn.execute(
+                            f"INSERT INTO {spec.name} VALUES ({placeholders})",
+                            (
+                                *identity_values,
+                                row_id,
+                                "https://example.test/data",
+                                "CC BY 4.0",
+                                "open",
+                            ),
+                        )
+                with (
+                    sqlite3.connect(new) as new_conn,
+                    sqlite3.connect(old) as old_conn,
+                ):
+                    result = change_report.compare_keyed_rows(
+                        new_conn, old_conn, spec, max_items=10
+                    )
+                self.assertEqual(result[:3], (0, 0, 0))
+
+                for column in ("source_url", "license_status", "access_level"):
+                    with self.subTest(profile=label, semantic_column=column):
+                        with sqlite3.connect(new) as conn:
+                            conn.execute(
+                                f"UPDATE {spec.name} SET {column}='changed'"
+                            )
+                        with (
+                            sqlite3.connect(new) as new_conn,
+                            sqlite3.connect(old) as old_conn,
+                        ):
+                            result = change_report.compare_keyed_rows(
+                                new_conn, old_conn, spec, max_items=10
+                            )
+                        self.assertEqual(result[:3], (0, 0, 1))
+                        with sqlite3.connect(new) as conn:
+                            original = {
+                                "source_url": "https://example.test/data",
+                                "license_status": "CC BY 4.0",
+                                "access_level": "open",
+                            }[column]
+                            conn.execute(
+                                f"UPDATE {spec.name} SET {column}=?", (original,)
+                            )
+
     def test_safe_geometry_invalidation_requires_exact_changed_scope(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
