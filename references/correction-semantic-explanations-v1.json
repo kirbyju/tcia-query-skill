@@ -1901,6 +1901,159 @@
         "no Participant Inventory approval",
         "no source-health or release validation waiver"
       ]
+    },
+    {
+      "batch_id": "idc-v25-reviewed-participant-assets-2026-12-05",
+      "reviewer": "TCIA maintainer, with Codex verification of the retained release candidate",
+      "approved_at": "2026-12-05T14:59:47Z",
+      "rationale": "Accept the reviewed v25 asset projection. 78,722 rows only update source version. All 81,635 added or modified IDC assets match the retained projection. The 164 retired CBIS-DDSM asset rows have exact series- and study-UID replacements tied to the same participants. The 900 FDG-PET-CT-Lesions participants gain current IDC presence for exactly the 3,042 public defaced series, disjoint from the controlled manifest. The 2,028 LIDC-annot-NLST501 series match the public TCIA manifests and use the existing Collection and Analysis Result projection scopes.",
+      "evidence_id": "github-actions:47473474172:metadata_change_report_final",
+      "evidence": "Exact retained report SHA-256 16aa1c765000be555686ee62ba9fa749a1d79394ddecdd1cccb3a1b35c51dd05 and published baseline 927a86d80b399ffdac5a659dd14d0741f50aa31d5bf978f14d3b551ad43990b4. Candidate Participant Inventory fingerprint ade6496027d7192b76320485d9fc02bd64839542eebd4b91a4d7c0ba67515527. Independently rechecked all before and after row hashes against the verified SQLite files.",
+      "baseline_release_fingerprint": "927a86d80b399ffdac5a659dd14d0741f50aa31d5bf978f14d3b551ad43990b4",
+      "artifact": "participant_inventory",
+      "entity_table": "participant_assets",
+      "change_count": 81871,
+      "change_kind_counts": {
+        "added": 845,
+        "modified": 80862,
+        "removed": 164
+      },
+      "changes_sha256": "6ec70cd169ec67e25145f0a9429e662df0663a6b968f6d3a4c08f3d8b998a2a3",
+      "negative_scope": [
+        "no additional or changed rows or different baseline",
+        "no unrelated participant or clinical changes",
+        "no source-health or release-validation waiver"
+      ]
+    },
+    {
+      "batch_id": "idc-v25-reviewed-participant-identifiers-2026-12-05",
+      "reviewer": "TCIA maintainer, with Codex verification of the retained release candidate",
+      "approved_at": "2026-12-05T14:59:47Z",
+      "rationale": "Accept the reviewed participant identifier effects. All 164 retired CBIS-DDSM source PatientIDs have a v25 replacement on the same series and participant. The 900 modified FDG-PET-CT-Lesions identifier records change link evidence to current IDC presence. Added identifiers follow the verified current imaging memberships and clinical additions.",
+      "evidence_id": "github-actions:47473474172:metadata_change_report_final",
+      "evidence": "Exact retained report SHA-256 16aa1c765000be555686ee62ba9fa749a1d79394ddecdd1cccb3a1b35c51dd05 and published baseline 927a86d80b399ffdac5a659dd14d0741f50aa31d5bf978f14d3b551ad43990b4. Candidate Participant Inventory fingerprint ade6496027d7192b76320485d9fc02bd64839542eebd4b91a4d7c0ba67515527. Independently rechecked all before and after row hashes against the verified SQLite files.",
+      "baseline_release_fingerprint": "927a86d80b399ffdac5a659dd14d0741f50aa31d5bf978f14d3b551ad43990b4",
+      "artifact": "participant_inventory",
+      "entity_table": "participant_identifiers",
+      "change_count": 1909,
+      "change_kind_counts": {
+        "added": 845,
+        "modified": 900,
+        "removed": 164
+      },
+      "changes_sha256": "b0053e3874ad8cc76cef1f2a333554b5d306706a88c8bd2931e8a816ba42c926",
+      "negative_scope": [
+        "no additional or changed rows or different baseline",
+        "no unrelated participant or clinical changes",
+        "no source-health or release-validation waiver"
+      ]
+    },
+    {
+      "batch_id": "idc-v25-reviewed-participant-identity-evidence-2026-12-05",
+      "reviewer": "TCIA maintainer, with Codex verification of the retained release candidate",
+      "approved_at": "2026-12-05T14:59:47Z",
+      "rationale": "Accept replacement identity evidence for 164 CBIS-DDSM raw PatientIDs and 501 LIDC-annot-NLST501 participant links, plus 72 new clinical-sidecar evidence rows. Every reviewed CBIS participant and NLST source link target is preserved.",
+      "evidence_id": "github-actions:47473474172:metadata_change_report_final",
+      "evidence": "Exact retained report SHA-256 16aa1c765000be555686ee62ba9fa749a1d79394ddecdd1cccb3a1b35c51dd05 and published baseline 927a86d80b399ffdac5a659dd14d0741f50aa31d5bf978f14d3b551ad43990b4. Candidate Participant Inventory fingerprint ade6496027d7192b76320485d9fc02bd64839542eebd4b91a4d7c0ba67515527. Independently rechecked all before and after row hashes against the verified SQLite files.",
+      "baseline_release_fingerprint": "927a86d80b399ffdac5a659dd14d0741f50aa31d5bf978f14d3b551ad43990b4",
+      "artifact": "participant_inventory",
+      "entity_table": "participant_identity_evidence",
+      "change_count": 1402,
+      "change_kind_counts": {
+        "added": 737,
+        "removed": 665
+      },
+      "changes_sha256": "5db0949332cab9740b5e55b5e593378a4253e0182969bff2f42af452e55f75f8",
+      "negative_scope": [
+        "no additional or changed rows or different baseline",
+        "no unrelated participant or clinical changes",
+        "no source-health or release-validation waiver"
+      ]
+    },
+    {
+      "batch_id": "idc-v25-reviewed-participant-source-links-2026-12-05",
+      "reviewer": "TCIA maintainer, with Codex verification of the retained release candidate",
+      "approved_at": "2026-12-05T14:59:47Z",
+      "rationale": "Accept the switch from a TCIA manifest crosswalk to explicit IDC source-collection membership and exact identifier matching for 501 LIDC-annot-NLST501 links. All 501 retain their source and result participant keys, source identifiers, linked status and high confidence. Only method, evidence source and evidence pointer change.",
+      "evidence_id": "github-actions:47473474172:metadata_change_report_final",
+      "evidence": "Exact retained report SHA-256 16aa1c765000be555686ee62ba9fa749a1d79394ddecdd1cccb3a1b35c51dd05 and published baseline 927a86d80b399ffdac5a659dd14d0741f50aa31d5bf978f14d3b551ad43990b4. Candidate Participant Inventory fingerprint ade6496027d7192b76320485d9fc02bd64839542eebd4b91a4d7c0ba67515527. Independently rechecked all before and after row hashes against the verified SQLite files.",
+      "baseline_release_fingerprint": "927a86d80b399ffdac5a659dd14d0741f50aa31d5bf978f14d3b551ad43990b4",
+      "artifact": "participant_inventory",
+      "entity_table": "participant_source_links",
+      "change_count": 501,
+      "change_kind_counts": {
+        "modified": 501
+      },
+      "changes_sha256": "1719ab5bca682f905e6695819b6a24e772e8af1dd6dc261bd439b00e586364eb",
+      "negative_scope": [
+        "no additional or changed rows or different baseline",
+        "no unrelated participant or clinical changes",
+        "no source-health or release-validation waiver"
+      ]
+    },
+    {
+      "batch_id": "idc-v25-reviewed-participants-2026-12-05",
+      "reviewer": "TCIA maintainer, with Codex verification of the retained release candidate",
+      "approved_at": "2026-12-05T14:59:47Z",
+      "rationale": "Accept two verified new IDC participants, CMB-LCA MSB-01776 with 28 CT/MR series and CMB-MML MSB-05032 with 15 CR series, and the identity evidence or display updates for the other 70 verified imaging members. No participant rows retire.",
+      "evidence_id": "github-actions:47473474172:metadata_change_report_final",
+      "evidence": "Exact retained report SHA-256 16aa1c765000be555686ee62ba9fa749a1d79394ddecdd1cccb3a1b35c51dd05 and published baseline 927a86d80b399ffdac5a659dd14d0741f50aa31d5bf978f14d3b551ad43990b4. Candidate Participant Inventory fingerprint ade6496027d7192b76320485d9fc02bd64839542eebd4b91a4d7c0ba67515527. Independently rechecked all before and after row hashes against the verified SQLite files.",
+      "baseline_release_fingerprint": "927a86d80b399ffdac5a659dd14d0741f50aa31d5bf978f14d3b551ad43990b4",
+      "artifact": "participant_inventory",
+      "entity_table": "participants",
+      "change_count": 72,
+      "change_kind_counts": {
+        "added": 2,
+        "modified": 70
+      },
+      "changes_sha256": "f28450fcc062a33999b9665f9601ad95ab1746b259834947113c1e39d858df50",
+      "negative_scope": [
+        "no additional or changed rows or different baseline",
+        "no unrelated participant or clinical changes",
+        "no source-health or release-validation waiver"
+      ]
+    },
+    {
+      "batch_id": "idc-v25-reviewed-participant-groups-2026-12-05",
+      "reviewer": "TCIA maintainer, with Codex verification of the retained release candidate",
+      "approved_at": "2026-12-05T14:59:47Z",
+      "rationale": "Accept exactly two new one-member human groups, one for CMB-LCA MSB-01776 and one for CMB-MML MSB-05032. No change to an existing group is in this batch.",
+      "evidence_id": "github-actions:47473474172:metadata_change_report_final",
+      "evidence": "Exact retained report SHA-256 16aa1c765000be555686ee62ba9fa749a1d79394ddecdd1cccb3a1b35c51dd05 and published baseline 927a86d80b399ffdac5a659dd14d0741f50aa31d5bf978f14d3b551ad43990b4. Candidate Participant Inventory fingerprint ade6496027d7192b76320485d9fc02bd64839542eebd4b91a4d7c0ba67515527. Independently rechecked all before and after row hashes against the verified SQLite files.",
+      "baseline_release_fingerprint": "927a86d80b399ffdac5a659dd14d0741f50aa31d5bf978f14d3b551ad43990b4",
+      "artifact": "participant_inventory",
+      "entity_table": "participant_groups",
+      "change_count": 2,
+      "change_kind_counts": {
+        "added": 2
+      },
+      "changes_sha256": "b3cc7650356ae2dd8bae6b6fd7d4634c0b12a10b547936eeef33373a0a0734c1",
+      "negative_scope": [
+        "no additional or changed rows or different baseline",
+        "no unrelated participant or clinical changes",
+        "no source-health or release-validation waiver"
+      ]
+    },
+    {
+      "batch_id": "idc-v25-reviewed-participant-group-members-2026-12-05",
+      "reviewer": "TCIA maintainer, with Codex verification of the retained release candidate",
+      "approved_at": "2026-12-05T14:59:47Z",
+      "rationale": "Accept exactly the two singleton group memberships for CMB-LCA MSB-01776 and CMB-MML MSB-05032. No change to an existing membership is in this batch.",
+      "evidence_id": "github-actions:47473474172:metadata_change_report_final",
+      "evidence": "Exact retained report SHA-256 16aa1c765000be555686ee62ba9fa749a1d79394ddecdd1cccb3a1b35c51dd05 and published baseline 927a86d80b399ffdac5a659dd14d0741f50aa31d5bf978f14d3b551ad43990b4. Candidate Participant Inventory fingerprint ade6496027d7192b76320485d9fc02bd64839542eebd4b91a4d7c0ba67515527. Independently rechecked all before and after row hashes against the verified SQLite files.",
+      "baseline_release_fingerprint": "927a86d80b399ffdac5a659dd14d0741f50aa31d5bf978f14d3b551ad43990b4",
+      "artifact": "participant_inventory",
+      "entity_table": "participant_group_members",
+      "change_count": 2,
+      "change_kind_counts": {
+        "added": 2
+      },
+      "changes_sha256": "f465ae4c761f531bacd13f513a6fc1a1bdcad586fa4ba8e25ac45e4f9f483b32",
+      "negative_scope": [
+        "no additional or changed rows or different baseline",
+        "no unrelated participant or clinical changes",
+        "no source-health or release-validation waiver"
+      ]
     }
   ],
   "explanation_batches": [
