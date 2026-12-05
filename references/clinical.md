@@ -561,6 +561,37 @@ resolved subject views to distinguish dataset-scope fallbacks. Long-form facts
 also expose `evidence_scope = 'dataset'` and `is_inferred = 1`; patient-level
 facts use `evidence_scope = 'patient'` and `is_inferred = 0`.
 
+For CPTAC cases where the CDA observation site and IDC primary site differ,
+the build uses GDC's case-level `primary_site` when the submitter ID uniquely
+matches one case in CPTAC-2 or CPTAC-3 and that case has one usable site. GDC
+case and project identifiers are recorded with the fact. The CDA value remains
+in long-form facts as `observed_anatomic_site`, with the source row intact.
+Existing Analysis Result links can inherit the resolved primary site from the
+Collection.
+
+For reviewed TCGA cases where the CDA and IDC stage summaries disagree, the
+subject views expose `clinical_stage` and `pathologic_stage` separately.
+Each field requires agreement between the typed IDC value and the single GDC
+diagnosis record labeled primary for the exact project and submitter ID.
+Unverified fields remain empty in the summary. The original CDA `stage`
+stays available as untyped evidence, and typed IDC values remain in long-form
+facts. Analysis Results inherit the verified fields through their existing
+Collection links.
+
+For reviewed TCGA cases with conflicting CDA and IDC vital statuses, the
+summary uses the GDC demographic status from the exact project and submitter
+ID match. CDA and IDC source facts remain available. A days-to-death interval
+is resolved when IDC and GDC both report death and agree on the interval.
+Disputed intervals remain visible as source facts with provenance and have
+no resolved summary value. An IDC Alive → GDC Dead correction does not
+introduce an interval by itself.
+
+For the reviewed TCGA-KIRC Male/Female discrepancy, the summary uses the
+exact GDC case's explicit `demographic.sex_at_birth` value when it confirms
+Female. CDA's conflicting observation and IDC's original value remain
+available with provenance. The confirmed value can be inherited through the
+existing Collection participant links.
+
 Subject identity remains scoped by `(short_title, subject_id)`. An Analysis
 Result can inherit stable patient facts from a source Collection only when
 both of these gates pass:

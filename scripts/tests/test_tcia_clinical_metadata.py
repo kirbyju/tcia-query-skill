@@ -13,6 +13,7 @@ import tempfile
 import unittest
 import zipfile
 from pathlib import Path
+from unittest.mock import patch
 
 
 SCRIPT = Path(__file__).resolve().parents[1] / "tcia_clinical_metadata.py"
@@ -23,6 +24,259 @@ SPEC.loader.exec_module(CLINICAL)
 
 
 class ClinicalMetadataTest(unittest.TestCase):
+    def test_kirc_sex_at_birth_uses_exact_gdc_demographic_field(self) -> None:
+        conn = CLINICAL.init_db(Path(":memory:"), replace=False)
+        for source, column, value in (
+            ("cda", "sex", "Male"), ("idc_clinical", "gender", "FEMALE"),
+        ):
+            CLINICAL.insert_source(
+                conn, source_id=source, source_kind=source, short_title="TCGA-KIRC",
+                source_signature_value=source,
+            )
+            CLINICAL.insert_row_and_facts(
+                conn, source_id=source, source_kind=source, short_title="TCGA-KIRC",
+                subject_id="case-1", table_name=source, row_number=1, row={column: value},
+                facts=[("sex_at_birth", value, column, None)],
+                fact_provenance={"source": source},
+            )
+        case = {
+            "case_id": "gdc-case-1", "submitter_id": "CASE-1",
+            "project": {"project_id": "TCGA-KIRC"},
+            "demographic": {"gender": "female"},
+        }
+        for demographic, expected in (({"gender": "female"}, 0), ({"sex_at_birth": "female"}, 1)):
+            case["demographic"] = demographic
+            payload = json.dumps({"data": {"hits": [case], "pagination": {"total": 1}}}).encode()
+            with patch.object(CLINICAL, "fetch_url", return_value=payload):
+                self.assertEqual(
+                    CLINICAL.apply_tcga_kirc_sex_at_birth(conn, timeout=1, max_bytes=10000),
+                    {"candidates": 1, "matched": expected},
+                )
+        CLINICAL.materialize_subjects(conn)
+        row = conn.execute("SELECT sex_at_birth,resolved_sources_json,conflicts_json FROM clinical_subjects").fetchone()
+        self.assertEqual(row["sex_at_birth"], "Female")
+        self.assertEqual(
+            json.loads(row["resolved_sources_json"])["sex_at_birth"]["source_kind"],
+            "gdc_tcga_kirc_sex_at_birth",
+        )
+        self.assertEqual(
+            {fact["source_value"] for fact in json.loads(row["conflicts_json"])["sex_at_birth"]},
+            {"female", "Male"},
+        )
+        cda = conn.execute(
+            """SELECT value_text,provenance_json,row_json FROM clinical_facts
+               JOIN clinical_rows USING(source_row_id) WHERE source_kind='cda'"""
+        ).fetchone()
+        self.assertEqual(tuple(cda), ("Male", '{"row_number":1,"source":"cda","table_name":"cda"}', '{"sex":"Male"}'))
+
+    def test_tcga_vital_status_keeps_disputed_intervals_as_source_facts(self) -> None:
+        conn = CLINICAL.init_db(Path(":memory:"), replace=False)
+        title = "TCGA-TEST"
+        for kind in ("cda", "idc_clinical"):
+            CLINICAL.insert_source(
+                conn, source_id=kind, source_kind=kind, short_title=title,
+                source_signature_value=kind,
+            )
+        cases = []
+        for index, (subject, before, after, idc_days, gdc_days) in enumerate(
+            (("confirmed", "Alive", "Dead", "47", 47),
+             ("disputed", "Alive", "Dead", "100", 80),
+             ("reversal", "Dead", "Alive", None, 22)), start=1,
+        ):
+            for source, status, days in (("cda", before, None), ("idc_clinical", after, idc_days)):
+                raw = {"vital_status": status}
+                if days is not None:
+                    raw["days_to_death"] = days
+                CLINICAL.insert_row_and_facts(
+                    conn, source_id=source, source_kind=source, short_title=title,
+                    subject_id=subject, table_name=source, row_number=index, row=raw,
+                    facts=[(concept, value, concept, None) for concept, value in raw.items()],
+                )
+            cases.append({
+                "case_id": f"gdc-{subject}", "submitter_id": subject.upper(),
+                "project": {"project_id": title},
+                "demographic": {"vital_status": "Dead", "days_to_death": gdc_days},
+            })
+        payload = json.dumps({"data": {"hits": cases, "pagination": {"total": 3}}}).encode()
+        with patch.object(CLINICAL, "fetch_url", return_value=payload):
+            self.assertEqual(
+                CLINICAL.apply_tcga_vital_status(conn, timeout=1, max_bytes=10000),
+                {"candidates": 3, "matched": 3, "intervals_confirmed": 1, "intervals_held": 1},
+            )
+        CLINICAL.materialize_clinical_qc(conn)
+        CLINICAL.materialize_subjects(conn)
+        self.assertEqual([tuple(row) for row in conn.execute(
+            "SELECT subject_id,vital_status,days_to_death FROM clinical_subjects ORDER BY subject_id"
+        )], [("confirmed", "Dead", "47"), ("disputed", "Dead", None), ("reversal", "Dead", None)])
+        self.assertEqual([tuple(row) for row in conn.execute(
+            """SELECT source_kind,value_text,json_extract(provenance_json,'$.gdc_case_id')
+               FROM clinical_facts WHERE subject_id='disputed' AND concept='days_to_death'
+               ORDER BY source_kind"""
+        )], [("gdc_tcga_vital_status", "80", "gdc-disputed"), ("idc_clinical", "100", None)])
+        resolved = conn.execute(
+            "SELECT resolved_values_json,conflicts_json FROM clinical_subjects WHERE subject_id='disputed'"
+        ).fetchone()
+        self.assertNotIn("days_to_death", json.loads(resolved[0]))
+        self.assertEqual({r["value"] for r in json.loads(resolved[1])["days_to_death"]}, {"80", "100"})
+
+    def test_tcga_split_stage_requires_typed_agreement_on_primary_diagnosis(self) -> None:
+        conn = CLINICAL.init_db(Path(":memory:"), replace=False)
+        title = "TCGA-TEST"
+        for kind in ("cda", "idc_clinical"):
+            CLINICAL.insert_source(
+                conn, source_id=kind, source_kind=kind, short_title=title,
+                source_signature_value=kind,
+            )
+        cases = []
+        for index, subject in enumerate(("confirmed", "held"), start=1):
+            for source, raw in (
+                ("cda", {"stage": "Stage I"}),
+                ("idc_clinical", {"clinical_stage": "Stage III", "pathologic_stage": "Stage II"}),
+            ):
+                CLINICAL.insert_row_and_facts(
+                    conn, source_id=source, source_kind=source, short_title=title,
+                    subject_id=subject, table_name=source, row_number=index, row=raw,
+                    facts=[("stage", value, column, None) for column, value in raw.items()],
+                )
+            primary = {"classification_of_tumor": "primary", "diagnosis_id": f"d-{subject}"}
+            if subject == "confirmed":
+                primary.update(ajcc_clinical_stage="Stage III", ajcc_pathologic_stage="Stage II")
+            cases.append({
+                "case_id": f"case-{subject}", "submitter_id": subject.upper(),
+                "project": {"project_id": title},
+                "diagnoses": [primary, {
+                    "classification_of_tumor": "Prior primary", "diagnosis_id": f"old-{subject}",
+                    "ajcc_clinical_stage": "Stage III", "ajcc_pathologic_stage": "Stage II",
+                }],
+            })
+        before = [tuple(row) for row in conn.execute(
+            "SELECT fact_id,value_text FROM clinical_facts WHERE source_kind='cda' ORDER BY fact_id"
+        )]
+        payload = json.dumps({"data": {"hits": cases, "pagination": {"total": 2}}}).encode()
+        with patch.object(CLINICAL, "fetch_url", return_value=payload):
+            for _ in range(2):
+                self.assertEqual(
+                    CLINICAL.apply_tcga_primary_diagnosis_stages(conn, timeout=1, max_bytes=10000),
+                    {"candidates": 2, "clinical_stage": 1, "pathologic_stage": 1, "held": 1},
+                )
+        CLINICAL.materialize_subjects(conn)
+        self.assertEqual([tuple(row) for row in conn.execute(
+            "SELECT subject_id,stage,clinical_stage,pathologic_stage "
+            "FROM agent_clinical_all_subjects ORDER BY subject_id"
+        )], [("confirmed", "Stage I", "Stage III", "Stage II"), ("held", "Stage I", None, None)])
+        self.assertEqual([tuple(row) for row in conn.execute(
+            "SELECT fact_id,value_text FROM clinical_facts WHERE source_kind='cda' ORDER BY fact_id"
+        )], before)
+        self.assertEqual({tuple(row) for row in conn.execute(
+            "SELECT concept,value_text FROM clinical_facts "
+            "WHERE source_kind='idc_clinical' AND subject_id='held'"
+        )}, {("clinical_stage", "Stage III"), ("pathologic_stage", "Stage II")})
+
+    def test_cptac_primary_site_requires_unique_gdc_case_and_preserves_observation(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            conn = CLINICAL.init_db(Path(directory) / "sites.sqlite", replace=True)
+            for title, subject in (
+                ("CPTAC-HNSCC", "matched"),
+                ("CPTAC-HNSCC", "duplicate"),
+                ("CPTAC-HNSCC", "missing"),
+                ("OTHER", "matched"),
+            ):
+                for kind, column, value in (
+                    ("cda", "observed_anatomic_site", "Head and neck"),
+                    ("idc_clinical", "primary_site", "Other and ill-defined sites"),
+                ):
+                    source = f"{title}:{subject}:{kind}"
+                    CLINICAL.insert_source(
+                        conn, source_id=source, source_kind=kind, short_title=title,
+                        source_signature_value=source,
+                    )
+                    CLINICAL.insert_row_and_facts(
+                        conn, source_id=source, source_kind=kind, short_title=title,
+                        subject_id=subject, table_name=kind, row_number=1,
+                        row={column: value}, facts=[("primary_site", value, column, None)],
+                    )
+            cases = [
+                {"case_id": f"case-{index}", "submitter_id": subject,
+                 "project": {"project_id": project}, "primary_site": ["Larynx"]}
+                for index, (subject, project) in enumerate(
+                    [("MATCHED", "CPTAC-3"), ("duplicate", "CPTAC-3"), ("duplicate", "CPTAC-2")]
+                )
+            ]
+            payload = json.dumps({"data": {"hits": cases, "pagination": {"total": 3}}}).encode()
+            with patch.object(CLINICAL, "fetch_url", return_value=payload):
+                self.assertEqual(
+                    CLINICAL.apply_cptac_gdc_primary_sites(conn, timeout=1, max_bytes=10000),
+                    {"candidates": 3, "matched": 1, "observed_facts_separated": 1},
+                )
+                self.assertEqual(
+                    CLINICAL.apply_cptac_gdc_primary_sites(conn, timeout=1, max_bytes=10000),
+                    {"candidates": 3, "matched": 1, "observed_facts_separated": 0},
+                )
+            CLINICAL.materialize_subjects(conn)
+            facts = conn.execute(
+                """SELECT f.concept, f.value_text, r.row_json FROM clinical_facts f
+                   JOIN clinical_rows r USING(source_row_id)
+                   WHERE f.short_title='CPTAC-HNSCC' AND f.subject_id='matched' AND f.source_kind='cda'"""
+            )
+            self.assertEqual([tuple(row) for row in facts], [
+                ("observed_anatomic_site", "Head and neck", '{"observed_anatomic_site":"Head and neck"}'),
+            ])
+            self.assertEqual([tuple(row) for row in conn.execute(
+                "SELECT short_title, subject_id, primary_site FROM clinical_subjects ORDER BY 1,2"
+            )], [
+                ("CPTAC-HNSCC", "duplicate", "Other and ill-defined sites"),
+                ("CPTAC-HNSCC", "matched", "Larynx"),
+                ("CPTAC-HNSCC", "missing", "Other and ill-defined sites"),
+                ("OTHER", "matched", "Other and ill-defined sites"),
+            ])
+
+    def test_equivalent_ethnicity_labels_preserve_raw_evidence_and_fact_ids(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            conn = CLINICAL.init_db(Path(directory) / "ethnicity.sqlite", replace=True)
+            for index, (source, label) in enumerate(
+                (
+                    ("cda", "Non-Hispanic"),
+                    ("idc_clinical", "NOT HISPANIC OR LATINO"),
+                    ("tcia_clinical_download", "Hispanic or Latino"),
+                )
+            ):
+                CLINICAL.insert_source(
+                    conn, source_id=source, source_kind=source, short_title="TEST",
+                    source_signature_value=source,
+                )
+                CLINICAL.insert_row_and_facts(
+                    conn, source_id=source, source_kind=source, short_title="TEST",
+                    subject_id="case-1" if index < 2 else "case-2",
+                    table_name="clinical", row_number=index + 1,
+                    row={"ethnicity": label}, facts=[("ethnicity", label, "ethnicity", None)],
+                )
+            raw_query = (
+                "SELECT fact_id, value_text, row_json FROM clinical_facts "
+                "JOIN clinical_rows USING(source_row_id) ORDER BY fact_id"
+            )
+            before = [tuple(row) for row in conn.execute(raw_query)]
+            for _ in range(2):
+                CLINICAL.materialize_clinical_qc(conn)
+                CLINICAL.materialize_subjects(conn)
+                self.assertEqual([tuple(row) for row in conn.execute(raw_query)], before)
+                self.assertEqual(
+                    [tuple(row) for row in conn.execute(
+                        "SELECT value_text, value_resolved, value_normalized "
+                        "FROM clinical_facts ORDER BY value_text"
+                    )],
+                    [
+                        ("Hispanic or Latino", "Hispanic or Latino", "hispanic or latino"),
+                        ("NOT HISPANIC OR LATINO", "Non-Hispanic", "non-hispanic"),
+                        ("Non-Hispanic", "Non-Hispanic", "non-hispanic"),
+                    ],
+                )
+                self.assertEqual(
+                    [tuple(row) for row in conn.execute(
+                        "SELECT ethnicity, conflict_count FROM clinical_subjects ORDER BY subject_key"
+                    )],
+                    [("Non-Hispanic", 0), ("Hispanic or Latino", 0)],
+                )
+
     def test_nested_ldct_zip_tables_and_case_column(self) -> None:
         inner = io.BytesIO()
         with zipfile.ZipFile(inner, "w") as archive:

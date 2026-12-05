@@ -1839,6 +1839,8 @@ class TciaQueryServiceTests(unittest.TestCase):
                 ("official", "tcia_clinical_download", "response", "pCR", "patient", False),
                 ("idc", "idc_clinical", "response", "Yes", "patient", False),
                 ("dataset", "wordpress_dataset_inference", "primary_diagnosis", "Breast Cancer", "dataset", True),
+                ("gdc-clinical", "gdc_tcga_primary_stage", "clinical_stage", "Stage III", "patient", False),
+                ("gdc-pathologic", "gdc_tcga_primary_stage", "pathologic_stage", "Stage IVA", "patient", False),
             )
             for source_id, kind, concept, value, scope, inferred in cases:
                 clinical.insert_source(
@@ -1858,6 +1860,8 @@ class TciaQueryServiceTests(unittest.TestCase):
         response = client.get("/v2/clinical/TCGA-BRCA/subjects?limit=1")
         self.assertEqual(response.status_code, 200)
         subject = response.json()["subjects"][0]
+        self.assertEqual(subject["clinical_stage"], "Stage III")
+        self.assertEqual(subject["pathologic_stage"], "Stage IVA")
         self.assertEqual(subject["resolved_sources"]["primary_diagnosis"], {
             "source_kind": "wordpress_dataset_inference", "source_id": "dataset",
             "source_lineage": "dataset", "priority": 50,

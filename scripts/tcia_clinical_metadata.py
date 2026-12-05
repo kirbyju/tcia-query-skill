@@ -5,6 +5,7 @@ The database preserves source rows and resolves common patient-level concepts
 with this precedence:
 
     official TCIA clinical downloads > TCIA-linked external clinical sources
+    > GDC stage, site, vital status, or sex at birth for reviewed combinations
     > IDC clinical tables > CDA > DICOM > single-label WordPress Collection
     inference
 
@@ -33,6 +34,7 @@ import tarfile
 import tempfile
 import time
 import urllib.error
+import urllib.parse
 import urllib.request
 import zipfile
 from datetime import datetime, timezone
@@ -79,6 +81,10 @@ VICTRE_LOCATION_ARCHIVE_URLS = {
 SOURCE_PRIORITIES = {
     "tcia_clinical_download": 400,
     "tcia_linked_external_clinical": 350,
+    "gdc_cptac_primary_site": 325,
+    "gdc_tcga_primary_stage": 325,
+    "gdc_tcga_vital_status": 325,
+    "gdc_tcga_kirc_sex_at_birth": 325,
     "idc_clinical": 300,
     "cda": 200,
     "dicom": 100,
@@ -758,10 +764,10 @@ RESOLVED_COLUMNS = [
     "screening_result",
 ]
 
-# These concepts describe individual LDCT lesions. They remain queryable in
-# long-form facts and conflicts, but they must not be collapsed into a scalar
-# participant summary even when a participant currently has only one value.
+# Observation sites and individual LDCT lesion concepts remain queryable in
+# long-form facts without being collapsed into scalar participant fields.
 NON_SUBJECT_SUMMARY_CONCEPTS = {
+    "observed_anatomic_site",
     "lesion_complete_diagnosis",
     "lesion_diagnosis",
     "lesion_final_diagnosis",
@@ -773,7 +779,9 @@ NON_SUBJECT_SUMMARY_CONCEPTS = {
 # Analysis Result -> Collection relationship after an exact PatientID match.
 # Imaging age is intentionally excluded because it belongs to a particular
 # acquisition and need not describe every derived result for that patient.
-INHERITABLE_PATIENT_CONCEPTS = set(RESOLVED_COLUMNS) - {
+TYPED_STAGE_CONCEPTS = ("clinical_stage", "pathologic_stage")
+
+INHERITABLE_PATIENT_CONCEPTS = (set(RESOLVED_COLUMNS) | set(TYPED_STAGE_CONCEPTS)) - {
     "age_at_imaging_years",
 }
 
@@ -1076,11 +1084,14 @@ CREATE INDEX idx_clinical_qc_rule ON clinical_qc_findings(rule_id, review_status
 CREATE INDEX idx_clinical_qc_subject ON clinical_qc_findings(short_title, subject_id);
 
 CREATE VIEW agent_clinical_subjects AS
-SELECT * FROM clinical_subjects
+SELECT * FROM agent_clinical_all_subjects
 WHERE has_imaging = 1;
 
 CREATE VIEW agent_clinical_all_subjects AS
-SELECT * FROM clinical_subjects;
+SELECT *,
+       json_extract(resolved_values_json, '$.clinical_stage') AS clinical_stage,
+       json_extract(resolved_values_json, '$.pathologic_stage') AS pathologic_stage
+FROM clinical_subjects;
 
 CREATE VIEW agent_clinical_facts AS
 SELECT
@@ -2749,6 +2760,10 @@ def copy_nonofficial_previous(
                WHERE source_kind NOT IN
                      ('tcia_clinical_download',
                       'tcia_linked_external_clinical', 'idc_clinical',
+                      'gdc_cptac_primary_site',
+                      'gdc_tcga_primary_stage',
+                      'gdc_tcga_vital_status',
+                      'gdc_tcga_kirc_sex_at_birth',
                       'tcia_collection_subject_inheritance',
                       'wordpress_dataset_inference')"""
         ).fetchall()
@@ -3823,6 +3838,420 @@ def fetch_url(url: str, *, timeout: int, max_bytes: int) -> bytes:
     if len(data) > max_bytes:
         raise RuntimeError(f"artifact exceeds {max_bytes} byte limit")
     return data
+
+
+GDC_CASES_URL = "https://api.gdc.cancer.gov/cases"
+
+
+def fetch_gdc_project_cases(
+    projects: tuple[str, ...], fields: str, *, timeout: int, max_bytes: int
+) -> list[dict[str, Any]]:
+    query = urllib.parse.urlencode({
+        "filters": json_dumps({"op": "in", "content": {
+            "field": "project.project_id", "value": projects,
+        }}),
+        "fields": f"case_id,submitter_id,project.project_id,{fields}",
+        "size": 10000,
+    })
+    data = json.loads(fetch_url(f"{GDC_CASES_URL}?{query}", timeout=timeout, max_bytes=max_bytes))["data"]
+    cases = data["hits"]
+    if not cases or len(cases) != data["pagination"]["total"]:
+        raise RuntimeError("GDC returned an empty or incomplete case listing")
+    for case in cases:
+        if (case["project"]["project_id"] not in projects
+                or not clean_value(case["submitter_id"]) or not clean_value(case["case_id"])):
+            raise RuntimeError("GDC returned invalid case identity")
+    return cases
+
+
+def apply_cptac_gdc_primary_sites(
+    conn: sqlite3.Connection, *, timeout: int, max_bytes: int
+) -> dict[str, int]:
+    """Resolve CPTAC site disagreements using exact GDC case identifiers."""
+    facts = conn.execute(
+        """SELECT f.*, s.source_date, r.has_imaging
+           FROM clinical_facts f JOIN clinical_sources s USING (source_id)
+           JOIN clinical_rows r USING (source_row_id)
+           WHERE f.short_title LIKE 'CPTAC-%' AND f.qc_excluded = 0
+             AND ((f.concept IN ('primary_site', 'observed_anatomic_site')
+                   AND f.source_kind = 'cda' AND f.original_column = 'observed_anatomic_site')
+               OR (f.concept = 'primary_site' AND f.source_kind = 'idc_clinical'
+                   AND f.original_column = 'primary_site'))
+           ORDER BY f.subject_key, COALESCE(s.source_date, '') DESC, f.source_id, f.fact_id"""
+    ).fetchall()
+    observed: dict[str, list[sqlite3.Row]] = {}
+    idc_sites: dict[str, sqlite3.Row] = {}
+    for fact in facts:
+        if fact["source_kind"] == "cda":
+            observed.setdefault(fact["subject_key"], []).append(fact)
+        else:
+            idc_sites.setdefault(fact["subject_key"], fact)
+    candidates = {}
+    for key in observed.keys() & idc_sites.keys():
+        # Reused CDA rows may already have the corrected concept/identity.
+        leading = observed[key][0]
+        first = min(
+            (fact for fact in observed[key] if
+             (fact["source_date"], fact["source_id"]) == (leading["source_date"], leading["source_id"])),
+            key=lambda fact: stable_id(
+                fact["source_row_id"], "primary_site", fact["value_normalized"], fact["original_column"],
+            ),
+        )
+        if first["value_normalized"] != idc_sites[key]["value_normalized"]:
+            candidates[key] = idc_sites[key]
+    counts = {"candidates": len(candidates), "matched": 0, "observed_facts_separated": 0}
+    if not candidates:
+        return counts
+
+    by_submitter: dict[str, list[dict[str, Any]]] = {}
+    for case in fetch_gdc_project_cases(
+        ("CPTAC-2", "CPTAC-3"), "primary_site", timeout=timeout, max_bytes=max_bytes,
+    ):
+        submitter = clean_value(case["submitter_id"])
+        by_submitter.setdefault(submitter.casefold(), []).append(case)
+
+    matches: dict[str, list[tuple[str, sqlite3.Row, dict[str, Any]]]] = {}
+    for key, fact in sorted(candidates.items()):
+        hits = by_submitter.get(fact["subject_id"].casefold(), [])
+        if len(hits) != 1:
+            continue
+        case = hits[0]
+        sites = case.get("primary_site") or []
+        sites = [sites] if isinstance(sites, str) else sites
+        labels = {clean_value(site) for site in sites}
+        labels = {label for label in labels if normalize_value(label) not in {
+            "", "unknown", "not reported", "not applicable",
+        }}
+        if len(labels) != 1:
+            continue
+        record = {
+            "case_id": case["case_id"], "submitter_id": case["submitter_id"],
+            "project_id": case["project"]["project_id"], "primary_site": labels.pop(),
+        }
+        matches.setdefault(fact["short_title"], []).append((key, fact, record))
+
+    with conn:
+        for title, records in matches.items():
+            source_id = f"gdc-cptac-primary-site:{normalize_name(title)}"
+            evidence = json_dumps([record for _, _, record in records]).encode("utf-8")
+            sha = sha256_bytes(evidence)
+            insert_source(
+                conn, source_id=source_id, source_kind="gdc_cptac_primary_site",
+                short_title=title, source_signature_value=sha, source_url=GDC_CASES_URL,
+                artifact_sha256=sha, artifact_bytes=len(evidence),
+                provenance={"match_rule": "unique_exact_cptac_case_submitter_id"},
+            )
+            for index, (key, fact, record) in enumerate(records, start=1):
+                insert_row_and_facts(
+                    conn, source_id=source_id, source_kind="gdc_cptac_primary_site",
+                    short_title=title, subject_id=fact["subject_id"], table_name="gdc.cases",
+                    row_number=index, row=record, row_identity=record["case_id"],
+                    has_imaging=bool(fact["has_imaging"]),
+                    facts=[("primary_site", record["primary_site"], "primary_site", None)],
+                    fact_provenance={"gdc_case_id": record["case_id"], "gdc_project_id": record["project_id"]},
+                )
+                counts["matched"] += 1
+                for old in observed[key]:
+                    if old["concept"] == "observed_anatomic_site":
+                        continue
+                    new_id = stable_id(old["source_row_id"], "observed_anatomic_site",
+                                       old["value_normalized"], old["original_column"])
+                    conn.execute(
+                        """UPDATE clinical_facts SET fact_id = ?, concept = 'observed_anatomic_site'
+                           WHERE fact_id = ?""", (new_id, old["fact_id"]),
+                    )
+                    counts["observed_facts_separated"] += 1
+    return counts
+
+
+def apply_tcga_primary_diagnosis_stages(
+    conn: sqlite3.Connection, *, timeout: int, max_bytes: int
+) -> dict[str, int]:
+    """Separate typed TCGA stages when the IDC and CDA summaries disagree."""
+    rows = conn.execute(
+        """SELECT f.*, s.source_date, r.has_imaging
+           FROM clinical_facts f JOIN clinical_sources s USING (source_id)
+           JOIN clinical_rows r USING (source_row_id)
+           WHERE f.short_title LIKE 'TCGA-%' AND f.qc_excluded = 0
+             AND ((f.concept = 'stage' AND f.source_kind = 'cda' AND f.original_column = 'stage')
+               OR (f.concept IN ('stage', 'clinical_stage', 'pathologic_stage')
+                   AND f.source_kind = 'idc_clinical'
+                   AND f.original_column IN ('clinical_stage', 'pathologic_stage')))
+           ORDER BY f.subject_key, COALESCE(s.source_date, '') DESC, f.source_id, f.fact_id"""
+    ).fetchall()
+    cda = {}
+    idc: dict[str, list[sqlite3.Row]] = {}
+    for row in rows:
+        if row["source_kind"] == "cda":
+            cda.setdefault(row["subject_key"], row["value_normalized"])
+        else:
+            idc.setdefault(row["subject_key"], []).append(row)
+    candidates = {}
+    for key in cda.keys() & idc.keys():
+        leading = idc[key][0]
+        first = min(
+            (row for row in idc[key] if
+             (row["source_date"], row["source_id"]) == (leading["source_date"], leading["source_id"])),
+            key=lambda row: stable_id(
+                row["source_row_id"], "stage", row["value_normalized"], row["original_column"],
+            ),
+        )
+        if first["value_normalized"] != cda[key]:
+            candidates[key] = first
+    counts = {"candidates": len(candidates), "clinical_stage": 0, "pathologic_stage": 0, "held": 0}
+    if not candidates:
+        return counts
+
+    projects = tuple(sorted({row["short_title"] for row in candidates.values()}))
+    cases: dict[tuple[str, str], list[dict[str, Any]]] = {}
+    for case in fetch_gdc_project_cases(
+        projects, "diagnoses.diagnosis_id,diagnoses.classification_of_tumor,"
+        "diagnoses.ajcc_clinical_stage,diagnoses.ajcc_pathologic_stage",
+        timeout=timeout, max_bytes=max_bytes,
+    ):
+        key = (case["project"]["project_id"], normalize_subject(case["submitter_id"]))
+        cases.setdefault(key, []).append(case)
+
+    matches: dict[str, list[tuple[sqlite3.Row, dict[str, Any]]]] = {}
+    unsupported = {"", "unknown", "not reported", "not available", "not assigned",
+                   "not applicable", "--", "n/a", "na"}
+    with conn:
+        for key, fact in sorted(candidates.items()):
+            hits = cases.get((fact["short_title"], normalize_subject(fact["subject_id"])), [])
+            diagnoses = [
+                diagnosis for diagnosis in (hits[0].get("diagnoses") or [])
+                if normalize_value(diagnosis.get("classification_of_tumor") or "") == "primary"
+            ] if len(hits) == 1 else []
+            verified = {}
+            if len(diagnoses) == 1 and clean_value(diagnoses[0].get("diagnosis_id")):
+                for concept in TYPED_STAGE_CONCEPTS:
+                    label = clean_value(diagnoses[0].get(f"ajcc_{concept}"))
+                    value = normalize_value(label)
+                    idc_values = {
+                        row["value_normalized"] for row in idc[key]
+                        if row["source_id"] == fact["source_id"] and row["original_column"] == concept
+                    }
+                    if value.strip("[]") not in unsupported and idc_values == {value}:
+                        verified[concept] = label
+            if verified:
+                record = {
+                    "case_id": hits[0]["case_id"], "submitter_id": hits[0]["submitter_id"],
+                    "project_id": fact["short_title"], "diagnosis_id": diagnoses[0]["diagnosis_id"],
+                    "classification_of_tumor": "primary", **verified,
+                }
+                matches.setdefault(fact["short_title"], []).append((fact, record))
+                for concept in verified:
+                    counts[concept] += 1
+            else:
+                counts["held"] += 1
+            # Retain typed IDC facts even when neither value can be summarized.
+            for row in idc[key]:
+                concept = row["original_column"]
+                if row["concept"] == concept:
+                    continue
+                new_id = stable_id(row["source_row_id"], concept, row["value_normalized"], concept)
+                conn.execute(
+                    "UPDATE clinical_facts SET fact_id = ?, concept = ? WHERE fact_id = ?",
+                    (new_id, concept, row["fact_id"]),
+                )
+        for title, records in matches.items():
+            source_id = f"gdc-tcga-primary-stage:{normalize_name(title)}"
+            evidence = json_dumps([record for _, record in records]).encode("utf-8")
+            sha = sha256_bytes(evidence)
+            insert_source(
+                conn, source_id=source_id, source_kind="gdc_tcga_primary_stage",
+                short_title=title, source_signature_value=sha, source_url=GDC_CASES_URL,
+                artifact_sha256=sha, artifact_bytes=len(evidence),
+                provenance={"match_rule": "exact_project_and_submitter_id_single_primary_diagnosis"},
+            )
+            for index, (fact, record) in enumerate(records, start=1):
+                insert_row_and_facts(
+                    conn, source_id=source_id, source_kind="gdc_tcga_primary_stage",
+                    short_title=title, subject_id=fact["subject_id"], table_name="gdc.diagnoses",
+                    row_number=index, row=record, row_identity=record["diagnosis_id"],
+                    has_imaging=bool(fact["has_imaging"]),
+                    facts=[
+                        (concept, record[concept], f"ajcc_{concept}", None)
+                        for concept in TYPED_STAGE_CONCEPTS if concept in record
+                    ],
+                    fact_provenance={
+                        "gdc_case_id": record["case_id"], "gdc_diagnosis_id": record["diagnosis_id"],
+                        "gdc_project_id": record["project_id"],
+                    },
+                )
+    return counts
+
+
+def apply_tcga_vital_status(
+    conn: sqlite3.Connection, *, timeout: int, max_bytes: int
+) -> dict[str, int]:
+    """Resolve conflicting CDA and IDC vital statuses using an exact GDC case."""
+    rows = conn.execute(
+        """SELECT f.subject_key, f.short_title, f.subject_id, f.source_kind,
+                  f.source_id, f.value_normalized, r.has_imaging
+           FROM clinical_facts f JOIN clinical_sources s USING (source_id)
+           JOIN clinical_rows r USING (source_row_id)
+           WHERE f.short_title LIKE 'TCGA-%' AND f.qc_excluded = 0
+             AND f.concept = 'vital_status' AND f.original_column = 'vital_status'
+             AND f.source_kind IN ('cda', 'idc_clinical')
+           ORDER BY f.subject_key, COALESCE(s.source_date, '') DESC, f.source_id, f.fact_id"""
+    )
+    by_subject: dict[str, dict[str, sqlite3.Row]] = {}
+    for row in rows:
+        by_subject.setdefault(row["subject_key"], {}).setdefault(row["source_kind"], row)
+    candidates = {
+        key: sources["idc_clinical"] for key, sources in by_subject.items()
+        if {row["value_normalized"] for row in sources.values()} == {"alive", "dead"}
+    }
+    counts = {"candidates": len(candidates), "matched": 0, "intervals_confirmed": 0, "intervals_held": 0}
+    if not candidates:
+        return counts
+
+    projects = tuple(sorted({row["short_title"] for row in candidates.values()}))
+    cases: dict[tuple[str, str], list[dict[str, Any]]] = {}
+    for case in fetch_gdc_project_cases(
+        projects, "demographic.vital_status,demographic.days_to_death",
+        timeout=timeout, max_bytes=max_bytes,
+    ):
+        key = (case["project"]["project_id"], normalize_subject(case["submitter_id"]))
+        cases.setdefault(key, []).append(case)
+
+    matches: dict[str, list[tuple[sqlite3.Row, dict[str, Any]]]] = {}
+    for key, fact in sorted(candidates.items()):
+        hits = cases.get((fact["short_title"], normalize_subject(fact["subject_id"])), [])
+        if len(hits) != 1:
+            continue
+        case = hits[0]
+        demographic = case.get("demographic") or {}
+        status = clean_value(demographic.get("vital_status"))
+        if normalize_concept_value("vital_status", status) not in {"alive", "dead"}:
+            continue
+        days = demographic.get("days_to_death")
+        if type(days) not in (int, float) or not math.isfinite(days) or days < 0:
+            days = None
+        disposition = "not_assessed"
+        if normalize_concept_value("vital_status", status) == fact["value_normalized"] == "dead":
+            idc_intervals = {
+                row[0] for row in conn.execute(
+                    """SELECT value_number FROM clinical_facts
+                       WHERE subject_key = ? AND source_id = ? AND concept = 'days_to_death'
+                         AND original_column = 'days_to_death' AND value_number IS NOT NULL
+                         AND qc_excluded = 0""", (key, fact["source_id"]),
+                )
+            }
+            if days is not None or idc_intervals:
+                disposition = "confirmed" if days is not None and idc_intervals == {days} else "held"
+                counter = "intervals_confirmed" if disposition == "confirmed" else "intervals_held"
+                counts[counter] += 1
+        record = {
+            "case_id": case["case_id"], "submitter_id": case["submitter_id"],
+            "project_id": fact["short_title"], "vital_status": status,
+            "days_to_death": days, "days_to_death_disposition": disposition,
+        }
+        matches.setdefault(fact["short_title"], []).append((fact, record))
+
+    with conn:
+        for title, records in matches.items():
+            source_id = f"gdc-tcga-vital-status:{normalize_name(title)}"
+            evidence = json_dumps([record for _, record in records]).encode("utf-8")
+            sha = sha256_bytes(evidence)
+            insert_source(
+                conn, source_id=source_id, source_kind="gdc_tcga_vital_status",
+                short_title=title, source_signature_value=sha, source_url=GDC_CASES_URL,
+                artifact_sha256=sha, artifact_bytes=len(evidence),
+                provenance={"match_rule": "exact_project_and_submitter_id_demographic"},
+            )
+            for index, (fact, record) in enumerate(records, start=1):
+                findings = [("vital_status", record["vital_status"], "vital_status", None)]
+                if record["days_to_death"] is not None and record["days_to_death_disposition"] != "not_assessed":
+                    findings.append(("days_to_death", str(record["days_to_death"]), "days_to_death", "days"))
+                insert_row_and_facts(
+                    conn, source_id=source_id, source_kind="gdc_tcga_vital_status",
+                    short_title=title, subject_id=fact["subject_id"], table_name="gdc.demographic",
+                    row_number=index, row=record, row_identity=record["case_id"],
+                    has_imaging=bool(fact["has_imaging"]), facts=findings,
+                    fact_provenance={
+                        "gdc_case_id": record["case_id"], "gdc_project_id": record["project_id"],
+                        "days_to_death_disposition": record["days_to_death_disposition"],
+                    },
+                )
+                counts["matched"] += 1
+    return counts
+
+
+def apply_tcga_kirc_sex_at_birth(
+    conn: sqlite3.Connection, *, timeout: int, max_bytes: int
+) -> dict[str, int]:
+    """Corroborate the reviewed TCGA-KIRC CDA Male / IDC Female discrepancy."""
+    title = "TCGA-KIRC"
+    candidates = conn.execute(
+        """WITH ranked AS (
+               SELECT f.subject_key, f.subject_id, f.source_kind, f.value_normalized,
+                      r.has_imaging,
+                      ROW_NUMBER() OVER (
+                          PARTITION BY f.subject_key, f.source_kind
+                          ORDER BY COALESCE(s.source_date, '') DESC, f.source_id, f.fact_id
+                      ) AS rank
+               FROM clinical_facts f JOIN clinical_sources s USING (source_id)
+               JOIN clinical_rows r USING (source_row_id)
+               WHERE f.short_title = ? AND f.concept = 'sex_at_birth' AND f.qc_excluded = 0
+                 AND ((f.source_kind = 'cda' AND f.original_column = 'sex')
+                   OR (f.source_kind = 'idc_clinical' AND f.original_column = 'gender'))
+           )
+           SELECT idc.subject_id, idc.has_imaging
+           FROM ranked idc JOIN ranked cda USING (subject_key)
+           WHERE idc.source_kind = 'idc_clinical' AND idc.rank = 1 AND idc.value_normalized = 'female'
+             AND cda.source_kind = 'cda' AND cda.rank = 1 AND cda.value_normalized = 'male'
+           ORDER BY idc.subject_key""", (title,),
+    ).fetchall()
+    counts = {"candidates": len(candidates), "matched": 0}
+    if not candidates:
+        return counts
+
+    cases: dict[str, list[dict[str, Any]]] = {}
+    for case in fetch_gdc_project_cases(
+        (title,), "demographic.sex_at_birth", timeout=timeout, max_bytes=max_bytes,
+    ):
+        cases.setdefault(normalize_subject(case["submitter_id"]), []).append(case)
+    matches = []
+    for candidate in candidates:
+        hits = cases.get(normalize_subject(candidate["subject_id"]), [])
+        if len(hits) != 1:
+            continue
+        case = hits[0]
+        value = clean_value((case.get("demographic") or {}).get("sex_at_birth"))
+        if normalize_value(value) != "female":
+            continue
+        matches.append((candidate, {
+            "case_id": case["case_id"], "submitter_id": case["submitter_id"],
+            "project_id": title, "sex_at_birth": value,
+        }))
+    if not matches:
+        return counts
+
+    source_id = "gdc-tcga-kirc-sex-at-birth"
+    evidence = json_dumps([record for _, record in matches]).encode("utf-8")
+    sha = sha256_bytes(evidence)
+    with conn:
+        insert_source(
+            conn, source_id=source_id, source_kind="gdc_tcga_kirc_sex_at_birth",
+            short_title=title, source_signature_value=sha, source_url=GDC_CASES_URL,
+            artifact_sha256=sha, artifact_bytes=len(evidence),
+            provenance={"match_rule": "exact_tcga_kirc_project_and_submitter_id_demographic"},
+        )
+        for index, (candidate, record) in enumerate(matches, start=1):
+            insert_row_and_facts(
+                conn, source_id=source_id, source_kind="gdc_tcga_kirc_sex_at_birth",
+                short_title=title, subject_id=candidate["subject_id"], table_name="gdc.demographic",
+                row_number=index, row=record, row_identity=record["case_id"],
+                has_imaging=bool(candidate["has_imaging"]),
+                facts=[("sex_at_birth", record["sex_at_birth"], "sex_at_birth", None)],
+                fact_provenance={
+                    "gdc_case_id": record["case_id"], "gdc_project_id": record["project_id"],
+                },
+            )
+            counts["matched"] += 1
+    return counts
 
 
 def read_delimited(
@@ -6787,6 +7216,18 @@ def materialize_clinical_qc(conn: sqlite3.Connection) -> dict[str, int]:
     harmonize_low_risk_dataset_facts(conn)
     harmonize_wordpress_display_spellings(conn)
 
+    # Keep source text and fact identities intact so the two equivalent labels
+    # group together during subject resolution, including for reused facts.
+    conn.execute(
+        """UPDATE clinical_facts
+           SET value_resolved = 'Non-Hispanic',
+               value_normalized = 'non-hispanic',
+               qc_status = 'normalized_ethnicity_label'
+           WHERE concept = 'ethnicity'
+             AND value_normalized IN ('non-hispanic', 'not hispanic or latino')
+             AND value_text <> 'Non-Hispanic'"""
+    )
+
     # Reapply audited dictionaries during QC so incrementally reused facts
     # receive newly added mappings without rewriting their preserved source
     # value. This is intentionally dataset-specific: numeric codes do not
@@ -7450,7 +7891,21 @@ def materialize_subjects(conn: sqlite3.Connection) -> None:
                 conflicts[concept] = list(distinct.values())
             if concept in NON_SUBJECT_SUMMARY_CONCEPTS:
                 continue
-            if yale_longitudinal_age:
+            if concept == "days_to_death" and any(
+                fact["source_kind"] == "gdc_tcga_vital_status"
+                and json.loads(fact["provenance_json"] or "{}").get("days_to_death_disposition") == "held"
+                for fact in grouped.get("vital_status", ())
+            ):
+                continue
+            if concept in TYPED_STAGE_CONCEPTS:
+                winner = next(
+                    (fact for fact in concept_facts if fact["source_kind"] in
+                     {"gdc_tcga_primary_stage", "tcia_collection_subject_inheritance"}),
+                    None,
+                )
+                if winner is None:
+                    continue
+            elif yale_longitudinal_age:
                 winner = min(
                     concept_facts,
                     key=lambda fact: (
@@ -8665,6 +9120,19 @@ def build(args: argparse.Namespace) -> None:
         "cda_release_summary",
         cda_result.get("release_summary", []),
     )
+    if not args.no_fetch_official:
+        insert_meta(conn, "gdc_cptac_primary_site_result", apply_cptac_gdc_primary_sites(
+            conn, timeout=args.timeout, max_bytes=args.max_artifact_bytes,
+        ))
+        insert_meta(conn, "gdc_tcga_primary_stage_result", apply_tcga_primary_diagnosis_stages(
+            conn, timeout=args.timeout, max_bytes=args.max_artifact_bytes,
+        ))
+        insert_meta(conn, "gdc_tcga_vital_status_result", apply_tcga_vital_status(
+            conn, timeout=args.timeout, max_bytes=args.max_artifact_bytes,
+        ))
+        insert_meta(conn, "gdc_tcga_kirc_sex_at_birth_result", apply_tcga_kirc_sex_at_birth(
+            conn, timeout=args.timeout, max_bytes=args.max_artifact_bytes,
+        ))
 
     conn.execute(
         """UPDATE clinical_rows

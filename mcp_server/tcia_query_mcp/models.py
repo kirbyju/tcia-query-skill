@@ -480,6 +480,8 @@ class ClinicalSubject(PublicModel):
     primary_diagnosis: str | None = None
     primary_site: str | None = None
     stage: str | None = None
+    clinical_stage: str | None = None
+    pathologic_stage: str | None = None
     grade: str | None = None
     vital_status: str | None = None
     days_to_death: str | None = None

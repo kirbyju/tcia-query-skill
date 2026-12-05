@@ -1856,6 +1856,51 @@
       "change_kind_counts": {"added": 171743, "removed": 171743},
       "changes_sha256": "844823564492aa5a933492f0f1bf509d930989770e8cbd19462405d03cba224b",
       "negative_scope": ["no image metadata value change", "no geometry assertion", "no raw-source provenance loss", "no alias beyond the three reviewed mappings", "no approval of unrelated image metadata"]
+    },
+    {
+      "batch_id": "idc-v25-reviewed-clinical-facts-2026-12-04",
+      "reviewer": "TCIA maintainer, with Codex verification of the local release candidate",
+      "approved_at": "2026-12-05T01:50:39Z",
+      "rationale": "Approve the reviewed IDC v25 clinical fact transition and the associated ethnicity, CPTAC site, stage, vital-status, and TCGA-KIRC reconciliation. All 1,272 retired IDC LDCT facts were matched to v11 replacements by case, lesion, and series, with unchanged clinical values and participant links. The new IDC head rows match the 89 structured diagnoses already represented in the official TCIA Neuro workbook.",
+      "evidence_id": "independent-local-clinical-build:331beb574c855fb135872f467e523d860cab56214df013a142bcdfd2f301e76d",
+      "evidence": "Published baseline 927a86d80b399ffdac5a659dd14d0741f50aa31d5bf978f14d3b551ad43990b4; local clinical candidate abf9a40de08c9d8c39ee69abfd491b9f270bdb7273aefcac99ce9a657779f8dd; semantic report SHA-256 331beb574c855fb135872f467e523d860cab56214df013a142bcdfd2f301e76d. All before and after row hashes were independently rechecked against the baseline and candidate SQLite files.",
+      "baseline_release_fingerprint": "927a86d80b399ffdac5a659dd14d0741f50aa31d5bf978f14d3b551ad43990b4",
+      "artifact": "clinical",
+      "entity_table": "clinical_facts",
+      "change_count": 108887,
+      "change_kind_counts": {
+        "added": 79305,
+        "modified": 25594,
+        "removed": 3988
+      },
+      "changes_sha256": "036e90dd31f6c87bfae041b8a3f545414bbee80dd7e1a6dddc80d1aa4d470aa2",
+      "negative_scope": [
+        "no additional or changed clinical rows",
+        "no Participant Inventory approval",
+        "no source-health or release validation waiver"
+      ]
+    },
+    {
+      "batch_id": "idc-v25-reviewed-clinical-subjects-2026-12-04",
+      "reviewer": "TCIA maintainer, with Codex verification of the local release candidate",
+      "approved_at": "2026-12-05T01:50:39Z",
+      "rationale": "Approve the reviewed summary and inheritance transition. All 72 additions were matched to the v25 IDC imaging index and the local Participant Inventory projection; their clinical fields are flagged WordPress dataset-level inferences. Existing resolved values changed only for ethnicity, primary site, vital status, and sex at birth. CDA raw stage remains, typed stage is separate, and six stage holds and two disputed days-to-death intervals remain unresolved.",
+      "evidence_id": "independent-local-clinical-build:331beb574c855fb135872f467e523d860cab56214df013a142bcdfd2f301e76d",
+      "evidence": "Published baseline 927a86d80b399ffdac5a659dd14d0741f50aa31d5bf978f14d3b551ad43990b4; local clinical candidate abf9a40de08c9d8c39ee69abfd491b9f270bdb7273aefcac99ce9a657779f8dd; semantic report SHA-256 331beb574c855fb135872f467e523d860cab56214df013a142bcdfd2f301e76d. All before and after row hashes were independently rechecked against the baseline and candidate SQLite files.",
+      "baseline_release_fingerprint": "927a86d80b399ffdac5a659dd14d0741f50aa31d5bf978f14d3b551ad43990b4",
+      "artifact": "clinical",
+      "entity_table": "clinical_subjects",
+      "change_count": 16223,
+      "change_kind_counts": {
+        "added": 72,
+        "modified": 16151
+      },
+      "changes_sha256": "60acb3cfe9798ca59043ca4939a9a55852c10a2db96cbcd8bb241356283794c2",
+      "negative_scope": [
+        "no additional or changed clinical rows",
+        "no Participant Inventory approval",
+        "no source-health or release validation waiver"
+      ]
     }
   ],
   "explanation_batches": [
