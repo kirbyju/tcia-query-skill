@@ -2054,6 +2054,50 @@
         "no unrelated participant or clinical changes",
         "no source-health or release-validation waiver"
       ]
+    },
+    {
+      "batch_id": "breast-diagnosis-v2-nbia-participant-assets-2026-12-06",
+      "reviewer": "Codex under TCIA maintainer release authorization",
+      "approved_at": "2026-12-06T13:24:26Z",
+      "rationale": "Replace the previous IDC imaging asset rows with NBIA Version 2 image asset rows for the same 88 Breast-Diagnosis participants. The 429 current image series match the official December 1 TCIA manifest. The 94 SRs retain their separate DICOM-SR-Breast-Clinical Analysis Result inventory.",
+      "evidence_id": "github-actions:47651006577:metadata_change_report_final",
+      "evidence": "The retained report aebf4f18cb6aafa8f82d393b3913c0d669e3fcdce74857615d83e86f3120e41b exactly matches the independently verified Breast-Diagnosis-only baseline comparison. Each batch contains 88 old IDC rows and 88 replacement NBIA rows for the same 88 participants.",
+      "baseline_release_fingerprint": "5d9e719eb63d8ae7701118997d47a893fbab9f623b1ab8067c0fcddcf06d7c51",
+      "artifact": "participant_inventory",
+      "entity_table": "participant_assets",
+      "change_count": 176,
+      "change_kind_counts": {
+        "added": 88,
+        "removed": 88
+      },
+      "changes_sha256": "49b70c63c1a091455e1a70c2038c68847f2c57c289dcb7cbec1e79d5a3df2bad",
+      "negative_scope": [
+        "no other dataset, participant key, identifier, asset, or baseline change",
+        "no changes to DICOM-SR-Breast-Clinical objects or source participant links",
+        "no source-health or release-validation waiver"
+      ]
+    },
+    {
+      "batch_id": "breast-diagnosis-v2-nbia-participant-identifiers-2026-12-06",
+      "reviewer": "Codex under TCIA maintainer release authorization",
+      "approved_at": "2026-12-06T13:24:26Z",
+      "rationale": "Replace the imaging provider identifiers for the same 88 Breast-Diagnosis Collection participant keys with their manifest-verified NBIA identities. All 50 Analysis Result source participant links remain intact.",
+      "evidence_id": "github-actions:47651006577:metadata_change_report_final",
+      "evidence": "The retained report aebf4f18cb6aafa8f82d393b3913c0d669e3fcdce74857615d83e86f3120e41b exactly matches the independently verified Breast-Diagnosis-only baseline comparison. Each batch contains 88 old IDC rows and 88 replacement NBIA rows for the same 88 participants.",
+      "baseline_release_fingerprint": "5d9e719eb63d8ae7701118997d47a893fbab9f623b1ab8067c0fcddcf06d7c51",
+      "artifact": "participant_inventory",
+      "entity_table": "participant_identifiers",
+      "change_count": 176,
+      "change_kind_counts": {
+        "removed": 88,
+        "added": 88
+      },
+      "changes_sha256": "1c5ef808b449ed0e936d88dadd5d6b527d910f74cccd3f58f62baeeaa69b40a9",
+      "negative_scope": [
+        "no other dataset, participant key, identifier, asset, or baseline change",
+        "no changes to DICOM-SR-Breast-Clinical objects or source participant links",
+        "no source-health or release-validation waiver"
+      ]
     }
   ],
   "explanation_batches": [
