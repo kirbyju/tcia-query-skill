@@ -830,7 +830,7 @@ class ParticipantPlanItem(Asset):
     participant_id: str
     dataset_type: str
     short_title: str
-    provider: Literal['TCIA', 'IDC']
+    provider: Literal['TCIA', 'IDC', 'NBIA']
     provider_version: str | None = None
     source_doi: str | None = None
     source_patient_id: str | None = None

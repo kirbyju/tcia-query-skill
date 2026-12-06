@@ -4,6 +4,8 @@ from collections import defaultdict
 import math
 from time import monotonic
 
+from scripts.tcia_current_collection_dicom import IDC_COLLECTION, SHORT_TITLE as CURRENT_DICOM_TITLE
+
 from .idc_metadata import IdcMetadataClient, MetadataUnavailable
 from .service import InvalidRequestError, ServiceUnavailableError
 
@@ -19,6 +21,56 @@ def _doi(value):
 
 def _kind(value):
     return str(value).casefold().replace("_", " ")
+
+
+def current_collection_rows(service, person, modality, current_urls):
+    """Plan only from the manifest-matched series shipped with this bundle."""
+    with service._connect_participants() as conn:
+        if not service._object_exists(conn, "current_collection_dicom_series"):
+            return None
+        records = conn.execute(
+            """
+            SELECT s.* FROM current_collection_dicom_series s
+            WHERE EXISTS (
+                SELECT 1 FROM participant_identifiers i
+                WHERE i.participant_key = ? AND i.raw_identifier = s.participant_id
+                  AND i.managed_system = CASE s.provider
+                    WHEN 'NBIA' THEN 'tcia_nbia' ELSE 'crdc_idc' END
+            )
+            """,
+            (person["participant_key"],),
+        ).fetchall()
+    if not records:
+        return None
+    if {r["manifest_url"] for r in records} != current_urls:
+        return None
+    return [
+        {
+            "participant_key": person["participant_key"],
+            "participant_id": person["display_participant_id"],
+            "dataset_type": person["dataset_type"],
+            "short_title": person["short_title"],
+            "provider": r["provider"],
+            "provider_version": r["source_version"],
+            "source_doi": r["source_doi"],
+            "source_patient_id": r["participant_id"],
+            "collection_id": IDC_COLLECTION if r["provider"] == "IDC" else CURRENT_DICOM_TITLE,
+            "series_instance_uid": r["series_uid"],
+            "study_instance_uid": r["study_uid"],
+            "modality": r["modality"],
+            "file_format": "DICOM",
+            "asset_granularity": "series",
+            "instance_count": r["instance_count"],
+            "size_bytes": r["size_bytes"],
+            "license_label": r["license_label"],
+            "access_level": "open",
+            "download_method": "dicom_manifest",
+            "download_id": r["series_uid"],
+            "python_supported": True,
+            "download_representation": "public_dicom_series",
+        }
+        for r in records if r["modality"].casefold() == modality.casefold()
+    ]
 
 
 def plan(service, participant_keys, *, modality, file_format):
@@ -71,8 +123,27 @@ def plan(service, participant_keys, *, modality, file_format):
     if dicom:
         groups = defaultdict(dict)
         dataset_cache = {}
+        current_urls = None
         for key, detail in people.items():
             person = detail["participant"]
+            if (
+                _kind(person["dataset_type"]) == "collection"
+                and person["short_title"].upper() == CURRENT_DICOM_TITLE
+            ):
+                if current_urls is None:
+                    current_urls = {
+                        download["download_url"]
+                        for download in service.get_dataset(CURRENT_DICOM_TITLE)["current_downloads"]
+                        if download["dataset_type"] == "Collection"
+                        and download["download_method"] == "dicom_manifest"
+                        and download["access_level"] == "open"
+                    }
+                edition_rows = current_collection_rows(service, person, modality, current_urls)
+                if edition_rows is None:
+                    issue(person, "current_collection_manifest_series_unverified")
+                else:
+                    rows.extend(edition_rows)
+                continue
             ids = [
                 r
                 for r in detail["identifiers"]

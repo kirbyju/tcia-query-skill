@@ -522,7 +522,10 @@ def idc_participant_projection_fingerprint(path: Path) -> str:
             )
         }
         digest.update((canonical_json({"meta": meta}) + "\n").encode("utf-8"))
-        for table in ("idc_dataset_participants", "idc_unmatched_datasets"):
+        tables = ["idc_dataset_participants", "idc_unmatched_datasets"]
+        if "current_collection_dicom_series" in present:
+            tables.append("current_collection_dicom_series")
+        for table in tables:
             quoted = '"' + table.replace('"', '""') + '"'
             columns = conn.execute(f"PRAGMA table_info({quoted})").fetchall()
             order_by = ", ".join(str(index) for index in range(1, len(columns) + 1))

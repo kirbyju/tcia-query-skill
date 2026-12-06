@@ -1,4 +1,5 @@
 import importlib.util
+import json
 import sqlite3
 import sys
 import tempfile
@@ -27,6 +28,78 @@ projection = load("tcia_idc_participant_projection")
 
 
 class IDCParticipantProjectionTests(unittest.TestCase):
+    @unittest.skipIf(pd is None, "pandas is installed with the idc-index build dependency")
+    def test_current_collection_uses_manifest_uids_and_keeps_sr_in_analysis_result(self):
+        manifest_url = "https://www.cancerimagingarchive.net/current.tcia"
+        doi = "10.7937/example"
+        old = dict(
+            collection_id="breast_diagnosis", analysis_result_id=None,
+            PatientID="breast-1", SeriesInstanceUID="1.2.1", StudyInstanceUID="1.2",
+            Modality="MR", instanceCount=4, source_DOI=doi,
+        )
+        sr = dict(old, analysis_result_id="dicom_sr_breast_clinical",
+                  SeriesInstanceUID="1.2.2", Modality="SR")
+        new = dict(old, SeriesInstanceUID="1.2.3")
+        nbia = dict(
+            Collection="Breast-Diagnosis", ThirdPartyAnalysis="NO", PatientID="breast-1",
+            SeriesInstanceUID="1.2.3", StudyInstanceUID="1.2", Modality="MR", ImageCount=4,
+        )
+        calls = []
+
+        def fetch(url):
+            calls.append(url)
+            if url == manifest_url:
+                return b"ListOfSeriesToDownload=\n1.2.3\n"
+            return json.dumps([nbia]).encode()
+
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            snapshot = root / "snapshot.sqlite"
+            out = root / "projection.sqlite"
+            with sqlite3.connect(snapshot) as conn:
+                conn.executescript("""
+                    CREATE TABLE agent_datasets (dataset_type, short_title, hidden);
+                    INSERT INTO agent_datasets VALUES
+                        ('Collection', 'BREAST-DIAGNOSIS', 0),
+                        ('Analysis Result', 'DICOM-SR-Breast-Clinical', 0);
+                    CREATE TABLE agent_current_downloads (
+                        dataset_type, short_title, hidden, access_level, controlled_access,
+                        file_types, download_url, series, license_label
+                    );
+                    CREATE TABLE agent_dataset_access_summary (
+                        dataset_type, short_title, doi, current_version_number
+                    );
+                    INSERT INTO agent_dataset_access_summary VALUES
+                        ('Collection', 'BREAST-DIAGNOSIS', '10.7937/example', '2');
+                """)
+                conn.execute(
+                    "INSERT INTO agent_current_downloads VALUES "
+                    "('Collection','BREAST-DIAGNOSIS',0,'open',0,'DICOM',?,1,'CC BY 3.0')",
+                    (manifest_url,),
+                )
+            for provider, index in (("NBIA", [old, sr]), ("IDC", [old, sr, new])):
+                calls.clear()
+                projection.build_database(
+                    out, snapshot_db=snapshot, index_frame=pd.DataFrame(index),
+                    source_version="v25@25.0.5", replace=True, fetch_current_metadata=fetch,
+                )
+                self.assertEqual(len(calls), 2 if provider == "NBIA" else 1)
+                with sqlite3.connect(out) as conn:
+                    self.assertEqual(conn.execute(
+                        "SELECT series_uid, provider FROM current_collection_dicom_series"
+                    ).fetchall(), [("1.2.3", provider)])
+                    self.assertEqual(conn.execute(
+                        "SELECT dataset_type, modalities, series_count "
+                        "FROM agent_idc_dataset_participants ORDER BY dataset_type"
+                    ).fetchall(), [("Analysis Result", "SR", 1), ("Collection", "MR", 1)])
+            nbia["ThirdPartyAnalysis"] = "yes"
+            with self.assertRaisesRegex(ValueError, "Incomplete or ambiguous"):
+                projection.build_database(
+                    out, snapshot_db=snapshot, index_frame=pd.DataFrame([old, sr]),
+                    replace=True, fetch_current_metadata=fetch,
+                )
+            self.assertTrue(projection.validate_database(out)["ok"])
+
     @unittest.skipIf(pd is None, "pandas is installed with the idc-index build dependency")
     def test_projects_collection_and_analysis_result_memberships(self):
         with tempfile.TemporaryDirectory() as directory:

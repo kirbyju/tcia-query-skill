@@ -16,6 +16,7 @@ from pathlib import Path
 from typing import Any
 from urllib.parse import urlsplit, urlunsplit, unquote
 
+from scripts.tcia_current_collection_dicom import SHORT_TITLE as CURRENT_DICOM_TITLE
 from scripts.tcia_download_requirements import CONTRACT_VERSION, resolve_download, software_catalog
 
 
@@ -1840,6 +1841,27 @@ class TciaQueryService:
         result["note"] = "Only visible TCIA WordPress records are returned."
         return result
 
+    def _compact_download(self, row):
+        download = compact_download(row)
+        if (
+            str(download["short_title"]).upper() == CURRENT_DICOM_TITLE
+            and download["dataset_type"] == "Collection"
+            and download["download_method"] == "dicom_manifest"
+            and download["access_level"] == "open"
+        ):
+            providers = []
+            if self.participant_db.is_file():
+                with self._connect_participants() as conn:
+                    if self._object_exists(conn, "current_collection_dicom_series"):
+                        providers = conn.execute(
+                            "SELECT DISTINCT provider FROM current_collection_dicom_series "
+                            "WHERE manifest_url = ?", (download["download_url"],)
+                        ).fetchall()
+            if [r[0] for r in providers] != ["IDC"]:
+                download["search_url"] = None
+                download["route_system"] = "NBIA"
+        return download
+
     def get_dataset(self, short_title: str) -> dict[str, Any]:
         title = short_title.strip().lower()
         if not title:
@@ -1886,7 +1908,7 @@ class TciaQueryService:
             ).fetchall()
         return {
             "datasets": [full_dataset(row) for row in rows],
-            "current_downloads": [compact_download(row) for row in downloads],
+            "current_downloads": [self._compact_download(row) for row in downloads],
             "related_analysis_results": [compact_dataset(row) for row in related],
             "caveats": [
                 "TCIA publication status is based on visible WordPress Collection and Analysis Result records.",
@@ -2235,7 +2257,7 @@ class TciaQueryService:
             sql += " LIMIT ? OFFSET ?"
             params.extend([limit + 1, offset])
         with self._connect_snapshot() as conn:
-            rows = [compact_download(row) for row in conn.execute(sql, params).fetchall()]
+            rows = [self._compact_download(row) for row in conn.execute(sql, params).fetchall()]
         if requires_annotations:
             rows = [row for row in rows if self._download_has_annotation(row)]
             rows = rows[offset : offset + limit + 1]
@@ -2377,7 +2399,7 @@ class TciaQueryService:
 
         by_dataset: dict[tuple[str, str], list[dict[str, Any]]] = {}
         for row in downloads:
-            compact = compact_download(row)
+            compact = self._compact_download(row)
             key = (
                 str(compact.get("dataset_type") or "").casefold(),
                 str(compact.get("short_title") or "").casefold(),
@@ -2518,7 +2540,7 @@ class TciaQueryService:
             params.extend([like] * 4)
         sql += " ORDER BY lower(short_title), download_id, download_title"
         with self._connect_snapshot() as conn:
-            rows = [compact_download(row) for row in conn.execute(sql, params).fetchall()]
+            rows = [self._compact_download(row) for row in conn.execute(sql, params).fetchall()]
         rows = [row for row in rows if self._download_has_annotation(row)]
         return {
             "downloads": rows[:limit],
@@ -2948,7 +2970,7 @@ class TciaQueryService:
                 params.extend(short_titles)
             sql += " ORDER BY lower(short_title), download_id LIMIT ?"
             params.append(limit)
-            rows = [compact_download(row) for row in conn.execute(sql, params).fetchall()]
+            rows = [self._compact_download(row) for row in conn.execute(sql, params).fetchall()]
         return {"downloads": rows, "count": len(rows), "limit": limit}
 
     def get_pathology_package_files(self, short_title: str, **filters: Any) -> dict[str, Any]:
@@ -3733,7 +3755,10 @@ class TciaQueryService:
         )
         result.update({
             "participant_key": key,
-            "public_dicom_detail_route": "IDC/idc-index",
+            "public_dicom_detail_route": (
+                "NBIA" if any(row["managed_system"] == "tcia_nbia" for row in rows)
+                else "IDC/idc-index"
+            ),
         })
         return result
 

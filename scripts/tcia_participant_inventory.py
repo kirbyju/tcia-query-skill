@@ -24,6 +24,7 @@ from typing import Any
 from tcia_artifact_model import SCHEMA_VERSION as MODEL_SCHEMA_VERSION
 from tcia_artifact_model import json_dumps, stable_id
 from tcia_participant_groups import SCHEMA as GROUP_SCHEMA
+from tcia_current_collection_dicom import SCHEMA as CURRENT_DICOM_SCHEMA, SHORT_TITLE as CURRENT_DICOM_TITLE
 try:
     from tcia_v2_staging import resolve_component as resolve_staging_component
 except ImportError:
@@ -2100,6 +2101,19 @@ def ingest_idc_participants(
             raise RuntimeError(
                 "IDC participant projection is missing agent_idc_dataset_participants"
             )
+        route = None
+        if table_exists(source, "current_collection_dicom_series"):
+            routes = source.execute(
+                "SELECT DISTINCT provider, source_version FROM current_collection_dicom_series"
+            ).fetchall()
+            if routes:
+                if len(routes) != 1:
+                    raise RuntimeError("Breast-Diagnosis current edition has conflicting providers")
+                route = routes[0]
+                conn.executemany(
+                    "INSERT INTO current_collection_dicom_series VALUES (?,?,?,?,?,?,?,?,?,?,?,?)",
+                    source.execute("SELECT * FROM current_collection_dicom_series"),
+                )
         idc_columns = {
             item[1] for item in source.execute("PRAGMA table_info(agent_idc_dataset_participants)")
         }
@@ -2140,14 +2154,20 @@ def ingest_idc_participants(
             )
             if not raw_id or dataset_type != supplied_type:
                 continue
+            current_edition = route if (
+                dataset_type == "Collection" and short_title.upper() == CURRENT_DICOM_TITLE
+            ) else None
+            use_nbia = current_edition is not None and current_edition["provider"] == "NBIA"
+            system = "tcia_nbia" if use_nbia else "crdc_idc"
+            source_version = current_edition["source_version"] if use_nbia else row["idc_version"]
             key = ensure_participant(
                 conn,
                 dataset_type,
                 short_title,
                 raw_id,
-                managed_system="crdc_idc",
+                managed_system=system,
                 namespace=f"tcia_dataset:{short_title}",
-                evidence="idc_index_participant_projection",
+                evidence="current_tcia_manifest_nbia" if use_nbia else "idc_index_participant_projection",
                 provenance={
                     "source_artifact": "idc_participant_projection",
                     "source_collection_ids": json.loads(
@@ -2164,10 +2184,10 @@ def ingest_idc_participants(
                 conn,
                 {
                     "participant_asset_id": stable_id(
-                        "pa", key, "crdc_idc", "public_dicom"
+                        "pa", key, system, "public_dicom"
                     ),
                     "participant_key": key,
-                    "managed_system": "crdc_idc",
+                    "managed_system": system,
                     "source_artifact": "idc_participant_projection",
                     "access_level": "open",
                     "data_domain": "radiology",
@@ -2182,7 +2202,7 @@ def ingest_idc_participants(
                     "geometry_not_checked_count": row["geometry_not_checked_series_count"] or 0,
                     "geometry_source": (
                         "idc-index-data:volume_geometry_index"
-                        if "geometry_statuses" in idc_columns
+                        if "geometry_statuses" in idc_columns and not use_nbia
                         else "not_assessed"
                     ),
                     "study_count": row["study_count"],
@@ -2191,13 +2211,14 @@ def ingest_idc_participants(
                     "known_size_bytes": None,
                     "has_file_level_metadata": 0,
                     "detail_pointer": (
-                        f"crdc_idc:{dataset_type}:{short_title}:{raw_id}"
+                        f"{system}:{dataset_type}:{short_title}:{raw_id}"
                     ),
-                    "access_route": "",
+                    "access_route": "NBIA" if use_nbia else "",
                     "inventory_status": (
-                        "participant_presence_known_query_idc_for_detail"
+                        "current_tcia_manifest_nbia" if use_nbia
+                        else "participant_presence_known_query_idc_for_detail"
                     ),
-                    "source_version": row["idc_version"] or "",
+                    "source_version": source_version or "",
                     "provenance_json": json_dumps(
                         {
                             "source_view": "agent_idc_dataset_participants",
@@ -2218,7 +2239,7 @@ def ingest_idc_participants(
         path,
         True,
         imported,
-        "Compact Collection and Analysis Result participant presence imported; IDC remains authoritative for public DICOM detail.",
+        "Public DICOM participant presence uses IDC and manifest-verified Breast-Diagnosis edition metadata.",
     )
     return imported
 
@@ -2385,7 +2406,7 @@ def build_database(
         out.unlink()
     out.parent.mkdir(parents=True, exist_ok=True)
     with closing(connect(out)) as conn:
-        conn.executescript(SCHEMA)
+        conn.executescript(SCHEMA + CURRENT_DICOM_SCHEMA)
         record_source(
             conn,
             "tcia_snapshot",

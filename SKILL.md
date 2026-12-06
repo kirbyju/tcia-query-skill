@@ -47,6 +47,10 @@ Append the REST paths below to the base URL above.
 
 - Use dataset and download licenses to distinguish open, open noncommercial, mixed, and controlled access. Consult the [NIH Controlled Data Access Policy](https://www.cancerimagingarchive.net/nih-controlled-data-access-policy/). A public page or manifest gives no authorization for controlled files. Never construct public download or viewer links for controlled data.
 - For public DICOM detail and viewer links, use [NCI Imaging Data Commons](https://portal.imaging.datacommons.cancer.gov/) after verifying TCIA provenance. Request viewer links from IDC. Use NBIA v4 for series missing from IDC or when explicitly requested. For public non-DICOM detail, use the TCIA dataset page and available TCIA inventory. Use published PathDB or Aspera routes as provided. For command-line browsing or downloading of a published Aspera Faspex package, see the [TCIA Aspera CLI notebook](https://github.com/kirbyju/TCIA_Notebooks/blob/main/TCIA_Aspera_CLI_Downloads.ipynb). PathDB viewing copies may differ from submitter-provided Aspera packages.
+- For Breast-Diagnosis images, use TCIA's current NBIA manifest until the bundle
+  verifies every current series UID in IDC. A collection-name match or the unchanged
+  DOI does not establish version coverage. Use the DICOM-SR-Breast-Clinical Analysis
+  Result for the Breast-Diagnosis structured reports.
 - Ask whether the user wants a portable manifest or a direct transfer before moving files. Use [TCIA Data Retriever](https://www.cancerimagingarchive.net/tcia-data-retriever/) for its supported routes. New tabular manifests use one route column (`SeriesInstanceUID`, `imageUrl`, or `drs_uri`). Controlled transfers require explicit instruction, an official TCIA/CRDC manifest, and a user-specified valid JSON key path. Keep credentials local and private. For public images from an existing participant cohort, use `get_participant_download_plan` or the REST path `POST /participants/download-plan` and report unresolved coverage.
 
 ## Optional local guidance

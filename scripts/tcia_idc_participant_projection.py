@@ -14,6 +14,16 @@ from pathlib import Path
 from typing import Any
 
 
+try:
+    from tcia_current_collection_dicom import (
+        IDC_COLLECTION, SCHEMA as CURRENT_DICOM_SCHEMA, SHORT_TITLE, resolve_current_series,
+    )
+except ImportError:
+    from scripts.tcia_current_collection_dicom import (
+        IDC_COLLECTION, SCHEMA as CURRENT_DICOM_SCHEMA, SHORT_TITLE, resolve_current_series,
+    )
+
+
 SCHEMA_VERSION = 2
 DEFAULT_SNAPSHOT_DB = Path(__file__).resolve().parents[1] / "cache" / "tcia_snapshot.sqlite"
 DEFAULT_DB = Path(__file__).resolve().parents[1] / "cache" / "idc_participant_projection.sqlite"
@@ -150,6 +160,7 @@ def project_frame(
     snapshot_db: Path,
     version: str,
     geometry_frame: Any | None = None,
+    current_series: list[tuple] | None = None,
 ) -> tuple[list[tuple[Any, ...]], list[tuple[Any, ...]]]:
     required = {
         "collection_id",
@@ -190,6 +201,7 @@ def project_frame(
                     f"Conflicting IDC geometry rows for SeriesInstanceUID {series_uid}"
                 )
             geometry_by_series[series_uid] = status
+    nbia_series = {row[0] for row in current_series or [] if row[6] == "NBIA"}
     contexts: list[Any] = []
     unmatched_rows: list[tuple[Any, ...]] = []
     for dataset_type, source_column in (
@@ -206,12 +218,29 @@ def project_frame(
             "source_DOI",
         ]
         frame = index_frame.loc[:, columns].copy()
+        if dataset_type == "Collection":
+            breast_diagnosis = frame["collection_id"].eq(IDC_COLLECTION)
+            if current_series:
+                import pandas as pd
+
+                frame = pd.concat([
+                    frame.loc[~breast_diagnosis],
+                    pd.DataFrame.from_records(
+                        [(IDC_COLLECTION, "", row[1], row[2], row[0], row[3], row[8])
+                         for row in current_series],
+                        columns=columns,
+                    ),
+                ], ignore_index=True)
+            else:
+                frame = frame.loc[~(
+                    breast_diagnosis & frame["analysis_result_id"].map(clean_text).ne("")
+                )].copy()
         frame["source_dataset_id"] = frame[source_column].map(clean_text)
         frame["participant_id"] = frame["PatientID"].map(clean_text)
         frame["object_role"] = frame["Modality"].map(idc_object_role)
         frame["geometry_status"] = frame["SeriesInstanceUID"].map(
             lambda value: geometry_by_series.get(clean_text(value), "not_in_geometry_index_scope")
-            if geometry_frame is not None
+            if geometry_frame is not None and clean_text(value) not in nbia_series
             else "not_checked"
         )
         frame = frame[
@@ -309,11 +338,10 @@ def build_database(
     index_frame: Any | None = None,
     geometry_frame: Any | None = None,
     source_version: str = "",
+    fetch_current_metadata=None,
 ) -> dict[str, Any]:
-    if out.exists():
-        if not replace:
-            raise FileExistsError(f"Output exists: {out}; pass --replace")
-        out.unlink()
+    if out.exists() and not replace:
+        raise FileExistsError(f"Output exists: {out}; pass --replace")
     if index_frame is None:
         try:
             from idc_index import index
@@ -329,12 +357,22 @@ def build_database(
             raise RuntimeError("idc-index did not load volume_geometry_index")
         source_version = idc_version(client)
     source_version = source_version or "unknown"
+    current_series = resolve_current_series(
+        snapshot_db, index_frame, source_version,
+        **({"fetch": fetch_current_metadata} if fetch_current_metadata is not None else {}),
+    )
     rows, unmatched = project_frame(
-        index_frame, snapshot_db, source_version, geometry_frame=geometry_frame
+        index_frame, snapshot_db, source_version, geometry_frame=geometry_frame,
+        current_series=current_series,
     )
     out.parent.mkdir(parents=True, exist_ok=True)
+    out.unlink(missing_ok=True)
     with closing(sqlite3.connect(out)) as conn:
-        conn.executescript(SCHEMA)
+        conn.executescript(SCHEMA + CURRENT_DICOM_SCHEMA)
+        conn.executemany(
+            "INSERT INTO current_collection_dicom_series VALUES (?,?,?,?,?,?,?,?,?,?,?,?)",
+            current_series,
+        )
         conn.executemany(
             "INSERT INTO idc_dataset_participants VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
             rows,
@@ -355,7 +393,7 @@ def build_database(
             "schema_version": str(SCHEMA_VERSION),
             "generated_at_utc": datetime.now(timezone.utc).isoformat(),
             "idc_version": source_version,
-            "authority": "IDC public DICOM index",
+            "authority": "IDC public DICOM index; TCIA manifest and NBIA for current Breast-Diagnosis images",
             "scope": "visible TCIA WordPress Collections and Analysis Results",
             "geometry_source": (
                 "idc-index-data volume_geometry_index"
@@ -417,6 +455,26 @@ def validate_database(
         )
         if invalid:
             errors.append(f"invalid participant projection rows: {invalid}")
+        if "current_collection_dicom_series" in objects:
+            mismatch = conn.execute(
+                """
+                WITH current_counts AS (
+                    SELECT participant_id, COUNT(*) AS series_count
+                    FROM current_collection_dicom_series GROUP BY participant_id
+                )
+                SELECT COUNT(*) FROM current_counts c
+                LEFT JOIN idc_dataset_participants p
+                    ON p.dataset_type = 'Collection' AND upper(p.short_title) = ?
+                    AND p.participant_id = c.participant_id
+                WHERE p.series_count IS NULL OR p.series_count <> c.series_count
+                """, (SHORT_TITLE,)
+            ).fetchone()[0]
+            routes = conn.execute(
+                "SELECT COUNT(*) FROM (SELECT DISTINCT provider, source_version, "
+                "manifest_url, manifest_sha256 FROM current_collection_dicom_series)"
+            ).fetchone()[0]
+            if mismatch or routes > 1:
+                errors.append("inconsistent Breast-Diagnosis current series projection")
         counts = {
             "participants": int(conn.execute("SELECT COUNT(*) FROM idc_dataset_participants").fetchone()[0]),
             "collections": int(conn.execute("SELECT COUNT(DISTINCT short_title) FROM idc_dataset_participants WHERE dataset_type='Collection'").fetchone()[0]),
@@ -497,7 +555,7 @@ def main() -> int:
     if args.command == "build":
         out = Path(args.out)
         result = build_database(
-            out, snapshot_db=Path(args.snapshot_db), replace=args.replace
+            out, snapshot_db=Path(args.snapshot_db), replace=args.replace,
         )
         manifest = build_manifest(out)
         manifest_path = Path(args.manifest_out)
