@@ -123,7 +123,7 @@
     "scripts/tcia_clinical_metadata.py": "931d1a345b5b94506f0dfb3e0668fdecc4edb0ba4bf30ececad7616573414d79",
     "scripts/tcia_clinical_only_repairs.py": "de41d31357a8e3a7975379dd51af45ba224664a6a5357dda7595309e73deac98",
     "scripts/tcia_compact_research.py": "0cf46be9dabaac286a626c8cccd32af16400cf97f98d5835b63ac51237b69833",
-    "scripts/tcia_controlled_access_metadata.py": "f08b1f9a3e5ede73ba395ce724db2f938ca58546ce6b3840f9ad1f8729bae48f",
+    "scripts/tcia_controlled_access_metadata.py": "19e303b0fdba436596f9e12c007f03364691e3013290e635921007e8e3ae506e",
     "scripts/tcia_correction_registry.py": "9881c0a550fcf1e5012031efdb7669289b77ee50ed753cdd9981354c5403cdeb",
     "scripts/tcia_create_data_retriever_csv.py": "ff351223974fba146ab2e6434b12891c7019c78eefed0d602b0d600f97ebe426",
     "scripts/tcia_current_collection_dicom.py": "00b4bfe15e20e0dd66991ac71bb284b1d8c92eeec9de6f7e8c45db6da576ccf3",
@@ -165,7 +165,7 @@
     "scripts/tests/test_tcia_clinical_metadata.py": "a66aae2b167196f7804ef504029bd9d585ded26857ff795fc32d28f749f9bfb1",
     "scripts/tests/test_tcia_clinical_only_repairs.py": "87c94dabc0c124c5f69460fa7f7c0d34e0bd57c7c4e38ad767a7ce1822eacc55",
     "scripts/tests/test_tcia_compact_research.py": "2b00fda8f501508bf492f2113c4e3c85f06104d18849b856b0d196cad7104c2e",
-    "scripts/tests/test_tcia_controlled_access_metadata.py": "9fd9f8b1ff732d7f2ce02eaf30480e052f4b80b9217f435bdc012adfb2a137f2",
+    "scripts/tests/test_tcia_controlled_access_metadata.py": "3dfa6045e387278087abc4ec4e4d849a588c96c0b4b8bb181da8a06a3cb19156",
     "scripts/tests/test_tcia_correction_registry.py": "ef1e06556c6b13e9d90bf5362d4e9a84e0f6761658a390517e471e11e499f289",
     "scripts/tests/test_tcia_diagnostic_status.py": "a00104b045e32288b56d43139f3ec9f9bb89926eac677dd356b07f97436397f5",
     "scripts/tests/test_tcia_dicom_source_scope.py": "80531d71e05c94c954d57d378446cd6f2364a83df955bc7b557b164403b7e984",
@@ -198,6 +198,6 @@
     "scripts/tests/test_tcia_v2_staging.py": "e4c33f3dfd9b6d3ced7deecf8dc3fa6aa487737d42f90fe4522e39b40889bdf4"
   },
   "schema_version": 1,
-  "skill_version": "2026.12.06.1",
-  "updated_at_utc": "2026-12-06T13:24:26.075070+00:00"
+  "skill_version": "2026.12.07.1",
+  "updated_at_utc": "2026-12-07T18:58:52.124657+00:00"
 }
