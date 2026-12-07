@@ -2098,6 +2098,90 @@
         "no changes to DICOM-SR-Breast-Clinical objects or source participant links",
         "no source-health or release-validation waiver"
       ]
+    },
+    {
+      "batch_id": "ahep0731-ctdc-participants-2026-12-07",
+      "reviewer": "Codex under TCIA maintainer release authorization",
+      "approved_at": "2026-12-07T21:12:08Z",
+      "rationale": "Record exact within-dataset resolution for 190 existing participants after the CTDC manifest adds the same identifiers in a second source namespace.",
+      "evidence_id": "github-actions:47911326755:metadata_change_report_final",
+      "evidence": "Retained candidate 47911326755 and report 1a148274968d6c5457159d0c31161e7f312b1be036c0b306f94a9132cf7ff5d8. Independently verified both SQLite hashes and all before and after row digests. Every AHEP0731 CTDC participant asset's route and file count match the TCIA AHEP0731_CTDC_manifest_v03_20251104.csv (SHA-256 843841738176081772d8aed61f1d721ea8480236f7d0906074524a87d4b69bec). All 5,704 exact file locators return only DOI 10.7937/F2DB-8826 in the candidate REST resolver.",
+      "baseline_release_fingerprint": "669c7ad9f3e5c086c48ec47197508b2953c23002686232c4908a60aabd74043b",
+      "artifact": "participant_inventory",
+      "entity_table": "participants",
+      "change_count": 190,
+      "change_kind_counts": {
+        "modified": 190
+      },
+      "changes_sha256": "2e6bca17fa1abbc9192c064eb7eecbeb24c3dc6696d7fae2a2cb2900f0636f7c",
+      "negative_scope": [
+        "no changes to other datasets or participant keys",
+        "no cross-dataset participant identity assertion or change to file access permissions",
+        "no source-health or release-validation waiver"
+      ]
+    },
+    {
+      "batch_id": "ahep0731-ctdc-participant-assets-2026-12-07",
+      "reviewer": "Codex under TCIA maintainer release authorization",
+      "approved_at": "2026-12-07T21:12:08Z",
+      "rationale": "Add a controlled CTDC asset summary to each of 190 existing AHEP0731 participants, based on the official manifest for 5,704 file objects.",
+      "evidence_id": "github-actions:47911326755:metadata_change_report_final",
+      "evidence": "Retained candidate 47911326755 and report 1a148274968d6c5457159d0c31161e7f312b1be036c0b306f94a9132cf7ff5d8. Independently verified both SQLite hashes and all before and after row digests. Every AHEP0731 CTDC participant asset's route and file count match the TCIA AHEP0731_CTDC_manifest_v03_20251104.csv (SHA-256 843841738176081772d8aed61f1d721ea8480236f7d0906074524a87d4b69bec). All 5,704 exact file locators return only DOI 10.7937/F2DB-8826 in the candidate REST resolver.",
+      "baseline_release_fingerprint": "669c7ad9f3e5c086c48ec47197508b2953c23002686232c4908a60aabd74043b",
+      "artifact": "participant_inventory",
+      "entity_table": "participant_assets",
+      "change_count": 190,
+      "change_kind_counts": {
+        "added": 190
+      },
+      "changes_sha256": "878443e7012bb1f71a3ef3e8e2455ccad6aa82271e073c3f669617fa79aef1cc",
+      "negative_scope": [
+        "no changes to other datasets or participant keys",
+        "no cross-dataset participant identity assertion or change to file access permissions",
+        "no source-health or release-validation waiver"
+      ]
+    },
+    {
+      "batch_id": "ahep0731-ctdc-participant-identifiers-2026-12-07",
+      "reviewer": "Codex under TCIA maintainer release authorization",
+      "approved_at": "2026-12-07T21:12:08Z",
+      "rationale": "Add 190 dataset-scoped CTDC manifest identifiers for the same existing AHEP0731 participant keys.",
+      "evidence_id": "github-actions:47911326755:metadata_change_report_final",
+      "evidence": "Retained candidate 47911326755 and report 1a148274968d6c5457159d0c31161e7f312b1be036c0b306f94a9132cf7ff5d8. Independently verified both SQLite hashes and all before and after row digests. Every AHEP0731 CTDC participant asset's route and file count match the TCIA AHEP0731_CTDC_manifest_v03_20251104.csv (SHA-256 843841738176081772d8aed61f1d721ea8480236f7d0906074524a87d4b69bec). All 5,704 exact file locators return only DOI 10.7937/F2DB-8826 in the candidate REST resolver.",
+      "baseline_release_fingerprint": "669c7ad9f3e5c086c48ec47197508b2953c23002686232c4908a60aabd74043b",
+      "artifact": "participant_inventory",
+      "entity_table": "participant_identifiers",
+      "change_count": 190,
+      "change_kind_counts": {
+        "added": 190
+      },
+      "changes_sha256": "29e63ed0668969caf54dcf5247e27f9136dd96c684ffc39214a473868d6d6363",
+      "negative_scope": [
+        "no changes to other datasets or participant keys",
+        "no cross-dataset participant identity assertion or change to file access permissions",
+        "no source-health or release-validation waiver"
+      ]
+    },
+    {
+      "batch_id": "ahep0731-ctdc-participant-identity-evidence-2026-12-07",
+      "reviewer": "Codex under TCIA maintainer release authorization",
+      "approved_at": "2026-12-07T21:12:08Z",
+      "rationale": "Record 190 exact identifier matches across source namespaces within the same AHEP0731 collection.",
+      "evidence_id": "github-actions:47911326755:metadata_change_report_final",
+      "evidence": "Retained candidate 47911326755 and report 1a148274968d6c5457159d0c31161e7f312b1be036c0b306f94a9132cf7ff5d8. Independently verified both SQLite hashes and all before and after row digests. Every AHEP0731 CTDC participant asset's route and file count match the TCIA AHEP0731_CTDC_manifest_v03_20251104.csv (SHA-256 843841738176081772d8aed61f1d721ea8480236f7d0906074524a87d4b69bec). All 5,704 exact file locators return only DOI 10.7937/F2DB-8826 in the candidate REST resolver.",
+      "baseline_release_fingerprint": "669c7ad9f3e5c086c48ec47197508b2953c23002686232c4908a60aabd74043b",
+      "artifact": "participant_inventory",
+      "entity_table": "participant_identity_evidence",
+      "change_count": 190,
+      "change_kind_counts": {
+        "added": 190
+      },
+      "changes_sha256": "d70b43ce766565ec90026a307d5399a317d3e41bcfe3bac10665e5894e378ab7",
+      "negative_scope": [
+        "no changes to other datasets or participant keys",
+        "no cross-dataset participant identity assertion or change to file access permissions",
+        "no source-health or release-validation waiver"
+      ]
     }
   ],
   "explanation_batches": [
@@ -4771,6 +4855,96 @@
           "change_kind": "modified",
           "before_sha256": "c62b995ac0fabde536756d509ccda77e00bbb6f68154da9342e12afb939de009",
           "after_sha256": "244e2f11e0c6aaec02e12f565b333b7ada7dd4304e02406b2e14c2f3e3214747"
+        }
+      ]
+    },
+    {
+      "batch_id": "upenn-gbm-pathdb-six-url-updates-2026-12-07",
+      "reviewer": "Codex under explicit TCIA maintainer authorization",
+      "approved_at": "2026-12-07T21:14:07Z",
+      "rationale": "Publish four PathDB slide source URL updates and the same URL updates in two derived Participant Inventory assets. All other logical fields in these six rows match the published baseline.",
+      "evidence_id": "github-actions:47911326755:metadata_change_report_final",
+      "evidence": "Retained report 1a148274968d6c5457159d0c31161e7f312b1be036c0b306f94a9132cf7ff5d8 against baseline 669c7ad9f3e5c086c48ec47197508b2953c23002686232c4908a60aabd74043b. All six before and after row hashes were verified against the published and retained SQLite assets. The four revised URLs match the candidate PathDB source export. One live endpoint returned a file response and three returned HTTP 403. This approval is limited to the six source URL changes.",
+      "change_count": 6,
+      "changes_sha256": "d9feb89ebb147ecb29be1829addf83d3a2230d9ea36ac3682a3b892b43f6c9c1",
+      "changes": [
+        {
+          "after_sha256": "3ebd1e21b40c1b85b3daec91f40ea4bb1dfd1b4432cebcc24a2dda779d58624c",
+          "artifact": "public_non_dicom",
+          "before_sha256": "f3686518963953604cc5203f1ac0495f8007bcd4e8ab6d31d244dcf7658da1cf",
+          "change_kind": "modified",
+          "primary_key": [
+            [
+              "asset_id",
+              "asset_7202140dcbe213454109d688"
+            ]
+          ],
+          "entity_table": "public_non_dicom_assets"
+        },
+        {
+          "after_sha256": "ae29ee46a3a019510346acd5c952a1a20088514596603d6da47811583e49fed3",
+          "artifact": "public_non_dicom",
+          "before_sha256": "9e1173b554e8817bf113ba667711a64984b9c01da3b5aeea721bc6ad90d83c4f",
+          "change_kind": "modified",
+          "primary_key": [
+            [
+              "asset_id",
+              "asset_ca0030e85ac0ba0db33118ef"
+            ]
+          ],
+          "entity_table": "public_non_dicom_assets"
+        },
+        {
+          "after_sha256": "fc023a1f14088e811c0f7ef33ef3b5b64536be95a4878b40618e8c22ee8ef1c0",
+          "artifact": "public_non_dicom",
+          "before_sha256": "07bbe7b75cf3bba1d315fd971d36e9847ea9cdb9fea5be9d184b014e44b51871",
+          "change_kind": "modified",
+          "primary_key": [
+            [
+              "asset_id",
+              "asset_e63dcc5ac5806b65104fa2b3"
+            ]
+          ],
+          "entity_table": "public_non_dicom_assets"
+        },
+        {
+          "after_sha256": "bb6c2268aea45ce31cdf825d98fc6cd93fd8070120d1908f5a3842b0591541f8",
+          "artifact": "public_non_dicom",
+          "before_sha256": "1ff8bb9bfe7b9c027ac70e7018fe4d335288642d3139f54328f1e4974f512696",
+          "change_kind": "modified",
+          "primary_key": [
+            [
+              "asset_id",
+              "asset_f89a1c8d44b4a60a48fa30fb"
+            ]
+          ],
+          "entity_table": "public_non_dicom_assets"
+        },
+        {
+          "after_sha256": "144c4224f7dde4dc34a640315b1ebd2696f6adf3e6711cf030e518c2c3299d6b",
+          "artifact": "participant_inventory",
+          "before_sha256": "80f665bbc63764e3af7385423c40ac0531696ad81600c268594fc410fd602e66",
+          "change_kind": "modified",
+          "primary_key": [
+            [
+              "participant_asset_id",
+              "pa_6f66066036489a95d0688c89"
+            ]
+          ],
+          "entity_table": "participant_assets"
+        },
+        {
+          "after_sha256": "cd557b3e78c09f6c736c0347f26d1fcd041ce0b54ab1d46fc62221fce91f1e02",
+          "artifact": "participant_inventory",
+          "before_sha256": "8cf88fcec1431d6b4eb28bcdc63bb97e2fa40022ae75871beb8835f564513348",
+          "change_kind": "modified",
+          "primary_key": [
+            [
+              "participant_asset_id",
+              "pa_b2040273011510d41b3710ff"
+            ]
+          ],
+          "entity_table": "participant_assets"
         }
       ]
     }
