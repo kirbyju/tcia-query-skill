@@ -903,9 +903,14 @@ def artifact_kind_from_url(url: str) -> str:
 def route_system(download_url: str, download_title: str, short_title: str) -> str:
     lower_url = (download_url or "").lower()
     lower_title = (download_title or "").lower()
+    filename = Path(urllib.parse.urlparse(lower_url).path).name
     if "gc_manifest_" in lower_url or "general.datacommons.cancer.gov" in lower_url:
         return "general_commons"
-    if "drs_metadata_manifest" in lower_url or short_title.startswith("CMB-"):
+    if (
+        "drs_metadata_manifest" in lower_url
+        or short_title.startswith("CMB-")
+        or re.search(r"(?:^|[_-])ctdc[_-]manifest(?:[_-].+)?\.csv$", filename)
+    ):
         return "ctdc"
     if lower_url.endswith(".tcia"):
         return "legacy_tcia_manifest"

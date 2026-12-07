@@ -16,6 +16,23 @@ SPEC.loader.exec_module(CONTROLLED)
 
 
 class ControlledAccessSourceHealthTests(unittest.TestCase):
+    def test_route_recognizes_named_ctdc_manifests(self) -> None:
+        prefix = "https://www.cancerimagingarchive.net/wp-content/uploads/"
+        cases = (
+            ("AHEP0731_CTDC_manifest_v03_20251104.csv", "AHEP0731", "ctdc"),
+            ("Study-CTDC-manifest-v2.CSV?download=1", "Study", "ctdc"),
+            ("CMB-PCA_drs_metadata_manifest.csv", "CMB-PCA", "ctdc"),
+            ("GC_manifest_LGG-1p19qDeletion.csv", "LGG-1p19qDeletion", "general_commons"),
+            ("Study_CTDC_Data_File.csv", "Study", "controlled_metadata_only"),
+            ("Study_CTDC_manifest.xlsx", "Study", "controlled_metadata_only"),
+        )
+        for filename, short_title, expected in cases:
+            with self.subTest(filename=filename):
+                self.assertEqual(
+                    CONTROLLED.route_system(prefix + filename, "Images", short_title),
+                    expected,
+                )
+
     def test_fetch_artifact_retries_transient_url_error(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
             response = io.BytesIO(b"manifest")
