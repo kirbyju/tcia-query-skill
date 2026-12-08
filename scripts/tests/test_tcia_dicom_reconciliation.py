@@ -6,8 +6,6 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-import pandas as pd
-
 from scripts import tcia_dicom_reconciliation as reconciliation
 from scripts import tcia_nbia_public_inventory as nbia
 
@@ -71,7 +69,7 @@ class ReconciliationTests(unittest.TestCase):
                 return [row("1.2.4"), row("1.2.5", Authorized=0)]
 
             routed, modes = reconciliation.reconcile(
-                snapshot, pd.DataFrame({"SeriesInstanceUID": ["1.2.3", "1.2.6"]}),
+                snapshot, {"SeriesInstanceUID": ["1.2.3", "1.2.6"]},
                 "test", Path(directory), observe=lambda _: [("Example", rows, True)],
                 verify=recheck,
             )
@@ -98,7 +96,7 @@ class ReconciliationTests(unittest.TestCase):
             patch.object(reconciliation, "load_release_scopes", return_value={download["doi"]: {scope: [download]}}),
             patch.object(reconciliation, "prior_editions", return_value={download["doi"]: {"1.2.3": pin}}),
         ):
-            args = (None, pd.DataFrame({"SeriesInstanceUID": ["1.2.9"]}), "test", None)
+            args = (None, {"SeriesInstanceUID": ["1.2.9"]}, "test", None)
             routes, modes = reconciliation.reconcile(*args, observe=observe, fetch_manifest=lambda _: manifest)
             self.assertEqual(modes, {scope: 1})
             self.assertEqual([record[0] for record in routes], ["1.2.3"])

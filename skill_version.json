@@ -170,7 +170,7 @@
     "scripts/tests/test_tcia_controlled_access_metadata.py": "3dfa6045e387278087abc4ec4e4d849a588c96c0b4b8bb181da8a06a3cb19156",
     "scripts/tests/test_tcia_correction_registry.py": "d5379a807e2c7110762af402505606ad62d574260ec59b41969c6edd38bac243",
     "scripts/tests/test_tcia_diagnostic_status.py": "a00104b045e32288b56d43139f3ec9f9bb89926eac677dd356b07f97436397f5",
-    "scripts/tests/test_tcia_dicom_reconciliation.py": "d727f7ad39b4dca7a4136aeefe17fb7b2f3081b350c36266d959689a8004bf78",
+    "scripts/tests/test_tcia_dicom_reconciliation.py": "773812bcd244038de743b9ea05824b10a3f70eceebeba8b665970f7112c14401",
     "scripts/tests/test_tcia_dicom_source_scope.py": "80531d71e05c94c954d57d378446cd6f2364a83df955bc7b557b164403b7e984",
     "scripts/tests/test_tcia_download_requirements.py": "00ebeae856885bc066e5fa274bb5aa4e3d7adaa240dbc744e653b247056a65b8",
     "scripts/tests/test_tcia_freshness.py": "fc2d6988581e5cacc2531e648258d352196803d6d7012bf79e6c8ddac4cfce9c",
@@ -202,5 +202,5 @@
   },
   "schema_version": 1,
   "skill_version": "2026.12.08.1",
-  "updated_at_utc": "2026-12-08T15:10:41.702887+00:00"
+  "updated_at_utc": "2026-12-08T15:43:09.493954+00:00"
 }
