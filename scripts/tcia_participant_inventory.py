@@ -24,7 +24,8 @@ from typing import Any
 from tcia_artifact_model import SCHEMA_VERSION as MODEL_SCHEMA_VERSION
 from tcia_artifact_model import json_dumps, stable_id
 from tcia_participant_groups import SCHEMA as GROUP_SCHEMA
-from tcia_current_collection_dicom import SCHEMA as CURRENT_DICOM_SCHEMA, SHORT_TITLE as CURRENT_DICOM_TITLE
+from tcia_current_collection_dicom import INSERT as INSERT_MANIFEST_SERIES, SCHEMA as CURRENT_DICOM_SCHEMA
+from tcia_idc_participant_projection import idc_object_role
 try:
     from tcia_v2_staging import resolve_component as resolve_staging_component
 except ImportError:
@@ -853,12 +854,13 @@ def apply_analysis_result_source_collection_links(
         for identifier in (row["acrin_id"], row["research_id"], row["ispy_dicom_id"]):
             clinical_crosswalk[identifier.casefold()].append(row)
 
-    # IDC directly records the Collection membership behind each Analysis Result
-    # participant row. This is stronger than dataset-level relationship prose.
+    # The provider projection records source Collection membership from IDC or
+    # exact manifest-scoped NBIA series metadata.
     directly_linked: set[str] = set()
     if idc_db.exists():
         with closing(connect(idc_db)) as source:
             if table_exists(source, "agent_idc_dataset_participants"):
+                has_manifest_series = table_exists(source, "public_dicom_manifest_series")
                 rows = source.execute(
                     """
                     SELECT short_title, participant_id, source_collection_ids_json
@@ -883,6 +885,15 @@ def apply_analysis_result_source_collection_links(
                         str(row["source_collection_ids_json"] or "[]")
                     )
                     for source_id in source_ids:
+                        nbia_link = has_manifest_series and source.execute(
+                            """
+                            SELECT 1 FROM public_dicom_manifest_series
+                            WHERE dataset_type='Analysis Result' AND short_title=?
+                              AND participant_id=? AND collection_id=? AND provider='NBIA'
+                            LIMIT 1
+                            """,
+                            (row["short_title"], participant_id, source_id),
+                        ).fetchone() is not None
                         source_title = collection_by_normalized.get(
                             normalize_dataset_name(source_id)
                         )
@@ -911,11 +922,15 @@ def apply_analysis_result_source_collection_links(
                                 expected_source_key if source_present else None
                             ),
                             link_status=status,
-                            resolution_method="idc_source_collection_and_exact_identifier",
+                            resolution_method=(
+                                "nbia_manifest_source_collection_and_exact_identifier" if nbia_link
+                                else "idc_source_collection_and_exact_identifier"
+                            ),
                             confidence="high",
-                            evidence_source="idc_participant_projection",
+                            evidence_source="public_dicom_manifest_series" if nbia_link else "idc_participant_projection",
                             evidence_pointer=(
-                                f"agent_idc_dataset_participants:{target_title}:{participant_id}"
+                                f"{'public_dicom_manifest_series' if nbia_link else 'agent_idc_dataset_participants'}"
+                                f":{target_title}:{participant_id}"
                             ),
                             evidence_url="",
                             evidence={
@@ -2101,19 +2116,26 @@ def ingest_idc_participants(
             raise RuntimeError(
                 "IDC participant projection is missing agent_idc_dataset_participants"
             )
-        route = None
-        if table_exists(source, "current_collection_dicom_series"):
-            routes = source.execute(
-                "SELECT DISTINCT provider, source_version FROM current_collection_dicom_series"
-            ).fetchall()
-            if routes:
-                if len(routes) != 1:
-                    raise RuntimeError("Breast-Diagnosis current edition has conflicting providers")
-                route = routes[0]
-                conn.executemany(
-                    "INSERT INTO current_collection_dicom_series VALUES (?,?,?,?,?,?,?,?,?,?,?,?)",
-                    source.execute("SELECT * FROM current_collection_dicom_series"),
-                )
+        manifest_routes = {}
+        if table_exists(source, "public_dicom_manifest_scopes"):
+            conn.executemany(
+                "INSERT INTO public_dicom_manifest_scopes VALUES (?,?,?)",
+                source.execute("SELECT * FROM public_dicom_manifest_scopes"),
+            )
+        if table_exists(source, "public_dicom_manifest_series"):
+            conn.executemany(INSERT_MANIFEST_SERIES, source.execute("SELECT * FROM public_dicom_manifest_series"))
+            manifest_routes = {
+                (row["dataset_type"], row["short_title"], row["participant_id"]): row
+                for row in source.execute("""
+                    SELECT dataset_type, short_title, participant_id,
+                           MAX(CASE WHEN provider='NBIA' THEN source_version END) AS nbia_version,
+                           GROUP_CONCAT(DISTINCT access_level) AS access_levels
+                    FROM public_dicom_manifest_series
+                    JOIN public_dicom_manifest_scopes USING(dataset_type,short_title)
+                    WHERE verified=1
+                    GROUP BY dataset_type, short_title, participant_id
+                """)
+            }
         idc_columns = {
             item[1] for item in source.execute("PRAGMA table_info(agent_idc_dataset_participants)")
         }
@@ -2154,12 +2176,10 @@ def ingest_idc_participants(
             )
             if not raw_id or dataset_type != supplied_type:
                 continue
-            current_edition = route if (
-                dataset_type == "Collection" and short_title.upper() == CURRENT_DICOM_TITLE
-            ) else None
-            use_nbia = current_edition is not None and current_edition["provider"] == "NBIA"
+            current_edition = manifest_routes.get((dataset_type, short_title, raw_id))
+            use_nbia = current_edition is not None and current_edition["nbia_version"] is not None
             system = "tcia_nbia" if use_nbia else "crdc_idc"
-            source_version = current_edition["source_version"] if use_nbia else row["idc_version"]
+            source_version = current_edition["nbia_version"] if use_nbia else row["idc_version"]
             key = ensure_participant(
                 conn,
                 dataset_type,
@@ -2189,7 +2209,11 @@ def ingest_idc_participants(
                     "participant_key": key,
                     "managed_system": system,
                     "source_artifact": "idc_participant_projection",
-                    "access_level": "open",
+                    "access_level": (
+                        "open_noncommercial"
+                        if current_edition and "open_noncommercial" in current_edition["access_levels"].split(",")
+                        else "open"
+                    ),
                     "data_domain": "radiology",
                     "media_kind": "",
                     "modality": row["modalities"] or "",
@@ -2216,6 +2240,7 @@ def ingest_idc_participants(
                     "access_route": "NBIA" if use_nbia else "",
                     "inventory_status": (
                         "current_tcia_manifest_nbia" if use_nbia
+                        else "current_tcia_manifest_idc" if current_edition
                         else "participant_presence_known_query_idc_for_detail"
                     ),
                     "source_version": source_version or "",
@@ -2233,14 +2258,63 @@ def ingest_idc_participants(
                 },
             )
             imported += 1
+        if table_exists(source, "public_dicom_manifest_scopes"):
+            imported += ingest_nbia_supplements(conn, dataset_types)
     record_source(
         conn,
         "idc_participant_projection",
         path,
         True,
         imported,
-        "Public DICOM participant presence uses IDC and manifest-verified Breast-Diagnosis edition metadata.",
+        "Public DICOM participant presence uses IDC and public NBIA series with verified TCIA release membership.",
     )
+    return imported
+
+
+def ingest_nbia_supplements(conn, dataset_types):
+    imported = 0
+    for row in conn.execute("""
+        SELECT dataset_type, short_title, participant_id,
+               COUNT(DISTINCT study_uid) AS studies, COUNT(*) AS series,
+               GROUP_CONCAT(DISTINCT modality) AS modalities,
+               GROUP_CONCAT(DISTINCT collection_id) AS collections,
+               MAX(source_doi) AS doi, MAX(source_version) AS version,
+               MAX(access_level='open_noncommercial') AS noncommercial
+        FROM public_dicom_manifest_series
+        JOIN public_dicom_manifest_scopes USING(dataset_type,short_title)
+        WHERE verified=2 AND provider='NBIA'
+        GROUP BY dataset_type, short_title, participant_id
+    """).fetchall():
+        kind, title = resolve_dataset_identity(dataset_types, row["short_title"], row["dataset_type"])
+        if (kind, title) != (row["dataset_type"], row["short_title"]):
+            continue
+        raw_id = row["participant_id"]
+        provenance = {
+            "source_artifact": "public_dicom_manifest_series",
+            "source_doi": row["doi"],
+            "source_collection_ids": sorted(row["collections"].split(",")),
+        }
+        key = ensure_participant(
+            conn, kind, title, raw_id, managed_system="tcia_nbia",
+            namespace=f"tcia_dataset:{title}",
+            evidence="public_nbia_series_and_tcia_release_doi", provenance=provenance,
+        )
+        modalities = sorted(row["modalities"].split(","))
+        add_asset(conn, {
+            "participant_asset_id": stable_id("pa", key, "tcia_nbia", "public_dicom"),
+            "participant_key": key, "managed_system": "tcia_nbia",
+            "source_artifact": "idc_participant_projection",
+            "access_level": "open_noncommercial" if row["noncommercial"] else "open",
+            "data_domain": "radiology", "media_kind": "",
+            "modality": ";".join(modalities), "file_format": "DICOM",
+            "object_role": ";".join(sorted({idc_object_role(m) for m in modalities})),
+            "geometry_status": "not_checked", "study_count": row["studies"], "series_count": row["series"],
+            "has_file_level_metadata": 0,
+            "detail_pointer": f"tcia_nbia:{kind}:{title}:{raw_id}",
+            "access_route": "NBIA", "inventory_status": "verified_public_nbia_series",
+            "source_version": row["version"], "provenance_json": json_dumps(provenance),
+        })
+        imported += 1
     return imported
 
 

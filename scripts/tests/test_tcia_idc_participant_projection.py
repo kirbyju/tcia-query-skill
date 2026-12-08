@@ -41,7 +41,7 @@ class IDCParticipantProjectionTests(unittest.TestCase):
                   SeriesInstanceUID="1.2.2", Modality="SR")
         new = dict(old, SeriesInstanceUID="1.2.3")
         nbia = dict(
-            Collection="Breast-Diagnosis", ThirdPartyAnalysis="NO", PatientID="breast-1",
+            Collection="Breast-Diagnosis", ThirdPartyAnalysis="NO", PatientID="breast-1", Authorized="1",
             SeriesInstanceUID="1.2.3", StudyInstanceUID="1.2", Modality="MR", ImageCount=4,
         )
         calls = []
@@ -50,7 +50,11 @@ class IDCParticipantProjectionTests(unittest.TestCase):
             calls.append(url)
             if url == manifest_url:
                 return b"ListOfSeriesToDownload=\n1.2.3\n"
-            return json.dumps([nbia]).encode()
+            raise AssertionError("Unexpected manifest URL")
+
+        def fetch_nbia(uids):
+            calls.append(uids)
+            return [nbia]
 
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
@@ -82,23 +86,27 @@ class IDCParticipantProjectionTests(unittest.TestCase):
                 projection.build_database(
                     out, snapshot_db=snapshot, index_frame=pd.DataFrame(index),
                     source_version="v25@25.0.5", replace=True, fetch_current_metadata=fetch,
+                    fetch_current_nbia=fetch_nbia,
                 )
                 self.assertEqual(len(calls), 2 if provider == "NBIA" else 1)
                 with sqlite3.connect(out) as conn:
                     self.assertEqual(conn.execute(
-                        "SELECT series_uid, provider FROM current_collection_dicom_series"
+                        "SELECT series_uid, provider FROM public_dicom_manifest_series"
                     ).fetchall(), [("1.2.3", provider)])
                     self.assertEqual(conn.execute(
                         "SELECT dataset_type, modalities, series_count "
                         "FROM agent_idc_dataset_participants ORDER BY dataset_type"
                     ).fetchall(), [("Analysis Result", "SR", 1), ("Collection", "MR", 1)])
             nbia["ThirdPartyAnalysis"] = "yes"
-            with self.assertRaisesRegex(ValueError, "Incomplete or ambiguous"):
+            with self.assertWarnsRegex(UserWarning, "could not be verified"):
                 projection.build_database(
                     out, snapshot_db=snapshot, index_frame=pd.DataFrame([old, sr]),
                     replace=True, fetch_current_metadata=fetch,
+                    fetch_current_nbia=fetch_nbia,
                 )
             self.assertTrue(projection.validate_database(out)["ok"])
+            with sqlite3.connect(out) as conn:
+                self.assertEqual(conn.execute("SELECT COUNT(*) FROM public_dicom_manifest_series").fetchone()[0], 0)
 
     @unittest.skipIf(pd is None, "pandas is installed with the idc-index build dependency")
     def test_projects_collection_and_analysis_result_memberships(self):

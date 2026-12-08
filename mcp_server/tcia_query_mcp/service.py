@@ -16,7 +16,7 @@ from pathlib import Path
 from typing import Any
 from urllib.parse import urlsplit, urlunsplit, unquote
 
-from scripts.tcia_current_collection_dicom import SHORT_TITLE as CURRENT_DICOM_TITLE
+from scripts.tcia_current_collection_dicom import OPEN_LEVELS, is_public_manifest
 from scripts.tcia_download_requirements import CONTRACT_VERSION, resolve_download, software_catalog
 
 
@@ -1844,21 +1844,23 @@ class TciaQueryService:
     def _compact_download(self, row):
         download = compact_download(row)
         if (
-            str(download["short_title"]).upper() == CURRENT_DICOM_TITLE
-            and download["dataset_type"] == "Collection"
-            and download["download_method"] == "dicom_manifest"
-            and download["access_level"] == "open"
+            download["download_method"] == "dicom_manifest"
+            and download["access_level"] in OPEN_LEVELS
+            and is_public_manifest(download["download_url"] or "")
         ):
             providers = []
             if self.participant_db.is_file():
                 with self._connect_participants() as conn:
-                    if self._object_exists(conn, "current_collection_dicom_series"):
+                    if self._object_exists(conn, "public_dicom_manifest_series"):
                         providers = conn.execute(
-                            "SELECT DISTINCT provider FROM current_collection_dicom_series "
-                            "WHERE manifest_url = ?", (download["download_url"],)
+                            "SELECT DISTINCT provider FROM public_dicom_manifest_series "
+                            "WHERE manifest_url = ? AND dataset_type = ? AND short_title = ?",
+                            (download["download_url"], download["dataset_type"], download["short_title"]),
                         ).fetchall()
-            if [r[0] for r in providers] != ["IDC"]:
+            provider_names = {r[0] for r in providers}
+            if "NBIA" in provider_names:
                 download["search_url"] = None
+            if provider_names == {"NBIA"}:
                 download["route_system"] = "NBIA"
         return download
 

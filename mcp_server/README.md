@@ -216,11 +216,11 @@ results are paged and versions checked before/after. A small process-local metad
 cache expires after 60 seconds and is keyed by provider version and exact selection.
 An unavailable/truncated provider, changed data generation or invalid scope is an
 explicit error, never a zero-match response. Split selections that exceed limits.
-Breast-Diagnosis image plans use the exact current TCIA manifest series recorded
-in the bundle. The build uses NBIA metadata until IDC contains the full current
-UID set. The hosted dataset download plan keeps the TCIA manifest and suppresses
-the IDC search link while NBIA supplies the current edition. DICOM-SR-Breast-Clinical
-retains its separate SR inventory and IDC route.
+Public NBIA series supplement the pinned IDC inventory after the build verifies
+series UID, publication DOI, provider access and the published TCIA download license.
+Explicit previously published current editions retain their exact series scope and
+manifest digest while the same download remains current. Other manifests describe
+download selections of varying scope.
 
 Non-DICOM selection reuses the released TCIA public-file routes and identity
 namespaces. Unsupported routes remain unresolved and block SDK transfers.

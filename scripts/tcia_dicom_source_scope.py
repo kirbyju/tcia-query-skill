@@ -33,7 +33,8 @@ def name_key(value: str) -> str:
     return re.sub(r"[^a-z0-9]+", "", value.casefold())
 
 
-def fetch_nbia_series(uids: list[str], *, timeout: int, max_bytes: int) -> tuple[list[dict[str, str]], list[str]]:
+def fetch_nbia_series(uids: list[str], *, timeout: int, max_bytes: int,
+                      full_metadata: bool = False) -> tuple[list[dict[str, str]], list[str]]:
     """Query only public metadata for the exact UID list; never transfer DICOM."""
     rows, hashes = [], []
     for offset in range(0, len(uids), 1000):
@@ -54,7 +55,7 @@ def fetch_nbia_series(uids: list[str], *, timeout: int, max_bytes: int) -> tuple
         for row in reader:
             if row["SeriesInstanceUID"] not in selection:
                 raise ValueError("NBIA returned a series outside the manifest selection")
-            rows.append({key: row[key] for key in required})
+            rows.append(row if full_metadata else {key: row[key] for key in required})
         hashes.append(hashlib.sha256(data).hexdigest())
     return rows, hashes
 

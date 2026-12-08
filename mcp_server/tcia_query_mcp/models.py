@@ -832,6 +832,8 @@ class ParticipantPlanItem(Asset):
     short_title: str
     provider: Literal['TCIA', 'IDC', 'NBIA']
     provider_version: str | None = None
+    manifest_url: str | None = None
+    manifest_sha256: str | None = None
     source_doi: str | None = None
     source_patient_id: str | None = None
     collection_id: str | None = None

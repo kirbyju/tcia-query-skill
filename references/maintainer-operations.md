@@ -296,6 +296,13 @@ is selected by SHA-256 hashes of every declared file/directory input plus
 explicit settings. Stored outputs are hash-verified before atomic restoration.
 The utility never uploads or publishes anything.
 
+The public NBIA inventory cache stores Collection observations keyed by API
+origin and accession. Reuse requires a valid unchanged hierarchy digest and an
+observation less than seven days old. For cached observations, recheck candidate
+fallback series against the public NBIA API and current TCIA DOI and license
+metadata before adding a route. The pinned IDC comparison runs even when NBIA
+observations are reused. Empty checksums force fresh observations.
+
 Use these recommended boundaries:
 
 1. `public-non-dicom`: save the validated public and audit SQLite files, their

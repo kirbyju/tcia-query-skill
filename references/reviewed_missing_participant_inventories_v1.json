@@ -33,10 +33,10 @@
       "sha256": "e8126306041355c965991eceb2257d4867edb591b1665504c93c38f6457a6221",
       "size": 786262
     },
-    "Metadata_Report_AREN0532_2025-12-03-1.csv": {
-      "url": "https://www.cancerimagingarchive.net/wp-content/uploads/Metadata_Report_AREN0532_2025-12-03-1.csv",
-      "sha256": "82ed5a569d58ba9043d2ef6fc70e25f14425560eadfe2fac39914f94ec785e69",
-      "size": 1209528
+    "Metadata_Report_AREN0532_2025-12-03-2.csv": {
+      "url": "https://www.cancerimagingarchive.net/wp-content/uploads/Metadata_Report_AREN0532_2025-12-03-2.csv",
+      "sha256": "bafea695af99799d3dea46b2322dacbeb7ef7c065d7c0320f68dc3882330fc79",
+      "size": 1209423
     },
     "AREN0532-March-2022.tcia": {
       "url": "https://www.cancerimagingarchive.net/wp-content/uploads/AREN0532-March-2022.tcia",
@@ -371,14 +371,14 @@
       "download_id": "46255",
       "kind": "csv",
       "source_files": [
-        "Metadata_Report_AREN0532_2025-12-03-1.csv"
+        "Metadata_Report_AREN0532_2025-12-03-2.csv"
       ],
       "bindings": [
         {
           "short_title": "AREN0532-Tumor-Annotations",
           "download_id": "46255",
           "field": "download_url",
-          "url": "https://www.cancerimagingarchive.net/wp-content/uploads/Metadata_Report_AREN0532_2025-12-03-1.csv"
+          "url": "https://www.cancerimagingarchive.net/wp-content/uploads/Metadata_Report_AREN0532_2025-12-03-2.csv"
         }
       ],
       "species": "Human",
@@ -393,7 +393,7 @@
       "download_id": "45439",
       "kind": "referenced_manifest",
       "source_files": [
-        "Metadata_Report_AREN0532_2025-12-03-1.csv",
+        "Metadata_Report_AREN0532_2025-12-03-2.csv",
         "AREN0532-March-2022.tcia"
       ],
       "bindings": [
@@ -407,7 +407,7 @@
           "short_title": "AREN0532-Tumor-Annotations",
           "download_id": "46255",
           "field": "download_url",
-          "url": "https://www.cancerimagingarchive.net/wp-content/uploads/Metadata_Report_AREN0532_2025-12-03-1.csv"
+          "url": "https://www.cancerimagingarchive.net/wp-content/uploads/Metadata_Report_AREN0532_2025-12-03-2.csv"
         }
       ],
       "species": "Human",
@@ -42374,7 +42374,7 @@
       "participant_count": 5196
     }
   ],
-  "inventory_sha256": "aeee225a4aff4b5096eab55b9e44c2cd5cc40acb36fe1957cdb65be20441ac29",
+  "inventory_sha256": "4896663b2099416d144f507b50f6bec4712061604f933909807b0974b241f83c",
   "membership_rows": 28713,
   "participants_by_dataset": {
     "A091105": 83,

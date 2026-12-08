@@ -274,11 +274,21 @@ jobs:
           python scripts/tcia_v2_checkpoint.py validate \
             --db cache/tcia_v2_legacy_detail_checkpoint.sqlite
 
+      - name: Restore public NBIA inventory observations
+        if: steps.selective.outputs.mode != 'fast'
+        uses: actions/cache/restore@27d5ce7f107fe9357f9df03efb73ab90386fccae # v5.0.5
+        with:
+          path: cache/nbia-public-inventory
+          key: nbia-public-inventory-v1-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: nbia-public-inventory-v1-
+
       - name: Build the direct IDC participant projection
         if: steps.selective.outputs.mode != 'fast'
         run: |
           python scripts/tcia_idc_participant_projection.py build \
             --snapshot-db cache/tcia_snapshot.sqlite \
+            --nbia-cache cache/nbia-public-inventory \
+            --baseline-participants cache/participant_inventory_baseline.sqlite \
             --out cache/idc_participant_projection.sqlite \
             --manifest-out cache/idc_participant_projection_manifest.json \
             --replace
@@ -288,6 +298,13 @@ jobs:
             --min-collections 145 \
             --min-analysis-result-memberships 4337 \
             --min-analysis-results 11
+
+      - name: Save verified public NBIA inventory observations
+        if: steps.selective.outputs.mode != 'fast'
+        uses: actions/cache/save@27d5ce7f107fe9357f9df03efb73ab90386fccae # v5.0.5
+        with:
+          path: cache/nbia-public-inventory
+          key: nbia-public-inventory-v1-${{ github.run_id }}-${{ github.run_attempt }}
 
       - name: Build the runner-local V2 staging ledger
         if: steps.selective.outputs.mode != 'fast'

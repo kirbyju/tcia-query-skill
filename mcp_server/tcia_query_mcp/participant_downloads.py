@@ -4,7 +4,8 @@ from collections import defaultdict
 import math
 from time import monotonic
 
-from scripts.tcia_current_collection_dicom import IDC_COLLECTION, SHORT_TITLE as CURRENT_DICOM_TITLE
+from scripts.tcia_current_collection_dicom import OPEN_LEVELS, is_public_manifest
+from scripts.tcia_dicom_reconciliation import doi_key
 
 from .idc_metadata import IdcMetadataClient, MetadataUnavailable
 from .service import InvalidRequestError, ServiceUnavailableError
@@ -13,38 +14,45 @@ MAX_ITEMS = 10000
 
 
 def _doi(value):
-    value = str(value or "").strip()
-    if value.startswith(("https://doi.org/", "http://doi.org/", "https://dx.doi.org/")):
-        value = value.split("doi.org/", 1)[1]
-    return value.lower() if value.startswith("10.") and "/" in value else None
+    return doi_key(value) or None
 
 
 def _kind(value):
     return str(value).casefold().replace("_", " ")
 
 
-def current_collection_rows(service, person, modality, current_urls):
-    """Plan only from the manifest-matched series shipped with this bundle."""
+def released_series_rows(service, person, current_urls, current_doi):
     with service._connect_participants() as conn:
-        if not service._object_exists(conn, "current_collection_dicom_series"):
-            return None
+        if not service._object_exists(conn, "public_dicom_manifest_scopes"):
+            return 0, None
+        scope = (person["dataset_type"], person["short_title"])
+        status = conn.execute(
+            "SELECT verified FROM public_dicom_manifest_scopes WHERE dataset_type=? AND short_title=?", scope,
+        ).fetchone()
+        if not status or not status[0]:
+            return 0, None
+        verified_urls = {
+            row[0] for row in conn.execute(
+                "SELECT DISTINCT manifest_url FROM public_dicom_manifest_series "
+                "WHERE dataset_type=? AND short_title=?", scope,
+            )
+        }
+        if status[0] == 1 and verified_urls != current_urls:
+            return 1, None
         records = conn.execute(
             """
-            SELECT s.* FROM current_collection_dicom_series s
-            WHERE EXISTS (
+            SELECT s.* FROM public_dicom_manifest_series s
+            WHERE s.dataset_type=? AND s.short_title=? AND EXISTS (
                 SELECT 1 FROM participant_identifiers i
                 WHERE i.participant_key = ? AND i.raw_identifier = s.participant_id
-                  AND i.managed_system = CASE s.provider
-                    WHEN 'NBIA' THEN 'tcia_nbia' ELSE 'crdc_idc' END
+                  AND i.managed_system IN ('tcia_nbia', 'crdc_idc')
             )
             """,
-            (person["participant_key"],),
+            (*scope, person["participant_key"]),
         ).fetchall()
-    if not records:
-        return None
-    if {r["manifest_url"] for r in records} != current_urls:
-        return None
-    return [
+    if any(doi_key(r["source_doi"]) != current_doi for r in records):
+        return status[0], None
+    return status[0], [
         {
             "participant_key": person["participant_key"],
             "participant_id": person["display_participant_id"],
@@ -54,7 +62,9 @@ def current_collection_rows(service, person, modality, current_urls):
             "provider_version": r["source_version"],
             "source_doi": r["source_doi"],
             "source_patient_id": r["participant_id"],
-            "collection_id": IDC_COLLECTION if r["provider"] == "IDC" else CURRENT_DICOM_TITLE,
+            "collection_id": r["collection_id"],
+            "manifest_url": r["manifest_url"] or None,
+            "manifest_sha256": r["manifest_sha256"] or None,
             "series_instance_uid": r["series_uid"],
             "study_instance_uid": r["study_uid"],
             "modality": r["modality"],
@@ -63,13 +73,13 @@ def current_collection_rows(service, person, modality, current_urls):
             "instance_count": r["instance_count"],
             "size_bytes": r["size_bytes"],
             "license_label": r["license_label"],
-            "access_level": "open",
+            "access_level": r["access_level"],
             "download_method": "dicom_manifest",
             "download_id": r["series_uid"],
             "python_supported": True,
             "download_representation": "public_dicom_series",
         }
-        for r in records if r["modality"].casefold() == modality.casefold()
+        for r in records
     ]
 
 
@@ -123,27 +133,20 @@ def plan(service, participant_keys, *, modality, file_format):
     if dicom:
         groups = defaultdict(dict)
         dataset_cache = {}
-        current_urls = None
         for key, detail in people.items():
             person = detail["participant"]
-            if (
-                _kind(person["dataset_type"]) == "collection"
-                and person["short_title"].upper() == CURRENT_DICOM_TITLE
-            ):
-                if current_urls is None:
-                    current_urls = {
-                        download["download_url"]
-                        for download in service.get_dataset(CURRENT_DICOM_TITLE)["current_downloads"]
-                        if download["dataset_type"] == "Collection"
-                        and download["download_method"] == "dicom_manifest"
-                        and download["access_level"] == "open"
-                    }
-                edition_rows = current_collection_rows(service, person, modality, current_urls)
-                if edition_rows is None:
-                    issue(person, "current_collection_manifest_series_unverified")
-                else:
-                    rows.extend(edition_rows)
-                continue
+            title = person["short_title"]
+            if title not in dataset_cache:
+                dataset_cache[title] = service.get_dataset(title)
+            dataset = dataset_cache[title]
+            current_urls = {
+                download["download_url"]
+                for download in dataset.get("current_downloads", ())
+                if _kind(download["dataset_type"]) == _kind(person["dataset_type"])
+                and download["download_method"] == "dicom_manifest"
+                and download["access_level"] in OPEN_LEVELS
+                and is_public_manifest(download["download_url"] or "")
+            }
             ids = [
                 r
                 for r in detail["identifiers"]
@@ -151,17 +154,21 @@ def plan(service, participant_keys, *, modality, file_format):
                 and isinstance(r.get("raw_identifier"), str)
                 and r["raw_identifier"].strip()
             ]
-            if person["short_title"] not in dataset_cache:
-                dataset_cache[person["short_title"]] = service.get_dataset(
-                    person["short_title"]
-                )["datasets"]
-            datasets = dataset_cache[person["short_title"]]
+            datasets = dataset["datasets"]
             matches = [
                 d
                 for d in datasets
                 if _kind(d["dataset_type"]) == _kind(person["dataset_type"])
             ]
             doi = _doi(matches[0].get("doi")) if len(matches) == 1 else None
+            route_mode, released = released_series_rows(service, person, current_urls, doi)
+            if route_mode and released is None:
+                issue(person, "current_public_dicom_scope_unverified")
+                continue
+            if released:
+                rows.extend(r for r in released if r["modality"].casefold() == modality.casefold())
+            if route_mode == 1 or (released and not ids):
+                continue
             if not ids or not doi:
                 issue(person, "no_verified_public_dicom_identity_or_dataset_doi")
                 continue
@@ -342,6 +349,11 @@ def plan(service, participant_keys, *, modality, file_format):
             row.get("series_instance_uid") or row.get("asset_id"),
         )
         if token in unique and unique[token] != row:
+            previous = unique[token]
+            if {previous["provider"], row["provider"]} == {"IDC", "NBIA"}:
+                if row["provider"] == "IDC":
+                    unique[token] = row
+                continue
             raise ServiceUnavailableError("Provider returned conflicting image records")
         unique[token] = row
     rows = sorted(
