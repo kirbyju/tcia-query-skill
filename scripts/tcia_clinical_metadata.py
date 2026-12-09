@@ -418,6 +418,8 @@ SOURCE_COLUMN_CONCEPT_OVERRIDES = {
     ("acrinfmisobrain", "entryage"): "age_at_enrollment_years",
     # Both ACRIN 6685 dictionaries define entryage as patient age at registration.
     ("acrinhnsccfdgpetct", "entryage"): "age_at_enrollment_years",
+    # The ACRIN 6677 A0 dictionary also defines entryage at registration.
+    ("acrindscmrbrain", "entryage"): "age_at_enrollment_years",
     # The official data dictionary defines Age as age at operation.
     ("colorectallivermetastases", "age"): "age_at_treatment_years",
     ("hnscc", "ageatdiag"): "age_at_diagnosis",
@@ -490,6 +492,7 @@ SOURCE_COLUMN_CONCEPT_OVERRIDES = {
 }
 
 SOURCE_COLUMN_UNIT_OVERRIDES = {
+    ("acrindscmrbrain", "entryage"): "years",
     ("acrinhnsccfdgpetct", "entryage"): "years",
     ("yalebrainmetslongitudinal", "ageatimagingyears"): "years",
     ("remind", "age"): "years",
@@ -629,6 +632,7 @@ SUBJECT_COLUMN_OVERRIDES = {
     # the TCIA PatientID after zero-padding to three digits.
     "acrinfmisobrain": {"cn"},
     "acrinhnsccfdgpetct": {"cn"},
+    "acrindscmrbrain": {"cn"},
     # The accompanying table also contains a four-character patient_id, but
     # the full TCGA barcode is the identifier shared with TCGA-BRCA.
     "tcgabreastradiogenomics": {"bcrpatientbarcode"},
@@ -660,6 +664,7 @@ SUBJECT_COLUMN_OVERRIDES = {
 # an older no_patient_rows result without forcing every official source to be
 # downloaded again.
 OFFICIAL_SOURCE_TRANSFORM_VERSIONS = {
+    "acrindscmrbrain": 1,
     "acrinhnsccfdgpetct": 1,
     "hcctaceseg": 1,
     "headneckradiomicshn1": 1,
@@ -1792,6 +1797,11 @@ def official_subject_id_mapping(
     if dataset == "acrinhnsccfdgpetct" and re.fullmatch(r"[0-9]{1,3}", subject_id):
         return (
             f"ACRIN-HNSCC-FDG-PET-CT-{subject_id.zfill(3)}",
+            "dataset_prefix_zero_pad_3",
+        )
+    if dataset == "acrindscmrbrain" and re.fullmatch(r"[0-9]{1,3}", subject_id):
+        return (
+            f"ACRIN-DSC-MR-Brain-{subject_id.zfill(3)}",
             "dataset_prefix_zero_pad_3",
         )
     if dataset == "ucsfpdgm":
@@ -4320,6 +4330,7 @@ def read_tables(
     *,
     deduplicate_headers: bool = False,
     reference_spreadsheetml: str | None = None,
+    skip_archive_members: frozenset[str] = frozenset(),
     _archive_depth: int = 0,
 ) -> list[tuple[str, Any]]:
     suffix = Path(name.split("?", 1)[0]).suffix.lower()
@@ -4338,6 +4349,7 @@ def read_tables(
                     "__MACOSX" in member_path.parts
                     or member_path.name.startswith("._")
                     or member_path.name.startswith("~$")
+                    or member_path.name in skip_archive_members
                 ):
                     continue
                 member_suffix = Path(member).suffix.lower()
@@ -4360,6 +4372,7 @@ def read_tables(
                         f"{name}!/{member}",
                         deduplicate_headers=deduplicate_headers,
                         reference_spreadsheetml=reference_spreadsheetml,
+                        skip_archive_members=skip_archive_members,
                         _archive_depth=_archive_depth + 1,
                     )
                 )
@@ -4739,18 +4752,26 @@ def ingest_official_bytes(
     loaded_rows = 0
     subjects: set[str] = set()
     reference_spreadsheetml = None
+    skip_archive_members: frozenset[str] = frozenset()
+    dataset = normalize_name(row["short_title"])
+    download_id = str(row["download_id"])
     if (
-        normalize_name(row["short_title"]) == "acrinhnsccfdgpetct"
-        and str(row["download_id"]) in {"41207", "41209"}
+        dataset == "acrinhnsccfdgpetct"
+        and download_id in {"41207", "41209"}
     ):
         # The participant observations are in the CSV forms. The XML workbook
         # describes the form fields and is retained in the original ZIP.
         reference_spreadsheetml = "QIN_6685 Data Dictionary.xls"
+    elif dataset == "acrindscmrbrain" and download_id == "41181":
+        # Each cohort bundles a copy of this dictionary alongside its CSV
+        # forms. Preserve the dictionary in the source archive.
+        skip_archive_members = frozenset({"ACRIN_6677 Data Dictionary.xlsx"})
     tables = read_tables(
         data,
         row["download_url"] or row["download_title"] or "",
-        deduplicate_headers=normalize_name(row["short_title"]) == "tcgalggmask",
+        deduplicate_headers=dataset == "tcgalggmask",
         reference_spreadsheetml=reference_spreadsheetml,
+        skip_archive_members=skip_archive_members,
     )
     if not tables:
         raise RuntimeError("no supported CSV/TSV/XLS/XLSX table found")
