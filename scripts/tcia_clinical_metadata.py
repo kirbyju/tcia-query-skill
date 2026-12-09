@@ -40,6 +40,7 @@ import zipfile
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Iterable
+from xml.etree import ElementTree
 
 
 SCHEMA_VERSION = 18
@@ -415,6 +416,8 @@ SOURCE_COLUMN_CONCEPT_OVERRIDES = {
     ("ea1141", "age"): "age_at_enrollment_years",
     # A0.csv defines entryage as age at protocol enrollment.
     ("acrinfmisobrain", "entryage"): "age_at_enrollment_years",
+    # Both ACRIN 6685 dictionaries define entryage as patient age at registration.
+    ("acrinhnsccfdgpetct", "entryage"): "age_at_enrollment_years",
     # The official data dictionary defines Age as age at operation.
     ("colorectallivermetastases", "age"): "age_at_treatment_years",
     ("hnscc", "ageatdiag"): "age_at_diagnosis",
@@ -487,6 +490,7 @@ SOURCE_COLUMN_CONCEPT_OVERRIDES = {
 }
 
 SOURCE_COLUMN_UNIT_OVERRIDES = {
+    ("acrinhnsccfdgpetct", "entryage"): "years",
     ("yalebrainmetslongitudinal", "ageatimagingyears"): "years",
     ("remind", "age"): "years",
     ("remind", "preoperativetumorvolume"): "mL",
@@ -624,6 +628,7 @@ SUBJECT_COLUMN_OVERRIDES = {
     # A0.csv uses the ACRIN case number column `cn`; it maps to the suffix of
     # the TCIA PatientID after zero-padding to three digits.
     "acrinfmisobrain": {"cn"},
+    "acrinhnsccfdgpetct": {"cn"},
     # The accompanying table also contains a four-character patient_id, but
     # the full TCGA barcode is the identifier shared with TCGA-BRCA.
     "tcgabreastradiogenomics": {"bcrpatientbarcode"},
@@ -655,6 +660,7 @@ SUBJECT_COLUMN_OVERRIDES = {
 # an older no_patient_rows result without forcing every official source to be
 # downloaded again.
 OFFICIAL_SOURCE_TRANSFORM_VERSIONS = {
+    "acrinhnsccfdgpetct": 1,
     "hcctaceseg": 1,
     "headneckradiomicshn1": 1,
     "ldctandprojectiondata": 2,
@@ -1783,6 +1789,11 @@ def official_subject_id_mapping(
                 f"ACRIN-FMISO-Brain-{int(match.group(1)):03d}",
                 "dataset_prefix_zero_pad_3",
             )
+    if dataset == "acrinhnsccfdgpetct" and re.fullmatch(r"[0-9]{1,3}", subject_id):
+        return (
+            f"ACRIN-HNSCC-FDG-PET-CT-{subject_id.zfill(3)}",
+            "dataset_prefix_zero_pad_3",
+        )
     if dataset == "ucsfpdgm":
         match = re.fullmatch(r"UCSF-PDGM-(\d{3,4})(?:_FU\d+d)?", subject_id)
         if match:
@@ -4308,6 +4319,7 @@ def read_tables(
     name: str,
     *,
     deduplicate_headers: bool = False,
+    reference_spreadsheetml: str | None = None,
     _archive_depth: int = 0,
 ) -> list[tuple[str, Any]]:
     suffix = Path(name.split("?", 1)[0]).suffix.lower()
@@ -4334,11 +4346,20 @@ def read_tables(
                 }:
                     continue
                 member_data = archive.read(member)
+                if member_path.name == reference_spreadsheetml:
+                    try:
+                        root = ElementTree.fromstring(member_data)
+                    except ElementTree.ParseError:
+                        pass  # Let the normal reader handle other formats or report corruption.
+                    else:
+                        if root.tag == "{urn:schemas-microsoft-com:office:spreadsheet}Workbook":
+                            continue
                 tables.extend(
                     read_tables(
                         member_data,
                         f"{name}!/{member}",
                         deduplicate_headers=deduplicate_headers,
+                        reference_spreadsheetml=reference_spreadsheetml,
                         _archive_depth=_archive_depth + 1,
                     )
                 )
@@ -4717,10 +4738,19 @@ def ingest_official_bytes(
     )
     loaded_rows = 0
     subjects: set[str] = set()
+    reference_spreadsheetml = None
+    if (
+        normalize_name(row["short_title"]) == "acrinhnsccfdgpetct"
+        and str(row["download_id"]) in {"41207", "41209"}
+    ):
+        # The participant observations are in the CSV forms. The XML workbook
+        # describes the form fields and is retained in the original ZIP.
+        reference_spreadsheetml = "QIN_6685 Data Dictionary.xls"
     tables = read_tables(
         data,
         row["download_url"] or row["download_title"] or "",
         deduplicate_headers=normalize_name(row["short_title"]) == "tcgalggmask",
+        reference_spreadsheetml=reference_spreadsheetml,
     )
     if not tables:
         raise RuntimeError("no supported CSV/TSV/XLS/XLSX table found")
@@ -7161,6 +7191,7 @@ def insert_qc_finding(
     resolved_value: str = "",
     unit: str = "",
     provenance: dict[str, Any] | None = None,
+    scope_to_source: bool = False,
 ) -> None:
     review_status = "open" if disposition == "manual_review" else "accepted"
     finding_id = stable_id(
@@ -7170,6 +7201,7 @@ def insert_qc_finding(
         source_row_id,
         fact_id,
         original_value,
+        *((source_id,) if scope_to_source and source_id else ()),
     )
     conn.execute(
         """INSERT OR REPLACE INTO clinical_qc_findings
@@ -7829,6 +7861,7 @@ def materialize_clinical_qc(conn: sqlite3.Connection) -> dict[str, int]:
             source_id=item["source_id"] or "",
             original_value=warning_text,
             message=message,
+            scope_to_source=item["warning_type"] != "subject_column_not_found",
             provenance={
                 "warning_id": item["warning_id"],
                 "warning_type": item["warning_type"],

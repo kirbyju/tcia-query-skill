@@ -24,6 +24,77 @@ SPEC.loader.exec_module(CLINICAL)
 
 
 class ClinicalMetadataTest(unittest.TestCase):
+    def test_acrin_6685_ingests_csvs_alongside_spreadsheetml_dictionary(self) -> None:
+        title = "ACRIN-HNSCC-FDG-PET-CT"
+        archive = io.BytesIO()
+        with zipfile.ZipFile(archive, "w") as package:
+            package.writestr("forms/A0.csv", "cn,entryage\n7,64\n105,70\n")
+            package.writestr(
+                "forms/QIN_6685 Data Dictionary.xls",
+                '<?xml version="1.0"?>'
+                '<Workbook xmlns="urn:schemas-microsoft-com:office:spreadsheet"/>',
+            )
+        conn = CLINICAL.init_db(Path(":memory:"), replace=False)
+        self.addCleanup(conn.close)
+        CLINICAL.promote_imaging_subject_ids(
+            conn, title, {"ACRIN-HNSCC-FDG-PET-CT-007"}, "test"
+        )
+        for download in ("41207", "41209"):
+            row = {
+                "short_title": title,
+                "download_id": download,
+                "download_title": "Clinical data",
+                "download_url": "https://example.test/clinical.zip",
+                "date_updated": "",
+                "file_types": '["ZIP","CSV","XLS"]',
+            }
+            self.assertEqual(
+                CLINICAL.ingest_official_bytes(
+                    conn, row, source_id=download, signature=download,
+                    data=archive.getvalue(),
+                ),
+                (2, 2),
+            )
+        rows = conn.execute(
+            """SELECT DISTINCT subject_id, has_imaging, json_extract(row_json, '$.cn')
+               FROM clinical_rows ORDER BY subject_id"""
+        ).fetchall()
+        self.assertEqual([tuple(row) for row in rows], [
+            ("ACRIN-HNSCC-FDG-PET-CT-007", 1, "7"),
+            ("ACRIN-HNSCC-FDG-PET-CT-105", 0, "105"),
+        ])
+        CLINICAL.materialize_subjects(conn)
+        subjects = conn.execute(
+            """SELECT subject_id, has_imaging, age_at_enrollment_years
+               FROM agent_clinical_all_subjects ORDER BY subject_id"""
+        ).fetchall()
+        self.assertEqual([tuple(row) for row in subjects], [
+            ("ACRIN-HNSCC-FDG-PET-CT-007", 1, "64"),
+            ("ACRIN-HNSCC-FDG-PET-CT-105", 0, "70"),
+        ])
+        self.assertEqual(conn.execute("SELECT COUNT(*) FROM clinical_build_warnings").fetchone()[0], 0)
+        self.assertIsNone(CLINICAL.choose_subject_column(["cn"], "Other"))
+        self.assertEqual(CLINICAL.official_subject_id_mapping(title, "7A")[0], "7A")
+
+    def test_identical_official_download_failures_stay_separate(self) -> None:
+        conn = CLINICAL.init_db(Path(":memory:"), replace=False)
+        self.addCleanup(conn.close)
+        title = "ACRIN-HNSCC-FDG-PET-CT"
+        for source in ("41207", "41209", "41209"):
+            CLINICAL.warning(
+                conn, "official_download_ingest_failed", "same parser failure",
+                source_id=source, short_title=title,
+            )
+        CLINICAL.materialize_clinical_qc(conn)
+        rows = conn.execute(
+            """SELECT source_id, review_status FROM clinical_qc_findings
+               WHERE rule_id = 'official_clinical_download_ingest_failure'
+               ORDER BY source_id"""
+        ).fetchall()
+        self.assertEqual([tuple(row) for row in rows], [
+            ("41207", "open"), ("41209", "open"),
+        ])
+
     def test_kirc_sex_at_birth_uses_exact_gdc_demographic_field(self) -> None:
         conn = CLINICAL.init_db(Path(":memory:"), replace=False)
         for source, column, value in (
