@@ -142,6 +142,55 @@ class ClinicalMetadataTest(unittest.TestCase):
         ).fetchall()
         self.assertEqual([tuple(fact) for fact in facts], [(1, "64"), (1, "70")])
 
+    def test_acrin_clinical_packages_keep_unmatched_cases_and_skip_references(self) -> None:
+        for title, download, case, expected, references in (
+            ("ACRIN-Contralateral-Breast-MR", "41171", "1007",
+             "ACRIN-Contralateral-Breast-MR-1007",
+             ("QIN_6667 Data Dictionary reviewed.xlsx",
+              "6667_FormDictionary reviewed.csv", "6667_A0_Dictionary reviewed.csv")),
+            ("ACRIN-FLT-Breast", "41227", "7", "ACRIN-FLT-Breast_007",
+             ("6688 Form list - Description.xlsx", "QIN_6688 Data Dictionary.xlsx")),
+            ("ACRIN-NSCLC-FDG-PET", "41261", "7", "ACRIN-NSCLC-FDG-PET-007",
+             ("QIN_6668 Data Dictionary.xls",)),
+            ("ACRIN-NSCLC-FDG-PET", "41263", "7", "ACRIN-NSCLC-FDG-PET-007",
+             ("ACRIN 6668 - QIN_6668 Case Sample2018-02-02.xlsx",
+              "ACRIN 6668 QIN_6668 Data Dictionary.xlsx")),
+        ):
+            with self.subTest(download=download):
+                archive = io.BytesIO()
+                with zipfile.ZipFile(archive, "w") as package:
+                    package.writestr("forms/A0.csv", f"cn,entryage\n{case},64\n19,70\n")
+                    for name in references:
+                        package.writestr(f"forms/{name}", "cn,entryage\n17,84\n")
+                conn = CLINICAL.init_db(Path(":memory:"), replace=False)
+                self.addCleanup(conn.close)
+                CLINICAL.promote_imaging_subject_ids(conn, title, {expected}, "test")
+                row = {
+                    "short_title": title,
+                    "download_id": download,
+                    "download_title": "Clinical data",
+                    "download_url": "https://example.test/clinical.zip",
+                    "date_updated": "",
+                    "file_types": '["ZIP","CSV","XLSX"]',
+                }
+                self.assertEqual(CLINICAL.ingest_official_bytes(
+                    conn, row, source_id=download, signature="test",
+                    data=archive.getvalue(),
+                ), (2, 2))
+                CLINICAL.materialize_subjects(conn)
+                self.assertEqual(conn.execute(
+                    "SELECT COUNT(*) FROM clinical_build_warnings"
+                ).fetchone()[0], 0)
+                observed = conn.execute(
+                    """SELECT subject_id, has_imaging, age_at_enrollment_years
+                       FROM agent_clinical_all_subjects ORDER BY has_imaging DESC"""
+                ).fetchall()
+                clinical_only = expected[:-max(3, len(case))] + "019"
+                self.assertEqual([tuple(subject) for subject in observed], [
+                    (expected, 1, "64"),
+                    (clinical_only, 0, "70"),
+                ])
+
     def test_kirc_sex_at_birth_uses_exact_gdc_demographic_field(self) -> None:
         conn = CLINICAL.init_db(Path(":memory:"), replace=False)
         for source, column, value in (

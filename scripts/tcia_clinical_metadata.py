@@ -420,6 +420,11 @@ SOURCE_COLUMN_CONCEPT_OVERRIDES = {
     ("acrinhnsccfdgpetct", "entryage"): "age_at_enrollment_years",
     # The ACRIN 6677 A0 dictionary also defines entryage at registration.
     ("acrindscmrbrain", "entryage"): "age_at_enrollment_years",
+    # The ACRIN 6667 and 6668 dictionaries define entryage at registration.
+    ("acrincontralateralbreastmr", "entryage"): "age_at_enrollment_years",
+    ("acrinnsclcfdgpet", "entryage"): "age_at_enrollment_years",
+    # ACRIN 6688 uses the same entryage field on the A0 confirmation form.
+    ("acrinfltbreast", "entryage"): "age_at_enrollment_years",
     # The official data dictionary defines Age as age at operation.
     ("colorectallivermetastases", "age"): "age_at_treatment_years",
     ("hnscc", "ageatdiag"): "age_at_diagnosis",
@@ -492,8 +497,11 @@ SOURCE_COLUMN_CONCEPT_OVERRIDES = {
 }
 
 SOURCE_COLUMN_UNIT_OVERRIDES = {
+    ("acrincontralateralbreastmr", "entryage"): "years",
     ("acrindscmrbrain", "entryage"): "years",
+    ("acrinfltbreast", "entryage"): "years",
     ("acrinhnsccfdgpetct", "entryage"): "years",
+    ("acrinnsclcfdgpet", "entryage"): "years",
     ("yalebrainmetslongitudinal", "ageatimagingyears"): "years",
     ("remind", "age"): "years",
     ("remind", "preoperativetumorvolume"): "mL",
@@ -633,6 +641,9 @@ SUBJECT_COLUMN_OVERRIDES = {
     "acrinfmisobrain": {"cn"},
     "acrinhnsccfdgpetct": {"cn"},
     "acrindscmrbrain": {"cn"},
+    "acrincontralateralbreastmr": {"cn"},
+    "acrinfltbreast": {"cn"},
+    "acrinnsclcfdgpet": {"cn"},
     # The accompanying table also contains a four-character patient_id, but
     # the full TCGA barcode is the identifier shared with TCGA-BRCA.
     "tcgabreastradiogenomics": {"bcrpatientbarcode"},
@@ -659,13 +670,46 @@ SUBJECT_COLUMN_OVERRIDES = {
     "ldctandprojectiondata": {"case"},
 }
 
+ACRIN_CASE_ID_FORMATS = {
+    "acrincontralateralbreastmr": ("ACRIN-Contralateral-Breast-MR-", 4),
+    "acrindscmrbrain": ("ACRIN-DSC-MR-Brain-", 3),
+    "acrinfltbreast": ("ACRIN-FLT-Breast_", 3),
+    "acrinhnsccfdgpetct": ("ACRIN-HNSCC-FDG-PET-CT-", 3),
+    "acrinnsclcfdgpet": ("ACRIN-NSCLC-FDG-PET-", 3),
+}
+
+ACRIN_REFERENCE_ARCHIVE_MEMBERS = {
+    ("acrincontralateralbreastmr", "41171"): frozenset({
+        "QIN_6667 Data Dictionary reviewed.xlsx",
+        "6667_FormDictionary reviewed.csv",
+        *(
+            f"6667_{form}_Dictionary reviewed.csv"
+            for form in ("A0", "AB", "F1", "I1", "IA", "IM", "IS", "K3",
+                         "M3", "M4", "P8", "PA", "PD", "PE", "PR", "QA")
+        ),
+    }),
+    ("acrindscmrbrain", "41181"): frozenset({"ACRIN_6677 Data Dictionary.xlsx"}),
+    ("acrinfltbreast", "41227"): frozenset({
+        "6688 Form list - Description.xlsx",
+        "QIN_6688 Data Dictionary.xlsx",
+    }),
+    ("acrinnsclcfdgpet", "41261"): frozenset({"QIN_6668 Data Dictionary.xls"}),
+    ("acrinnsclcfdgpet", "41263"): frozenset({
+        "ACRIN 6668 - QIN_6668 Case Sample2018-02-02.xlsx",
+        "ACRIN 6668 QIN_6668 Data Dictionary.xlsx",
+    }),
+}
+
 # Increment only the affected official downloads when a reviewed identifier
 # mapping changes. This prevents a same-schema incremental build from reusing
 # an older no_patient_rows result without forcing every official source to be
 # downloaded again.
 OFFICIAL_SOURCE_TRANSFORM_VERSIONS = {
+    "acrincontralateralbreastmr": 1,
     "acrindscmrbrain": 1,
+    "acrinfltbreast": 1,
     "acrinhnsccfdgpetct": 1,
+    "acrinnsclcfdgpet": 1,
     "hcctaceseg": 1,
     "headneckradiomicshn1": 1,
     "ldctandprojectiondata": 2,
@@ -1794,16 +1838,10 @@ def official_subject_id_mapping(
                 f"ACRIN-FMISO-Brain-{int(match.group(1)):03d}",
                 "dataset_prefix_zero_pad_3",
             )
-    if dataset == "acrinhnsccfdgpetct" and re.fullmatch(r"[0-9]{1,3}", subject_id):
-        return (
-            f"ACRIN-HNSCC-FDG-PET-CT-{subject_id.zfill(3)}",
-            "dataset_prefix_zero_pad_3",
-        )
-    if dataset == "acrindscmrbrain" and re.fullmatch(r"[0-9]{1,3}", subject_id):
-        return (
-            f"ACRIN-DSC-MR-Brain-{subject_id.zfill(3)}",
-            "dataset_prefix_zero_pad_3",
-        )
+    if dataset in ACRIN_CASE_ID_FORMATS:
+        prefix, max_digits = ACRIN_CASE_ID_FORMATS[dataset]
+        if len(subject_id) <= max_digits and re.fullmatch(r"[0-9]+", subject_id):
+            return f"{prefix}{subject_id.zfill(3)}", "dataset_prefix_zero_pad_3"
     if dataset == "ucsfpdgm":
         match = re.fullmatch(r"UCSF-PDGM-(\d{3,4})(?:_FU\d+d)?", subject_id)
         if match:
@@ -4752,7 +4790,6 @@ def ingest_official_bytes(
     loaded_rows = 0
     subjects: set[str] = set()
     reference_spreadsheetml = None
-    skip_archive_members: frozenset[str] = frozenset()
     dataset = normalize_name(row["short_title"])
     download_id = str(row["download_id"])
     if (
@@ -4762,16 +4799,14 @@ def ingest_official_bytes(
         # The participant observations are in the CSV forms. The XML workbook
         # describes the form fields and is retained in the original ZIP.
         reference_spreadsheetml = "QIN_6685 Data Dictionary.xls"
-    elif dataset == "acrindscmrbrain" and download_id == "41181":
-        # Each cohort bundles a copy of this dictionary alongside its CSV
-        # forms. Preserve the dictionary in the source archive.
-        skip_archive_members = frozenset({"ACRIN_6677 Data Dictionary.xlsx"})
     tables = read_tables(
         data,
         row["download_url"] or row["download_title"] or "",
         deduplicate_headers=dataset == "tcgalggmask",
         reference_spreadsheetml=reference_spreadsheetml,
-        skip_archive_members=skip_archive_members,
+        skip_archive_members=ACRIN_REFERENCE_ARCHIVE_MEMBERS.get(
+            (dataset, download_id), frozenset()
+        ),
     )
     if not tables:
         raise RuntimeError("no supported CSV/TSV/XLS/XLSX table found")
