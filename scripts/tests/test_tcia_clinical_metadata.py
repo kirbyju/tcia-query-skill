@@ -24,6 +24,77 @@ SPEC.loader.exec_module(CLINICAL)
 
 
 class ClinicalMetadataTest(unittest.TestCase):
+    def test_hnscc_3dct_rt_preserves_merged_participant_phases(self) -> None:
+        from types import SimpleNamespace
+
+        def sheet(name, values, merges=()):
+            return SimpleNamespace(
+                name=name, nrows=len(values), row_values=values.__getitem__,
+                cell_value=lambda r, c: values[r][c], merged_cells=merges,
+            )
+
+        structures = [
+            ["", "HN_P", "Cord"], ["Original", 7, "Cord A"],
+            ["Mid", "", "Cord B"], ["Near Post", "", "Cord C"],
+        ]
+        sheets = [
+            sheet("Table 1 CT Date ", [
+                ["HN_P", "Pre-Tx (Days)", "Mid-Tx (Days)", "Post-Tx (Days)",
+                 "Number of slices per CT Image", "", ""],
+                ["", "", "", "", "Pre-Tx", "Mid-Tx", "Post-Tx"],
+                [7, -10, 12, 33, 100, 102, 104],
+                ["", 36, "", "", "", "", ""],
+            ]),
+            sheet("Table 2 Demographics", [["HN_P", "Sex"], [7, "F"]]),
+            sheet("Table 3 CT Intensity (HU)", [["CT number", "Density"], [0, 1]]),
+            sheet("Table 4 Structures", structures, [(1, 4, 1, 2)]),
+            sheet("Table 5 PTV", [["HN_P", "PTV1"], [7, "a"]]),
+            sheet("Table 6 Dose_fx", [["HN_P", "Total Dose (GY)"], [7, 60]]),
+            sheet("Table 7 Outcomes", [["HN_P", "Outcome Mid Treatment (tx)"], [7, "a"]]),
+            sheet("Table 8 Weight", [["HN_P", "Pre-tx Weight (lbs)"], [7, 155]]),
+        ]
+        workbook = SimpleNamespace(
+            sheets=lambda: sheets, sheet_names=lambda: [sheet.name for sheet in sheets],
+        )
+        title = "HNSCC-3DCT-RT"
+        conn = CLINICAL.init_db(Path(":memory:"), replace=False)
+        self.addCleanup(conn.close)
+        CLINICAL.promote_imaging_subject_ids(conn, title, {"HN_P007"}, "test")
+        row = {
+            "short_title": title, "download_id": "42355", "download_title": "Clinical data",
+            "download_url": "https://example.test/clinical.xls", "date_updated": "",
+            "file_types": '["XLS"]',
+        }
+        with patch.object(
+            CLINICAL, "read_hnscc_3dct_rt_tables",
+            side_effect=lambda data, name: CLINICAL.hnscc_3dct_rt_workbook_tables(workbook, name),
+        ):
+            self.assertEqual(CLINICAL.ingest_official_bytes(
+                conn, row, source_id="test", signature="test", data=b"test",
+            ), (9, 1))
+        phases = conn.execute(
+            """SELECT subject_id, has_imaging, row_number,
+                      json_extract(row_json, '$."Treatment Phase"'),
+                      json_extract(row_json, '$.HN_P')
+               FROM clinical_rows WHERE table_name LIKE '%::Table 4 Structures'
+               ORDER BY row_number"""
+        ).fetchall()
+        self.assertEqual([tuple(row) for row in phases], [
+            ("HN_P007", 1, 2, "Original", "7"),
+            ("HN_P007", 1, 3, "Mid", ""),
+            ("HN_P007", 1, 4, "Near Post", ""),
+        ])
+        ct_row = conn.execute(
+            """SELECT row_number, row_json FROM clinical_rows
+               WHERE table_name LIKE '%::Table 1 CT Date %'"""
+        ).fetchone()
+        self.assertEqual(ct_row["row_number"], 3)
+        self.assertEqual(json.loads(ct_row["row_json"])["Number of slices per CT Image (Mid-Tx)"], "102")
+        self.assertEqual(conn.execute("SELECT COUNT(*) FROM clinical_build_warnings").fetchone()[0], 0)
+        structures[2][0] = "Unexpected phase"
+        with self.assertRaisesRegex(ValueError, "invalid HN_P treatment-phase merge"):
+            CLINICAL.hnscc_3dct_rt_workbook_tables(workbook, "clinical.xls")
+
     def test_radiomic_feature_standards_benchmark_is_not_clinical(self) -> None:
         row = {
             "short_title": "Radiomic-Feature-Standards",

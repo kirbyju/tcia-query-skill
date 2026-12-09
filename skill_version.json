@@ -120,7 +120,7 @@
     "scripts/pathdb_metadata.py": "3bf6e95d99226047b5ec1d0749d96dc7d48662c888f8967d51395e068e31607c",
     "scripts/tcia_artifact_model.py": "cb4eea89af7b679558aa13e93fbafafec4b615f28d85cc261f76a792ae294553",
     "scripts/tcia_aspera_gap_inventory.py": "534d0bceb774ecfe586c6ad0bcfdb83bd19e8fc574663febb1ef9c44cff3317c",
-    "scripts/tcia_clinical_metadata.py": "d3bdbb38ec79830d6a11391896ca1ffebd1b4bdeaaa2ab06e247ad2a2cad28f2",
+    "scripts/tcia_clinical_metadata.py": "5e4d846718b4ad2de0973cf7714b2728dbaf75cbfec3343bc109277574ab096a",
     "scripts/tcia_clinical_only_repairs.py": "de41d31357a8e3a7975379dd51af45ba224664a6a5357dda7595309e73deac98",
     "scripts/tcia_compact_research.py": "0cf46be9dabaac286a626c8cccd32af16400cf97f98d5835b63ac51237b69833",
     "scripts/tcia_controlled_access_metadata.py": "19e303b0fdba436596f9e12c007f03364691e3013290e635921007e8e3ae506e",
@@ -164,7 +164,7 @@
     "scripts/tcia_wordpress_search.py": "810f684c4a11f5c7fc0d3129b9d3626716d559f9b805b9b824f692596c4a5a44",
     "scripts/tests/test_skill_eval_contract.py": "d4884aed3eb65262dc52723dcbab624bcd71a804435c46d27a6edca7d479775c",
     "scripts/tests/test_tcia_artifact_model.py": "68494488004116c2ec602b185d50a342d8fec40f7dcf7477a2a56fc499601b92",
-    "scripts/tests/test_tcia_clinical_metadata.py": "94f6f55f779d2007d81a1d59a1579dbe4487fee71e8c15956374fcedae64cad9",
+    "scripts/tests/test_tcia_clinical_metadata.py": "3155e70235c010f741ae5db58e20a7c7951623f42f101b5b833ee013e9e38059",
     "scripts/tests/test_tcia_clinical_only_repairs.py": "87c94dabc0c124c5f69460fa7f7c0d34e0bd57c7c4e38ad767a7ce1822eacc55",
     "scripts/tests/test_tcia_compact_research.py": "2b00fda8f501508bf492f2113c4e3c85f06104d18849b856b0d196cad7104c2e",
     "scripts/tests/test_tcia_controlled_access_metadata.py": "3dfa6045e387278087abc4ec4e4d849a588c96c0b4b8bb181da8a06a3cb19156",
@@ -201,6 +201,6 @@
     "scripts/tests/test_tcia_v2_staging.py": "e4c33f3dfd9b6d3ced7deecf8dc3fa6aa487737d42f90fe4522e39b40889bdf4"
   },
   "schema_version": 1,
-  "skill_version": "2026.12.09.4",
-  "updated_at_utc": "2026-12-09T20:01:03.735632+00:00"
+  "skill_version": "2026.12.09.5",
+  "updated_at_utc": "2026-12-09T20:13:28.531980+00:00"
 }

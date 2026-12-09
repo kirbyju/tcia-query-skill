@@ -644,6 +644,7 @@ SUBJECT_COLUMN_OVERRIDES = {
     "acrincontralateralbreastmr": {"cn"},
     "acrinfltbreast": {"cn"},
     "acrinnsclcfdgpet": {"cn"},
+    "hnscc3dctrt": {"hnp"},
     # The accompanying table also contains a four-character patient_id, but
     # the full TCGA barcode is the identifier shared with TCGA-BRCA.
     "tcgabreastradiogenomics": {"bcrpatientbarcode"},
@@ -712,6 +713,7 @@ OFFICIAL_SOURCE_TRANSFORM_VERSIONS = {
     "acrinnsclcfdgpet": 1,
     "hcctaceseg": 1,
     "headneckradiomicshn1": 1,
+    "hnscc3dctrt": 1,
     "ldctandprojectiondata": 2,
     "tompeicmmd": 1,
     "ucsdptgbm": 1,
@@ -881,11 +883,18 @@ SOURCE_REUSE_TABLES = {
 
 
 class SimpleFrame:
-    """Small pandas-compatible surface for standard-library delimited reads."""
+    """Small pandas-compatible surface for reviewed source tables."""
 
-    def __init__(self, columns: list[str], rows: list[dict[str, Any]]) -> None:
+    def __init__(
+        self,
+        columns: list[str],
+        rows: list[dict[str, Any]],
+        *,
+        merged_subject_ids: dict[int, str] | None = None,
+    ) -> None:
         self.columns = columns
         self._rows = rows
+        self.merged_subject_ids = merged_subject_ids or {}
 
     @property
     def empty(self) -> bool:
@@ -1842,6 +1851,10 @@ def official_subject_id_mapping(
         prefix, max_digits = ACRIN_CASE_ID_FORMATS[dataset]
         if len(subject_id) <= max_digits and re.fullmatch(r"[0-9]+", subject_id):
             return f"{prefix}{subject_id.zfill(3)}", "dataset_prefix_zero_pad_3"
+    if dataset == "hnscc3dctrt":
+        match = re.fullmatch(r"([0-9]{1,3})(?:\.0+)?", subject_id)
+        if match:
+            return f"HN_P{match[1].zfill(3)}", "dataset_prefix_zero_pad_3"
     if dataset == "ucsfpdgm":
         match = re.fullmatch(r"UCSF-PDGM-(\d{3,4})(?:_FU\d+d)?", subject_id)
         if match:
@@ -4359,6 +4372,94 @@ def read_delimited(
     raise RuntimeError(f"could not parse delimited table: {last_error}")
 
 
+def hnscc_3dct_rt_workbook_tables(
+    workbook: Any, name: str
+) -> list[tuple[str, SimpleFrame]]:
+    """Read source rows while resolving participant IDs only within verified merges."""
+    sheets = {sheet.name.strip(): sheet for sheet in workbook.sheets()}
+    expected = {
+        "Table 1 CT Date",
+        "Table 2 Demographics",
+        "Table 3 CT Intensity (HU)",
+        "Table 4 Structures",
+        "Table 5 PTV",
+        "Table 6 Dose_fx",
+        "Table 7 Outcomes",
+        "Table 8 Weight",
+    }
+    if set(sheets) != expected or len(workbook.sheet_names()) != len(expected):
+        raise ValueError("HNSCC-3DCT-RT workbook sheet layout changed")
+    tables = []
+    phases = ("Original", "Mid", "Near Post")
+    for title, sheet in sheets.items():
+        if title == "Table 3 CT Intensity (HU)":
+            continue
+        columns = [
+            clean_value(value) or f"Unnamed: {index}"
+            for index, value in enumerate(sheet.row_values(0))
+        ]
+        if columns.count("HN_P") != 1:
+            raise ValueError(f"{title}: missing or repeated HN_P column")
+        id_col = columns.index("HN_P")
+        merged_subject_ids: dict[int, str] = {}
+        if title == "Table 1 CT Date":
+            slice_phases = tuple(map(clean_value, sheet.row_values(1)[4:7]))
+            if slice_phases != ("Pre-Tx", "Mid-Tx", "Post-Tx"):
+                raise ValueError(f"{title}: CT slice phase headings changed")
+            columns[4:7] = [
+                f"Number of slices per CT Image ({phase})" for phase in slice_phases
+            ]
+        if title == "Table 4 Structures":
+            columns[0] = "Treatment Phase"
+            for start, stop, first_col, last_col in sheet.merged_cells:
+                if (first_col, last_col) != (id_col, id_col + 1):
+                    continue
+                anchor = clean_value(sheet.cell_value(start, id_col))
+                if (
+                    start < 1
+                    or stop - start != 3
+                    or not anchor
+                    or tuple(clean_value(sheet.cell_value(i, 0)) for i in range(start, stop)) != phases
+                    or any(clean_value(sheet.cell_value(i, id_col)) for i in range(start + 1, stop))
+                ):
+                    raise ValueError(f"{title}: invalid HN_P treatment-phase merge")
+                for i in range(start, stop):
+                    if i - 1 in merged_subject_ids:
+                        raise ValueError(f"{title}: overlapping HN_P treatment-phase merges")
+                    merged_subject_ids[i - 1] = anchor
+            populated = {
+                i - 1 for i in range(1, sheet.nrows)
+                if any(map(clean_value, sheet.row_values(i)))
+            }
+            if not populated or set(merged_subject_ids) != populated:
+                raise ValueError(f"{title}: treatment-phase rows outside verified HN_P merges")
+        rows = []
+        for i in range(1, sheet.nrows):
+            # Preserve Excel row numbers by retaining empty placeholders.
+            if title == "Table 1 CT Date" and i == 1:
+                rows.append({})
+                continue
+            raw = sheet.row_values(i)
+            case_id = clean_value(raw[id_col])
+            if case_id and not re.fullmatch(r"[0-9]{1,3}(?:\.0+)?", case_id):
+                raise ValueError(f"{title}: unexpected HN_P format at row {i + 1}")
+            rows.append(dict(zip(columns, raw)))
+        tables.append((f"{name}::{sheet.name}", SimpleFrame(
+            columns, rows, merged_subject_ids=merged_subject_ids
+        )))
+    return tables
+
+
+def read_hnscc_3dct_rt_tables(data: bytes, name: str) -> list[tuple[str, SimpleFrame]]:
+    import xlrd
+
+    workbook = xlrd.open_workbook(file_contents=data, formatting_info=True)
+    try:
+        return hnscc_3dct_rt_workbook_tables(workbook, name)
+    finally:
+        workbook.release_resources()
+
+
 def read_tables(
     data: bytes,
     name: str,
@@ -4796,15 +4897,19 @@ def ingest_official_bytes(
         # The participant observations are in the CSV forms. The XML workbook
         # describes the form fields and is retained in the original ZIP.
         reference_spreadsheetml = "QIN_6685 Data Dictionary.xls"
-    tables = read_tables(
-        data,
-        row["download_url"] or row["download_title"] or "",
-        deduplicate_headers=dataset == "tcgalggmask",
-        reference_spreadsheetml=reference_spreadsheetml,
-        skip_archive_members=ACRIN_REFERENCE_ARCHIVE_MEMBERS.get(
-            (dataset, download_id), frozenset()
-        ),
-    )
+    artifact_name = row["download_url"] or row["download_title"] or ""
+    if dataset == "hnscc3dctrt" and download_id == "42355":
+        tables = read_hnscc_3dct_rt_tables(data, artifact_name)
+    else:
+        tables = read_tables(
+            data,
+            artifact_name,
+            deduplicate_headers=dataset == "tcgalggmask",
+            reference_spreadsheetml=reference_spreadsheetml,
+            skip_archive_members=ACRIN_REFERENCE_ARCHIVE_MEMBERS.get(
+                (dataset, download_id), frozenset()
+            ),
+        )
     if not tables:
         raise RuntimeError("no supported CSV/TSV/XLS/XLSX table found")
     for table_name, frame in tables:
@@ -4836,10 +4941,12 @@ def ingest_official_bytes(
             )
             continue
         for index, record in frame.iterrows():
-            values = {str(column): record[column] for column in frame.columns}
-            source_subject_id = clean_value(record[subject_column])
+            source_subject_id = clean_value(record.get(subject_column)) or getattr(
+                frame, "merged_subject_ids", {}
+            ).get(index, "")
             if not source_subject_id:
                 continue
+            values = {str(column): record[column] for column in frame.columns}
             subject_id, subject_id_mapping_method = official_subject_id_mapping(
                 row["short_title"], source_subject_id
             )
@@ -4852,6 +4959,10 @@ def ingest_official_bytes(
                     # Age is scan-specific in this longitudinal cohort and is
                     # retained in the observation row instead of flattened to
                     # a potentially conflicting patient-level fact.
+                    continue
+                if dataset == "hnscc3dctrt" and normalize_name(column) == "age":
+                    # The workbook does not specify what event anchors age.
+                    # Preserve the original value without inferring imaging age.
                     continue
                 if (
                     normalize_name(row["short_title"]) == "ea1141"
