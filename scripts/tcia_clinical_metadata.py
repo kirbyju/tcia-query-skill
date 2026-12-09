@@ -1914,6 +1914,8 @@ def source_signature(row: sqlite3.Row) -> str:
 
 def is_clinical_download(row: sqlite3.Row) -> bool:
     keys = set(row.keys())
+    dataset = normalize_name(row["short_title"] if "short_title" in keys else "")
+    download_id = str(row["download_id"] if "download_id" in keys else "")
     download_types = (
         str(row["download_types"] or "").lower()
         if "download_types" in keys
@@ -1924,14 +1926,13 @@ def is_clinical_download(row: sqlite3.Row) -> bool:
         if "file_types" in keys
         else ""
     )
-    if (
-        normalize_name(row["short_title"] if "short_title" in keys else "")
-        == "braintrgammaknife"
-        and str(row["download_id"] if "download_id" in keys else "")
-        in {"41531", "41533"}
-    ):
+    if dataset == "braintrgammaknife" and download_id in {"41531", "41533"}:
         # These are explanatory DOCX documents, not patient tables. Their
         # WordPress provenance remains in the base snapshot.
+        return False
+    if dataset == "radiomicfeaturestandards" and download_id == "46073":
+        # The title matches "patient data", but this workbook reports
+        # radiomics benchmark measurements by lesion and software package.
         return False
     if (
         "radiology images" in download_types
@@ -1943,11 +1944,7 @@ def is_clinical_download(row: sqlite3.Row) -> bool:
         str(row[key] or "")
         for key in ("download_title", "download_types", "data_types", "description")
     ).lower()
-    if (
-        normalize_name(row["short_title"] if "short_title" in keys else "")
-        == "bcbmradiogenomics"
-        and str(row["download_id"] if "download_id" in keys else "") in {"50323", "50399"}
-    ):
+    if dataset == "bcbmradiogenomics" and download_id in {"50323", "50399"}:
         return True
     return any(
         token in haystack

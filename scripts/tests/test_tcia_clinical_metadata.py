@@ -24,6 +24,21 @@ SPEC.loader.exec_module(CLINICAL)
 
 
 class ClinicalMetadataTest(unittest.TestCase):
+    def test_radiomic_feature_standards_benchmark_is_not_clinical(self) -> None:
+        row = {
+            "short_title": "Radiomic-Feature-Standards",
+            "download_id": "46073",
+            "download_title": "Patient Dataset Results",
+            "download_types": "[]",
+            "data_types": '["Radiomic Feature"]',
+            "file_types": '["XLSX"]',
+            "description": "",
+        }
+        self.assertFalse(CLINICAL.is_clinical_download(row))
+        self.assertEqual(row["data_types"], '["Radiomic Feature"]')
+        self.assertTrue(CLINICAL.is_clinical_download(dict(row, download_id="99999")))
+        self.assertTrue(CLINICAL.is_clinical_download(dict(row, short_title="Other")))
+
     def test_acrin_6685_ingests_csvs_alongside_spreadsheetml_dictionary(self) -> None:
         title = "ACRIN-HNSCC-FDG-PET-CT"
         archive = io.BytesIO()
