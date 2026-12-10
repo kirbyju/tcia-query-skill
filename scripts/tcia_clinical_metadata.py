@@ -126,6 +126,9 @@ DATASET_SPECIFIC_CONCEPT_CODES = {
     "ucsfpdgm": {
         "vital_status": {"0": "Alive", "1": "Dead"},
     },
+    "tcgagbmradiogenomics": {
+        "vital_status": {"alive_hf_checked": "Alive"},
+    },
 }
 
 CANONICAL_DISPLAY_VALUES = {
@@ -730,6 +733,7 @@ REVIEWED_OFFICIAL_ID_COLUMNS = {
     ("qinbreastdcemri", "45421"): {"Sheet1": "Participant ID"},
     ("qinbreast02", "43269"): {"QIN-BREAST-02_ClinData20191022": "NBIA ID"},
     ("rembrandt", "43413"): {"report": "Sample"},
+    ("tcgagbmradiogenomics", "45597"): {"ClinicalData": "Subject"},
 }
 
 REVIEWED_UNRESOLVED_OFFICIAL_IDS = {
@@ -786,6 +790,16 @@ REVIEWED_OFFICIAL_FACT_COLUMNS = {
         "ageatdxyears": ("age_at_diagnosis_band", "years"),
         "survivalmonths": ("reported_survival_months", "months"),
     },
+    "tcgagbmradiogenomics": {
+        "ageatfirstdiagnosis": ("age_at_diagnosis", "years"),
+        "daystodeath": ("days_to_death", "days"),
+        "curateddaystodeath": ("study_curated_days_to_death", "days"),
+        "survivaldays": ("overall_survival_days", "days"),
+        "daystolastfollowup": ("days_to_last_followup", "days"),
+        "daystotumorprogression": ("days_to_tumor_progression", "days"),
+        "daystotumorrecurrence": ("days_to_tumor_recurrence", "days"),
+        "karnscore": ("karnofsky_performance_score", None),
+    },
 }
 
 REVIEWED_REFERENCE_SHEETS = {
@@ -829,6 +843,13 @@ REVIEWED_IMAGING_ID_DIGESTS = {
     "45765": "1c3d838184ac0ec89fcf347036e823cb46179eb6fbf712d3959b20a4815bf7ff",
     "55264": "77c52179604b3c13f0306f7feab0bc4fab36b824c9c539a4afb453c0b8e2ff19",
     "46381": "1ee68f6a65e3b930c69701f34719671bb4710f70a1426736639e43b830094aaf",
+    "45597": "4e403fbb4f5c843c335dc645fcd098bce32e4b33a3d24a96abe5117db23532b0",
+}
+# ClinicalData retains these original analysis cases. The workbook identifies
+# them as subsequently disqualified and the current parent DICOM manifest
+# omits them. The 71-case analysis download remains independently scoped.
+REVIEWED_INVENTORY_NONIMAGING_IDS = {
+    "45597": {"tcga-06-0118", "tcga-06-0123", "tcga-06-0135"},
 }
 
 # Increment only the affected official downloads when a reviewed identifier
@@ -925,8 +946,12 @@ NUMERIC_CONCEPTS = {
     "age_at_imaging_days",
     "body_mass_index",
     "days_from_diagnosis_to_mri",
+    "days_to_tumor_progression",
+    "days_to_tumor_recurrence",
     "height_m",
+    "karnofsky_performance_score",
     "reported_survival_months",
+    "study_curated_days_to_death",
     "study_age_at_imaging_years",
     "tumor_subregion_label_count",
     "weight_kg",
@@ -5024,14 +5049,19 @@ def prepare_reviewed_id_table(dataset: str, frame: Any) -> Any:
                     records.append({"Participant ID": row[group], "Response": group})
                     indices.append(index)
         return pd.DataFrame(records, columns=["Participant ID", "Response"], index=indices)
-    if dataset in {"dukebreastcancermri", "covid19ar", "lungfusedctpathology"}:
+    if dataset in {"dukebreastcancermri", "covid19ar", "lungfusedctpathology", "tcgagbmradiogenomics"}:
+        gbm = dataset == "tcgagbmradiogenomics"
+        header_index = 1 if gbm else 0
         columns = []
         counts: Counter[str] = Counter()
-        for index, value in enumerate(frame.iloc[0]):
+        for index, value in enumerate(frame.iloc[header_index]):
             name = clean_value(value) or f"Unnamed: {index}"
+            # In ClinicalData the notes column is labeled on the preceding row.
+            if gbm and not clean_value(value) and clean_value(frame.iloc[0, index]) == "Comment":
+                name = "Comment"
             counts[name] += 1
             columns.append(name if counts[name] == 1 else f"{name}__{counts[name]}")
-        frame = frame.iloc[1:].copy()
+        frame = frame.iloc[header_index + 1:].copy()
         frame.columns = columns
     if dataset == "qinbreast02":
         return frame[frame["NBIA ID"].map(clean_value) != "CDE:"]
@@ -5188,6 +5218,11 @@ def ingest_official_bytes(
     }
     if missing_sheets := reviewed_columns.keys() - available_sheets:
         raise ValueError(f"Reviewed clinical sheets are missing: {sorted(map(str, missing_sheets))}")
+    if download == ("tcgagbmradiogenomics", "45597"):
+        provenance["excluded_nonclinical_sheets"] = sorted(
+            sheet for sheet in available_sheets - reviewed_columns.keys() if sheet is not None
+        )
+        tables = [(name, frame) for name, frame in tables if name.endswith("::ClinicalData")]
     reference_tables = []
     for table_name, frame in tables:
         if frame is None or frame.empty:
@@ -5415,6 +5450,7 @@ def ingest_official_bytes(
                 subjects.add(normalize_subject(subject_id))
     if reference_tables:
         provenance["reviewed_reference_tables"] = reference_tables
+    if reference_tables or "excluded_nonclinical_sheets" in provenance:
         conn.execute(
             "UPDATE clinical_sources SET provenance_json = ? WHERE source_id = ?",
             (json_dumps(provenance), source_id),
@@ -6256,8 +6292,10 @@ def promote_verified_inventory_cohorts(conn: sqlite3.Connection) -> dict[str, An
         if not rows:
             continue
         short_title = rows[0][0]
+        excluded_ids = REVIEWED_INVENTORY_NONIMAGING_IDS.get(download_id, ())
+        candidates = [row for row in rows if normalize_subject(row[1]) not in excluded_ids]
         actual = sha256_bytes(json_dumps(sorted({
-            normalize_subject(row[1]) for row in rows
+            normalize_subject(row[1]) for row in candidates
         })).encode())
         # Re-evaluate copied official rows against the current build's imaging
         # evidence even if an older build marked them as image-backed.
@@ -6287,7 +6325,7 @@ def promote_verified_inventory_cohorts(conn: sqlite3.Connection) -> dict[str, An
             "subject_id_sha256": actual,
             "inventory_release": REVIEWED_IMAGING_RELEASE,
             "promoted_imaging_subjects": promote_imaging_subject_ids(
-                conn, short_title, (row[1] for row in rows if row[2] not in existing_keys),
+                conn, short_title, (row[1] for row in candidates if row[2] not in existing_keys),
                 REVIEWED_IMAGING_SOURCE,
             ),
         }

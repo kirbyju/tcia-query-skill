@@ -24,6 +24,52 @@ SPEC.loader.exec_module(CLINICAL)
 
 
 class ClinicalMetadataTest(unittest.TestCase):
+    def test_tcga_gbm_radiogenomics_imports_clinical_sheet_only(self) -> None:
+        try:
+            import pandas as pd
+        except ImportError:
+            self.skipTest("pandas is required for workbook header parsing")
+
+        conn = CLINICAL.init_db(Path(":memory:"), replace=False)
+        self.addCleanup(conn.close)
+        title = "TCGA-GBM-Radiogenomics"
+        source_id = "tcia-download:tcgagbmradiogenomics:45597"
+        url = "https://example.test/Gutman2012_Supp.xlsx"
+        row = {
+            "short_title": title, "download_id": "45597", "download_title": "Supplement",
+            "download_url": url, "date_updated": "", "file_types": '["XLSX"]',
+        }
+        frames = [
+            (f"{url}::ClinicalData", pd.DataFrame([
+                [None, None, None, None, "Comment"],
+                ["Subject", "days_to_death", "CURATED_DAYS_TO_DEATH", "SurvivalDays", None],
+                ["TCGA-06-0118", 28, 28, 29, "Subsequently disqualified from TCGA"],
+                ["TCGA-06-0119", 42, 42, 43, None],
+            ], dtype=object)),
+            (f"{url}::VASARI Single Reader", CLINICAL.SimpleFrame(
+                ["Case"], [{"Case": "TCGA-06-0119"}],
+            )),
+        ]
+        with patch.object(CLINICAL, "read_tables", return_value=frames):
+            self.assertEqual(CLINICAL.ingest_official_bytes(
+                conn, row, source_id=source_id, signature="test", data=b"test",
+            ), (2, 2))
+        digest = CLINICAL.sha256_bytes(CLINICAL.json_dumps(["tcga-06-0119"]).encode())
+        with patch.dict(CLINICAL.REVIEWED_IMAGING_ID_DIGESTS, {"45597": digest}):
+            result = CLINICAL.promote_verified_inventory_cohorts(conn)
+        self.assertEqual(result[title]["promoted_imaging_subjects"], 1)
+        imported = conn.execute(
+            """SELECT subject_id, table_name, row_number, has_imaging, json_extract(row_json, '$.Comment')
+               FROM clinical_rows ORDER BY row_number"""
+        ).fetchall()
+        self.assertEqual([tuple(item) for item in imported], [
+            ("TCGA-06-0118", f"{url}::ClinicalData", 4, 0, "Subsequently disqualified from TCGA"),
+            ("TCGA-06-0119", f"{url}::ClinicalData", 5, 1, ""),
+        ])
+        self.assertEqual({row[0] for row in conn.execute("SELECT concept FROM clinical_facts")}, {
+            "days_to_death", "study_curated_days_to_death", "overall_survival_days",
+        })
+
     def test_reviewed_partial_imports_route_only_unresolved_ids_to_qc(self) -> None:
         conn = CLINICAL.init_db(Path(":memory:"), replace=False)
         self.addCleanup(conn.close)
