@@ -37,6 +37,7 @@ import urllib.error
 import urllib.parse
 import urllib.request
 import zipfile
+from collections import Counter
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Iterable
@@ -701,6 +702,107 @@ ACRIN_REFERENCE_ARCHIVE_MEMBERS = {
     }),
 }
 
+# Each reviewed mapping is limited to the catalog download and the named
+# worksheet. None denotes a standalone delimited file.
+REVIEWED_OFFICIAL_ID_COLUMNS = {
+    ("bratsafrica", "49481"): {
+        "51 OtherNeoplasms": "Subject ID (0x)", "95 Glioma": "Subject ID (0x)",
+    },
+    ("breastdcedlispy2", "52704"): {None: "pid"},
+    ("cctumorheterogeneity", "41805"): {"Sheet1": "Case Name"},
+    ("cmmd", "44387"): {"Sheet1": "ID1"},
+    ("codeximagingofhcc", "42467"): {"CODEX imaging of HCC_Clinical d": "Sample ID"},
+    ("covid19ar", "41833"): {"Imaging Studies": "patient_id", "Patient Data": "PATIENT_ID"},
+    ("dukebreastcancermri", "42197"): {"Data": "Patient ID"},
+    ("exact", "42261"): {"Sheet1": "ExACT ID"},
+    ("lgg1p19qdeletion", "42633"): {"Sheet1": "Filename"},
+    ("luadctsurvival", "45765"): {None: "RID"},
+    ("lungfusedctpathology", "42275"): {"Lung-Fused-CT-Pathology": "TCIA Identifier"},
+    ("midrcricord1a", "42781"): {"Sheet1": "Anon MRN"},
+    ("midrcricord1b", "42797"): {"CT Neg TCIA Submission 1b": "Anon MRN"},
+    ("midrcricord1c", "42809"): {"CR Pos - TCIA Submission": "Anon MRN"},
+    ("nsclcradiomicsgenomics", "43013"): {"Lung3.metadata": "sample.name"},
+    ("pedicranialcthealthy", "55264"): {None: "Id"},
+    ("pretreatmetstobrainmasks", "46381"): {"Data": "BraTS_MET_ID"},
+    ("psmapetctlesions", "52872"): {None: "case_identifier_number"},
+    ("qinbreastdcemri", "45421"): {"Sheet1": "Participant ID"},
+    ("qinbreast02", "43269"): {"QIN-BREAST-02_ClinData20191022": "NBIA ID"},
+}
+
+REVIEWED_OFFICIAL_FACT_COLUMNS = {
+    "bratsafrica": {
+        "numberoftumorsubregionlabels": ("tumor_subregion_label_count", "count"),
+        "numberoftumorsubregionsorlabels": ("tumor_subregion_label_count", "count"),
+        "imagingfindingcomments": ("imaging_finding_comments", None),
+        "neoplasmcategory": ("neoplasm_category", None),
+    },
+    "cctumorheterogeneity": {
+        "earlyresponse12monthsposttherapy": ("early_treatment_response", None),
+        "localrecurrenceyn": ("local_recurrence", None),
+        "distantmetastasisyn": ("distant_metastasis", None),
+        "diseasestatusatlastcontact": ("disease_status_at_last_contact", None),
+    },
+    "dukebreastcancermri": {
+        "daystomrifromthedateofdiagnosis": ("days_from_diagnosis_to_mri", "days"),
+        "menopauseatdiagnosis": ("menopausal_status_at_diagnosis", None),
+        "er": ("estrogen_receptor_status", None),
+        "pr": ("progesterone_receptor_status", None),
+        "her2": ("her2_status", None),
+    },
+    "exact": {
+        "tumourlocation": ("tumor_location", None),
+        "circumferentialinvolvement": ("circumferential_involvement", None),
+        "involvementofadjacentorgans": ("adjacent_organ_involvement", None),
+    },
+    "luadctsurvival": {"survivallabel": ("survival_group", None)},
+    "nsclcradiomicsgenomics": {
+        "characteristicstaggender": ("sex_at_birth", None),
+        "characteristicstaghistology": ("specimen_histology", None),
+    },
+    "pedicranialcthealthy": {"ageatimagingdays": ("age_at_imaging_days", "days")},
+    "psmapetctlesions": {"ageatimaging": ("study_age_at_imaging_years", "years")},
+}
+
+REVIEWED_REFERENCE_SHEETS = {
+    ("adrenalaccki67seg", "45449"): {"Glossary"},
+    ("aurorametastaticbreastmultiomics", "52483"): {"1.Index"},
+    ("breastmrinactpilot", "43583"): {"NOTES", "key"},
+    ("codeximagingofhcc", "42467"): {"Key"},
+    ("dukebreastcancermri", "42197"): {"Column Explanations", "Legend"},
+    ("gbmmrneroutcomes", "45539"): {"VariableInformation"},
+    ("postnatbrca", "41501"): {"Definitions"},
+    ("pretreatmetstobrainmasks", "46381"): {"Description"},
+}
+
+REVIEWED_REFERENCE_DOWNLOADS = {
+    ("covid19nysbu", "43689"): ("column_name", "column_type", "is_chart_abstracted"),
+    ("dlbclmorphology", "42425"): ("Column name", "Description"),
+}
+
+LDCT_KEY_WORKBOOKS = {
+    "Abdomen_v11 2026.xlsx": ("Column", "ID", "Value", "Header", "Units"),
+    "Chest_v12 2026.xlsx": ("Column", "ID", "Value", "Header", "Units"),
+    "Neuro_v11 2026.xlsx": ("ID", "value", "Header", "Units"),
+}
+NLST_DUPLICATE_DOWNLOAD = ("nlst", "45461")
+NLST_IDC_TABLES = {"canc", "ctab", "ctabc", "prsn", "screen"}
+
+# The clinical builder runs before the non-DICOM and participant inventory
+# build. These ID sets were independently verified against imaging assets in
+# the immutable December 8 Participant Inventory. The digests cover sorted
+# normalized inventory IDs, not workbook bytes or participant counts alone.
+REVIEWED_IMAGING_RELEASE = "tcia-metadata-v2-2026.12.08-63368465fd71"
+REVIEWED_IMAGING_SOURCE = f"tcia_reviewed_imaging_inventory:{REVIEWED_IMAGING_RELEASE}"
+REVIEWED_IMAGING_ID_DIGESTS = {
+    "49481": "6b588ba2cb4183e0a954a90c68cf3e5a88f8a762d2bcdff7b431a37fc68e48db",
+    "52704": "0c0ee9150e957b126871207cdfd31a0b10fff409073a6509435ef3e6bbafbff5",
+    "42467": "f323c8143e7a9fc06e3cd25936d3ea950fca29fc3a6dc1864355e53de58f17ff",
+    "42261": "980ad43ab89d48ab79f36eb5e6ed3bffde7ca99215b745f9ac5b10e248eedf2f",
+    "45765": "1c3d838184ac0ec89fcf347036e823cb46179eb6fbf712d3959b20a4815bf7ff",
+    "55264": "77c52179604b3c13f0306f7feab0bc4fab36b824c9c539a4afb453c0b8e2ff19",
+    "46381": "1ee68f6a65e3b930c69701f34719671bb4710f70a1426736639e43b830094aaf",
+}
+
 # Increment only the affected official downloads when a reviewed identifier
 # mapping changes. This prevents a same-schema incremental build from reusing
 # an older no_patient_rows result without forcing every official source to be
@@ -726,6 +828,13 @@ OFFICIAL_SOURCE_TRANSFORM_VERSIONS = {
     "remind": 1,
     "tcgalggmask": 1,
 }
+
+REVIEWED_OFFICIAL_DOWNLOADS = (
+    REVIEWED_OFFICIAL_ID_COLUMNS.keys()
+    | REVIEWED_REFERENCE_SHEETS.keys()
+    | REVIEWED_REFERENCE_DOWNLOADS.keys()
+    | {NLST_DUPLICATE_DOWNLOAD}
+)
 
 REVIEWED_OFFICIAL_COHORT_PATTERNS = {
     "HEAD-NECK-RADIOMICS-HN1": r"HN\d{4}",
@@ -785,6 +894,10 @@ HUNGARIAN_COLORECTAL_ICD10 = {
 }
 
 NUMERIC_CONCEPTS = {
+    "age_at_imaging_days",
+    "days_from_diagnosis_to_mri",
+    "study_age_at_imaging_years",
+    "tumor_subregion_label_count",
     "age_at_diagnosis",
     "age_at_enrollment_years",
     "age_at_imaging_years",
@@ -821,8 +934,8 @@ RESOLVED_COLUMNS = [
     "screening_result",
 ]
 
-# Observation sites and individual LDCT lesion concepts remain queryable in
-# long-form facts without being collapsed into scalar participant fields.
+# Observation-specific facts remain queryable without becoming scalar
+# participant fields.
 NON_SUBJECT_SUMMARY_CONCEPTS = {
     "observed_anatomic_site",
     "lesion_complete_diagnosis",
@@ -830,6 +943,7 @@ NON_SUBJECT_SUMMARY_CONCEPTS = {
     "lesion_final_diagnosis",
     "lesion_histology",
     "lesion_progression",
+    "study_age_at_imaging_years",
 }
 
 # Carry stable patient attributes and outcomes across a WordPress-confirmed
@@ -1903,6 +2017,16 @@ def normalize_official_subject_id(short_title: str, subject_id: str) -> str:
     return official_subject_id_mapping(short_title, subject_id)[0]
 
 
+def official_transform_version(row: sqlite3.Row) -> int:
+    dataset = normalize_name(row["short_title"])
+    download = (dataset, str(row["download_id"]))
+    if download == ("ldctandprojectiondata", "42661"):
+        return 3
+    if download in REVIEWED_OFFICIAL_DOWNLOADS:
+        return 1
+    return OFFICIAL_SOURCE_TRANSFORM_VERSIONS.get(dataset, 0)
+
+
 def source_signature(row: sqlite3.Row) -> str:
     fields = [
         row["short_title"],
@@ -1917,9 +2041,7 @@ def source_signature(row: sqlite3.Row) -> str:
         row["access_level"],
         row["controlled_access"],
     ]
-    transform_version = OFFICIAL_SOURCE_TRANSFORM_VERSIONS.get(
-        normalize_name(row["short_title"]), 0
-    )
+    transform_version = official_transform_version(row)
     if transform_version:
         fields.append(f"official_transform_v{transform_version}")
     return stable_id(*fields)
@@ -2857,7 +2979,9 @@ def copy_nonofficial_previous(
     }
     if "clinical_imaging_subjects" in available:
         for row in previous.execute("SELECT * FROM clinical_imaging_subjects"):
-            if row["short_title"] not in allowed_short_titles:
+            if row["short_title"] not in allowed_short_titles or row["imaging_source"].startswith(
+                "tcia_reviewed_imaging_inventory:"
+            ):
                 continue
             conn.execute(
                 """INSERT OR REPLACE INTO clinical_imaging_subjects
@@ -2984,7 +3108,9 @@ def copy_idc_previous(
             tuple(row),
         )
     for row in previous.execute("SELECT * FROM clinical_imaging_subjects"):
-        if row["short_title"] not in allowed_short_titles:
+        if row["short_title"] not in allowed_short_titles or row["imaging_source"].startswith(
+            "tcia_reviewed_imaging_inventory:"
+        ):
             continue
         conn.execute(
             """INSERT OR REPLACE INTO clinical_imaging_subjects
@@ -4850,6 +4976,113 @@ def hungarian_colorectal_workbook_facts(
     return facts
 
 
+def prepare_reviewed_id_table(dataset: str, frame: Any) -> Any:
+    """Read the reviewed layout and retain the physical source row index."""
+    if dataset == "qinbreastdcemri":
+        import pandas as pd
+
+        groups = ("Complete response", "Non-complete response")
+        if any(group not in frame.columns for group in groups):
+            raise ValueError("QIN Breast DCE-MRI response group columns changed")
+        records = []
+        indices = []
+        for index, row in frame.iterrows():
+            for group in groups:
+                if clean_value(row[group]):
+                    records.append({"Participant ID": row[group], "Response": group})
+                    indices.append(index)
+        return pd.DataFrame(records, columns=["Participant ID", "Response"], index=indices)
+    if dataset in {"dukebreastcancermri", "covid19ar", "lungfusedctpathology"}:
+        columns = []
+        counts: Counter[str] = Counter()
+        for index, value in enumerate(frame.iloc[0]):
+            name = clean_value(value) or f"Unnamed: {index}"
+            counts[name] += 1
+            columns.append(name if counts[name] == 1 else f"{name}__{counts[name]}")
+        frame = frame.iloc[1:].copy()
+        frame.columns = columns
+    if dataset == "qinbreast02":
+        return frame[frame["NBIA ID"].map(clean_value) != "CDE:"]
+    if dataset == "lungfusedctpathology":
+        return frame[~frame["TCIA Identifier"].map(clean_value).str.startswith("*")]
+    return frame
+
+
+def reviewed_subject_id_mapping(dataset: str, source_id: str) -> tuple[str, str]:
+    """Apply only the identity transformation verified for this download."""
+    if dataset in {"bratsafrica", "pretreatmetstobrainmasks"}:
+        if re.fullmatch(r"[0-9]{1,5}(?:\.0+)?", source_id):
+            prefix = "BraTS-SSA" if dataset == "bratsafrica" else "BraTS-MET"
+            return f"{prefix}-{int(source_id.split('.')[0]):05d}-000", "brats_baseline_id"
+        raise ValueError("Unexpected numeric BraTS participant ID")
+    if dataset in {"midrcricord1a", "midrcricord1b", "midrcricord1c"}:
+        if re.fullmatch(r"[A-Za-z0-9]+-[A-Za-z0-9]+", source_id):
+            return f"MIDRC-RICORD-{dataset[-2:].upper()}-{source_id}", "dataset_prefix"
+        raise ValueError("Unexpected MIDRC Anon MRN format")
+    if dataset == "cctumorheterogeneity":
+        match = re.fullmatch(r"ccth[_-]([ab])[-_]?(\d+)", source_id, re.IGNORECASE)
+        if match:
+            return f"ccth-{match[1].lower()}{int(match[2]):02d}", "case_group_and_number"
+        raise ValueError("Unexpected CC-Tumor-Heterogeneity case format")
+    if dataset == "luadctsurvival":
+        match = re.fullmatch(r"R_?(\d+)", source_id, re.IGNORECASE)
+        if match:
+            return f"R_{int(match[1]):03d}", "luad_r_series_id"
+    return source_id, "reviewed_download_exact_id"
+
+
+def nlst_idc_source_signatures(conn: sqlite3.Connection) -> list[tuple[str, str]]:
+    return [(table, signature) for table, signature in conn.execute(
+        """SELECT t.table_name, s.source_signature
+           FROM clinical_idc_tables t JOIN clinical_sources s USING (source_id)
+           WHERE t.short_title = 'NLST' AND t.ingest_status = 'loaded'
+           ORDER BY t.table_name"""
+    )]
+
+
+def verify_nlst_duplicates(
+    conn: sqlite3.Connection, tables: list[tuple[str, Any]]
+) -> dict[str, Any]:
+    """Prove row-multiset equality over all original TCIA columns."""
+    verified = {}
+    for locator, frame in tables:
+        match = re.fullmatch(r"nlst_780_([a-z]+)_idc_20210527\.csv", Path(locator).name)
+        if not match or match[1] not in NLST_IDC_TABLES or match[1] in verified:
+            raise ValueError("Unexpected table in the reviewed NLST clinical archive")
+        table_name = f"nlst_{match[1]}"
+        idc = conn.execute(
+            """SELECT source_id, row_count FROM clinical_idc_tables
+               WHERE short_title = 'NLST' AND table_name = ? AND ingest_status = 'loaded'""",
+            (table_name,),
+        ).fetchone()
+        columns = sorted(frame.columns)
+        if idc is None or "pid" not in columns or not idc[1]:
+            raise ValueError(f"Cannot verify NLST duplicate without loaded IDC {table_name}")
+
+        def fingerprint(record: dict[str, Any]) -> bytes:
+            if any(column not in record for column in columns):
+                raise ValueError(f"Source columns are missing from {table_name}")
+            values = [str(record[col] if record[col] is not None else "").strip() for col in columns]
+            return hashlib.sha256(json_dumps(values).encode()).digest()
+
+        remaining = Counter(fingerprint(row) for _, row in frame.iterrows())
+        if remaining.total() != idc[1]:
+            raise ValueError(f"TCIA and IDC {table_name} row counts differ")
+        for (row_json,) in conn.execute(
+            "SELECT row_json FROM clinical_rows WHERE source_id = ?", (idc[0],)
+        ):
+            key = fingerprint(json.loads(row_json))
+            if remaining[key] <= 0:
+                raise ValueError(f"TCIA and IDC {table_name} contents differ")
+            remaining[key] -= 1
+        if any(remaining.values()):
+            raise ValueError(f"TCIA and IDC {table_name} row counts differ")
+        verified[match[1]] = {"member": locator, "idc_source_id": idc[0], "rows": idc[1]}
+    if verified.keys() != NLST_IDC_TABLES:
+        raise ValueError("A reviewed NLST clinical table is missing from the archive")
+    return verified
+
+
 def ingest_official_bytes(
     conn: sqlite3.Connection,
     row: sqlite3.Row,
@@ -4858,6 +5091,16 @@ def ingest_official_bytes(
     signature: str,
     data: bytes,
 ) -> tuple[int, int]:
+    dataset = normalize_name(row["short_title"])
+    download_id = str(row["download_id"])
+    download = (dataset, download_id)
+    provenance = {
+        "download_id": row["download_id"],
+        "download_title": row["download_title"],
+        "file_types": row["file_types"],
+        "subject_column_overrides": sorted(SUBJECT_COLUMN_OVERRIDES.get(dataset, set())),
+        "transform_version": official_transform_version(row),
+    }
     insert_source(
         conn,
         source_id=source_id,
@@ -4871,25 +5114,11 @@ def ingest_official_bytes(
         source_date=row["date_updated"] or "",
         artifact_sha256=sha256_bytes(data),
         artifact_bytes=len(data),
-        provenance={
-            "download_id": row["download_id"],
-            "download_title": row["download_title"],
-            "file_types": row["file_types"],
-            "subject_column_overrides": sorted(
-                SUBJECT_COLUMN_OVERRIDES.get(
-                    normalize_name(row["short_title"]), set()
-                )
-            ),
-            "transform_version": OFFICIAL_SOURCE_TRANSFORM_VERSIONS.get(
-                normalize_name(row["short_title"]), 0
-            ),
-        },
+        provenance=provenance,
     )
     loaded_rows = 0
     subjects: set[str] = set()
     reference_spreadsheetml = None
-    dataset = normalize_name(row["short_title"])
-    download_id = str(row["download_id"])
     if (
         dataset == "acrinhnsccfdgpetct"
         and download_id in {"41207", "41209"}
@@ -4912,10 +5141,69 @@ def ingest_official_bytes(
         )
     if not tables:
         raise RuntimeError("no supported CSV/TSV/XLS/XLSX table found")
+    if download == NLST_DUPLICATE_DOWNLOAD:
+        provenance["reviewed_duplicate_idc_tables"] = verify_nlst_duplicates(conn, tables)
+        conn.execute(
+            "UPDATE clinical_sources SET provenance_json = ? WHERE source_id = ?",
+            (json_dumps(provenance), source_id),
+        )
+        return 0, 0
+    reviewed_columns = REVIEWED_OFFICIAL_ID_COLUMNS.get(download, {})
+    available_sheets = {
+        name.rpartition("::")[2] if "::" in name else None for name, _ in tables
+    }
+    if missing_sheets := reviewed_columns.keys() - available_sheets:
+        raise ValueError(f"Reviewed clinical sheets are missing: {sorted(map(str, missing_sheets))}")
+    reference_tables = []
     for table_name, frame in tables:
         if frame is None or frame.empty:
             continue
-        frame = prepare_official_table(row["short_title"], table_name, frame)
+        workbook, separator, sheet_name = table_name.rpartition("::")
+        sheet = sheet_name if separator else None
+        ldct_key_headers = LDCT_KEY_WORKBOOKS.get(Path(workbook).name)
+        reference_headers = REVIEWED_REFERENCE_DOWNLOADS.get(download)
+        if (
+            (
+                reference_headers
+                and tuple(frame.columns[:len(reference_headers)]) == reference_headers
+            )
+            or sheet in REVIEWED_REFERENCE_SHEETS.get(download, ())
+            or (
+                download == ("ldctandprojectiondata", "42661")
+                and sheet == "KEY"
+                and ldct_key_headers
+                and ldct_key_headers == tuple(
+                    str(column) for column in frame.columns
+                    if not str(column).startswith("Unnamed:")
+                )
+            )
+        ):
+            reference_tables.append(table_name)
+            continue
+        expected_column = reviewed_columns.get(sheet)
+        if expected_column:
+            frame = prepare_reviewed_id_table(dataset, frame)
+            matching_columns = [
+                column for column in frame.columns
+                if normalize_name(column) == normalize_name(expected_column)
+            ]
+            if len(matching_columns) != 1:
+                raise ValueError(f"{table_name}: expected one {expected_column} column")
+            subject_column = matching_columns[0]
+        else:
+            frame = prepare_official_table(row["short_title"], table_name, frame)
+            subject_column = choose_subject_column(frame.columns, row["short_title"])
+        row_grain = None
+        if expected_column:
+            row_grain = {
+                "cmmd": "breast_or_lesion",
+                "midrcricord1a": "exam",
+                "midrcricord1b": "exam",
+                "midrcricord1c": "exam",
+                "psmapetctlesions": "imaging_study",
+            }.get(dataset)
+            if dataset == "covid19ar" and sheet == "Imaging Studies":
+                row_grain = "imaging_study"
         dictionary_rows = ingest_official_source_dictionary(
             conn,
             source_id=source_id,
@@ -4925,9 +5213,6 @@ def ingest_official_bytes(
         )
         if dictionary_rows:
             continue
-        subject_column = choose_subject_column(
-            frame.columns, row["short_title"]
-        )
         if subject_column is None:
             warning(
                 conn,
@@ -4947,9 +5232,14 @@ def ingest_official_bytes(
             if not source_subject_id:
                 continue
             values = {str(column): record[column] for column in frame.columns}
-            subject_id, subject_id_mapping_method = official_subject_id_mapping(
-                row["short_title"], source_subject_id
-            )
+            if expected_column:
+                subject_id, subject_id_mapping_method = reviewed_subject_id_mapping(
+                    dataset, source_subject_id
+                )
+            else:
+                subject_id, subject_id_mapping_method = official_subject_id_mapping(
+                    row["short_title"], source_subject_id
+                )
             facts: list[tuple[str, str, str, str | None]] = []
             for column in frame.columns:
                 if (
@@ -4978,6 +5268,14 @@ def ingest_official_bytes(
                     row["short_title"], column
                 )
                 value = clean_value(record[column])
+                unit = unit_for_source_column(row["short_title"], column)
+                if expected_column:
+                    column_key = normalize_name(column)
+                    concept, unit = REVIEWED_OFFICIAL_FACT_COLUMNS.get(dataset, {}).get(
+                        column_key, (concept, unit)
+                    )
+                    if dataset in {"midrcricord1a", "midrcricord1b", "midrcricord1c"} and column_key == "anonsex":
+                        concept = "sex_at_birth"
                 if concept and value:
                     # Preserve official source codes in value_text. Audited
                     # dataset-specific decoding occurs in the QC layer and is
@@ -4987,7 +5285,7 @@ def ingest_official_bytes(
                             concept,
                             value,
                             str(column),
-                            unit_for_source_column(row["short_title"], column),
+                            unit,
                         )
                     )
             facts.extend(
@@ -5033,6 +5331,7 @@ def ingest_official_bytes(
                     "source_subject_column": str(subject_column),
                     "source_subject_id": source_subject_id,
                     "subject_id_mapping_method": subject_id_mapping_method,
+                    **({"source_row_grain": row_grain} if row_grain else {}),
                     **ldct_source_row_provenance(
                         row["short_title"], values
                     ),
@@ -5067,6 +5366,12 @@ def ingest_official_bytes(
                 )
                 loaded_rows += 1
                 subjects.add(normalize_subject(subject_id))
+    if reference_tables:
+        provenance["reviewed_reference_tables"] = reference_tables
+        conn.execute(
+            "UPDATE clinical_sources SET provenance_json = ? WHERE source_id = ?",
+            (json_dumps(provenance), source_id),
+        )
     return loaded_rows, len(subjects)
 
 
@@ -5887,6 +6192,59 @@ def promote_imaging_subject_ids(
         (short_title,),
     )
     return promoted
+
+
+def promote_verified_inventory_cohorts(conn: sqlite3.Connection) -> dict[str, Any]:
+    results = {}
+    for (dataset, download_id) in REVIEWED_OFFICIAL_ID_COLUMNS:
+        expected = REVIEWED_IMAGING_ID_DIGESTS.get(download_id)
+        if not expected:
+            continue
+        source_id = f"tcia-download:{dataset}:{download_id}"
+        rows = conn.execute(
+            """SELECT DISTINCT short_title, subject_id, subject_key FROM clinical_rows
+               WHERE source_id = ? ORDER BY subject_key""",
+            (source_id,),
+        ).fetchall()
+        if not rows:
+            continue
+        short_title = rows[0][0]
+        actual = sha256_bytes(json_dumps(sorted({
+            normalize_subject(row[1]) for row in rows
+        })).encode())
+        # Re-evaluate copied official rows against the current build's imaging
+        # evidence even if an older build marked them as image-backed.
+        conn.execute(
+            """UPDATE clinical_rows SET has_imaging = EXISTS (
+                   SELECT 1 FROM clinical_imaging_subjects i
+                   WHERE i.subject_key = clinical_rows.subject_key
+               ) WHERE source_id = ?""",
+            (source_id,),
+        )
+        if actual != expected:
+            warning(
+                conn, "reviewed_imaging_cohort_mismatch",
+                f"Download {download_id} no longer matches the imaging ID set in {REVIEWED_IMAGING_RELEASE}",
+                source_id=source_id, short_title=short_title,
+            )
+            results[short_title] = {"status": "manual_review", "subject_id_sha256": actual}
+            continue
+        existing_keys = {
+            row[0] for row in conn.execute(
+                "SELECT subject_key FROM clinical_imaging_subjects WHERE short_title = ?",
+                (short_title,),
+            )
+        }
+        results[short_title] = {
+            "status": "verified",
+            "subject_id_sha256": actual,
+            "inventory_release": REVIEWED_IMAGING_RELEASE,
+            "promoted_imaging_subjects": promote_imaging_subject_ids(
+                conn, short_title, (row[1] for row in rows if row[2] not in existing_keys),
+                REVIEWED_IMAGING_SOURCE,
+            ),
+        }
+    return results
 
 
 def promote_reviewed_official_id_cohorts(
@@ -7961,7 +8319,8 @@ def materialize_clinical_qc(conn: sqlite3.Connection) -> dict[str, int]:
         """SELECT * FROM clinical_build_warnings
            WHERE warning_type IN ('subject_column_not_found',
                                   'official_download_fetch_failed',
-                                  'official_download_ingest_failed')"""
+                                  'official_download_ingest_failed',
+                                  'reviewed_imaging_cohort_mismatch')"""
     ).fetchall()
     for item in coverage_warnings:
         warning_text = item["warning_text"] or ""
@@ -7986,6 +8345,11 @@ def materialize_clinical_qc(conn: sqlite3.Connection) -> dict[str, int]:
                     "conservative subject identifier mapping is defined."
                 )
             )
+        elif item["warning_type"] == "reviewed_imaging_cohort_mismatch":
+            rule_id = "reviewed_imaging_cohort_mismatch"
+            disposition = "manual_review"
+            severity = "warning"
+            message = "Recheck the official subject IDs against the published imaging inventory."
         elif item["warning_type"] == "official_download_fetch_failed":
             rule_id = "official_clinical_download_fetch_failure"
             disposition = "manual_review"
@@ -8084,7 +8448,11 @@ def materialize_subjects(conn: sqlite3.Connection) -> None:
                         "priority": fact["source_priority"],
                     },
                 )
-            if len(distinct) > 1 and not yale_longitudinal_age:
+            if (
+                len(distinct) > 1
+                and not yale_longitudinal_age
+                and concept != "study_age_at_imaging_years"
+            ):
                 conflicts[concept] = list(distinct.values())
             if concept in NON_SUBJECT_SUMMARY_CONCEPTS:
                 continue
@@ -9118,6 +9486,11 @@ def build(args: argparse.Namespace) -> None:
             f"tcia-download:{normalize_name(row['short_title'])}:{download_key}"
         )
         signature = source_signature(row)
+        is_nlst_duplicate = (
+            normalize_name(row["short_title"]), str(row["download_id"])
+        ) == NLST_DUPLICATE_DOWNLOAD
+        if is_nlst_duplicate:
+            signature = stable_id(signature, json_dumps(nlst_idc_source_signatures(conn)))
         status = "pending"
         loaded_rows = 0
         loaded_subjects = 0
@@ -9126,6 +9499,9 @@ def build(args: argparse.Namespace) -> None:
             previous_db
             and previous_schema_compatible
             and not args.refresh_all_official
+            # Check the current TCIA ZIP even if WordPress metadata did not
+            # change. Offline reuse is bound to the same IDC source signatures.
+            and (not is_nlst_duplicate or args.no_fetch_official)
         ):
             previous = sqlite3.connect(previous_db)
             old = previous.execute(
@@ -9372,6 +9748,7 @@ def build(args: argparse.Namespace) -> None:
         "reviewed_official_id_cohort_result",
         reviewed_id_cohort_result,
     )
+    insert_meta(conn, "verified_inventory_cohort_result", promote_verified_inventory_cohorts(conn))
     tompei_cmmd_result = promote_tompei_cmmd_package_cohort(
         conn,
         snapshot_db,

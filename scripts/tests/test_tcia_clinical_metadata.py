@@ -24,6 +24,101 @@ SPEC.loader.exec_module(CLINICAL)
 
 
 class ClinicalMetadataTest(unittest.TestCase):
+    def test_reviewed_brats_mapping_is_download_and_sheet_scoped(self) -> None:
+        conn = CLINICAL.init_db(Path(":memory:"), replace=False)
+        self.addCleanup(conn.close)
+        title = "BraTS-Africa"
+        CLINICAL.promote_imaging_subject_ids(conn, title, {"BraTS-SSA-00012-000"}, "test")
+        row = {
+            "short_title": title, "download_id": "49481", "download_title": "Clinical data",
+            "download_url": "https://example.test/clinical.xlsx", "date_updated": "",
+            "file_types": '["XLSX"]',
+        }
+        columns = ["Subject ID (0x)", "Center"]
+        frames = [
+            (f"{row['download_url']}::{sheet}", CLINICAL.SimpleFrame(
+                columns, [dict(zip(columns, (12, "Example")))] if sheet == "95 Glioma" else [],
+            ))
+            for sheet in ("51 OtherNeoplasms", "95 Glioma")
+        ]
+        with patch.object(CLINICAL, "read_tables", return_value=frames):
+            self.assertEqual(CLINICAL.ingest_official_bytes(
+                conn, row, source_id="reviewed", signature="sig", data=b"test",
+            ), (1, 1))
+            self.assertEqual(CLINICAL.ingest_official_bytes(
+                conn, dict(row, download_id="other"), source_id="other",
+                signature="sig", data=b"test",
+            ), (0, 0))
+        result = conn.execute(
+            """SELECT subject_id, has_imaging, json_extract(row_json, '$."Subject ID (0x)"')
+               FROM clinical_rows"""
+        ).fetchone()
+        self.assertEqual(tuple(result), ("BraTS-SSA-00012-000", 1, "12"))
+
+    def test_reviewed_inventory_cohort_rejects_same_size_with_wrong_ids(self) -> None:
+        conn = CLINICAL.init_db(Path(":memory:"), replace=False)
+        self.addCleanup(conn.close)
+        source = "tcia-download:bratsafrica:49481"
+        title = "BraTS-Africa"
+        CLINICAL.insert_source(
+            conn, source_id=source, source_kind="tcia_clinical_download",
+            short_title=title, source_signature_value="sig",
+        )
+        CLINICAL.insert_row_and_facts(
+            conn, source_id=source, source_kind="tcia_clinical_download",
+            short_title=title, subject_id="BraTS-SSA-00012-000", table_name="95 Glioma",
+            row_number=2, row={"Subject ID (0x)": "12"}, facts=[], has_imaging=True,
+        )
+        for expected_id, expected_status, has_imaging in (
+            ("brats-ssa-00013-000", "manual_review", 0),
+            ("brats-ssa-00012-000", "verified", 1),
+        ):
+            digest = CLINICAL.sha256_bytes(CLINICAL.json_dumps([expected_id]).encode())
+            with patch.dict(CLINICAL.REVIEWED_IMAGING_ID_DIGESTS, {"49481": digest}):
+                result = CLINICAL.promote_verified_inventory_cohorts(conn)
+            self.assertEqual(result[title]["status"], expected_status)
+            self.assertEqual(conn.execute("SELECT has_imaging FROM clinical_rows").fetchone()[0],
+                             has_imaging)
+        self.assertEqual(conn.execute(
+            "SELECT imaging_source FROM clinical_imaging_subjects"
+        ).fetchone()[0], CLINICAL.REVIEWED_IMAGING_SOURCE)
+
+    def test_nlst_duplicate_check_requires_identical_rows_and_multiplicity(self) -> None:
+        conn = CLINICAL.init_db(Path(":memory:"), replace=False)
+        self.addCleanup(conn.close)
+        tables = []
+        for suffix in sorted(CLINICAL.NLST_IDC_TABLES):
+            source = f"idc-clinical:nlst:nlst_{suffix}"
+            CLINICAL.insert_source(
+                conn, source_id=source, source_kind="idc_clinical",
+                short_title="NLST", source_signature_value="sig",
+            )
+            conn.execute(
+                """INSERT INTO clinical_idc_tables
+                   (collection_id, short_title, table_name, idc_version, source_id,
+                    column_count, row_count, subject_count, subjects_with_imaging, ingest_status)
+                   VALUES ('nlst', 'NLST', ?, 'test', ?, 3, 2, 1, 1, 'loaded')""",
+                (f"nlst_{suffix}", source),
+            )
+            for number in (2, 3):
+                CLINICAL.insert_row_and_facts(
+                    conn, source_id=source, source_kind="idc_clinical",
+                    short_title="NLST", table_name=f"nlst_{suffix}", subject_id="1",
+                    row_number=number, row={"pid": "1", "value": "same", "dicom_patient_id": "1"},
+                    facts=[], has_imaging=True,
+                )
+            tables.append((f"archive.zip!/nlst_780_{suffix}_idc_20210527.csv",
+                           CLINICAL.SimpleFrame(["pid", "value"], [
+                               {"pid": "1", "value": "same "}, {"pid": "1", "value": "same"},
+                           ])))
+        result = CLINICAL.verify_nlst_duplicates(conn, tables)
+        self.assertEqual(sum(item["rows"] for item in result.values()), 10)
+        changed = CLINICAL.SimpleFrame(["pid", "value"], [
+            {"pid": "1", "value": "same"}, {"pid": "1", "value": "changed"},
+        ])
+        with self.assertRaisesRegex(ValueError, "contents differ"):
+            CLINICAL.verify_nlst_duplicates(conn, [(tables[0][0], changed), *tables[1:]])
+
     def test_hnscc_3dct_rt_preserves_merged_participant_phases(self) -> None:
         from types import SimpleNamespace
 
