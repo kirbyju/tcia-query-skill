@@ -713,8 +713,10 @@ REVIEWED_OFFICIAL_ID_COLUMNS = {
     ("cmmd", "44387"): {"Sheet1": "ID1"},
     ("codeximagingofhcc", "42467"): {"CODEX imaging of HCC_Clinical d": "Sample ID"},
     ("covid19ar", "41833"): {"Imaging Studies": "patient_id", "Patient Data": "PATIENT_ID"},
+    ("ctcolonography", "55784"): {None: "Blinded_ID"},
     ("dukebreastcancermri", "42197"): {"Data": "Patient ID"},
     ("exact", "42261"): {"Sheet1": "ExACT ID"},
+    ("healthytotalbodycts", "42743"): {"HS_All": "Subject Number"},
     ("lgg1p19qdeletion", "42633"): {"Sheet1": "Filename"},
     ("luadctsurvival", "45765"): {None: "RID"},
     ("lungfusedctpathology", "42275"): {"Lung-Fused-CT-Pathology": "TCIA Identifier"},
@@ -727,7 +729,14 @@ REVIEWED_OFFICIAL_ID_COLUMNS = {
     ("psmapetctlesions", "52872"): {None: "case_identifier_number"},
     ("qinbreastdcemri", "45421"): {"Sheet1": "Participant ID"},
     ("qinbreast02", "43269"): {"QIN-BREAST-02_ClinData20191022": "NBIA ID"},
+    ("rembrandt", "43413"): {"report": "Sample"},
 }
+
+REVIEWED_UNRESOLVED_OFFICIAL_IDS = {
+    ("ctcolonography", "55784"): "1.3.6.1.4.1.9328.50.4.0456",
+    ("rembrandt", "43413"): "hf0652.4",
+}
+HEALTHY_TOTAL_BODY_CT_SUMMARY_LABELS = {"average", "std dev", "min", "max"}
 
 REVIEWED_OFFICIAL_FACT_COLUMNS = {
     "bratsafrica": {
@@ -742,6 +751,13 @@ REVIEWED_OFFICIAL_FACT_COLUMNS = {
         "distantmetastasisyn": ("distant_metastasis", None),
         "diseasestatusatlastcontact": ("disease_status_at_last_contact", None),
     },
+    # QIN 6664's machine-readable dictionary defines these columns.
+    "ctcolonography": {
+        "a0e9": ("ethnicity", None),
+        "a0e11": ("sex_at_birth", None),
+        "a0e12": ("country_of_residence", None),
+        "i1e12": ("family_history", None),
+    },
     "dukebreastcancermri": {
         "daystomrifromthedateofdiagnosis": ("days_from_diagnosis_to_mri", "days"),
         "menopauseatdiagnosis": ("menopausal_status_at_diagnosis", None),
@@ -754,6 +770,11 @@ REVIEWED_OFFICIAL_FACT_COLUMNS = {
         "circumferentialinvolvement": ("circumferential_involvement", None),
         "involvementofadjacentorgans": ("adjacent_organ_involvement", None),
     },
+    "healthytotalbodycts": {
+        "weightkg": ("weight_kg", "kg"),
+        "heightm": ("height_m", "m"),
+        "bodymassindexkgm2": ("body_mass_index", "kg/m²"),
+    },
     "luadctsurvival": {"survivallabel": ("survival_group", None)},
     "nsclcradiomicsgenomics": {
         "characteristicstaggender": ("sex_at_birth", None),
@@ -761,6 +782,10 @@ REVIEWED_OFFICIAL_FACT_COLUMNS = {
     },
     "pedicranialcthealthy": {"ageatimagingdays": ("age_at_imaging_days", "days")},
     "psmapetctlesions": {"ageatimaging": ("study_age_at_imaging_years", "years")},
+    "rembrandt": {
+        "ageatdxyears": ("age_at_diagnosis_band", "years"),
+        "survivalmonths": ("reported_survival_months", "months"),
+    },
 }
 
 REVIEWED_REFERENCE_SHEETS = {
@@ -794,6 +819,9 @@ NLST_IDC_TABLES = {"canc", "ctab", "ctabc", "prsn", "screen"}
 REVIEWED_IMAGING_RELEASE = "tcia-metadata-v2-2026.12.08-63368465fd71"
 REVIEWED_IMAGING_SOURCE = f"tcia_reviewed_imaging_inventory:{REVIEWED_IMAGING_RELEASE}"
 REVIEWED_IMAGING_ID_DIGESTS = {
+    "43413": "6f41f752d5c2a1191c1038c3925b35d3bf80d6fb65648de4e0829162472122f7",
+    "55784": "6bbd30e6b4de4bbc1beeb28cfaa88f942f4f4fc227fd4330b17728f3a486d8ca",
+    "42743": "7ba56d36d7535ada445ef265f1ad3b3abc4e11fed2b1a212f3e50416624a6052",
     "49481": "6b588ba2cb4183e0a954a90c68cf3e5a88f8a762d2bcdff7b431a37fc68e48db",
     "52704": "0c0ee9150e957b126871207cdfd31a0b10fff409073a6509435ef3e6bbafbff5",
     "42467": "f323c8143e7a9fc06e3cd25936d3ea950fca29fc3a6dc1864355e53de58f17ff",
@@ -895,9 +923,13 @@ HUNGARIAN_COLORECTAL_ICD10 = {
 
 NUMERIC_CONCEPTS = {
     "age_at_imaging_days",
+    "body_mass_index",
     "days_from_diagnosis_to_mri",
+    "height_m",
+    "reported_survival_months",
     "study_age_at_imaging_years",
     "tumor_subregion_label_count",
+    "weight_kg",
     "age_at_diagnosis",
     "age_at_enrollment_years",
     "age_at_imaging_years",
@@ -5028,6 +5060,8 @@ def reviewed_subject_id_mapping(dataset: str, source_id: str) -> tuple[str, str]
         match = re.fullmatch(r"R_?(\d+)", source_id, re.IGNORECASE)
         if match:
             return f"R_{int(match[1]):03d}", "luad_r_series_id"
+    if dataset == "rembrandt" and re.fullmatch(r"\d{3}_\d{2}_\d{4}", source_id):
+        return source_id.replace("_", "-"), "rembrandt_numeric_id_separator"
     return source_id, "reviewed_download_exact_id"
 
 
@@ -5231,6 +5265,19 @@ def ingest_official_bytes(
             ).get(index, "")
             if not source_subject_id:
                 continue
+            if expected_column:
+                source_id_key = normalize_subject(source_subject_id)
+                if source_id_key == REVIEWED_UNRESOLVED_OFFICIAL_IDS.get(download):
+                    warning(
+                        conn, "official_subject_id_unresolved", source_subject_id,
+                        source_id=source_id, short_title=row["short_title"],
+                    )
+                    continue
+                if (
+                    download == ("healthytotalbodycts", "42743")
+                    and source_id_key in HEALTHY_TOTAL_BODY_CT_SUMMARY_LABELS
+                ):
+                    continue
             values = {str(column): record[column] for column in frame.columns}
             if expected_column:
                 subject_id, subject_id_mapping_method = reviewed_subject_id_mapping(
@@ -8320,6 +8367,7 @@ def materialize_clinical_qc(conn: sqlite3.Connection) -> dict[str, int]:
            WHERE warning_type IN ('subject_column_not_found',
                                   'official_download_fetch_failed',
                                   'official_download_ingest_failed',
+                                  'official_subject_id_unresolved',
                                   'reviewed_imaging_cohort_mismatch')"""
     ).fetchall()
     for item in coverage_warnings:
@@ -8350,6 +8398,11 @@ def materialize_clinical_qc(conn: sqlite3.Connection) -> dict[str, int]:
             disposition = "manual_review"
             severity = "warning"
             message = "Recheck the official subject IDs against the published imaging inventory."
+        elif item["warning_type"] == "official_subject_id_unresolved":
+            rule_id = "official_subject_id_unresolved"
+            disposition = "manual_review"
+            severity = "warning"
+            message = "Held this source row pending confirmation of its imaging identity or clinical-only status."
         elif item["warning_type"] == "official_download_fetch_failed":
             rule_id = "official_clinical_download_fetch_failure"
             disposition = "manual_review"

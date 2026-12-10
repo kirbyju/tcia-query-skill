@@ -24,6 +24,49 @@ SPEC.loader.exec_module(CLINICAL)
 
 
 class ClinicalMetadataTest(unittest.TestCase):
+    def test_reviewed_partial_imports_route_only_unresolved_ids_to_qc(self) -> None:
+        conn = CLINICAL.init_db(Path(":memory:"), replace=False)
+        self.addCleanup(conn.close)
+        cases = [
+            ("REMBRANDT", "43413", "report", "Sample",
+             ["900_00_1234", "HF0652.4"], "900-00-1234"),
+            ("CT COLONOGRAPHY", "55784", None, "Blinded_ID",
+             ["1.3.6.1.4.1.9328.50.4.0546", "1.3.6.1.4.1.9328.50.4.0456"],
+             "1.3.6.1.4.1.9328.50.4.0546"),
+            ("Healthy-Total-Body-CTs", "42743", "HS_All", "Subject Number",
+             ["Healthy-Total-Body-CTs-001", "Average", "Std Dev", "Min", "Max"],
+             "Healthy-Total-Body-CTs-001"),
+        ]
+        for title, download, sheet, column, ids, imaging_id in cases:
+            url = "https://example.test/clinical.xlsx" if sheet else "https://example.test/clinical.tsv"
+            table = f"{url}::{sheet}" if sheet else url
+            CLINICAL.promote_imaging_subject_ids(conn, title, {imaging_id}, "test")
+            row = {
+                "short_title": title, "download_id": download, "download_title": "Clinical data",
+                "download_url": url, "date_updated": "", "file_types": "[]",
+            }
+            frame = CLINICAL.SimpleFrame([column], [{column: raw_id} for raw_id in ids])
+            with patch.object(CLINICAL, "read_tables", return_value=[(table, frame)]):
+                self.assertEqual(CLINICAL.ingest_official_bytes(
+                    conn, row, source_id=download, signature="test", data=b"test",
+                ), (1, 1))
+            result = conn.execute(
+                "SELECT subject_id, has_imaging, row_number, row_json FROM clinical_rows WHERE source_id=?",
+                (download,),
+            ).fetchone()
+            self.assertEqual(tuple(result[:3]), (imaging_id, 1, 2))
+            self.assertEqual(json.loads(result[3])[column], ids[0])
+        CLINICAL.materialize_clinical_qc(conn)
+        findings = conn.execute(
+            """SELECT source_id, original_value, review_status FROM clinical_qc_findings
+               WHERE rule_id='official_subject_id_unresolved' ORDER BY source_id"""
+        ).fetchall()
+        self.assertEqual([tuple(item) for item in findings], [
+            ("43413", "HF0652.4", "open"),
+            ("55784", "1.3.6.1.4.1.9328.50.4.0456", "open"),
+        ])
+        self.assertEqual(conn.execute("SELECT COUNT(*) FROM clinical_build_warnings").fetchone()[0], 2)
+
     def test_reviewed_brats_mapping_is_download_and_sheet_scoped(self) -> None:
         conn = CLINICAL.init_db(Path(":memory:"), replace=False)
         self.addCleanup(conn.close)
