@@ -2338,6 +2338,149 @@
         "no claim that the older CALGB50303 UIDs are part of the V2 download",
         "no new controlled access grant or source-health or release-validation waiver"
       ]
+    },
+    {
+      "batch_id": "december-clinical-refresh-clinical-facts-2026-12-12",
+      "reviewer": "TCIA maintainer Justin Kirby, recorded by Codex",
+      "approved_at": "2026-12-12T14:46:35Z",
+      "rationale": "Publish the reviewed official clinical workbook facts, source-verified inheritance, numeric display updates, and QIN-BREAST-02 diagnosis replacements and provenance updates.",
+      "evidence_id": "github-actions:48906058598:metadata_change_report",
+      "evidence": "Published baseline 63368465fd717162454f4b24340f40f5ca1b23763918bdbb48955c773834ecc8; producer 9cd5b353c44a79f7624e65fd08ee07cc18c73077; independently reviewed report 7442c181bfdcbd0b3e94312cd609b61479d9c8a32cd2fb633aa3dd591df5fad1 with the same exact changes as run 48679028277. Maintainer approvals for the first 13,504 changes were recorded in local commits 49ffa8d, 00a1d79, and d10bcee; final 20,795 changes explicitly approved on December 12. Final review receipt SHA-256 5c3a8ca3450ddfdd479d419a5da71717caecce73e46b0b48c570af28ee362d3b.",
+      "baseline_release_fingerprint": "63368465fd717162454f4b24340f40f5ca1b23763918bdbb48955c773834ecc8",
+      "artifact": "clinical",
+      "entity_table": "clinical_facts",
+      "change_count": 25480,
+      "change_kind_counts": {
+        "added": 25421,
+        "modified": 46,
+        "removed": 13
+      },
+      "changes_sha256": "5ebd1309b4c41725365461c7fb7e8d60686814ec4f53f510bde18ea03ff87347",
+      "negative_scope": [
+        "no changes outside the exact artifact, table, ordered primary keys, and before/after row hashes",
+        "no source-health, validation, or access waiver"
+      ]
+    },
+    {
+      "batch_id": "december-clinical-refresh-clinical-subjects-2026-12-12",
+      "reviewer": "TCIA maintainer Justin Kirby, recorded by Codex",
+      "approved_at": "2026-12-12T14:46:35Z",
+      "rationale": "Publish the reproduced participant summaries arising from reviewed official clinical facts, cohort evidence, dataset-level inference, validated inheritance, and display formatting.",
+      "evidence_id": "github-actions:48906058598:metadata_change_report",
+      "evidence": "Published baseline 63368465fd717162454f4b24340f40f5ca1b23763918bdbb48955c773834ecc8; producer 9cd5b353c44a79f7624e65fd08ee07cc18c73077; independently reviewed report 7442c181bfdcbd0b3e94312cd609b61479d9c8a32cd2fb633aa3dd591df5fad1 with the same exact changes as run 48679028277. Maintainer approvals for the first 13,504 changes were recorded in local commits 49ffa8d, 00a1d79, and d10bcee; final 20,795 changes explicitly approved on December 12. Final review receipt SHA-256 5c3a8ca3450ddfdd479d419a5da71717caecce73e46b0b48c570af28ee362d3b.",
+      "baseline_release_fingerprint": "63368465fd717162454f4b24340f40f5ca1b23763918bdbb48955c773834ecc8",
+      "artifact": "clinical",
+      "entity_table": "clinical_subjects",
+      "change_count": 8748,
+      "change_kind_counts": {
+        "added": 2757,
+        "modified": 5991
+      },
+      "changes_sha256": "bab67e852bd31602bf96bfed27d3f0fb4d844bdfc33108e88e5e6cc1e28703c8",
+      "negative_scope": [
+        "no changes outside the exact artifact, table, ordered primary keys, and before/after row hashes",
+        "no source-health, validation, or access waiver"
+      ]
+    },
+    {
+      "batch_id": "december-clinical-refresh-correction-cases-2026-12-12",
+      "reviewer": "TCIA maintainer Justin Kirby, recorded by Codex",
+      "approved_at": "2026-12-12T14:46:35Z",
+      "rationale": "Record the 23 cases reproduced from the reviewed clinical normalization policies.",
+      "evidence_id": "github-actions:48906058598:metadata_change_report",
+      "evidence": "Published baseline 63368465fd717162454f4b24340f40f5ca1b23763918bdbb48955c773834ecc8; producer 9cd5b353c44a79f7624e65fd08ee07cc18c73077; independently reviewed report 7442c181bfdcbd0b3e94312cd609b61479d9c8a32cd2fb633aa3dd591df5fad1 with the same exact changes as run 48679028277. Maintainer approvals for the first 13,504 changes were recorded in local commits 49ffa8d, 00a1d79, and d10bcee; final 20,795 changes explicitly approved on December 12. Final review receipt SHA-256 5c3a8ca3450ddfdd479d419a5da71717caecce73e46b0b48c570af28ee362d3b.",
+      "baseline_release_fingerprint": "63368465fd717162454f4b24340f40f5ca1b23763918bdbb48955c773834ecc8",
+      "artifact": "correction_registry",
+      "entity_table": "correction_cases",
+      "change_count": 23,
+      "change_kind_counts": {
+        "added": 23
+      },
+      "changes_sha256": "601f59a2e6b17b59187ee3c3a33a2fb3f2f355254f7ca8762e247e8edc27fdf2",
+      "negative_scope": [
+        "no changes outside the exact artifact, table, ordered primary keys, and before/after row hashes",
+        "no source-health, validation, or access waiver"
+      ]
+    },
+    {
+      "batch_id": "december-clinical-refresh-correction-decisions-2026-12-12",
+      "reviewer": "TCIA maintainer Justin Kirby, recorded by Codex",
+      "approved_at": "2026-12-12T14:46:35Z",
+      "rationale": "Record the 23 reviewed clinical normalization decisions governing subject columns, ACRIN enrollment age and units, clinical artifact transforms, and one vital-status code.",
+      "evidence_id": "github-actions:48906058598:metadata_change_report",
+      "evidence": "Published baseline 63368465fd717162454f4b24340f40f5ca1b23763918bdbb48955c773834ecc8; producer 9cd5b353c44a79f7624e65fd08ee07cc18c73077; independently reviewed report 7442c181bfdcbd0b3e94312cd609b61479d9c8a32cd2fb633aa3dd591df5fad1 with the same exact changes as run 48679028277. Maintainer approvals for the first 13,504 changes were recorded in local commits 49ffa8d, 00a1d79, and d10bcee; final 20,795 changes explicitly approved on December 12. Final review receipt SHA-256 5c3a8ca3450ddfdd479d419a5da71717caecce73e46b0b48c570af28ee362d3b.",
+      "baseline_release_fingerprint": "63368465fd717162454f4b24340f40f5ca1b23763918bdbb48955c773834ecc8",
+      "artifact": "correction_registry",
+      "entity_table": "correction_decisions",
+      "change_count": 23,
+      "change_kind_counts": {
+        "added": 23
+      },
+      "changes_sha256": "b7750b92ea1a9d47df9668e2a5f5d6b726b3f31de7428d62bc4175cd2007319d",
+      "negative_scope": [
+        "no changes outside the exact artifact, table, ordered primary keys, and before/after row hashes",
+        "no source-health, validation, or access waiver"
+      ]
+    },
+    {
+      "batch_id": "december-clinical-refresh-correction-effects-2026-12-12",
+      "reviewer": "TCIA maintainer Justin Kirby, recorded by Codex",
+      "approved_at": "2026-12-12T14:46:35Z",
+      "rationale": "Record the 23 reproduced effects of the reviewed clinical normalization decisions.",
+      "evidence_id": "github-actions:48906058598:metadata_change_report",
+      "evidence": "Published baseline 63368465fd717162454f4b24340f40f5ca1b23763918bdbb48955c773834ecc8; producer 9cd5b353c44a79f7624e65fd08ee07cc18c73077; independently reviewed report 7442c181bfdcbd0b3e94312cd609b61479d9c8a32cd2fb633aa3dd591df5fad1 with the same exact changes as run 48679028277. Maintainer approvals for the first 13,504 changes were recorded in local commits 49ffa8d, 00a1d79, and d10bcee; final 20,795 changes explicitly approved on December 12. Final review receipt SHA-256 5c3a8ca3450ddfdd479d419a5da71717caecce73e46b0b48c570af28ee362d3b.",
+      "baseline_release_fingerprint": "63368465fd717162454f4b24340f40f5ca1b23763918bdbb48955c773834ecc8",
+      "artifact": "correction_registry",
+      "entity_table": "correction_effects",
+      "change_count": 23,
+      "change_kind_counts": {
+        "added": 23
+      },
+      "changes_sha256": "b0d874010b5c25f6e137a5390acc400a7e18e274977db09c1933e253c45e7576",
+      "negative_scope": [
+        "no changes outside the exact artifact, table, ordered primary keys, and before/after row hashes",
+        "no source-health, validation, or access waiver"
+      ]
+    },
+    {
+      "batch_id": "december-clinical-refresh-correction-validations-2026-12-12",
+      "reviewer": "TCIA maintainer Justin Kirby, recorded by Codex",
+      "approved_at": "2026-12-12T14:46:35Z",
+      "rationale": "Record the reproduced integrity validation for the updated decision set.",
+      "evidence_id": "github-actions:48906058598:metadata_change_report",
+      "evidence": "Published baseline 63368465fd717162454f4b24340f40f5ca1b23763918bdbb48955c773834ecc8; producer 9cd5b353c44a79f7624e65fd08ee07cc18c73077; independently reviewed report 7442c181bfdcbd0b3e94312cd609b61479d9c8a32cd2fb633aa3dd591df5fad1 with the same exact changes as run 48679028277. Maintainer approvals for the first 13,504 changes were recorded in local commits 49ffa8d, 00a1d79, and d10bcee; final 20,795 changes explicitly approved on December 12. Final review receipt SHA-256 5c3a8ca3450ddfdd479d419a5da71717caecce73e46b0b48c570af28ee362d3b.",
+      "baseline_release_fingerprint": "63368465fd717162454f4b24340f40f5ca1b23763918bdbb48955c773834ecc8",
+      "artifact": "correction_registry",
+      "entity_table": "correction_validations",
+      "change_count": 1,
+      "change_kind_counts": {
+        "added": 1
+      },
+      "changes_sha256": "2034ec6f35a0a6c26b79d69ad2fd8aa11993c243faeddcc31bd8b1841cd04a59",
+      "negative_scope": [
+        "no changes outside the exact artifact, table, ordered primary keys, and before/after row hashes",
+        "no source-health, validation, or access waiver"
+      ]
+    },
+    {
+      "batch_id": "december-clinical-refresh-registry-meta-2026-12-12",
+      "reviewer": "TCIA maintainer Justin Kirby, recorded by Codex",
+      "approved_at": "2026-12-12T14:46:35Z",
+      "rationale": "Record the independently reproduced active decision-set digest for the reviewed clinical policy changes.",
+      "evidence_id": "github-actions:48906058598:metadata_change_report",
+      "evidence": "Published baseline 63368465fd717162454f4b24340f40f5ca1b23763918bdbb48955c773834ecc8; producer 9cd5b353c44a79f7624e65fd08ee07cc18c73077; independently reviewed report 7442c181bfdcbd0b3e94312cd609b61479d9c8a32cd2fb633aa3dd591df5fad1 with the same exact changes as run 48679028277. Maintainer approvals for the first 13,504 changes were recorded in local commits 49ffa8d, 00a1d79, and d10bcee; final 20,795 changes explicitly approved on December 12. Final review receipt SHA-256 5c3a8ca3450ddfdd479d419a5da71717caecce73e46b0b48c570af28ee362d3b.",
+      "baseline_release_fingerprint": "63368465fd717162454f4b24340f40f5ca1b23763918bdbb48955c773834ecc8",
+      "artifact": "correction_registry",
+      "entity_table": "registry_meta",
+      "change_count": 1,
+      "change_kind_counts": {
+        "modified": 1
+      },
+      "changes_sha256": "13dfbc3ceb86b63831ef9ff226335edeb9ffb9188e36535a8f4f9c5a39c4c1c4",
+      "negative_scope": [
+        "no changes outside the exact artifact, table, ordered primary keys, and before/after row hashes",
+        "no source-health, validation, or access waiver"
+      ]
     }
   ],
   "explanation_batches": [
