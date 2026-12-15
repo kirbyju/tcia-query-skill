@@ -12,12 +12,12 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 120
     env:
-      PRODUCER_SHA: 1e5963c3255da8a2fb452456cbc40aed4b429db1
+      PRODUCER_SHA: 3babc82e0145ffa7e8517f3c2c793d38dcc58405
     steps:
       - name: Check out the reviewed producer commit
         uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
-          ref: 1e5963c3255da8a2fb452456cbc40aed4b429db1
+          ref: 3babc82e0145ffa7e8517f3c2c793d38dcc58405
           fetch-depth: 0
           persist-credentials: false
 
@@ -493,7 +493,9 @@ jobs:
                   print(title, 'CTDC participants and series', actual, 'annotation links and joined groups', grouping)
                   assert actual == (participants, series) and grouping == (links, links)
               for title, expected_clinical_only in {'ACRIN-FLT-Breast': 7, 'ACRIN-HNSCC-FDG-PET-CT': 27}.items():
-                  rows = list(clinical.execute('SELECT subject_id FROM clinical_subjects WHERE short_title=? AND has_imaging=0', (title,)))
+                  rows = list(clinical.execute('SELECT subject_id FROM clinical_subjects WHERE short_title=? AND has_imaging=0 AND source_kinds=?',
+                                               (title, '["tcia_clinical_download"]')))
+                  assert len(rows) == expected_clinical_only
                   omitted = sum(inv.execute('SELECT 1 FROM participants WHERE participant_key=?', (participant_key('Collection', title, row[0]),)).fetchone() is None for row in rows)
                   assert omitted == expected_clinical_only
                   print(title, 'Clinical subjects preserved outside imaging counts', omitted)
