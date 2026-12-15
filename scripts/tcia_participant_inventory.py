@@ -1839,7 +1839,9 @@ def ingest_clinical(
                     continue
                 if short_title == "NLST" and raw_id.casefold() not in nlst_imaging_ids:
                     continue
-                if dataset_type == "Collection" and short_title in imaging_scoped_collections and not row["has_imaging"]:
+                if (dataset_type == "Collection" and short_title in imaging_scoped_collections
+                        and not row["has_imaging"]
+                        and row["source_kinds"] == '["tcia_clinical_download"]'):
                     key = participant_key(dataset_type, short_title, raw_id)
                     if not conn.execute(
                         "SELECT 1 FROM participant_assets WHERE participant_key=? "
