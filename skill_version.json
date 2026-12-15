@@ -144,7 +144,7 @@
     "scripts/tcia_nifti_metadata.py": "1416b6f1dc899c6d47b06a1def5621e4fd72724aee689462a38699478ea2b42d",
     "scripts/tcia_nifti_metadata_harvest.py": "9cdf60b2a00c0e0419dee7e5d202e1af6d73d6b700bf8225d5d9f165e3e323b0",
     "scripts/tcia_participant_groups.py": "094bf0c8bf3dc6e326bb950cf12fc066945316203b0568de4fa921d1ebb9ae5b",
-    "scripts/tcia_participant_inventory.py": "d75281b9adb97742201317fb4912eda7a478cbb6a639e3bc65fd699b02a08bfd",
+    "scripts/tcia_participant_inventory.py": "bf49fb03640f19063a842c205361b1d726fe91706faef0c9344c6712a802b1a8",
     "scripts/tcia_pathology_aspera_inventory.py": "3daae2c55f740f209776c03ca089165a4bf4cc30789847f84eb12b1d683526d0",
     "scripts/tcia_pathology_metadata.py": "91cb19a373d74bc4d8345afcbeccb37b4cede2b2b5c7d1c4c9dfac51d5328c98",
     "scripts/tcia_public_non_dicom_crosswalk_discovery.py": "ba5d560cc625e138859969e232c9f44d6f8a990308a16245232e600e56724c91",
@@ -178,7 +178,7 @@
     "scripts/tests/test_tcia_geometry_batch.py": "abc6d1971282b39b6e962934ee41edd9c8692d06ba29d6f8409da58f44d65ad1",
     "scripts/tests/test_tcia_geometry_seed.py": "91eef356debda3ac941b013ccdbb4407bdb16f73c247b98eb0e83e4d9c4753ce",
     "scripts/tests/test_tcia_idc_participant_projection.py": "cf26ed66ac3a593da5b9901f7824bf7ae2b1254e4c095839c0d537ef74ea93d7",
-    "scripts/tests/test_tcia_inventory_cohort_repairs.py": "d150830ad5570beda20cb28832b696dbdaa78e086a0f31c9ef385194ee221b2a",
+    "scripts/tests/test_tcia_inventory_cohort_repairs.py": "135adbfc82b0863eba1a56d0da1760d20c0f4998a9e6842419a35813ed20f55a",
     "scripts/tests/test_tcia_local_build_cache.py": "712bc1aeb42486e9e6dad2ad135a1b445c37dfc5bedd139f06d7b9af0bd61c2f",
     "scripts/tests/test_tcia_locator_indexes.py": "8045ba1b9e0e38da1c6080ed7ef2a8b761434f7fcc2cb83a3f1d7830bffce881",
     "scripts/tests/test_tcia_manifest_participant_links.py": "1238bb87bf7616e3b17acef6d29ce6922d66243dada2325e3c2d9a6145c23db5",
@@ -201,6 +201,6 @@
     "scripts/tests/test_tcia_v2_staging.py": "e4c33f3dfd9b6d3ced7deecf8dc3fa6aa487737d42f90fe4522e39b40889bdf4"
   },
   "schema_version": 1,
-  "skill_version": "2026.12.15.5",
-  "updated_at_utc": "2026-12-15T18:56:30.765528+00:00"
+  "skill_version": "2026.12.15.6",
+  "updated_at_utc": "2026-12-15T18:58:09.284873+00:00"
 }

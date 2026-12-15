@@ -78,18 +78,19 @@ class InventoryCohortRepairsTests(unittest.TestCase):
             for title in titles:
                 self.person(title, 'imaged', 'radiology')
                 db.executemany('INSERT INTO agent_clinical_all_subjects VALUES (?,?,?,?)',
-                               [(title, subject, 'tcia_clinical_download', 0)
-                                for subject in ('imaged', 'clinical-only')])
+                               [(title, 'imaged', '["tcia_clinical_download"]', 0),
+                                (title, 'clinical-only', '["tcia_clinical_download"]', 0),
+                                (title, 'existing-idc', '["idc_clinical"]', 0)])
                 db.execute('INSERT INTO agent_clinical_facts VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)',
                            (title, 'clinical-only', 'sex', 'F', 'Female', 'tcia_clinical_download',
                             '', 'sex', 'patient', 0, '', '{}', 0))
         dataset_types = {inventory.normalize_dataset_name(title): ('Collection', title) for title in titles}
         inventory.ingest_clinical(self.conn, clinical, dataset_types, include_clinical_values=True)
-        self.assertEqual(self.conn.execute('SELECT COUNT(*) FROM participants').fetchone()[0], 2)
+        self.assertEqual(self.conn.execute('SELECT COUNT(*) FROM participants').fetchone()[0], 4)
         self.assertEqual(self.conn.execute(
-            "SELECT COUNT(*) FROM participant_assets WHERE data_domain='clinical'").fetchone()[0], 2)
+            "SELECT COUNT(*) FROM participant_assets WHERE data_domain='clinical'").fetchone()[0], 4)
         with sqlite3.connect(clinical) as db:
-            self.assertEqual(db.execute('SELECT COUNT(*) FROM agent_clinical_all_subjects').fetchone()[0], 4)
+            self.assertEqual(db.execute('SELECT COUNT(*) FROM agent_clinical_all_subjects').fetchone()[0], 6)
             self.assertEqual(db.execute('SELECT COUNT(*) FROM agent_clinical_facts').fetchone()[0], 2)
 
     def cbis_source(self, patient='P_00038', path_patient='P_00038'):
