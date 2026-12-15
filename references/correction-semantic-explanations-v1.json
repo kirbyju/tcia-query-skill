@@ -21,6 +21,154 @@
   ],
   "aggregate_explanation_batches": [
     {
+      "reviewer": "TCIA maintainer approval, recorded by Codex",
+      "approved_at": "2026-12-15T20:08:26+00:00",
+      "batch_id": "ctdc-inventory-2026-12-15-participant_assets",
+      "rationale": "Approve the exact controlled-access inventory migration for AHOD0831, AREN0532, NSCLC-Cetuximab (RTOG-0617) and S0819. The three annotation datasets preserve all 1,988 verified series-based participant links and group each linked pair once.",
+      "evidence_id": "github-actions:49621438339:ctdc-inventory",
+      "evidence": "Canonical GitHub Actions run 49621438339, reviewed producer 3babc82e0145ffa7e8517f3c2c793d38dcc58405 and stable baseline 63368465fd717162454f4b24340f40f5ca1b23763918bdbb48955c773834ecc8. Exact semantic report 04a3792b7abf1915bc0ce2ae8bf962ba119844ea3cf7de6c3bdcf4a0327d50d7 (file SHA-256 bfbef31a14b74bb2dba1735ecce14b53f5dd33e6fc158515a57c943ddcad6ea5). Both sides of every approved row were independently recomputed from the retained SQLite artifacts. Each table receives one digest over the exact remaining CTDC rows after individual matches for separately approved scopes.",
+      "artifact": "participant_inventory",
+      "entity_table": "participant_assets",
+      "change_count": 4486,
+      "change_kind_counts": {
+        "added": 2498,
+        "removed": 1988
+      },
+      "changes_sha256": "ef5d06e539f2575ceaa3f98aabc98e4cbb67a18fbf003287466da1627de14d8a",
+      "negative_scope": [
+        "no clinical or CPTAC-SAR approval within this batch",
+        "no access-policy change",
+        "no unverified participant linkage"
+      ]
+    },
+    {
+      "reviewer": "TCIA maintainer approval, recorded by Codex",
+      "approved_at": "2026-12-15T20:08:26+00:00",
+      "batch_id": "ctdc-inventory-2026-12-15-participant_group_members",
+      "rationale": "Approve the exact controlled-access inventory migration for AHOD0831, AREN0532, NSCLC-Cetuximab (RTOG-0617) and S0819. The three annotation datasets preserve all 1,988 verified series-based participant links and group each linked pair once.",
+      "evidence_id": "github-actions:49621438339:ctdc-inventory",
+      "evidence": "Canonical GitHub Actions run 49621438339, reviewed producer 3babc82e0145ffa7e8517f3c2c793d38dcc58405 and stable baseline 63368465fd717162454f4b24340f40f5ca1b23763918bdbb48955c773834ecc8. Exact semantic report 04a3792b7abf1915bc0ce2ae8bf962ba119844ea3cf7de6c3bdcf4a0327d50d7 (file SHA-256 bfbef31a14b74bb2dba1735ecce14b53f5dd33e6fc158515a57c943ddcad6ea5). Both sides of every approved row were independently recomputed from the retained SQLite artifacts. Each table receives one digest over the exact remaining CTDC rows after individual matches for separately approved scopes.",
+      "artifact": "participant_inventory",
+      "entity_table": "participant_group_members",
+      "change_count": 6474,
+      "change_kind_counts": {
+        "modified": 1988,
+        "added": 2498,
+        "removed": 1988
+      },
+      "changes_sha256": "554d98488084df1344fbf7d810153f85648eec6ddeef9f285b4cd251968ce485",
+      "negative_scope": [
+        "no clinical or CPTAC-SAR approval within this batch",
+        "no access-policy change",
+        "no unverified participant linkage"
+      ]
+    },
+    {
+      "reviewer": "TCIA maintainer approval, recorded by Codex",
+      "approved_at": "2026-12-15T20:08:26+00:00",
+      "batch_id": "ctdc-inventory-2026-12-15-participant_groups",
+      "rationale": "Approve the exact controlled-access inventory migration for AHOD0831, AREN0532, NSCLC-Cetuximab (RTOG-0617) and S0819. The three annotation datasets preserve all 1,988 verified series-based participant links and group each linked pair once.",
+      "evidence_id": "github-actions:49621438339:ctdc-inventory",
+      "evidence": "Canonical GitHub Actions run 49621438339, reviewed producer 3babc82e0145ffa7e8517f3c2c793d38dcc58405 and stable baseline 63368465fd717162454f4b24340f40f5ca1b23763918bdbb48955c773834ecc8. Exact semantic report 04a3792b7abf1915bc0ce2ae8bf962ba119844ea3cf7de6c3bdcf4a0327d50d7 (file SHA-256 bfbef31a14b74bb2dba1735ecce14b53f5dd33e6fc158515a57c943ddcad6ea5). Both sides of every approved row were independently recomputed from the retained SQLite artifacts. Each table receives one digest over the exact remaining CTDC rows after individual matches for separately approved scopes.",
+      "artifact": "participant_inventory",
+      "entity_table": "participant_groups",
+      "change_count": 4486,
+      "change_kind_counts": {
+        "added": 2498,
+        "removed": 1988
+      },
+      "changes_sha256": "8b33f6c9f7b31c8400e97bb2971a0e0d2decb66be37faa98b44060f9d5993375",
+      "negative_scope": [
+        "no clinical or CPTAC-SAR approval within this batch",
+        "no access-policy change",
+        "no unverified participant linkage"
+      ]
+    },
+    {
+      "reviewer": "TCIA maintainer approval, recorded by Codex",
+      "approved_at": "2026-12-15T20:08:26+00:00",
+      "batch_id": "ctdc-inventory-2026-12-15-participant_identifiers",
+      "rationale": "Approve the exact controlled-access inventory migration for AHOD0831, AREN0532, NSCLC-Cetuximab (RTOG-0617) and S0819. The three annotation datasets preserve all 1,988 verified series-based participant links and group each linked pair once.",
+      "evidence_id": "github-actions:49621438339:ctdc-inventory",
+      "evidence": "Canonical GitHub Actions run 49621438339, reviewed producer 3babc82e0145ffa7e8517f3c2c793d38dcc58405 and stable baseline 63368465fd717162454f4b24340f40f5ca1b23763918bdbb48955c773834ecc8. Exact semantic report 04a3792b7abf1915bc0ce2ae8bf962ba119844ea3cf7de6c3bdcf4a0327d50d7 (file SHA-256 bfbef31a14b74bb2dba1735ecce14b53f5dd33e6fc158515a57c943ddcad6ea5). Both sides of every approved row were independently recomputed from the retained SQLite artifacts. Each table receives one digest over the exact remaining CTDC rows after individual matches for separately approved scopes.",
+      "artifact": "participant_inventory",
+      "entity_table": "participant_identifiers",
+      "change_count": 4486,
+      "change_kind_counts": {
+        "removed": 1988,
+        "added": 2498
+      },
+      "changes_sha256": "47f9cc0e367f7d3e2b36559356918dd5ffa42f8becb778dd226ae7e38acfa5e1",
+      "negative_scope": [
+        "no clinical or CPTAC-SAR approval within this batch",
+        "no access-policy change",
+        "no unverified participant linkage"
+      ]
+    },
+    {
+      "reviewer": "TCIA maintainer approval, recorded by Codex",
+      "approved_at": "2026-12-15T20:08:26+00:00",
+      "batch_id": "ctdc-inventory-2026-12-15-participant_identity_evidence",
+      "rationale": "Approve the exact controlled-access inventory migration for AHOD0831, AREN0532, NSCLC-Cetuximab (RTOG-0617) and S0819. The three annotation datasets preserve all 1,988 verified series-based participant links and group each linked pair once.",
+      "evidence_id": "github-actions:49621438339:ctdc-inventory",
+      "evidence": "Canonical GitHub Actions run 49621438339, reviewed producer 3babc82e0145ffa7e8517f3c2c793d38dcc58405 and stable baseline 63368465fd717162454f4b24340f40f5ca1b23763918bdbb48955c773834ecc8. Exact semantic report 04a3792b7abf1915bc0ce2ae8bf962ba119844ea3cf7de6c3bdcf4a0327d50d7 (file SHA-256 bfbef31a14b74bb2dba1735ecce14b53f5dd33e6fc158515a57c943ddcad6ea5). Both sides of every approved row were independently recomputed from the retained SQLite artifacts. Each table receives one digest over the exact remaining CTDC rows after individual matches for separately approved scopes.",
+      "artifact": "participant_inventory",
+      "entity_table": "participant_identity_evidence",
+      "change_count": 5964,
+      "change_kind_counts": {
+        "removed": 3976,
+        "added": 1988
+      },
+      "changes_sha256": "e1b7e9ac5dedc854d5402f49c86483af92c2cb9d2f5f55914619c4a29f92121f",
+      "negative_scope": [
+        "no clinical or CPTAC-SAR approval within this batch",
+        "no access-policy change",
+        "no unverified participant linkage"
+      ]
+    },
+    {
+      "reviewer": "TCIA maintainer approval, recorded by Codex",
+      "approved_at": "2026-12-15T20:08:26+00:00",
+      "batch_id": "ctdc-inventory-2026-12-15-participant_source_links",
+      "rationale": "Approve the exact controlled-access inventory migration for AHOD0831, AREN0532, NSCLC-Cetuximab (RTOG-0617) and S0819. The three annotation datasets preserve all 1,988 verified series-based participant links and group each linked pair once.",
+      "evidence_id": "github-actions:49621438339:ctdc-inventory",
+      "evidence": "Canonical GitHub Actions run 49621438339, reviewed producer 3babc82e0145ffa7e8517f3c2c793d38dcc58405 and stable baseline 63368465fd717162454f4b24340f40f5ca1b23763918bdbb48955c773834ecc8. Exact semantic report 04a3792b7abf1915bc0ce2ae8bf962ba119844ea3cf7de6c3bdcf4a0327d50d7 (file SHA-256 bfbef31a14b74bb2dba1735ecce14b53f5dd33e6fc158515a57c943ddcad6ea5). Both sides of every approved row were independently recomputed from the retained SQLite artifacts. Each table receives one digest over the exact remaining CTDC rows after individual matches for separately approved scopes.",
+      "artifact": "participant_inventory",
+      "entity_table": "participant_source_links",
+      "change_count": 3976,
+      "change_kind_counts": {
+        "added": 1988,
+        "removed": 1988
+      },
+      "changes_sha256": "8c1b692e14e59fd511edb82a7f85ce13305675b7affe4bcd5c5b128310dd7774",
+      "negative_scope": [
+        "no clinical or CPTAC-SAR approval within this batch",
+        "no access-policy change",
+        "no unverified participant linkage"
+      ]
+    },
+    {
+      "reviewer": "TCIA maintainer approval, recorded by Codex",
+      "approved_at": "2026-12-15T20:08:26+00:00",
+      "batch_id": "ctdc-inventory-2026-12-15-participants",
+      "rationale": "Approve the exact controlled-access inventory migration for AHOD0831, AREN0532, NSCLC-Cetuximab (RTOG-0617) and S0819. The three annotation datasets preserve all 1,988 verified series-based participant links and group each linked pair once.",
+      "evidence_id": "github-actions:49621438339:ctdc-inventory",
+      "evidence": "Canonical GitHub Actions run 49621438339, reviewed producer 3babc82e0145ffa7e8517f3c2c793d38dcc58405 and stable baseline 63368465fd717162454f4b24340f40f5ca1b23763918bdbb48955c773834ecc8. Exact semantic report 04a3792b7abf1915bc0ce2ae8bf962ba119844ea3cf7de6c3bdcf4a0327d50d7 (file SHA-256 bfbef31a14b74bb2dba1735ecce14b53f5dd33e6fc158515a57c943ddcad6ea5). Both sides of every approved row were independently recomputed from the retained SQLite artifacts. Each table receives one digest over the exact remaining CTDC rows after individual matches for separately approved scopes.",
+      "artifact": "participant_inventory",
+      "entity_table": "participants",
+      "change_count": 4486,
+      "change_kind_counts": {
+        "added": 2498,
+        "removed": 1988
+      },
+      "changes_sha256": "b3b0ee93925a252237b425028106b8654697528021687a4706469514c3c89629",
+      "negative_scope": [
+        "no clinical or CPTAC-SAR approval within this batch",
+        "no access-policy change",
+        "no unverified participant linkage"
+      ]
+    },
+    {
       "batch_id": "ldct-lesion-grain-and-fhcc-public-clinical-facts-2026-11-17",
       "reviewer": "Codex, under requester-authorized LDCT modeling and release review",
       "approved_at": "2026-11-17T17:48:37Z",
