@@ -1799,6 +1799,10 @@ def ingest_clinical(
         record_source(conn, "clinical_metadata", path, False, 0, "Optional clinical metadata not installed.")
         return 0
     imported = 0
+    # These reviewed workbooks also include participants without imaging.
+    # Keep those rows in the clinical sidecar without creating imaging inventory members.
+    imaging_scoped_collections = {'ACRIN-FLT-Breast', 'ACRIN-HNSCC-FDG-PET-CT'}
+    clinical_only_subjects = set()
     # NLST's clinical delivery covers both trial arms. Only identifiers with
     # current published imaging evidence belong in this imaging inventory.
     # Keep the complete source clinical artifact untouched; do not infer arms.
@@ -1835,6 +1839,14 @@ def ingest_clinical(
                     continue
                 if short_title == "NLST" and raw_id.casefold() not in nlst_imaging_ids:
                     continue
+                if dataset_type == "Collection" and short_title in imaging_scoped_collections and not row["has_imaging"]:
+                    key = participant_key(dataset_type, short_title, raw_id)
+                    if not conn.execute(
+                        "SELECT 1 FROM participant_assets WHERE participant_key=? "
+                        "AND data_domain IN ('radiology','pathology','imaging_annotation') LIMIT 1", (key,),
+                    ).fetchone():
+                        clinical_only_subjects.add(key)
+                        continue
                 resolved_ids = (
                     codex_projection.get(raw_id, [raw_id])
                     if short_title == CPTAC_GBM_CODEX_SHORT_TITLE
@@ -1978,6 +1990,8 @@ def ingest_clinical(
                 )
                 for resolved_id in resolved_ids:
                     key = participant_key(dataset_type, short_title, resolved_id)
+                    if key in clinical_only_subjects:
+                        continue
                     if conn.execute(
                         "SELECT 1 FROM participants WHERE participant_key = ?", (key,)
                     ).fetchone() is None:

@@ -56,6 +56,17 @@ class ParticipantGroupTests(unittest.TestCase):
         self.equivalent(a,b,'low',confidence='low');self.equivalent(a,r,'wrong-scope')
         self.assertEqual(build_groups(self.db,self.species)['participant_groups'],3)
 
+    def test_reviewed_ctdc_source_link_groups_different_identifiers(self):
+        collection = self.person('Collection', 'CTDC-1')
+        result = self.person('Annotations', 'Legacy-1', kind='Analysis Result')
+        self.source(result, collection, 'Collection')
+        self.db.execute("UPDATE participant_source_links SET "
+                        "resolution_method='official_reviewed_ctdc_series_crosswalk'")
+        self.assertEqual(build_groups(self.db, self.species)['participant_groups'], 1)
+        self.assertEqual(self.db.execute(
+            "SELECT COUNT(*) FROM participant_group_link_review WHERE disposition='accepted'"
+        ).fetchone()[0], 1)
+
     def test_categories_keep_nonhuman_and_mixed_groups_separate(self):
         self.person('Human');self.person('Animal',species='Mouse')
         self.person('Phantom',species='Physical Phantom')

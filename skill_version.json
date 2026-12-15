@@ -143,8 +143,8 @@
     "scripts/tcia_nbia_public_inventory.py": "f835a5df7605a8aa9acc6f1fca9b483df46eacc185fb6124fa5973eb10ded9cc",
     "scripts/tcia_nifti_metadata.py": "1416b6f1dc899c6d47b06a1def5621e4fd72724aee689462a38699478ea2b42d",
     "scripts/tcia_nifti_metadata_harvest.py": "9cdf60b2a00c0e0419dee7e5d202e1af6d73d6b700bf8225d5d9f165e3e323b0",
-    "scripts/tcia_participant_groups.py": "a86a31809a8d318498894521fc2723f74c23bf4a26e8a58da8e9dd6d2ce77f8f",
-    "scripts/tcia_participant_inventory.py": "da197431089067003b5ed0b4fcc12214930afd807a26c99f0611a321b3ed72e2",
+    "scripts/tcia_participant_groups.py": "094bf0c8bf3dc6e326bb950cf12fc066945316203b0568de4fa921d1ebb9ae5b",
+    "scripts/tcia_participant_inventory.py": "d75281b9adb97742201317fb4912eda7a478cbb6a639e3bc65fd699b02a08bfd",
     "scripts/tcia_pathology_aspera_inventory.py": "3daae2c55f740f209776c03ca089165a4bf4cc30789847f84eb12b1d683526d0",
     "scripts/tcia_pathology_metadata.py": "91cb19a373d74bc4d8345afcbeccb37b4cede2b2b5c7d1c4c9dfac51d5328c98",
     "scripts/tcia_public_non_dicom_crosswalk_discovery.py": "ba5d560cc625e138859969e232c9f44d6f8a990308a16245232e600e56724c91",
@@ -178,7 +178,7 @@
     "scripts/tests/test_tcia_geometry_batch.py": "abc6d1971282b39b6e962934ee41edd9c8692d06ba29d6f8409da58f44d65ad1",
     "scripts/tests/test_tcia_geometry_seed.py": "91eef356debda3ac941b013ccdbb4407bdb16f73c247b98eb0e83e4d9c4753ce",
     "scripts/tests/test_tcia_idc_participant_projection.py": "cf26ed66ac3a593da5b9901f7824bf7ae2b1254e4c095839c0d537ef74ea93d7",
-    "scripts/tests/test_tcia_inventory_cohort_repairs.py": "66323aac7ab72d1619b0c7ce95803e228c0afb5eef5e41d9dba4eb5f7321efc1",
+    "scripts/tests/test_tcia_inventory_cohort_repairs.py": "d150830ad5570beda20cb28832b696dbdaa78e086a0f31c9ef385194ee221b2a",
     "scripts/tests/test_tcia_local_build_cache.py": "712bc1aeb42486e9e6dad2ad135a1b445c37dfc5bedd139f06d7b9af0bd61c2f",
     "scripts/tests/test_tcia_locator_indexes.py": "8045ba1b9e0e38da1c6080ed7ef2a8b761434f7fcc2cb83a3f1d7830bffce881",
     "scripts/tests/test_tcia_manifest_participant_links.py": "1238bb87bf7616e3b17acef6d29ce6922d66243dada2325e3c2d9a6145c23db5",
@@ -186,7 +186,7 @@
     "scripts/tests/test_tcia_missing_inventory_repairs.py": "0ce227763234b772311bac60298061fba3ee436bd1046087ec6f06b748885156",
     "scripts/tests/test_tcia_nifti_metadata_harvest.py": "50c4ad58e86cdd736893f4264731e095246d47ed4781eae32ae30136b27c2bed",
     "scripts/tests/test_tcia_nlst_payload_integrity.py": "aaab6b5206303f8e2e319090573760c31b3f537dd010e2a871e6fd6104a8e8cc",
-    "scripts/tests/test_tcia_participant_groups.py": "d35d72fd5403b7c179efe699e5131dde9d65e6122b1965899a7e031239dd2c04",
+    "scripts/tests/test_tcia_participant_groups.py": "eca412d275d657a823f976a1afca98466f7a7aaee14bf5a2f591a8861157402b",
     "scripts/tests/test_tcia_pathology_aspera_inventory.py": "80fb2fd90b2fbeaff8ecc40b089e86fd64a4842e3e657850c9e0a12873e9d3a7",
     "scripts/tests/test_tcia_release_review_queue.py": "b1784c4c8f04e130736c9324c2dbc4d7f6c340be646d2d9ae7a63d6c2817e53b",
     "scripts/tests/test_tcia_release_workflow_contract.py": "8fb1474215b1209356eeb126aec2e70bdfe05c27481baef5d39a9b82ebbfb830",
@@ -201,6 +201,6 @@
     "scripts/tests/test_tcia_v2_staging.py": "e4c33f3dfd9b6d3ced7deecf8dc3fa6aa487737d42f90fe4522e39b40889bdf4"
   },
   "schema_version": 1,
-  "skill_version": "2026.12.15.3",
-  "updated_at_utc": "2026-12-15T15:40:47.839748+00:00"
+  "skill_version": "2026.12.15.4",
+  "updated_at_utc": "2026-12-15T18:56:15.930028+00:00"
 }

@@ -8,13 +8,16 @@ import re
 from pathlib import Path
 import sqlite3
 
-SOURCE_METHODS = {
+REVIEWED_SOURCE_METHODS = {
+    'official_reviewed_finite_participant_crosswalk',
+    'official_reviewed_ctdc_series_crosswalk',
+}
+SOURCE_METHODS = REVIEWED_SOURCE_METHODS | {
     'manifest_series_patient_crosswalk',
     'idc_source_collection_and_exact_identifier',
     'official_acrin_ispy2_clinical_crosswalk',
     'official_dataset_relationship_and_exact_identifier',
     'official_tcia_brats2021_workbook',
-    'official_reviewed_finite_participant_crosswalk',
 }
 EQUIVALENCE_METHODS = {
     'official_collection_overlap_declaration_and_exact_shared_namespace',
@@ -152,7 +155,7 @@ def build_groups(conn: sqlite3.Connection, dataset_species: dict[tuple[str, str]
             reviews.append((kind, edge_id, 'rejected', 'conflicting_same_dataset_members'))
         else:
             reviews.append((kind, edge_id, 'accepted', ''))
-            if kind == 'source' and method == 'official_reviewed_finite_participant_crosswalk':
+            if kind == 'source' and method in REVIEWED_SOURCE_METHODS:
                 reviewed_source_keys.add(left)
 
     conn.execute('DELETE FROM participant_issue_dispositions')
