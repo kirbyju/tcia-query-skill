@@ -413,6 +413,12 @@
       "species": "Human",
       "annotation_short_title": "AREN0532-Tumor-Annotations",
       "metadata_download_id": "46255",
+      "ctdc_replacement": {
+        "url": "https://www.cancerimagingarchive.net/wp-content/uploads/AREN0532_CTDC_manifest_v01_20220331.csv",
+        "sha256": "ed3be18b75da2e1a2d934bc386f81768343b8ca99acaf56849d8e68b01d2d589",
+        "series_count": 5903,
+        "participant_count": 544
+      },
       "participant_count": 542
     },
     {

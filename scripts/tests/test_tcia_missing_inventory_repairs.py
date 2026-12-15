@@ -11,6 +11,7 @@ import unittest
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import tcia_missing_inventory_repairs as repairs
 import tcia_participant_inventory as inventory
+import tcia_controlled_access_metadata as controlled
 
 
 class MissingInventoryRepairsTest(unittest.TestCase):
@@ -112,6 +113,66 @@ class MissingInventoryRepairsTest(unittest.TestCase):
         members = repairs.recipe_members(recipe, self.root)
         self.assertEqual([r[0] for r in members], ['P1'])
         self.assertIn('ReferencedSeriesInstanceUID:1.2.3', members[0][1])
+
+    def test_ctdc_inventory_replaces_legacy_membership_and_retargets_reviewed_links(self):
+        annotation_url = self.metadata['source_files']['subjects.csv']['url']
+        legacy_url = 'https://example.org/old.tcia'
+        replacement = {'url': 'https://example.org/current.csv', 'sha256': 'a' * 64,
+                       'series_count': 3, 'participant_count': 3}
+        manifest = self.root / 'old.tcia'
+        manifest.write_text('1.2.3\n1.2.4\n1.2.5\n')
+        metadata = self.metadata
+        metadata['source_files'][manifest.name] = {'url': legacy_url, 'sha256': repairs.digest(manifest)}
+        parent = metadata['recipes'][0]
+        parent.update(kind='referenced_manifest', source_files=['subjects.csv', manifest.name],
+                      ctdc_replacement=replacement)
+        parent['bindings'][0]['url'] = legacy_url
+        annotation = {'dataset_type': 'Analysis Result', 'short_title': 'Annotations',
+                      'download_id': '11', 'kind': 'csv', 'column': 'PatientID',
+                      'encoding': 'utf-8', 'source_collection': 'Restricted',
+                      'source_files': ['subjects.csv'], 'bindings': [
+                          {'short_title': 'Annotations', 'download_id': '11',
+                           'field': 'download_url', 'url': annotation_url}]}
+        metadata['recipes'].append(annotation)
+        self.reference.write_text(json.dumps(metadata))
+        repairs.regenerate(self.root, reference=self.reference, inventory=self.csv)
+        with closing(sqlite3.connect(self.snapshot)) as snapshot, snapshot:
+            snapshot.execute('UPDATE agent_current_downloads SET download_url=?', (replacement['url'],))
+            snapshot.execute('INSERT INTO agent_current_downloads VALUES (?,?,?,?,?,?,?)',
+                             ('Analysis Result', 'Annotations', '11', 0, annotation_url, 'public', 0))
+        controlled_db = self.root / 'controlled.sqlite'
+        with closing(sqlite3.connect(controlled_db)) as source, source:
+            source.executescript(controlled.SCHEMA_SQL)
+            source.execute(
+                'INSERT INTO controlled_downloads (download_row_id,parent_source,dataset_type,short_title,'
+                'download_id,route_system) VALUES (1,\'wordpress\',\'Collection\',\'Restricted\',\'10\',\'ctdc\')')
+            source.execute(
+                'INSERT INTO source_artifacts (artifact_id,download_row_id,artifact_role,route_system,url,sha256,status) '
+                'VALUES (\'manifest\',1,\'download_url\',\'ctdc\',?,?,\'downloaded\')',
+                (replacement['url'], replacement['sha256']))
+            source.executemany(
+                'INSERT INTO manifest_rows (manifest_row_id,download_row_id,artifact_id,route_system,short_title,'
+                'row_number,series_instance_uid,participant_id,raw_json) '
+                'VALUES (?,1,\'manifest\',\'ctdc\',\'Restricted\',?,?,?,\'{}\')',
+                [(str(i), i, f'1.2.{i + 2}', f'C{i}') for i in range(1, 4)])
+        for i in range(1, 4):
+            inventory.ensure_participant(self.conn, 'Collection', 'Restricted', f'C{i}',
+                                         managed_system='crdc_ctdc', namespace='crdc_ctdc:Restricted',
+                                         evidence='dataset_scoped_controlled_manifest_identifier', provenance={})
+        kwargs = dict(api=inventory, reference=self.reference, inventory=self.csv)
+        self.assertEqual(repairs.ingest(self.conn, self.snapshot, **kwargs), 2)
+        self.assertEqual(self.conn.execute('SELECT COUNT(*) FROM participants').fetchone()[0], 5)
+        self.assertEqual(repairs.link_sources(self.conn, self.snapshot, controlled_db=controlled_db, **kwargs), 2)
+        self.assertEqual(
+            [tuple(row) for row in self.conn.execute(
+                'SELECT source_participant_id,source_collection_participant_key FROM participant_source_links '
+                'ORDER BY source_participant_id')],
+            [(f'C{i}', inventory.participant_key('Collection', 'Restricted', f'C{i}')) for i in (1, 2)],
+        )
+        with closing(sqlite3.connect(controlled_db)) as source, source:
+            source.execute("UPDATE source_artifacts SET sha256='changed'")
+        with self.assertRaisesRegex(ValueError, 'differs from pinned'):
+            repairs.link_sources(self.conn, self.snapshot, controlled_db=controlled_db, **kwargs)
 
     def test_til_paginated_data_is_not_treated_as_complete_index(self):
         (self.root / 'til.json').write_text(json.dumps({'imageGrid': {'paginate': True, 'values': []}}))

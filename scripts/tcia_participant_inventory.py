@@ -2537,7 +2537,7 @@ def build_database(
         counts.update({f"source_links_{key}": value for key, value in source_links.items()})
         from tcia_missing_inventory_repairs import link_sources as link_missing_inventory_sources
         counts['reviewed_missing_inventory_source_links'] = link_missing_inventory_sources(
-            conn, snapshot_db, api=sys.modules[__name__])
+            conn, snapshot_db, api=sys.modules[__name__], controlled_db=controlled_db)
         brats_links = apply_brats_source_collection_links(conn)
         counts.update({f"brats_{key}": value for key, value in brats_links.items()})
         counts['reviewed_identity_links'] = apply_reviewed_identity(

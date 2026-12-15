@@ -292,10 +292,22 @@ def applicable(metadata, snapshot_db):
         for binding in recipe['bindings']:
             matches = [r for k, r in active.items()
                        if k[1:] == (binding['short_title'], binding['download_id'])]
-            if len(matches) != 1 or matches[0].get(binding['field']) != binding['url']:
+            allowed_urls = {binding['url']}
+            if (recipe.get('ctdc_replacement')
+                    and binding['field'] == 'download_url'
+                    and (binding['short_title'], binding['download_id']) == key[1:]):
+                allowed_urls.add(recipe['ctdc_replacement']['url'])
+            if len(matches) != 1 or matches[0].get(binding['field']) not in allowed_urls:
                 raise ValueError(f'Current download differs from reviewed evidence: {key}')
         recipes[key] = (recipe, active[key])
     return recipes
+
+
+def active_ctdc_replacement(recipe, download):
+    replacement = recipe.get('ctdc_replacement')
+    if replacement and download['download_url'] == replacement['url']:
+        return replacement
+    return None
 
 
 def ingest(conn, snapshot_db, *, api, reference=REFERENCE, inventory=INVENTORY):
@@ -307,6 +319,8 @@ def ingest(conn, snapshot_db, *, api, reference=REFERENCE, inventory=INVENTORY):
         if scope not in recipes:
             continue
         recipe, download = recipes[scope]
+        if active_ctdc_replacement(recipe, download):
+            continue
         source = metadata['source_files'][row['source_file']]
         evidence = {**row, 'source_url': source['url'], 'source_sha256': source['sha256'],
                     'source_files': {n: metadata['source_files'][n] for n in recipe['source_files']},
@@ -339,13 +353,54 @@ def ingest(conn, snapshot_db, *, api, reference=REFERENCE, inventory=INVENTORY):
     return count
 
 
-def link_sources(conn, snapshot_db, *, api, reference=REFERENCE, inventory=INVENTORY):
+def ctdc_source_participants(controlled_db, scope, replacement, parent_rows):
+    """Resolve pinned annotation reference UIDs against the active CTDC manifest."""
+    if controlled_db is None or not controlled_db.is_file():
+        raise ValueError(f'Reviewed CTDC source artifact is unavailable: {scope}')
+    with closing(sqlite3.connect(f'{controlled_db.resolve().as_uri()}?mode=ro', uri=True)) as source:
+        series_rows = source.execute(
+            """
+            SELECT m.series_instance_uid, m.participant_id
+            FROM manifest_rows m
+            JOIN source_artifacts a USING (artifact_id, download_row_id)
+            JOIN controlled_downloads d USING (download_row_id)
+            WHERE d.dataset_type=? AND d.short_title=? AND d.download_id=?
+              AND d.route_system='ctdc' AND a.artifact_role='download_url'
+              AND a.url=? AND a.sha256=?
+            """,
+            (*scope, replacement['url'], replacement['sha256']),
+        ).fetchall()
+    by_series = dict(series_rows)
+    if (len(series_rows) != replacement['series_count'] or len(by_series) != len(series_rows)
+            or any(not uid or not participant for uid, participant in series_rows)
+            or len({participant.casefold() for participant in by_series.values()})
+            != replacement['participant_count']):
+        raise ValueError(f'Reviewed CTDC manifest differs from pinned series or participant evidence: {scope}')
+    crosswalk = {}
+    for row in parent_rows:
+        uid = row['source_locator'].rpartition(';ReferencedSeriesInstanceUID:')[2]
+        if uid not in by_series:
+            raise ValueError(f'Reviewed annotation reference is absent from CTDC manifest: {scope}')
+        crosswalk[row['participant_id']] = by_series[uid]
+    if len({participant.casefold() for participant in crosswalk.values()}) != len(parent_rows):
+        raise ValueError(f'Reviewed CTDC annotation crosswalk is not one-to-one: {scope}')
+    return crosswalk
+
+
+def link_sources(conn, snapshot_db, *, api, controlled_db=None, reference=REFERENCE, inventory=INVENTORY):
     metadata, rows = load(reference, inventory)
     recipes = applicable(metadata, snapshot_db)
     parents_by_id = {}
     for row in rows:
         if row['dataset_type'] == 'Collection' and row['evidence_method'] in {'referenced_manifest', 'digest'}:
             parents_by_id.setdefault((row['short_title'], row['participant_id']), []).append(row)
+    ctdc_crosswalks = {}
+    for scope, (recipe, download) in recipes.items():
+        replacement = active_ctdc_replacement(recipe, download)
+        if replacement:
+            parent_rows = [row for row in rows
+                           if (row['dataset_type'], row['short_title'], row['download_id']) == scope]
+            ctdc_crosswalks[scope] = ctdc_source_participants(controlled_db, scope, replacement, parent_rows)
     count = 0
     for row in rows:
         scope = (row['dataset_type'], row['short_title'], row['download_id'])
@@ -358,22 +413,28 @@ def link_sources(conn, snapshot_db, *, api, reference=REFERENCE, inventory=INVEN
         if len(parents) != 1:
             raise ValueError('Annotation participant lacks verified parent metadata membership')
         parent_row = parents[0]
-        if (parent_row['dataset_type'], parent, parent_row['download_id']) not in recipes:
+        parent_scope = (parent_row['dataset_type'], parent, parent_row['download_id'])
+        if parent_scope not in recipes:
             continue
-        target = api.participant_key('Collection', parent, row['participant_id'])
+        parent_recipe, parent_download = recipes[parent_scope]
+        source_id = row['participant_id']
+        evidence = {'source_row': parent_row, 'source_files': {
+            name: metadata['source_files'][name] for name in parent_recipe['source_files']},
+                    'reviewed_at': metadata['reviewed_at']}
+        if parent_scope in ctdc_crosswalks:
+            source_id = ctdc_crosswalks[parent_scope][source_id]
+            evidence['ctdc_manifest'] = active_ctdc_replacement(parent_recipe, parent_download)
+        target = api.participant_key('Collection', parent, source_id)
         if not conn.execute('SELECT 1 FROM participants WHERE participant_key=?', (target,)).fetchone():
             raise ValueError('Reviewed source participant is absent')
         api.record_source_collection_link(conn,
             analysis_result_participant_key=api.participant_key(row['dataset_type'], row['short_title'], row['participant_id']),
-            source_collection_short_title=parent, source_participant_id=row['participant_id'],
+            source_collection_short_title=parent, source_participant_id=source_id,
             source_collection_participant_key=target, link_status='linked_source_collection',
             resolution_method='official_reviewed_finite_participant_crosswalk', confidence='high',
             evidence_source=reference.name, evidence_pointer=parent_row['source_locator'],
             evidence_url=metadata['source_files'][row['source_file']]['url'],
-            evidence={'source_row': parent_row, 'source_files': {
-                name: metadata['source_files'][name] for name in
-                recipes[(parent_row['dataset_type'], parent, parent_row['download_id'])][0]['source_files']},
-                      'reviewed_at': metadata['reviewed_at']})
+            evidence=evidence)
         count += 1
     count += link_tcga_sources(conn, metadata, rows, recipes, api=api, reference=reference)
     return count
