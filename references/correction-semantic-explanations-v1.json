@@ -6,6 +6,78 @@
       "primary_key": [
         [
           "case_id",
+          "case_07cce74d8fc6dfab0ee8f118"
+        ]
+      ],
+      "change_kind": "added",
+      "before_sha256": "",
+      "after_sha256": "392a749a9ef47bb7e1042a1b276fd24f06676ccd3b2c138e2b88560234d911cd",
+      "reviewer": "Codex, recording existing access evidence for the maintainer-approved CTDC migration",
+      "approved_at": "2026-12-15T20:34:54+00:00",
+      "rationale": "Include the exact WordPress access-constraint observation case for NSCLC-Cetuximab as a proposal-only, needs-review record. The effect records the observation and does not resolve the case, grant access, change active rules or authorize a derived correction.",
+      "evidence_id": "github-actions:49636045362:ctdc-access-observations",
+      "evidence": "Canonical source report 053a9af942fb205b9a2061707b62251d6bfb73de1cd3160f05945f86da6603b8 against published baseline 63368465fd717162454f4b24340f40f5ca1b23763918bdbb48955c773834ecc8. Reconstructed deterministic case identity and the complete semantic row hash. The four rows match the four controlled CTDC collections. Their source is the official TCIA catalog. Existing December correction approval remains bound to its original 23 rows."
+    },
+    {
+      "artifact": "correction_registry",
+      "entity_table": "correction_cases",
+      "primary_key": [
+        [
+          "case_id",
+          "case_101b97df2406b361a5cde810"
+        ]
+      ],
+      "change_kind": "added",
+      "before_sha256": "",
+      "after_sha256": "aa80eb9f66f49dbe5dd12423730b913c9bd249784e5cccef12f43d64caf8b61c",
+      "reviewer": "Codex, recording existing access evidence for the maintainer-approved CTDC migration",
+      "approved_at": "2026-12-15T20:34:54+00:00",
+      "rationale": "Include the exact WordPress access-constraint observation case for AHOD0831 as a proposal-only, needs-review record. The effect records the observation and does not resolve the case, grant access, change active rules or authorize a derived correction.",
+      "evidence_id": "github-actions:49636045362:ctdc-access-observations",
+      "evidence": "Canonical source report 053a9af942fb205b9a2061707b62251d6bfb73de1cd3160f05945f86da6603b8 against published baseline 63368465fd717162454f4b24340f40f5ca1b23763918bdbb48955c773834ecc8. Reconstructed deterministic case identity and the complete semantic row hash. The four rows match the four controlled CTDC collections. Their source is the official TCIA catalog. Existing December correction approval remains bound to its original 23 rows."
+    },
+    {
+      "artifact": "correction_registry",
+      "entity_table": "correction_cases",
+      "primary_key": [
+        [
+          "case_id",
+          "case_70570f4640056e60eafa6851"
+        ]
+      ],
+      "change_kind": "added",
+      "before_sha256": "",
+      "after_sha256": "60572733205daa8d6c0cb6ff2abba1a6fcaa1485b0e14b81025714215f9570b0",
+      "reviewer": "Codex, recording existing access evidence for the maintainer-approved CTDC migration",
+      "approved_at": "2026-12-15T20:34:54+00:00",
+      "rationale": "Include the exact WordPress access-constraint observation case for S0819 as a proposal-only, needs-review record. The effect records the observation and does not resolve the case, grant access, change active rules or authorize a derived correction.",
+      "evidence_id": "github-actions:49636045362:ctdc-access-observations",
+      "evidence": "Canonical source report 053a9af942fb205b9a2061707b62251d6bfb73de1cd3160f05945f86da6603b8 against published baseline 63368465fd717162454f4b24340f40f5ca1b23763918bdbb48955c773834ecc8. Reconstructed deterministic case identity and the complete semantic row hash. The four rows match the four controlled CTDC collections. Their source is the official TCIA catalog. Existing December correction approval remains bound to its original 23 rows."
+    },
+    {
+      "artifact": "correction_registry",
+      "entity_table": "correction_cases",
+      "primary_key": [
+        [
+          "case_id",
+          "case_f5678b7b97c52e38e6b3a547"
+        ]
+      ],
+      "change_kind": "added",
+      "before_sha256": "",
+      "after_sha256": "64f1a38a100cfb09948ffb8298e423ae122c5c9469855d6b11c2eeb9baed2ec4",
+      "reviewer": "Codex, recording existing access evidence for the maintainer-approved CTDC migration",
+      "approved_at": "2026-12-15T20:34:54+00:00",
+      "rationale": "Include the exact WordPress access-constraint observation case for AREN0532 as a proposal-only, needs-review record. The effect records the observation and does not resolve the case, grant access, change active rules or authorize a derived correction.",
+      "evidence_id": "github-actions:49636045362:ctdc-access-observations",
+      "evidence": "Canonical source report 053a9af942fb205b9a2061707b62251d6bfb73de1cd3160f05945f86da6603b8 against published baseline 63368465fd717162454f4b24340f40f5ca1b23763918bdbb48955c773834ecc8. Reconstructed deterministic case identity and the complete semantic row hash. The four rows match the four controlled CTDC collections. Their source is the official TCIA catalog. Existing December correction approval remains bound to its original 23 rows."
+    },
+    {
+      "artifact": "correction_registry",
+      "entity_table": "correction_cases",
+      "primary_key": [
+        [
+          "case_id",
           "case_bed0cdcb1373b153279060ad"
         ]
       ],
