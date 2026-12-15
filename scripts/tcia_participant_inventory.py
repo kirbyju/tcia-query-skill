@@ -1050,6 +1050,12 @@ def apply_analysis_result_source_collection_links(
     for target_title, source_title in relationships:
         sources_by_target[target_title].add(source_title)
 
+    ctdc_sources_by_participant: dict[str, set[str]] = defaultdict(set)
+    for row in conn.execute(
+        "SELECT analysis_result_participant_key, source_collection_short_title "
+        "FROM participant_source_links WHERE resolution_method='official_reviewed_ctdc_series_crosswalk'"
+    ):
+        ctdc_sources_by_participant[row[0]].add(row[1])
     targets = conn.execute(
         """
         SELECT participant_key, short_title, display_participant_id
@@ -1064,7 +1070,9 @@ def apply_analysis_result_source_collection_links(
             continue
         target_title = str(target["short_title"])
         participant_id = str(target["display_participant_id"])
-        candidate_sources = sorted(sources_by_target.get(target_title, ()))
+        candidate_sources = sorted(
+            sources_by_target[target_title] - ctdc_sources_by_participant.get(target_key, set())
+        )
         if not candidate_sources:
             continue
         crosswalk_rows = clinical_crosswalk.get(participant_id.casefold(), ())
@@ -2527,6 +2535,9 @@ def build_database(
         from tcia_clinical_only_repairs import IDENTITY_REFERENCE
         counts['clinical_only_reviewed_aliases'] = apply_reviewed_identity(
             conn, aliases=True, api=sys.modules[__name__], reference=IDENTITY_REFERENCE)
+        from tcia_missing_inventory_repairs import link_sources as link_missing_inventory_sources
+        reviewed_ctdc_links = link_missing_inventory_sources(
+            conn, snapshot_db, api=sys.modules[__name__], controlled_db=controlled_db, ctdc_only=True)
         source_links = apply_analysis_result_source_collection_links(
             conn,
             snapshot_db=snapshot_db,
@@ -2535,9 +2546,8 @@ def build_database(
             dataset_types=dataset_types,
         )
         counts.update({f"source_links_{key}": value for key, value in source_links.items()})
-        from tcia_missing_inventory_repairs import link_sources as link_missing_inventory_sources
-        counts['reviewed_missing_inventory_source_links'] = link_missing_inventory_sources(
-            conn, snapshot_db, api=sys.modules[__name__], controlled_db=controlled_db)
+        counts['reviewed_missing_inventory_source_links'] = reviewed_ctdc_links + link_missing_inventory_sources(
+            conn, snapshot_db, api=sys.modules[__name__])
         brats_links = apply_brats_source_collection_links(conn)
         counts.update({f"brats_{key}": value for key, value in brats_links.items()})
         counts['reviewed_identity_links'] = apply_reviewed_identity(

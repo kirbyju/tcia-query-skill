@@ -139,12 +139,12 @@
     "scripts/tcia_locator_indexes.py": "729ef875188697ed526ec945418cb4c5c6a516cf978b90cf7bbaa3a0fb5efb01",
     "scripts/tcia_manifest_series_uids.py": "2899cd84ec7f2e057e909db1ca39d43a1f89e0e29287acb4069bcc2d6d1dd9e5",
     "scripts/tcia_metadata_change_report.py": "6b4c58643d653b57b0b4f402054306d94ff684550f3bcb1413c7a3c0e824342d",
-    "scripts/tcia_missing_inventory_repairs.py": "6aabb5465513efabe32ed379d1c31d78f36768bb2ea088c4e17914470fd61748",
+    "scripts/tcia_missing_inventory_repairs.py": "dec8a42ee8a470cfece4ce084cb759713f62b7151d99df0148ae1c732d9acfd3",
     "scripts/tcia_nbia_public_inventory.py": "f835a5df7605a8aa9acc6f1fca9b483df46eacc185fb6124fa5973eb10ded9cc",
     "scripts/tcia_nifti_metadata.py": "1416b6f1dc899c6d47b06a1def5621e4fd72724aee689462a38699478ea2b42d",
     "scripts/tcia_nifti_metadata_harvest.py": "9cdf60b2a00c0e0419dee7e5d202e1af6d73d6b700bf8225d5d9f165e3e323b0",
     "scripts/tcia_participant_groups.py": "a86a31809a8d318498894521fc2723f74c23bf4a26e8a58da8e9dd6d2ce77f8f",
-    "scripts/tcia_participant_inventory.py": "df6bf4d81cdb44927acb301728d207f6c12347f41d729279c4e7547ec76fe5c3",
+    "scripts/tcia_participant_inventory.py": "da197431089067003b5ed0b4fcc12214930afd807a26c99f0611a321b3ed72e2",
     "scripts/tcia_pathology_aspera_inventory.py": "3daae2c55f740f209776c03ca089165a4bf4cc30789847f84eb12b1d683526d0",
     "scripts/tcia_pathology_metadata.py": "91cb19a373d74bc4d8345afcbeccb37b4cede2b2b5c7d1c4c9dfac51d5328c98",
     "scripts/tcia_public_non_dicom_crosswalk_discovery.py": "ba5d560cc625e138859969e232c9f44d6f8a990308a16245232e600e56724c91",
@@ -183,7 +183,7 @@
     "scripts/tests/test_tcia_locator_indexes.py": "8045ba1b9e0e38da1c6080ed7ef2a8b761434f7fcc2cb83a3f1d7830bffce881",
     "scripts/tests/test_tcia_manifest_participant_links.py": "1238bb87bf7616e3b17acef6d29ce6922d66243dada2325e3c2d9a6145c23db5",
     "scripts/tests/test_tcia_metadata_change_report.py": "656f5705683f5ef96495ee93c039da06a68ca81bd86633a4e50f4f77b798b0d9",
-    "scripts/tests/test_tcia_missing_inventory_repairs.py": "a526e80d8631bcb6c380badd280068a6b8ae1cdd88c08fb7a927e2dd2f2616f7",
+    "scripts/tests/test_tcia_missing_inventory_repairs.py": "0ce227763234b772311bac60298061fba3ee436bd1046087ec6f06b748885156",
     "scripts/tests/test_tcia_nifti_metadata_harvest.py": "50c4ad58e86cdd736893f4264731e095246d47ed4781eae32ae30136b27c2bed",
     "scripts/tests/test_tcia_nlst_payload_integrity.py": "aaab6b5206303f8e2e319090573760c31b3f537dd010e2a871e6fd6104a8e8cc",
     "scripts/tests/test_tcia_participant_groups.py": "d35d72fd5403b7c179efe699e5131dde9d65e6122b1965899a7e031239dd2c04",
@@ -201,6 +201,6 @@
     "scripts/tests/test_tcia_v2_staging.py": "e4c33f3dfd9b6d3ced7deecf8dc3fa6aa487737d42f90fe4522e39b40889bdf4"
   },
   "schema_version": 1,
-  "skill_version": "2026.12.15.2",
-  "updated_at_utc": "2026-12-15T15:30:43.626588+00:00"
+  "skill_version": "2026.12.15.3",
+  "updated_at_utc": "2026-12-15T15:40:47.839748+00:00"
 }

@@ -387,7 +387,8 @@ def ctdc_source_participants(controlled_db, scope, replacement, parent_rows):
     return crosswalk
 
 
-def link_sources(conn, snapshot_db, *, api, controlled_db=None, reference=REFERENCE, inventory=INVENTORY):
+def link_sources(conn, snapshot_db, *, api, controlled_db=None, ctdc_only=False,
+                 reference=REFERENCE, inventory=INVENTORY):
     metadata, rows = load(reference, inventory)
     recipes = applicable(metadata, snapshot_db)
     parents_by_id = {}
@@ -395,12 +396,13 @@ def link_sources(conn, snapshot_db, *, api, controlled_db=None, reference=REFERE
         if row['dataset_type'] == 'Collection' and row['evidence_method'] in {'referenced_manifest', 'digest'}:
             parents_by_id.setdefault((row['short_title'], row['participant_id']), []).append(row)
     ctdc_crosswalks = {}
-    for scope, (recipe, download) in recipes.items():
-        replacement = active_ctdc_replacement(recipe, download)
-        if replacement:
-            parent_rows = [row for row in rows
-                           if (row['dataset_type'], row['short_title'], row['download_id']) == scope]
-            ctdc_crosswalks[scope] = ctdc_source_participants(controlled_db, scope, replacement, parent_rows)
+    if ctdc_only:
+        for scope, (recipe, download) in recipes.items():
+            replacement = active_ctdc_replacement(recipe, download)
+            if replacement:
+                parent_rows = [row for row in rows
+                               if (row['dataset_type'], row['short_title'], row['download_id']) == scope]
+                ctdc_crosswalks[scope] = ctdc_source_participants(controlled_db, scope, replacement, parent_rows)
     count = 0
     for row in rows:
         scope = (row['dataset_type'], row['short_title'], row['download_id'])
@@ -417,13 +419,18 @@ def link_sources(conn, snapshot_db, *, api, controlled_db=None, reference=REFERE
         if parent_scope not in recipes:
             continue
         parent_recipe, parent_download = recipes[parent_scope]
+        replacement = active_ctdc_replacement(parent_recipe, parent_download)
+        if bool(replacement) != ctdc_only:
+            continue
         source_id = row['participant_id']
         evidence = {'source_row': parent_row, 'source_files': {
             name: metadata['source_files'][name] for name in parent_recipe['source_files']},
                     'reviewed_at': metadata['reviewed_at']}
-        if parent_scope in ctdc_crosswalks:
+        method = 'official_reviewed_finite_participant_crosswalk'
+        if replacement:
             source_id = ctdc_crosswalks[parent_scope][source_id]
-            evidence['ctdc_manifest'] = active_ctdc_replacement(parent_recipe, parent_download)
+            evidence['ctdc_manifest'] = replacement
+            method = 'official_reviewed_ctdc_series_crosswalk'
         target = api.participant_key('Collection', parent, source_id)
         if not conn.execute('SELECT 1 FROM participants WHERE participant_key=?', (target,)).fetchone():
             raise ValueError('Reviewed source participant is absent')
@@ -431,12 +438,13 @@ def link_sources(conn, snapshot_db, *, api, controlled_db=None, reference=REFERE
             analysis_result_participant_key=api.participant_key(row['dataset_type'], row['short_title'], row['participant_id']),
             source_collection_short_title=parent, source_participant_id=source_id,
             source_collection_participant_key=target, link_status='linked_source_collection',
-            resolution_method='official_reviewed_finite_participant_crosswalk', confidence='high',
+            resolution_method=method, confidence='high',
             evidence_source=reference.name, evidence_pointer=parent_row['source_locator'],
             evidence_url=metadata['source_files'][row['source_file']]['url'],
             evidence=evidence)
         count += 1
-    count += link_tcga_sources(conn, metadata, rows, recipes, api=api, reference=reference)
+    if not ctdc_only:
+        count += link_tcga_sources(conn, metadata, rows, recipes, api=api, reference=reference)
     return count
 
 

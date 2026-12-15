@@ -7,6 +7,7 @@ import sqlite3
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import tcia_missing_inventory_repairs as repairs
@@ -162,17 +163,29 @@ class MissingInventoryRepairsTest(unittest.TestCase):
         kwargs = dict(api=inventory, reference=self.reference, inventory=self.csv)
         self.assertEqual(repairs.ingest(self.conn, self.snapshot, **kwargs), 2)
         self.assertEqual(self.conn.execute('SELECT COUNT(*) FROM participants').fetchone()[0], 5)
-        self.assertEqual(repairs.link_sources(self.conn, self.snapshot, controlled_db=controlled_db, **kwargs), 2)
+        self.assertEqual(repairs.link_sources(
+            self.conn, self.snapshot, controlled_db=controlled_db, ctdc_only=True, **kwargs), 2)
         self.assertEqual(
             [tuple(row) for row in self.conn.execute(
                 'SELECT source_participant_id,source_collection_participant_key FROM participant_source_links '
                 'ORDER BY source_participant_id')],
             [(f'C{i}', inventory.participant_key('Collection', 'Restricted', f'C{i}')) for i in (1, 2)],
         )
+        relationships = [{'target_short_title': 'Annotations', 'source_short_title': 'Restricted',
+                          'relationship_source': 'wordpress_source_collections'}]
+        with patch.object(inventory, 'wordpress_analysis_result_relationships', return_value=relationships):
+            counts = inventory.apply_analysis_result_source_collection_links(
+                self.conn, snapshot_db=self.snapshot, idc_db=self.root / 'absent.sqlite',
+                clinical_db=self.root / 'absent.sqlite', reviewed_relationships=self.root / 'absent.csv',
+                dataset_types={'restricted': ('Collection', 'Restricted'),
+                               'annotations': ('Analysis Result', 'Annotations')})
+        self.assertEqual(counts['source_participant_not_current'], 0)
+        self.assertEqual(self.conn.execute('SELECT COUNT(*) FROM participant_source_links').fetchone()[0], 2)
+        self.assertEqual(self.conn.execute('SELECT COUNT(*) FROM participant_link_issues').fetchone()[0], 0)
         with closing(sqlite3.connect(controlled_db)) as source, source:
             source.execute("UPDATE source_artifacts SET sha256='changed'")
         with self.assertRaisesRegex(ValueError, 'differs from pinned'):
-            repairs.link_sources(self.conn, self.snapshot, controlled_db=controlled_db, **kwargs)
+            repairs.link_sources(self.conn, self.snapshot, controlled_db=controlled_db, ctdc_only=True, **kwargs)
 
     def test_til_paginated_data_is_not_treated_as_complete_index(self):
         (self.root / 'til.json').write_text(json.dumps({'imageGrid': {'paginate': True, 'values': []}}))
