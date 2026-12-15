@@ -87,7 +87,7 @@
     "references/reviewed_analysis_result_participants_v1.json": "3da97a4e4893dfc7c3b250d5b87c1f296b92454b3d60b090f741f7e152d820ff",
     "references/reviewed_analysis_result_source_collections_v1.csv": "e5c0942778e5397163a334192010a2c63e756e7d98b09a62c19ae9e1e72fad32",
     "references/reviewed_missing_participant_inventories_v1.csv": "4896663b2099416d144f507b50f6bec4712061604f933909807b0974b241f83c",
-    "references/reviewed_missing_participant_inventories_v1.json": "f29c38487cd6d800895bdff3e8a28f598240096145046c79329fc19382428206",
+    "references/reviewed_missing_participant_inventories_v1.json": "1df75f20d1fc483b0e47fa44002b58c5e4572bb3a62b72b289b9a35f01805085",
     "references/reviewed_participant_identity_v1.json": "91cf3ce74f73e95560e4efdb72ac915c83d420ae5c406caf6aeb63fa033fae65",
     "references/routing.md": "385ea0409568e2fba8957a9c397f90beee40368df852cdf4b4a64d67e7695a68",
     "references/schema.md": "f378afb5d45332181c0246e1339e4d8132a3f776f45b9a5690897e0f09d03630",
@@ -201,6 +201,6 @@
     "scripts/tests/test_tcia_v2_staging.py": "e4c33f3dfd9b6d3ced7deecf8dc3fa6aa487737d42f90fe4522e39b40889bdf4"
   },
   "schema_version": 1,
-  "skill_version": "2026.12.15.1",
-  "updated_at_utc": "2026-12-15T15:27:48.941588+00:00"
+  "skill_version": "2026.12.15.2",
+  "updated_at_utc": "2026-12-15T15:30:43.626588+00:00"
 }

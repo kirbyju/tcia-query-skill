@@ -469,6 +469,12 @@
       "species": "Human",
       "annotation_short_title": "AHOD0831-Tumor-Annotations",
       "metadata_download_id": "46267",
+      "ctdc_replacement": {
+        "url": "https://www.cancerimagingarchive.net/wp-content/uploads/AHOD0831_CTDC_manifest_v01_20220608.csv",
+        "sha256": "6c5e0270d76c0eddbf11826d4d4fb398d85b0c2505ccf789970df8cb29f22fd9",
+        "series_count": 8231,
+        "participant_count": 165
+      },
       "participant_count": 165
     },
     {
@@ -712,6 +718,12 @@
       "species": "Human",
       "annotation_short_title": "S0819-Tumor-Annotations",
       "metadata_download_id": "48361",
+      "ctdc_replacement": {
+        "url": "https://www.cancerimagingarchive.net/wp-content/uploads/S0819_CTDC_manifest_v02_20230524.csv",
+        "sha256": "ff8ee978e01a302d106b17ab8e96de16c1bebebbc2ddbc2cce15419aaf3f60e8",
+        "series_count": 32324,
+        "participant_count": 1299
+      },
       "participant_count": 1281
     },
     {
