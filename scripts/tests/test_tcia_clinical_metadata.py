@@ -69,6 +69,62 @@ class ClinicalMetadataTest(unittest.TestCase):
         self.assertEqual(CLINICAL.concept_for_source_column("Other", "Pathology"),
                          "primary_diagnosis")
 
+    def test_ucsd_scan_age_hold_preserves_v1_facts_across_successive_builds(self) -> None:
+        source_id = "tcia-download:ucsdvslongitudinal:54678"
+        title = "UCSD-VS-Longitudinal"
+        source_kind = "tcia_clinical_download"
+        historical_digest = "3e82c89d3d59c1e1fef8ba3eca86baaa4aeedce96e3357e1d97a1ddcdba1e39d"
+        current_digest = "16a5db1f4210e5d90a0daaf4e32cae0f72926901c1314e5f4ccb241272821383"
+
+        def load_fixture(db, *, historical):
+            CLINICAL.insert_source(
+                db, source_id=source_id, source_kind=source_kind, short_title=title,
+                source_signature_value="fixture", source_date="2026-04-21" if historical else "2026-12-16",
+                artifact_sha256=historical_digest if historical else current_digest,
+            )
+            for row_number in range(1, 571):
+                subject = f"VS_{(row_number - 1) % 191 + 1:04d}"
+                exam = f"{subject}_{(row_number - 1) // 191 + 1:02d}"
+                row = {"ID": exam, "Age at scan": "42.5"} if historical else {
+                    "Exam ID": exam, "Age at scan (years)": "53",
+                }
+                facts = [("age_at_imaging_years", "42.5", "Age at scan", "years")] if historical else []
+                CLINICAL.insert_row_and_facts(
+                    db, source_id=source_id, source_kind=source_kind, short_title=title,
+                    subject_id=subject, table_name="fixture", row_number=row_number, row=row, facts=facts,
+                )
+
+        def age_facts(db):
+            return [tuple(row) for row in db.execute(
+                "SELECT fact_id, source_row_id, subject_key, value_text, value_resolved "
+                "FROM clinical_facts ORDER BY fact_id"
+            )]
+
+        with tempfile.TemporaryDirectory() as temp:
+            prior_path = Path(temp) / "prior.sqlite"
+            first_path = Path(temp) / "first.sqlite"
+            with CLINICAL.closing(CLINICAL.init_db(prior_path, replace=False)) as prior:
+                load_fixture(prior, historical=True)
+                expected = age_facts(prior)
+                prior.commit()
+            for out, previous in [(first_path, prior_path), (Path(":memory:"), first_path)]:
+                with CLINICAL.closing(CLINICAL.init_db(out, replace=False)) as candidate:
+                    load_fixture(candidate, historical=False)
+                    with self.assertRaisesRegex(RuntimeError, "requires the published clinical database"):
+                        CLINICAL.carry_forward_ucsd_scan_ages(candidate, None)
+                    info = CLINICAL.carry_forward_ucsd_scan_ages(candidate, previous)
+                    self.assertEqual(info["facts"], 570)
+                    self.assertEqual(age_facts(candidate), expected)
+                    self.assertEqual(candidate.execute(
+                        "SELECT DISTINCT source_id FROM clinical_facts"
+                    ).fetchone()[0], f"{source_id}:v1-scan-age")
+                    CLINICAL.materialize_clinical_qc(candidate)
+                    CLINICAL.materialize_subjects(candidate)
+                    self.assertEqual([tuple(row) for row in candidate.execute(
+                        "SELECT age_at_imaging_years, COUNT(*) FROM clinical_subjects GROUP BY 1"
+                    )], [("42.5", 191)])
+                    candidate.commit()
+
     def test_tcga_gbm_radiogenomics_imports_clinical_sheet_only(self) -> None:
         try:
             import pandas as pd

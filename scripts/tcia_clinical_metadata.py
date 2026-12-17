@@ -38,6 +38,7 @@ import urllib.parse
 import urllib.request
 import zipfile
 from collections import Counter
+from contextlib import closing
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Iterable
@@ -2942,6 +2943,91 @@ def copy_source_from_previous(
             )
     previous.close()
     return True
+
+
+def carry_forward_ucsd_scan_ages(
+    conn: sqlite3.Connection, previous_db: Path | None
+) -> dict[str, Any]:
+    """Retain the published v1 scan ages during review of the UCSD v2 age column."""
+    source_id = "tcia-download:ucsdvslongitudinal:54678"
+    held_source_id = f"{source_id}:v1-scan-age"
+    v1_sha256 = "3e82c89d3d59c1e1fef8ba3eca86baaa4aeedce96e3357e1d97a1ddcdba1e39d"
+    v2_sha256 = "16a5db1f4210e5d90a0daaf4e32cae0f72926901c1314e5f4ccb241272821383"
+    v2 = conn.execute(
+        "SELECT artifact_sha256 FROM clinical_sources WHERE source_id = ?", (source_id,)
+    ).fetchone()
+    if not v2 or v2[0] != v2_sha256:
+        return {}
+    if previous_db is None or not previous_db.is_file():
+        raise RuntimeError("UCSD v2 scan-age hold requires the published clinical database")
+
+    current_rows = conn.execute(
+        "SELECT json_extract(row_json, '$.\"Exam ID\"'), subject_key FROM clinical_rows WHERE source_id = ?",
+        (source_id,),
+    ).fetchall()
+    with closing(sqlite3.connect(f"{previous_db.resolve().as_uri()}?mode=ro", uri=True)) as previous:
+        previous.row_factory = sqlite3.Row
+        source = previous.execute(
+            "SELECT * FROM clinical_sources WHERE source_id IN (?, ?) AND artifact_sha256 = ?",
+            (source_id, held_source_id, v1_sha256),
+        ).fetchone()
+        if source is None:
+            raise RuntimeError("UCSD scan-age hold could not verify the published v1 source")
+        prior_rows = previous.execute(
+            """SELECT r.* FROM clinical_rows r JOIN clinical_facts f USING (source_row_id)
+               WHERE r.source_id = ? AND f.concept = 'age_at_imaging_years'
+                 AND f.original_column = 'Age at scan' AND f.qc_excluded = 0""",
+            (source["source_id"],),
+        ).fetchall()
+        prior_facts = previous.execute(
+            """SELECT * FROM clinical_facts WHERE source_id = ?
+               AND concept = 'age_at_imaging_years' AND original_column = 'Age at scan'
+               AND qc_excluded = 0""",
+            (source["source_id"],),
+        ).fetchall()
+    published_exams = {(json.loads(row["row_json"])["ID"], row["subject_key"]) for row in prior_rows}
+    if len(current_rows) != 570 or len(prior_facts) != 570 or len(published_exams) != 570 or (
+        set(map(tuple, current_rows)) != published_exams
+    ):
+        raise RuntimeError("UCSD scan-age hold requires the same 570 published exam and participant links")
+    if conn.execute(
+        """SELECT 1 FROM clinical_facts WHERE short_title = ?
+           AND concept = 'age_at_imaging_years' LIMIT 1""",
+        (source["short_title"],),
+    ).fetchone():
+        raise RuntimeError("UCSD scan-age hold overlaps ages already loaded into the candidate")
+
+    insert_source(
+        conn, source_id=held_source_id, source_kind=source["source_kind"],
+        short_title=source["short_title"], source_signature_value=source["source_signature"],
+        source_lineage=source["source_lineage"], source_url=source["source_url"],
+        source_date=source["source_date"], artifact_sha256=v1_sha256,
+        artifact_bytes=source["artifact_bytes"],
+        provenance={**json.loads(source["provenance_json"]), "carry_forward": "published_v1_scan_age"},
+    )
+    # Keep the published row and fact IDs so exam identity and age tie-breaking stay stable.
+    # A versioned source ID points to the archived v1 TSV while the main source points to v2.
+    conn.executemany(
+        """INSERT INTO clinical_rows
+           (source_row_id, source_id, short_title, subject_id, subject_key, table_name,
+            row_number, has_imaging, row_json, row_sha256)
+           VALUES (:source_row_id, :source_id, :short_title, :subject_id, :subject_key, :table_name,
+                   :row_number, :has_imaging, :row_json, :row_sha256)""",
+        ({**dict(row), "source_id": held_source_id} for row in prior_rows),
+    )
+    conn.executemany(
+        """INSERT INTO clinical_facts
+           (fact_id, source_row_id, source_id, source_kind, source_priority, short_title,
+            subject_id, subject_key, concept, value_text, value_resolved, value_normalized,
+            value_number, unit, original_column, evidence_scope, is_inferred, qc_excluded,
+            qc_status, provenance_json)
+           VALUES (:fact_id, :source_row_id, :source_id, :source_kind, :source_priority, :short_title,
+                   :subject_id, :subject_key, :concept, :value_text, :value_resolved, :value_normalized,
+                   :value_number, :unit, :original_column, :evidence_scope, :is_inferred, :qc_excluded,
+                   :qc_status, :provenance_json)""",
+        ({**dict(fact), "source_id": held_source_id} for fact in prior_facts),
+    )
+    return {"facts": len(prior_facts), "source_id": held_source_id, "artifact_sha256": v1_sha256}
 
 
 def reuse_linked_source_from_previous(
@@ -9865,6 +9951,9 @@ def build(args: argparse.Namespace) -> None:
         low_risk_harmonization_result,
     )
     inference_result = apply_wordpress_dataset_inferences(conn, snapshot_db)
+    ucsd_age_hold = carry_forward_ucsd_scan_ages(conn, previous_db)
+    if ucsd_age_hold:
+        insert_meta(conn, "ucsd_v1_scan_age_hold", ucsd_age_hold)
     # Resolve source Collection subjects first, then use WordPress-confirmed
     # relationships plus exact PatientID matches to backfill Analysis Results.
     materialize_clinical_qc(conn)
