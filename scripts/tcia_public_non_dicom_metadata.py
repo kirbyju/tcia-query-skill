@@ -1973,6 +1973,98 @@ def ingest_tompei_cmmd_annotations(
     return {'files': len(rows), 'participants': len({r['participant_id'] for r in rows})}
 
 
+def ingest_ucsd_second_expert_annotations(
+    conn: sqlite3.Connection, snapshot_db: Path, *,
+    inventory_path: Path = SKILL_ROOT / "references/ucsd_vs_second_expert_annotations_v1.json",
+) -> int:
+    """Index reviewed Faspex file metadata for UCSD's second-reader masks."""
+    short_title, download_id = "UCSD-VS-Longitudinal", "56794"
+    with closing(connect(snapshot_db)) as source:
+        download = source.execute(
+            """SELECT * FROM agent_current_downloads
+               WHERE dataset_type='Collection' AND short_title=? AND download_id=?
+                 AND hidden=0 AND controlled_access=0""",
+            (short_title, download_id),
+        ).fetchone()
+    if download is None:
+        return 0
+
+    inventory = json.loads(inventory_path.read_text(encoding="utf-8"))
+    source_url = download["download_url"]
+    if (
+        inventory["schema_version"] != 1
+        or inventory["short_title"] != short_title
+        or inventory["download_id"] != download_id
+        or hashlib.sha256(source_url.encode()).hexdigest() != inventory["source_url_sha256"]
+        or managed_system_for_url(source_url) != "tcia_aspera"
+        or "NIFTI" not in {normalize_format(value) for value in parse_list(download["file_types"])}
+        or "Segmentation" not in parse_list(download["data_types"])
+    ):
+        raise RuntimeError("UCSD second-expert annotation download differs from the reviewed source")
+
+    rows = inventory["files"]
+    if (
+        len(rows) != published_count(download["images"])
+        or len({row["package_path"] for row in rows}) != len(rows)
+        or len({row["exam_id"] for row in rows}) != len(rows)
+        or len({row["participant_id"] for row in rows}) != published_count(download["subjects"])
+    ):
+        raise RuntimeError("UCSD second-expert annotation inventory coverage mismatch")
+    pattern = re.compile(
+        r"UCSD-VS-Longitudinal_supplemental_second_expert_annotations/"
+        r"((VS_\d{4})_\d{2})_seg_t1post(?:IAC)?_reader2\.nii\.gz"
+    )
+    for row in rows:
+        match = pattern.fullmatch(row["package_path"])
+        if (
+            match is None or match[1] != row["exam_id"] or match[2] != row["participant_id"]
+            or type(row["size_bytes"]) is not int or row["size_bytes"] <= 0
+        ):
+            raise RuntimeError("Invalid UCSD second-expert annotation member")
+
+    namespace = f"tcia_dataset:{short_title}"
+    link_status = "reviewed_source_inventory"
+    source_record_prefix = "ucsd-vs-reader2:"
+    for row in rows:
+        path = row["package_path"]
+        subject = row["participant_id"]
+        record_id = f"{source_record_prefix}{download_id}:{path}"
+        asset_id = stable_id("asset", record_id)
+        evidence = {
+            "inventory_reference": inventory_path.name,
+            "inventory_source": inventory["inventory_source"],
+            "faspex_package_id": inventory["faspex_package_id"],
+            "exam_id": row["exam_id"],
+            "clinical_download_id": inventory["clinical_download_id"],
+            "clinical_source_sha256": inventory["clinical_source_sha256"],
+            "participant_link_method": inventory["participant_link_method"],
+        }
+        insert_asset(conn, {
+            "asset_id": asset_id, "dataset_type": "Collection", "short_title": short_title,
+            "download_row_id": download["download_row_id"], "download_id": download_id,
+            "subject_id": subject, "subject_id_namespace": namespace,
+            "participant_link_status": link_status, "asset_granularity": "file",
+            "asset_name": Path(path).name, "file_name": Path(path).name, "package_path": path,
+            "file_format": "NIFTI", "media_kind": "segmentation_volume",
+            "spatial_dimensionality": "unknown", "temporal_dimensionality": "static",
+            "imaging_domain": "radiology", "modality": "MR", "object_role": "segmentation",
+            "represented_file_count": 1, "size_bytes": row["size_bytes"],
+            "representation_provenance_class": "submitted_original",
+            "source_system": "tcia_aspera", "source_record_id": record_id, "source_url": source_url,
+            "raw_values_json": "{}", "provenance_json": json_dumps(evidence),
+            "quality_flag_json": "{}",
+        })
+        insert_location(conn, location_values(
+            asset_id, source_url, provenance={"package_path": path, **evidence},
+        ))
+        insert_asset_participant(
+            conn, asset_id=asset_id, short_title=short_title, subject_id=subject,
+            namespace=namespace, raw_subject_id=subject, participant_role="segmented_subject",
+            link_status=link_status, evidence=evidence,
+        )
+    return len(rows)
+
+
 def ingest_wordpress(conn: sqlite3.Connection, snapshot_db: Path) -> int:
     count = 0
     with closing(connect(snapshot_db)) as source:
@@ -7330,6 +7422,7 @@ def delete_refreshable_assets(conn: sqlite3.Connection) -> int:
         "   OR source_record_id LIKE 'tcga-lgg-mask-inventory:%' "
         "   OR source_record_id LIKE 'reviewed-participant-inventory:%' "
         "   OR source_record_id LIKE 'tompei-cmmd-annotation:%' "
+        "   OR source_record_id LIKE 'ucsd-vs-reader2:%' "
         "   OR source_record_id LIKE 'ucsd-bmets-study:%' "
         "   OR source_system='tcia_pathdb'"
     )
@@ -7635,6 +7728,9 @@ def build_database(
             "baseline_refreshable_assets_removed": refreshed_assets,
             "public_dicom_assets_removed": public_dicom_assets_removed,
             "wordpress_download_assets": ingest_wordpress(conn, snapshot_db),
+            "ucsd_vs_second_expert_annotation_files": ingest_ucsd_second_expert_annotations(
+                conn, snapshot_db
+            ),
             "nifti_file_assets": ingest_nifti(
                 conn, nifti_db, brats_crosswalk, brats_provenance
             ) if nifti_db else 0,

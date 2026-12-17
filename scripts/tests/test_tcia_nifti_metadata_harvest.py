@@ -3,16 +3,36 @@ from __future__ import annotations
 import importlib.util
 import json
 import sqlite3
+import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 
 SCRIPT = Path(__file__).resolve().parents[1] / "tcia_nifti_metadata_harvest.py"
+sys.path.insert(0, str(SCRIPT.parent))
 SPEC = importlib.util.spec_from_file_location("tcia_nifti_metadata_harvest", SCRIPT)
 assert SPEC and SPEC.loader
 HARVEST = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(HARVEST)
+
+
+class FaspexListingTests(unittest.TestCase):
+    def test_public_link_browses_nested_files_via_oauth(self) -> None:
+        with patch.object(HARVEST.FaspexPublicClient, "from_public_url") as factory:
+            with patch.object(HARVEST.subprocess, "run") as ascli:
+                client = factory.return_value
+                client.browse.side_effect = [
+                    [{"name": "package", "type": "directory"}],
+                    [{"name": "mask.nii.gz", "type": "symbolic_link", "size": 100}],
+                ]
+                rows = HARVEST.browse_aspera_package("ascli", "https://example.test", 30)
+        ascli.assert_not_called()
+        self.assertEqual([call.args[0] for call in client.browse.call_args_list], ["", "/package"])
+        self.assertTrue(HARVEST.package_row_is_directory(rows[0]))
+        self.assertEqual(HARVEST.package_row_path(rows[1]), "package/mask.nii.gz")
+        self.assertEqual(HARVEST.package_row_bytes(rows[1]), "100")
 
 
 class ReviewedPathIdentityTests(unittest.TestCase):

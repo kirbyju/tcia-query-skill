@@ -1,0 +1,722 @@
+{
+  "schema_version": 1,
+  "short_title": "UCSD-VS-Longitudinal",
+  "download_id": "56794",
+  "faspex_package_id": "1447",
+  "source_url_sha256": "482466c771ce308fc060f09554e22f63034f75f83ef77a73e3266e0ce68099d8",
+  "inventory_source": "Faspex 5 public-link OAuth file listing",
+  "observed_date": "2026-12-17",
+  "clinical_download_id": "54678",
+  "clinical_source_sha256": "16a5db1f4210e5d90a0daaf4e32cae0f72926901c1314e5f4ccb241272821383",
+  "participant_link_method": "Exact filename Exam ID joined to Patient ID in the official v2 clinical TSV",
+  "files": [
+    {
+      "package_path": "UCSD-VS-Longitudinal_supplemental_second_expert_annotations/VS_0001_01_seg_t1post_reader2.nii.gz",
+      "size_bytes": 201612,
+      "exam_id": "VS_0001_01",
+      "participant_id": "VS_0001"
+    },
+    {
+      "package_path": "UCSD-VS-Longitudinal_supplemental_second_expert_annotations/VS_0001_02_seg_t1postIAC_reader2.nii.gz",
+      "size_bytes": 18536,
+      "exam_id": "VS_0001_02",
+      "participant_id": "VS_0001"
+    },
+    {
+      "package_path": "UCSD-VS-Longitudinal_supplemental_second_expert_annotations/VS_0003_01_seg_t1postIAC_reader2.nii.gz",
+      "size_bytes": 74242,
+      "exam_id": "VS_0003_01",
+      "participant_id": "VS_0003"
+    },
+    {
+      "package_path": "UCSD-VS-Longitudinal_supplemental_second_expert_annotations/VS_0003_02_seg_t1postIAC_reader2.nii.gz",
+      "size_bytes": 24740,
+      "exam_id": "VS_0003_02",
+      "participant_id": "VS_0003"
+    },
+    {
+      "package_path": "UCSD-VS-Longitudinal_supplemental_second_expert_annotations/VS_0020_01_seg_t1postIAC_reader2.nii.gz",
+      "size_bytes": 22010,
+      "exam_id": "VS_0020_01",
+      "participant_id": "VS_0020"
+    },
+    {
+      "package_path": "UCSD-VS-Longitudinal_supplemental_second_expert_annotations/VS_0020_02_seg_t1postIAC_reader2.nii.gz",
+      "size_bytes": 19772,
+      "exam_id": "VS_0020_02",
+      "participant_id": "VS_0020"
+    },
+    {
+      "package_path": "UCSD-VS-Longitudinal_supplemental_second_expert_annotations/VS_0024_01_seg_t1post_reader2.nii.gz",
+      "size_bytes": 115399,
+      "exam_id": "VS_0024_01",
+      "participant_id": "VS_0024"
+    },
+    {
+      "package_path": "UCSD-VS-Longitudinal_supplemental_second_expert_annotations/VS_0024_02_seg_t1postIAC_reader2.nii.gz",
+      "size_bytes": 36797,
+      "exam_id": "VS_0024_02",
+      "participant_id": "VS_0024"
+    },
+    {
+      "package_path": "UCSD-VS-Longitudinal_supplemental_second_expert_annotations/VS_0024_03_seg_t1postIAC_reader2.nii.gz",
+      "size_bytes": 29938,
+      "exam_id": "VS_0024_03",
+      "participant_id": "VS_0024"
+    },
+    {
+      "package_path": "UCSD-VS-Longitudinal_supplemental_second_expert_annotations/VS_0024_04_seg_t1postIAC_reader2.nii.gz",
+      "size_bytes": 16210,
+      "exam_id": "VS_0024_04",
+      "participant_id": "VS_0024"
+    },
+    {
+      "package_path": "UCSD-VS-Longitudinal_supplemental_second_expert_annotations/VS_0027_01_seg_t1postIAC_reader2.nii.gz",
+      "size_bytes": 22770,
+      "exam_id": "VS_0027_01",
+      "participant_id": "VS_0027"
+    },
+    {
+      "package_path": "UCSD-VS-Longitudinal_supplemental_second_expert_annotations/VS_0027_02_seg_t1postIAC_reader2.nii.gz",
+      "size_bytes": 22731,
+      "exam_id": "VS_0027_02",
+      "participant_id": "VS_0027"
+    },
+    {
+      "package_path": "UCSD-VS-Longitudinal_supplemental_second_expert_annotations/VS_0027_03_seg_t1postIAC_reader2.nii.gz",
+      "size_bytes": 32645,
+      "exam_id": "VS_0027_03",
+      "participant_id": "VS_0027"
+    },
+    {
+      "package_path": "UCSD-VS-Longitudinal_supplemental_second_expert_annotations/VS_0027_04_seg_t1postIAC_reader2.nii.gz",
+      "size_bytes": 30558,
+      "exam_id": "VS_0027_04",
+      "participant_id": "VS_0027"
+    },
+    {
+      "package_path": "UCSD-VS-Longitudinal_supplemental_second_expert_annotations/VS_0029_01_seg_t1postIAC_reader2.nii.gz",
+      "size_bytes": 29316,
+      "exam_id": "VS_0029_01",
+      "participant_id": "VS_0029"
+    },
+    {
+      "package_path": "UCSD-VS-Longitudinal_supplemental_second_expert_annotations/VS_0029_02_seg_t1postIAC_reader2.nii.gz",
+      "size_bytes": 26092,
+      "exam_id": "VS_0029_02",
+      "participant_id": "VS_0029"
+    },
+    {
+      "package_path": "UCSD-VS-Longitudinal_supplemental_second_expert_annotations/VS_0035_01_seg_t1postIAC_reader2.nii.gz",
+      "size_bytes": 16268,
+      "exam_id": "VS_0035_01",
+      "participant_id": "VS_0035"
+    },
+    {
+      "package_path": "UCSD-VS-Longitudinal_supplemental_second_expert_annotations/VS_0035_02_seg_t1postIAC_reader2.nii.gz",
+      "size_bytes": 73500,
+      "exam_id": "VS_0035_02",
+      "participant_id": "VS_0035"
+    },
+    {
+      "package_path": "UCSD-VS-Longitudinal_supplemental_second_expert_annotations/VS_0038_01_seg_t1post_reader2.nii.gz",
+      "size_bytes": 34556,
+      "exam_id": "VS_0038_01",
+      "participant_id": "VS_0038"
+    },
+    {
+      "package_path": "UCSD-VS-Longitudinal_supplemental_second_expert_annotations/VS_0038_02_seg_t1postIAC_reader2.nii.gz",
+      "size_bytes": 18531,
+      "exam_id": "VS_0038_02",
+      "participant_id": "VS_0038"
+    },
+    {
+      "package_path": "UCSD-VS-Longitudinal_supplemental_second_expert_annotations/VS_0038_03_seg_t1postIAC_reader2.nii.gz",
+      "size_bytes": 23142,
+      "exam_id": "VS_0038_03",
+      "participant_id": "VS_0038"
+    },
+    {
+      "package_path": "UCSD-VS-Longitudinal_supplemental_second_expert_annotations/VS_0041_01_seg_t1postIAC_reader2.nii.gz",
+      "size_bytes": 18578,
+      "exam_id": "VS_0041_01",
+      "participant_id": "VS_0041"
+    },
+    {
+      "package_path": "UCSD-VS-Longitudinal_supplemental_second_expert_annotations/VS_0041_02_seg_t1postIAC_reader2.nii.gz",
+      "size_bytes": 6953,
+      "exam_id": "VS_0041_02",
+      "participant_id": "VS_0041"
+    },
+    {
+      "package_path": "UCSD-VS-Longitudinal_supplemental_second_expert_annotations/VS_0041_03_seg_t1postIAC_reader2.nii.gz",
+      "size_bytes": 31151,
+      "exam_id": "VS_0041_03",
+      "participant_id": "VS_0041"
+    },
+    {
+      "package_path": "UCSD-VS-Longitudinal_supplemental_second_expert_annotations/VS_0061_01_seg_t1postIAC_reader2.nii.gz",
+      "size_bytes": 85095,
+      "exam_id": "VS_0061_01",
+      "participant_id": "VS_0061"
+    },
+    {
+      "package_path": "UCSD-VS-Longitudinal_supplemental_second_expert_annotations/VS_0061_02_seg_t1postIAC_reader2.nii.gz",
+      "size_bytes": 75658,
+      "exam_id": "VS_0061_02",
+      "participant_id": "VS_0061"
+    },
+    {
+      "package_path": "UCSD-VS-Longitudinal_supplemental_second_expert_annotations/VS_0061_03_seg_t1postIAC_reader2.nii.gz",
+      "size_bytes": 32518,
+      "exam_id": "VS_0061_03",
+      "participant_id": "VS_0061"
+    },
+    {
+      "package_path": "UCSD-VS-Longitudinal_supplemental_second_expert_annotations/VS_0063_01_seg_t1postIAC_reader2.nii.gz",
+      "size_bytes": 21160,
+      "exam_id": "VS_0063_01",
+      "participant_id": "VS_0063"
+    },
+    {
+      "package_path": "UCSD-VS-Longitudinal_supplemental_second_expert_annotations/VS_0063_02_seg_t1postIAC_reader2.nii.gz",
+      "size_bytes": 19297,
+      "exam_id": "VS_0063_02",
+      "participant_id": "VS_0063"
+    },
+    {
+      "package_path": "UCSD-VS-Longitudinal_supplemental_second_expert_annotations/VS_0063_03_seg_t1postIAC_reader2.nii.gz",
+      "size_bytes": 19224,
+      "exam_id": "VS_0063_03",
+      "participant_id": "VS_0063"
+    },
+    {
+      "package_path": "UCSD-VS-Longitudinal_supplemental_second_expert_annotations/VS_0063_04_seg_t1postIAC_reader2.nii.gz",
+      "size_bytes": 21377,
+      "exam_id": "VS_0063_04",
+      "participant_id": "VS_0063"
+    },
+    {
+      "package_path": "UCSD-VS-Longitudinal_supplemental_second_expert_annotations/VS_0064_01_seg_t1postIAC_reader2.nii.gz",
+      "size_bytes": 17491,
+      "exam_id": "VS_0064_01",
+      "participant_id": "VS_0064"
+    },
+    {
+      "package_path": "UCSD-VS-Longitudinal_supplemental_second_expert_annotations/VS_0064_02_seg_t1postIAC_reader2.nii.gz",
+      "size_bytes": 19958,
+      "exam_id": "VS_0064_02",
+      "participant_id": "VS_0064"
+    },
+    {
+      "package_path": "UCSD-VS-Longitudinal_supplemental_second_expert_annotations/VS_0064_03_seg_t1postIAC_reader2.nii.gz",
+      "size_bytes": 24825,
+      "exam_id": "VS_0064_03",
+      "participant_id": "VS_0064"
+    },
+    {
+      "package_path": "UCSD-VS-Longitudinal_supplemental_second_expert_annotations/VS_0064_04_seg_t1postIAC_reader2.nii.gz",
+      "size_bytes": 69893,
+      "exam_id": "VS_0064_04",
+      "participant_id": "VS_0064"
+    },
+    {
+      "package_path": "UCSD-VS-Longitudinal_supplemental_second_expert_annotations/VS_0068_01_seg_t1postIAC_reader2.nii.gz",
+      "size_bytes": 20910,
+      "exam_id": "VS_0068_01",
+      "participant_id": "VS_0068"
+    },
+    {
+      "package_path": "UCSD-VS-Longitudinal_supplemental_second_expert_annotations/VS_0068_02_seg_t1postIAC_reader2.nii.gz",
+      "size_bytes": 20896,
+      "exam_id": "VS_0068_02",
+      "participant_id": "VS_0068"
+    },
+    {
+      "package_path": "UCSD-VS-Longitudinal_supplemental_second_expert_annotations/VS_0068_03_seg_t1postIAC_reader2.nii.gz",
+      "size_bytes": 23160,
+      "exam_id": "VS_0068_03",
+      "participant_id": "VS_0068"
+    },
+    {
+      "package_path": "UCSD-VS-Longitudinal_supplemental_second_expert_annotations/VS_0068_04_seg_t1postIAC_reader2.nii.gz",
+      "size_bytes": 18567,
+      "exam_id": "VS_0068_04",
+      "participant_id": "VS_0068"
+    },
+    {
+      "package_path": "UCSD-VS-Longitudinal_supplemental_second_expert_annotations/VS_0071_01_seg_t1postIAC_reader2.nii.gz",
+      "size_bytes": 25579,
+      "exam_id": "VS_0071_01",
+      "participant_id": "VS_0071"
+    },
+    {
+      "package_path": "UCSD-VS-Longitudinal_supplemental_second_expert_annotations/VS_0071_02_seg_t1postIAC_reader2.nii.gz",
+      "size_bytes": 20335,
+      "exam_id": "VS_0071_02",
+      "participant_id": "VS_0071"
+    },
+    {
+      "package_path": "UCSD-VS-Longitudinal_supplemental_second_expert_annotations/VS_0087_01_seg_t1postIAC_reader2.nii.gz",
+      "size_bytes": 21264,
+      "exam_id": "VS_0087_01",
+      "participant_id": "VS_0087"
+    },
+    {
+      "package_path": "UCSD-VS-Longitudinal_supplemental_second_expert_annotations/VS_0087_02_seg_t1postIAC_reader2.nii.gz",
+      "size_bytes": 19065,
+      "exam_id": "VS_0087_02",
+      "participant_id": "VS_0087"
+    },
+    {
+      "package_path": "UCSD-VS-Longitudinal_supplemental_second_expert_annotations/VS_0087_03_seg_t1postIAC_reader2.nii.gz",
+      "size_bytes": 7757,
+      "exam_id": "VS_0087_03",
+      "participant_id": "VS_0087"
+    },
+    {
+      "package_path": "UCSD-VS-Longitudinal_supplemental_second_expert_annotations/VS_0087_04_seg_t1postIAC_reader2.nii.gz",
+      "size_bytes": 38672,
+      "exam_id": "VS_0087_04",
+      "participant_id": "VS_0087"
+    },
+    {
+      "package_path": "UCSD-VS-Longitudinal_supplemental_second_expert_annotations/VS_0094_01_seg_t1postIAC_reader2.nii.gz",
+      "size_bytes": 120256,
+      "exam_id": "VS_0094_01",
+      "participant_id": "VS_0094"
+    },
+    {
+      "package_path": "UCSD-VS-Longitudinal_supplemental_second_expert_annotations/VS_0094_02_seg_t1postIAC_reader2.nii.gz",
+      "size_bytes": 22440,
+      "exam_id": "VS_0094_02",
+      "participant_id": "VS_0094"
+    },
+    {
+      "package_path": "UCSD-VS-Longitudinal_supplemental_second_expert_annotations/VS_0097_01_seg_t1postIAC_reader2.nii.gz",
+      "size_bytes": 20825,
+      "exam_id": "VS_0097_01",
+      "participant_id": "VS_0097"
+    },
+    {
+      "package_path": "UCSD-VS-Longitudinal_supplemental_second_expert_annotations/VS_0097_02_seg_t1postIAC_reader2.nii.gz",
+      "size_bytes": 18559,
+      "exam_id": "VS_0097_02",
+      "participant_id": "VS_0097"
+    },
+    {
+      "package_path": "UCSD-VS-Longitudinal_supplemental_second_expert_annotations/VS_0097_03_seg_t1postIAC_reader2.nii.gz",
+      "size_bytes": 18525,
+      "exam_id": "VS_0097_03",
+      "participant_id": "VS_0097"
+    },
+    {
+      "package_path": "UCSD-VS-Longitudinal_supplemental_second_expert_annotations/VS_0097_04_seg_t1postIAC_reader2.nii.gz",
+      "size_bytes": 18530,
+      "exam_id": "VS_0097_04",
+      "participant_id": "VS_0097"
+    },
+    {
+      "package_path": "UCSD-VS-Longitudinal_supplemental_second_expert_annotations/VS_0116_01_seg_t1postIAC_reader2.nii.gz",
+      "size_bytes": 78971,
+      "exam_id": "VS_0116_01",
+      "participant_id": "VS_0116"
+    },
+    {
+      "package_path": "UCSD-VS-Longitudinal_supplemental_second_expert_annotations/VS_0116_02_seg_t1postIAC_reader2.nii.gz",
+      "size_bytes": 27654,
+      "exam_id": "VS_0116_02",
+      "participant_id": "VS_0116"
+    },
+    {
+      "package_path": "UCSD-VS-Longitudinal_supplemental_second_expert_annotations/VS_0118_01_seg_t1postIAC_reader2.nii.gz",
+      "size_bytes": 23331,
+      "exam_id": "VS_0118_01",
+      "participant_id": "VS_0118"
+    },
+    {
+      "package_path": "UCSD-VS-Longitudinal_supplemental_second_expert_annotations/VS_0118_02_seg_t1postIAC_reader2.nii.gz",
+      "size_bytes": 18810,
+      "exam_id": "VS_0118_02",
+      "participant_id": "VS_0118"
+    },
+    {
+      "package_path": "UCSD-VS-Longitudinal_supplemental_second_expert_annotations/VS_0128_01_seg_t1postIAC_reader2.nii.gz",
+      "size_bytes": 92953,
+      "exam_id": "VS_0128_01",
+      "participant_id": "VS_0128"
+    },
+    {
+      "package_path": "UCSD-VS-Longitudinal_supplemental_second_expert_annotations/VS_0128_02_seg_t1postIAC_reader2.nii.gz",
+      "size_bytes": 74351,
+      "exam_id": "VS_0128_02",
+      "participant_id": "VS_0128"
+    },
+    {
+      "package_path": "UCSD-VS-Longitudinal_supplemental_second_expert_annotations/VS_0143_01_seg_t1postIAC_reader2.nii.gz",
+      "size_bytes": 18278,
+      "exam_id": "VS_0143_01",
+      "participant_id": "VS_0143"
+    },
+    {
+      "package_path": "UCSD-VS-Longitudinal_supplemental_second_expert_annotations/VS_0143_02_seg_t1postIAC_reader2.nii.gz",
+      "size_bytes": 29939,
+      "exam_id": "VS_0143_02",
+      "participant_id": "VS_0143"
+    },
+    {
+      "package_path": "UCSD-VS-Longitudinal_supplemental_second_expert_annotations/VS_0143_03_seg_t1postIAC_reader2.nii.gz",
+      "size_bytes": 15061,
+      "exam_id": "VS_0143_03",
+      "participant_id": "VS_0143"
+    },
+    {
+      "package_path": "UCSD-VS-Longitudinal_supplemental_second_expert_annotations/VS_0150_01_seg_t1post_reader2.nii.gz",
+      "size_bytes": 46237,
+      "exam_id": "VS_0150_01",
+      "participant_id": "VS_0150"
+    },
+    {
+      "package_path": "UCSD-VS-Longitudinal_supplemental_second_expert_annotations/VS_0150_02_seg_t1post_reader2.nii.gz",
+      "size_bytes": 51341,
+      "exam_id": "VS_0150_02",
+      "participant_id": "VS_0150"
+    },
+    {
+      "package_path": "UCSD-VS-Longitudinal_supplemental_second_expert_annotations/VS_0150_03_seg_t1post_reader2.nii.gz",
+      "size_bytes": 51359,
+      "exam_id": "VS_0150_03",
+      "participant_id": "VS_0150"
+    },
+    {
+      "package_path": "UCSD-VS-Longitudinal_supplemental_second_expert_annotations/VS_0150_04_seg_t1post_reader2.nii.gz",
+      "size_bytes": 60048,
+      "exam_id": "VS_0150_04",
+      "participant_id": "VS_0150"
+    },
+    {
+      "package_path": "UCSD-VS-Longitudinal_supplemental_second_expert_annotations/VS_0153_01_seg_t1postIAC_reader2.nii.gz",
+      "size_bytes": 19072,
+      "exam_id": "VS_0153_01",
+      "participant_id": "VS_0153"
+    },
+    {
+      "package_path": "UCSD-VS-Longitudinal_supplemental_second_expert_annotations/VS_0153_02_seg_t1postIAC_reader2.nii.gz",
+      "size_bytes": 19163,
+      "exam_id": "VS_0153_02",
+      "participant_id": "VS_0153"
+    },
+    {
+      "package_path": "UCSD-VS-Longitudinal_supplemental_second_expert_annotations/VS_0153_03_seg_t1postIAC_reader2.nii.gz",
+      "size_bytes": 20351,
+      "exam_id": "VS_0153_03",
+      "participant_id": "VS_0153"
+    },
+    {
+      "package_path": "UCSD-VS-Longitudinal_supplemental_second_expert_annotations/VS_0154_01_seg_t1postIAC_reader2.nii.gz",
+      "size_bytes": 18752,
+      "exam_id": "VS_0154_01",
+      "participant_id": "VS_0154"
+    },
+    {
+      "package_path": "UCSD-VS-Longitudinal_supplemental_second_expert_annotations/VS_0154_02_seg_t1postIAC_reader2.nii.gz",
+      "size_bytes": 18723,
+      "exam_id": "VS_0154_02",
+      "participant_id": "VS_0154"
+    },
+    {
+      "package_path": "UCSD-VS-Longitudinal_supplemental_second_expert_annotations/VS_0154_03_seg_t1postIAC_reader2.nii.gz",
+      "size_bytes": 18778,
+      "exam_id": "VS_0154_03",
+      "participant_id": "VS_0154"
+    },
+    {
+      "package_path": "UCSD-VS-Longitudinal_supplemental_second_expert_annotations/VS_0161_01_seg_t1postIAC_reader2.nii.gz",
+      "size_bytes": 76564,
+      "exam_id": "VS_0161_01",
+      "participant_id": "VS_0161"
+    },
+    {
+      "package_path": "UCSD-VS-Longitudinal_supplemental_second_expert_annotations/VS_0161_02_seg_t1postIAC_reader2.nii.gz",
+      "size_bytes": 85682,
+      "exam_id": "VS_0161_02",
+      "participant_id": "VS_0161"
+    },
+    {
+      "package_path": "UCSD-VS-Longitudinal_supplemental_second_expert_annotations/VS_0161_03_seg_t1postIAC_reader2.nii.gz",
+      "size_bytes": 81765,
+      "exam_id": "VS_0161_03",
+      "participant_id": "VS_0161"
+    },
+    {
+      "package_path": "UCSD-VS-Longitudinal_supplemental_second_expert_annotations/VS_0161_04_seg_t1postIAC_reader2.nii.gz",
+      "size_bytes": 27572,
+      "exam_id": "VS_0161_04",
+      "participant_id": "VS_0161"
+    },
+    {
+      "package_path": "UCSD-VS-Longitudinal_supplemental_second_expert_annotations/VS_0168_01_seg_t1postIAC_reader2.nii.gz",
+      "size_bytes": 19719,
+      "exam_id": "VS_0168_01",
+      "participant_id": "VS_0168"
+    },
+    {
+      "package_path": "UCSD-VS-Longitudinal_supplemental_second_expert_annotations/VS_0168_02_seg_t1postIAC_reader2.nii.gz",
+      "size_bytes": 19987,
+      "exam_id": "VS_0168_02",
+      "participant_id": "VS_0168"
+    },
+    {
+      "package_path": "UCSD-VS-Longitudinal_supplemental_second_expert_annotations/VS_0168_03_seg_t1postIAC_reader2.nii.gz",
+      "size_bytes": 20840,
+      "exam_id": "VS_0168_03",
+      "participant_id": "VS_0168"
+    },
+    {
+      "package_path": "UCSD-VS-Longitudinal_supplemental_second_expert_annotations/VS_0168_04_seg_t1postIAC_reader2.nii.gz",
+      "size_bytes": 24271,
+      "exam_id": "VS_0168_04",
+      "participant_id": "VS_0168"
+    },
+    {
+      "package_path": "UCSD-VS-Longitudinal_supplemental_second_expert_annotations/VS_0183_01_seg_t1postIAC_reader2.nii.gz",
+      "size_bytes": 19246,
+      "exam_id": "VS_0183_01",
+      "participant_id": "VS_0183"
+    },
+    {
+      "package_path": "UCSD-VS-Longitudinal_supplemental_second_expert_annotations/VS_0183_02_seg_t1postIAC_reader2.nii.gz",
+      "size_bytes": 18553,
+      "exam_id": "VS_0183_02",
+      "participant_id": "VS_0183"
+    },
+    {
+      "package_path": "UCSD-VS-Longitudinal_supplemental_second_expert_annotations/VS_0183_03_seg_t1post_reader2.nii.gz",
+      "size_bytes": 42527,
+      "exam_id": "VS_0183_03",
+      "participant_id": "VS_0183"
+    },
+    {
+      "package_path": "UCSD-VS-Longitudinal_supplemental_second_expert_annotations/VS_0183_04_seg_t1post_reader2.nii.gz",
+      "size_bytes": 265583,
+      "exam_id": "VS_0183_04",
+      "participant_id": "VS_0183"
+    },
+    {
+      "package_path": "UCSD-VS-Longitudinal_supplemental_second_expert_annotations/VS_0188_01_seg_t1post_reader2.nii.gz",
+      "size_bytes": 54812,
+      "exam_id": "VS_0188_01",
+      "participant_id": "VS_0188"
+    },
+    {
+      "package_path": "UCSD-VS-Longitudinal_supplemental_second_expert_annotations/VS_0188_02_seg_t1post_reader2.nii.gz",
+      "size_bytes": 202651,
+      "exam_id": "VS_0188_02",
+      "participant_id": "VS_0188"
+    },
+    {
+      "package_path": "UCSD-VS-Longitudinal_supplemental_second_expert_annotations/VS_0188_03_seg_t1post_reader2.nii.gz",
+      "size_bytes": 33505,
+      "exam_id": "VS_0188_03",
+      "participant_id": "VS_0188"
+    },
+    {
+      "package_path": "UCSD-VS-Longitudinal_supplemental_second_expert_annotations/VS_0188_04_seg_t1postIAC_reader2.nii.gz",
+      "size_bytes": 17495,
+      "exam_id": "VS_0188_04",
+      "participant_id": "VS_0188"
+    },
+    {
+      "package_path": "UCSD-VS-Longitudinal_supplemental_second_expert_annotations/VS_0193_01_seg_t1postIAC_reader2.nii.gz",
+      "size_bytes": 31976,
+      "exam_id": "VS_0193_01",
+      "participant_id": "VS_0193"
+    },
+    {
+      "package_path": "UCSD-VS-Longitudinal_supplemental_second_expert_annotations/VS_0193_02_seg_t1postIAC_reader2.nii.gz",
+      "size_bytes": 22310,
+      "exam_id": "VS_0193_02",
+      "participant_id": "VS_0193"
+    },
+    {
+      "package_path": "UCSD-VS-Longitudinal_supplemental_second_expert_annotations/VS_0193_03_seg_t1postIAC_reader2.nii.gz",
+      "size_bytes": 27921,
+      "exam_id": "VS_0193_03",
+      "participant_id": "VS_0193"
+    },
+    {
+      "package_path": "UCSD-VS-Longitudinal_supplemental_second_expert_annotations/VS_0197_01_seg_t1post_reader2.nii.gz",
+      "size_bytes": 107744,
+      "exam_id": "VS_0197_01",
+      "participant_id": "VS_0197"
+    },
+    {
+      "package_path": "UCSD-VS-Longitudinal_supplemental_second_expert_annotations/VS_0197_02_seg_t1post_reader2.nii.gz",
+      "size_bytes": 107746,
+      "exam_id": "VS_0197_02",
+      "participant_id": "VS_0197"
+    },
+    {
+      "package_path": "UCSD-VS-Longitudinal_supplemental_second_expert_annotations/VS_0197_03_seg_t1post_reader2.nii.gz",
+      "size_bytes": 38552,
+      "exam_id": "VS_0197_03",
+      "participant_id": "VS_0197"
+    },
+    {
+      "package_path": "UCSD-VS-Longitudinal_supplemental_second_expert_annotations/VS_0197_04_seg_t1post_reader2.nii.gz",
+      "size_bytes": 107702,
+      "exam_id": "VS_0197_04",
+      "participant_id": "VS_0197"
+    },
+    {
+      "package_path": "UCSD-VS-Longitudinal_supplemental_second_expert_annotations/VS_0202_01_seg_t1postIAC_reader2.nii.gz",
+      "size_bytes": 19512,
+      "exam_id": "VS_0202_01",
+      "participant_id": "VS_0202"
+    },
+    {
+      "package_path": "UCSD-VS-Longitudinal_supplemental_second_expert_annotations/VS_0202_02_seg_t1postIAC_reader2.nii.gz",
+      "size_bytes": 90250,
+      "exam_id": "VS_0202_02",
+      "participant_id": "VS_0202"
+    },
+    {
+      "package_path": "UCSD-VS-Longitudinal_supplemental_second_expert_annotations/VS_0204_01_seg_t1postIAC_reader2.nii.gz",
+      "size_bytes": 21048,
+      "exam_id": "VS_0204_01",
+      "participant_id": "VS_0204"
+    },
+    {
+      "package_path": "UCSD-VS-Longitudinal_supplemental_second_expert_annotations/VS_0204_02_seg_t1postIAC_reader2.nii.gz",
+      "size_bytes": 23361,
+      "exam_id": "VS_0204_02",
+      "participant_id": "VS_0204"
+    },
+    {
+      "package_path": "UCSD-VS-Longitudinal_supplemental_second_expert_annotations/VS_0204_03_seg_t1postIAC_reader2.nii.gz",
+      "size_bytes": 23381,
+      "exam_id": "VS_0204_03",
+      "participant_id": "VS_0204"
+    },
+    {
+      "package_path": "UCSD-VS-Longitudinal_supplemental_second_expert_annotations/VS_0204_04_seg_t1postIAC_reader2.nii.gz",
+      "size_bytes": 23643,
+      "exam_id": "VS_0204_04",
+      "participant_id": "VS_0204"
+    },
+    {
+      "package_path": "UCSD-VS-Longitudinal_supplemental_second_expert_annotations/VS_0211_01_seg_t1postIAC_reader2.nii.gz",
+      "size_bytes": 18674,
+      "exam_id": "VS_0211_01",
+      "participant_id": "VS_0211"
+    },
+    {
+      "package_path": "UCSD-VS-Longitudinal_supplemental_second_expert_annotations/VS_0211_02_seg_t1postIAC_reader2.nii.gz",
+      "size_bytes": 18624,
+      "exam_id": "VS_0211_02",
+      "participant_id": "VS_0211"
+    },
+    {
+      "package_path": "UCSD-VS-Longitudinal_supplemental_second_expert_annotations/VS_0211_03_seg_t1postIAC_reader2.nii.gz",
+      "size_bytes": 23257,
+      "exam_id": "VS_0211_03",
+      "participant_id": "VS_0211"
+    },
+    {
+      "package_path": "UCSD-VS-Longitudinal_supplemental_second_expert_annotations/VS_0211_04_seg_t1postIAC_reader2.nii.gz",
+      "size_bytes": 23230,
+      "exam_id": "VS_0211_04",
+      "participant_id": "VS_0211"
+    },
+    {
+      "package_path": "UCSD-VS-Longitudinal_supplemental_second_expert_annotations/VS_0213_01_seg_t1postIAC_reader2.nii.gz",
+      "size_bytes": 14930,
+      "exam_id": "VS_0213_01",
+      "participant_id": "VS_0213"
+    },
+    {
+      "package_path": "UCSD-VS-Longitudinal_supplemental_second_expert_annotations/VS_0213_02_seg_t1postIAC_reader2.nii.gz",
+      "size_bytes": 19734,
+      "exam_id": "VS_0213_02",
+      "participant_id": "VS_0213"
+    },
+    {
+      "package_path": "UCSD-VS-Longitudinal_supplemental_second_expert_annotations/VS_0220_01_seg_t1postIAC_reader2.nii.gz",
+      "size_bytes": 24463,
+      "exam_id": "VS_0220_01",
+      "participant_id": "VS_0220"
+    },
+    {
+      "package_path": "UCSD-VS-Longitudinal_supplemental_second_expert_annotations/VS_0220_02_seg_t1postIAC_reader2.nii.gz",
+      "size_bytes": 21945,
+      "exam_id": "VS_0220_02",
+      "participant_id": "VS_0220"
+    },
+    {
+      "package_path": "UCSD-VS-Longitudinal_supplemental_second_expert_annotations/VS_0220_03_seg_t1postIAC_reader2.nii.gz",
+      "size_bytes": 19945,
+      "exam_id": "VS_0220_03",
+      "participant_id": "VS_0220"
+    },
+    {
+      "package_path": "UCSD-VS-Longitudinal_supplemental_second_expert_annotations/VS_0220_04_seg_t1post_reader2.nii.gz",
+      "size_bytes": 201458,
+      "exam_id": "VS_0220_04",
+      "participant_id": "VS_0220"
+    },
+    {
+      "package_path": "UCSD-VS-Longitudinal_supplemental_second_expert_annotations/VS_0225_01_seg_t1postIAC_reader2.nii.gz",
+      "size_bytes": 20866,
+      "exam_id": "VS_0225_01",
+      "participant_id": "VS_0225"
+    },
+    {
+      "package_path": "UCSD-VS-Longitudinal_supplemental_second_expert_annotations/VS_0225_02_seg_t1postIAC_reader2.nii.gz",
+      "size_bytes": 23128,
+      "exam_id": "VS_0225_02",
+      "participant_id": "VS_0225"
+    },
+    {
+      "package_path": "UCSD-VS-Longitudinal_supplemental_second_expert_annotations/VS_0227_01_seg_t1postIAC_reader2.nii.gz",
+      "size_bytes": 25891,
+      "exam_id": "VS_0227_01",
+      "participant_id": "VS_0227"
+    },
+    {
+      "package_path": "UCSD-VS-Longitudinal_supplemental_second_expert_annotations/VS_0227_02_seg_t1postIAC_reader2.nii.gz",
+      "size_bytes": 5560,
+      "exam_id": "VS_0227_02",
+      "participant_id": "VS_0227"
+    },
+    {
+      "package_path": "UCSD-VS-Longitudinal_supplemental_second_expert_annotations/VS_0227_03_seg_t1post_reader2.nii.gz",
+      "size_bytes": 40535,
+      "exam_id": "VS_0227_03",
+      "participant_id": "VS_0227"
+    },
+    {
+      "package_path": "UCSD-VS-Longitudinal_supplemental_second_expert_annotations/VS_0227_04_seg_t1post_reader2.nii.gz",
+      "size_bytes": 40543,
+      "exam_id": "VS_0227_04",
+      "participant_id": "VS_0227"
+    },
+    {
+      "package_path": "UCSD-VS-Longitudinal_supplemental_second_expert_annotations/VS_0228_01_seg_t1postIAC_reader2.nii.gz",
+      "size_bytes": 18977,
+      "exam_id": "VS_0228_01",
+      "participant_id": "VS_0228"
+    },
+    {
+      "package_path": "UCSD-VS-Longitudinal_supplemental_second_expert_annotations/VS_0228_02_seg_t1postIAC_reader2.nii.gz",
+      "size_bytes": 19992,
+      "exam_id": "VS_0228_02",
+      "participant_id": "VS_0228"
+    },
+    {
+      "package_path": "UCSD-VS-Longitudinal_supplemental_second_expert_annotations/VS_0228_03_seg_t1post_reader2.nii.gz",
+      "size_bytes": 266462,
+      "exam_id": "VS_0228_03",
+      "participant_id": "VS_0228"
+    }
+  ]
+}

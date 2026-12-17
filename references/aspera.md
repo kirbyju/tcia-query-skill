@@ -29,6 +29,20 @@ Some local environments print warnings such as `Operation not permitted ... pers
 
 ## Browse Package
 
+For TCIA Faspex 5 public links, use the staged public-link OAuth file API for
+metadata-only inventory. The NIfTI harvester and Aspera gap inventory use the
+same client as the pathology package inventory. Use the exact published link.
+The client lists each directory with pagination and returns paths and sizes
+without fetching any file payload. Keep public-link context and bearer tokens
+out of saved listings and diagnostic output. Reconcile the listing against the
+published counts before reporting complete coverage.
+
+`ascli` remains useful for authorized file transfers and for package links
+that do not use the Faspex 5 public-link flow. A bearer-required response to a
+passcode browse calls for the OAuth listing path.
+
+### CLI browse for other supported package links
+
 List the root of a package:
 
 ```bash

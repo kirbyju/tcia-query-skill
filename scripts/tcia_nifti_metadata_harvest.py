@@ -26,6 +26,8 @@ import urllib.error
 import urllib.parse
 import urllib.request
 import zipfile
+
+from tcia_pathology_aspera_inventory import FaspexPublicClient, row_value
 from pathlib import Path
 from typing import Any, Iterable, Optional
 
@@ -2406,12 +2408,52 @@ def aspera_file_is_metadata(path: str) -> bool:
     return text_has_metadata_hint(lower) and ext in {".txt", ".json"}
 
 
+def browse_faspex_public_directory(
+    client: FaspexPublicClient, package_path: str, query: dict[str, Any] | None,
+) -> list[dict[str, str]]:
+    """Adapt the public API's directory entries to the listing CSV contract."""
+    parent = clean_package_path(package_path).strip("/")
+    rows = []
+    for entry in client.browse(package_path, page_limit=int((query or {}).get("limit") or 1000)):
+        path = clean_package_path(row_value(entry, "path", "name")).strip("/")
+        if not path:
+            raise ValueError("Faspex public listing contains an entry without a path")
+        if parent and not path.startswith(f"{parent}/"):
+            path = f"{parent}/{path}"
+        rows.append({
+            "path": f"/{path}",
+            "name": Path(path).name,
+            "entry_type": row_value(entry, "entry_type", "type"),
+            "bytes": row_value(entry, "bytes", "size", "target_bytes"),
+            "modified_at": row_value(entry, "modified_at", "modified_time", "mtime"),
+            "_inventory_source": "faspex public API",
+        })
+    return rows
+
+
 def browse_aspera_package(
     ascli: str,
     url: str,
     timeout: int,
     query: dict[str, Any] | None = None,
 ) -> list[dict[str, str]]:
+    client = FaspexPublicClient.from_public_url(url, timeout)
+    if client is not None:
+        rows = []
+        pending = [""]
+        visited = set()
+        while pending:
+            current = pending.pop()
+            if current in visited:
+                continue
+            visited.add(current)
+            entries = browse_faspex_public_directory(client, current, query)
+            rows.extend(entries)
+            pending.extend(
+                row["path"] for row in entries if package_row_is_directory(row)
+            )
+        return rows
+
     browse_query = {"recursive": True, **(query or {})}
     command = [
         ascli,
@@ -2433,6 +2475,10 @@ def browse_aspera_path(
     timeout: int,
     query: dict[str, Any] | None = None,
 ) -> list[dict[str, str]]:
+    client = FaspexPublicClient.from_public_url(url, timeout)
+    if client is not None:
+        return browse_faspex_public_directory(client, package_path, query)
+
     command = [
         ascli,
         "--format=csv",

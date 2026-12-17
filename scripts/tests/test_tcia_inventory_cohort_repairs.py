@@ -161,6 +161,44 @@ class InventoryCohortRepairsTests(unittest.TestCase):
         self.addCleanup(c.close)
         return c
 
+    def test_ucsd_second_expert_index_refreshes_all_reviewed_files(self):
+        snapshot = self.root / "ucsd-snapshot.sqlite"
+        url = "https://faspex.cancerimagingarchive.net/?context=fixture"
+        with sqlite3.connect(snapshot) as source:
+            source.execute(
+                "CREATE TABLE agent_current_downloads "
+                "(download_row_id,dataset_type,short_title,download_id,download_url,"
+                "file_types,data_types,hidden,controlled_access,images,subjects)"
+            )
+            source.execute(
+                "INSERT INTO agent_current_downloads VALUES (?,?,?,?,?,?,?,?,?,?,?)",
+                (42, "Collection", "UCSD-VS-Longitudinal", "56794", url,
+                 '["NIfTI"]', '["Segmentation"]', 0, 0, 118, 38),
+            )
+        inventory = json.loads(
+            (public.SKILL_ROOT / "references/ucsd_vs_second_expert_annotations_v1.json").read_text()
+        )
+        inventory["source_url_sha256"] = hashlib.sha256(url.encode()).hexdigest()
+        fixture = self.root / "ucsd-inventory.json"
+        fixture.write_text(json.dumps(inventory))
+        c = self.public_conn()
+        for _ in range(2):
+            self.assertEqual(public.ingest_ucsd_second_expert_annotations(
+                c, snapshot, inventory_path=fixture,
+            ), 118)
+        count, subjects = c.execute(
+            "SELECT COUNT(*), COUNT(DISTINCT subject_id) FROM public_non_dicom_asset_participants"
+        ).fetchone()
+        self.assertEqual((count, subjects), (118, 38))
+        self.assertEqual(c.execute("SELECT COUNT(*) FROM public_non_dicom_locations").fetchone()[0], 118)
+        self.assertFalse(c.execute("PRAGMA foreign_key_check").fetchall())
+        self.assertEqual(public.delete_refreshable_assets(c), 118)
+        with sqlite3.connect(snapshot) as source:
+            source.execute("UPDATE agent_current_downloads SET images=119")
+        with self.assertRaisesRegex(RuntimeError, "coverage mismatch"):
+            public.ingest_ucsd_second_expert_annotations(c, snapshot, inventory_path=fixture)
+        self.assertEqual(c.execute("SELECT COUNT(*) FROM public_non_dicom_assets").fetchone()[0], 0)
+
     def test_exact_tompei_inventory_links_all_annotations_without_inventing_source_images(self):
         c = self.public_conn()
         snapshot = self.tompei_snapshot()
