@@ -50,10 +50,36 @@ categories. Keep these separate from modalities/data types, file formats, and
 external-resource labels. Clients do not need per-dataset detail calls just to
 obtain categories.
 
-## Python manifest convenience
+## Run a TCIA Data Retriever manifest
+
+For a direct transfer whose download plan lists `tcia_data_retriever`, use
+the official retriever with the published manifest or an explicitly selected
+subset. Reuse an installed TCIA Data Retriever CLI when available. For a
+terminal or notebook without it, the
+[official `tcia-data-retriever` PyPI package](https://pypi.org/project/tcia-data-retriever/)
+provides a headless CLI and the Python `tcia_data_retriever.download()` function.
+It uses the desktop app's transfer engine and supports Python 3.10 or newer
+on platforms with a published wheel.
+
+To install the headless package in your Python environment and check its CLI:
+
+```sh
+python -m pip install --only-binary=:all: tcia-data-retriever
+tcia-data-retriever --help
+```
+
+Follow the download plan for direct files and Aspera packages. Review the
+[TCIA Data Usage Policy](https://www.cancerimagingarchive.net/data-usage-policies-and-restrictions/)
+before accepting it for a transfer. For controlled data, follow the
+[controlled-access instructions](./controlled-access.md) for authorization,
+manifest selection, and local credential handling.
+
+## Download from an existing `tcia_utils` workflow
 
 `tcia_utils.TCIAClient.download_manifest(path_or_https_url, destination, ...)`
-reads local `.tcia`, CSV, or TSV inputs. `SeriesInstanceUID` inputs select public
+uses the TCIA Data Retriever package supplied by the `downloads` extra in
+releases that support `TCIAClient`. It reads local or HTTPS `.tcia`, CSV, or
+TSV inputs. `SeriesInstanceUID` inputs select public
 DICOM series; `imageUrl` inputs select files; `drs_uri` inputs require approved
 controlled credentials. Tabular manifests must contain exactly one route column.
 Unsupported, malformed, conflicting, or unavailable selections are reported
