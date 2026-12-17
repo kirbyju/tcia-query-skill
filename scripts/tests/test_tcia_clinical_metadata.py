@@ -24,6 +24,51 @@ SPEC.loader.exec_module(CLINICAL)
 
 
 class ClinicalMetadataTest(unittest.TestCase):
+    def test_ucsd_v2_keeps_cohort_diagnosis_and_pathology_separate(self) -> None:
+        conn = CLINICAL.init_db(Path(":memory:"), replace=False)
+        self.addCleanup(conn.close)
+        row = {
+            "short_title": "UCSD-VS-Longitudinal",
+            "download_id": "54678",
+            "download_title": "Clinical Data",
+            "download_url": "https://example.test/clinical.tsv",
+            "date_updated": "2026-12-16",
+            "file_types": '["TSV"]',
+        }
+        data = (
+            "Exam ID\tPatient ID\tCohort diagnosis\tPathology\tAge at scan (years)\n"
+            "VS_0001_01\tVS_0001\tRadiographically diagnosed VS\tNot applicable\t52\n"
+            "VS_0002_01\tVS_0002\tHistologically confirmed schwannoma\tSchwannoma\t51\n"
+            "VS_0003_01\tVS_0003\tHistologically confirmed VS mimic\tGanglioneuroma\t55\n"
+            "VS_0003_02\tVS_0003\tHistologically confirmed VS mimic\tGanglioneuroma\t56\n"
+        ).encode()
+        self.assertEqual(CLINICAL.ingest_official_bytes(
+            conn, row, source_id="ucsd-v2", signature="test", data=data,
+        ), (4, 3))
+        CLINICAL.materialize_clinical_qc(conn)
+        CLINICAL.materialize_subjects(conn)
+        summaries = conn.execute(
+            """SELECT subject_id, primary_diagnosis,
+                      json_extract(resolved_values_json, '$.pathology'),
+                      age_at_imaging_years
+               FROM clinical_subjects ORDER BY subject_id"""
+        )
+        self.assertEqual([tuple(item) for item in summaries], [
+            ("VS_0001", "Radiographically diagnosed VS", "Not applicable", None),
+            ("VS_0002", "Histologically confirmed schwannoma", "Schwannoma", None),
+            ("VS_0003", "Histologically confirmed VS mimic", "Ganglioneuroma", None),
+        ])
+        facts = conn.execute(
+            """SELECT concept, original_column, COUNT(*) FROM clinical_facts
+               GROUP BY concept, original_column ORDER BY concept"""
+        )
+        self.assertEqual([tuple(item) for item in facts], [
+            ("pathology", "Pathology", 4),
+            ("primary_diagnosis", "Cohort diagnosis", 4),
+        ])
+        self.assertEqual(CLINICAL.concept_for_source_column("Other", "Pathology"),
+                         "primary_diagnosis")
+
     def test_tcga_gbm_radiogenomics_imports_clinical_sheet_only(self) -> None:
         try:
             import pandas as pd

@@ -440,6 +440,10 @@ SOURCE_COLUMN_CONCEPT_OVERRIDES = {
     # The HCC-TACE-Seg Pathology field contains differentiation and biopsy
     # status, not a primary diagnosis.
     ("hcctaceseg", "pathology"): "grade",
+    # UCSD v2 records the diagnosis and confirmation method separately from
+    # pathology. Retain the cohort's explicit mimic classification.
+    ("ucsdvslongitudinal", "cohortdiagnosis"): "primary_diagnosis",
+    ("ucsdvslongitudinal", "pathology"): "pathology",
     # Reviewed bare-ID clinical tables. Preserve every original column/value;
     # these aliases expose the most useful patient-level concepts consistently.
     ("headneckradiomicshn1", "performancestatusecog"): "performance_status",
@@ -868,7 +872,7 @@ OFFICIAL_SOURCE_TRANSFORM_VERSIONS = {
     "ldctandprojectiondata": 2,
     "tompeicmmd": 1,
     "ucsdptgbm": 1,
-    "ucsdvslongitudinal": 1,
+    "ucsdvslongitudinal": 2,
     "ucsfpdgm": 1,
     "upenngbm": 1,
     "yalebrainmetslongitudinal": 1,
