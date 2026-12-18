@@ -1188,6 +1188,44 @@ class MetadataChangeReportTest(unittest.TestCase):
                 "nonsemantic_official_clinical_identity_migration",
             )
 
+    def test_idc_fact_row_position_preserves_audit_and_does_not_gate(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            old, new, report = (root / name for name in ("old.sqlite", "new.sqlite", "report.json"))
+            for path, position in ((old, 2), (new, 13)):
+                with sqlite3.connect(path) as conn:
+                    conn.execute("""CREATE TABLE clinical_facts (
+                        fact_id TEXT PRIMARY KEY, source_kind TEXT, source_row_id TEXT,
+                        value_text TEXT, provenance_json TEXT)""")
+                    conn.execute(
+                        "INSERT INTO clinical_facts VALUES ('fact', 'idc_clinical', 'row', 'Stage II', ?)",
+                        (json.dumps({"row_number": position, "table_name": "tcga_clinical"}),),
+                    )
+            command = [
+                sys.executable, str(SCRIPT), "--clinical-new", str(new), "--clinical-old",
+                str(old), "--json-out", str(report), "--fail-on-unexplained-high",
+            ]
+            result = subprocess.run(command, text=True, capture_output=True)
+            self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+            self.assertEqual(json.loads(report.read_text())["semantic_changes"], [])
+            with sqlite3.connect(new) as conn:
+                self.assertEqual(conn.execute(
+                    "SELECT json_extract(provenance_json, '$.row_number') FROM clinical_facts"
+                ).fetchone()[0], 13)
+                conn.execute("UPDATE clinical_facts SET value_text = 'Stage III'")
+            result = subprocess.run(command, text=True, capture_output=True)
+            self.assertEqual(result.returncode, 2, result.stdout + result.stderr)
+            changes = json.loads(report.read_text())["unexplained_high_severity_changes"]
+            self.assertEqual([(row["table"], row["change_kind"]) for row in changes],
+                             [("clinical_facts", "modified")])
+            with sqlite3.connect(new) as conn:
+                conn.execute(
+                    """UPDATE clinical_facts SET value_text='Stage II',
+                       provenance_json=json_set(provenance_json, '$.table_name', 'another_table')"""
+                )
+            result = subprocess.run(command, text=True, capture_output=True)
+            self.assertEqual(result.returncode, 2, result.stdout + result.stderr)
+
     def test_repeated_official_clinical_fact_migrations_pair_as_multiset(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)

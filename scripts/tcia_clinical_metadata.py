@@ -37,7 +37,7 @@ import urllib.error
 import urllib.parse
 import urllib.request
 import zipfile
-from collections import Counter
+from collections import Counter, defaultdict, deque
 from contextlib import closing
 from datetime import datetime, timezone
 from pathlib import Path
@@ -2246,6 +2246,7 @@ def insert_row_and_facts(
     is_inferred: bool = False,
     fact_provenance: dict[str, Any] | None = None,
     row_identity: str | None = None,
+    source_row_id: str | None = None,
 ) -> bool:
     subject_id = clean_value(subject_id)
     if not subject_id:
@@ -2253,7 +2254,7 @@ def insert_row_and_facts(
     subject_key = f"{normalize_name(short_title)}:{normalize_subject(subject_id)}"
     cleaned_row = {str(key): clean_value(value) for key, value in row.items()}
     row_json = json_dumps(cleaned_row)
-    source_row_id = (
+    source_row_id = source_row_id or (
         stable_id(source_id, table_name, subject_key, row_identity)
         if row_identity is not None
         else stable_id(source_id, table_name, row_number, subject_key, row_json)
@@ -3731,6 +3732,27 @@ def ingest_victre_external_clinical(
     return result
 
 
+def idc_prior_row_ids(
+    previous_db: Path | None, source_id: str, short_title: str, table_name: str,
+) -> defaultdict[tuple[str, str], deque[str]]:
+    """Carry forward published row IDs with an exact dataset and payload match."""
+    result: defaultdict[tuple[str, str], deque[str]] = defaultdict(deque)
+    if previous_db is None or not previous_db.exists():
+        return result
+    with closing(sqlite3.connect(f"{previous_db.resolve().as_uri()}?mode=ro", uri=True)) as prior:
+        if not prior.execute(
+            "SELECT 1 FROM sqlite_master WHERE type='table' AND name='clinical_rows'"
+        ).fetchone():
+            return result
+        for subject_key, row_json, row_id in prior.execute(
+            """SELECT subject_key, row_json, source_row_id FROM clinical_rows
+               WHERE short_title=? AND source_id=? AND table_name=?
+               ORDER BY source_row_id""", (short_title, source_id, table_name),
+        ):
+            result[subject_key, row_json].append(row_id)
+    return result
+
+
 def ingest_idc_clinical(
     conn: sqlite3.Connection,
     *,
@@ -4035,6 +4057,9 @@ def ingest_idc_clinical(
         artifact_digest = hashlib.sha256()
         artifact_bytes = 0
         try:
+            prior_ids = idc_prior_row_ids(previous_db, source_id, short_title, table_name)
+            used_ids = {row_id for ids in prior_ids.values() for row_id in ids}
+            occurrences: Counter[tuple[str, str]] = Counter()
             frame = client.get_clinical_table(table_name)
             records = frame_records(frame)
             labels = {
@@ -4063,17 +4088,27 @@ def ingest_idc_clinical(
                 # instead of copying every row into every collection.
                 if table_collection_counts.get(table_name, 0) > 1 and not has_imaging:
                     continue
-                record_bytes = (
-                    json_dumps(
-                        {
-                            str(key): clean_value(value)
-                            for key, value in record.items()
-                        }
-                    ).encode("utf-8")
-                    + b"\n"
-                )
+                row_json = json_dumps({
+                    str(key): clean_value(value) for key, value in record.items()
+                })
+                record_bytes = row_json.encode("utf-8") + b"\n"
                 artifact_digest.update(record_bytes)
                 artifact_bytes += len(record_bytes)
+                subject_key = f"{normalize_name(short_title)}:{normalized_subject}"
+                row_key = (subject_key, row_json)
+                if prior_ids[row_key]:
+                    source_row_id = prior_ids[row_key].popleft()
+                else:
+                    # Give identical duplicate rows distinct identities and
+                    # reserve every identity carried forward from the baseline.
+                    while True:
+                        occurrences[row_key] += 1
+                        source_row_id = stable_id(
+                            source_id, table_name, *row_key, occurrences[row_key],
+                        )
+                        if source_row_id not in used_ids:
+                            break
+                    used_ids.add(source_row_id)
                 facts: list[tuple[str, str, str, str | None]] = []
                 for column, raw_value in record.items():
                     raw_text = clean_value(raw_value)
@@ -4106,14 +4141,12 @@ def ingest_idc_clinical(
                     row=record,
                     facts=facts,
                     has_imaging=has_imaging,
+                    source_row_id=source_row_id,
                     fact_provenance=ldct_source_row_provenance(
                         short_title, record
                     ),
                 ):
                     row_count += 1
-                    subject_key = (
-                        f"{normalize_name(short_title)}:{normalized_subject}"
-                    )
                     table_subjects.add(subject_key)
                     all_subjects.add(subject_key)
                     if has_imaging:

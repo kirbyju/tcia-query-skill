@@ -5200,8 +5200,9 @@ W22,file-2
 
     def test_idc_content_identity_is_stable_across_package_versions(self) -> None:
         class FakeIDCClient:
-            def __init__(self, package: str) -> None:
+            def __init__(self, package: str, subjects=("HCC_001",)) -> None:
                 self.indices_data_dir = f"/tmp/idc-index-data/{package}"
+                self.subjects = subjects
                 self.clinical_index = CLINICAL.SimpleFrame(
                     ["collection_id", "short_table_name", "column", "column_label", "values"],
                     [
@@ -5223,11 +5224,13 @@ W22,file-2
                 if name != "clinical_index":
                     raise AssertionError(name)
 
-            @staticmethod
-            def get_clinical_table(name: str):
+            def get_clinical_table(self, name: str):
                 return CLINICAL.SimpleFrame(
                     ["dicom_patient_id", "pathology"],
-                    [{"dicom_patient_id": "HCC_001", "pathology": "Well differentiated"}],
+                    [
+                        {"dicom_patient_id": subject, "pathology": "Well differentiated"}
+                        for subject in self.subjects
+                    ],
                 )
 
         observed = []
@@ -5253,6 +5256,47 @@ W22,file-2
                 self.assertEqual(result["idc_logical_version"], "v24")
                 self.assertEqual(result["idc_package_version"], package)
                 conn.close()
+            source_id = "idc-clinical:hcctaceseg:hcc_tace_seg_clinical"
+            table_name = "hcc_tace_seg_clinical"
+            legacy_path = Path(directory) / "legacy.sqlite"
+            concept = CLINICAL.concept_for_source_column(
+                "HCC-TACE-Seg", "pathology", "pathological grading (differentiation)",
+            )
+            with CLINICAL.init_db(legacy_path, replace=True) as legacy:
+                CLINICAL.insert_source(
+                    legacy, source_id=source_id, source_kind="idc_clinical",
+                    short_title="HCC-TACE-Seg", source_signature_value="legacy",
+                )
+                for number, subject in enumerate(("HCC_001", "HCC_002", "HCC_001"), start=2):
+                    CLINICAL.insert_row_and_facts(
+                        legacy, source_id=source_id, source_kind="idc_clinical",
+                        short_title="HCC-TACE-Seg", subject_id=subject,
+                        table_name=table_name, row_number=number,
+                        row={"dicom_patient_id": subject, "pathology": "Well differentiated"},
+                        facts=[(concept, "Well differentiated", "pathology", None)],
+                    )
+                old_ids = {row[0] for row in legacy.execute("SELECT source_row_id FROM clinical_rows")}
+                old_facts = {tuple(row) for row in legacy.execute("SELECT subject_id, fact_id FROM clinical_facts")}
+            resolved = []
+            for order in (("HCC_002", "HCC_001", "HCC_001", "HCC_001"),
+                          ("HCC_001", "HCC_002", "HCC_001", "HCC_001")):
+                current = CLINICAL.init_db(Path(":memory:"), replace=False)
+                self.addCleanup(current.close)
+                result = CLINICAL.ingest_idc_clinical(
+                    current, allowed_short_titles={"HCC-TACE-Seg"}, previous_db=legacy_path,
+                    refresh=True, no_fetch=False, client=FakeIDCClient("24.2.2", order),
+                )
+                self.assertEqual(result["rows"], 4)
+                self.assertEqual(
+                    tuple(row[0] for row in current.execute("SELECT subject_id FROM clinical_rows ORDER BY row_number")),
+                    order,
+                )
+                row_ids = {row[0] for row in current.execute("SELECT source_row_id FROM clinical_rows")}
+                self.assertEqual(len(row_ids), 4)
+                self.assertTrue(old_ids < row_ids)
+                resolved.append({tuple(row) for row in current.execute("SELECT subject_id, fact_id FROM clinical_facts")})
+                self.assertTrue(old_facts < resolved[-1])
+            self.assertEqual(resolved[0], resolved[1])
         self.assertEqual(observed[0], observed[1])
 
     def test_idc_dictionary_lineage_and_image_linked_view(self) -> None:

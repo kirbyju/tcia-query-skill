@@ -718,7 +718,7 @@ def keyed_row_digests(
 
 def keyed_row_records(
     conn: sqlite3.Connection, spec: TableSpec
-) -> Iterable[tuple[tuple[str, ...], str, str, str]]:
+) -> Iterable[tuple[tuple[str, ...], str, str, str, str]]:
     """Stream key, full-row digest, and key-independent content digest."""
     columns = [
         str(row[1])
@@ -744,6 +744,20 @@ def keyed_row_records(
             if name not in spec.keys
             and name not in spec.migration_nonsemantic_columns
         }
+        source_kind = str(values.get("source_kind") or "")
+        provenance = full_payload.get("provenance_json")
+        positionless_sha256 = ""
+        if (
+            spec.name == "clinical_facts" and source_kind == "idc_clinical"
+            and isinstance(provenance, dict) and type(provenance.get("row_number")) is int
+        ):
+            positionless_payload = {
+                **full_payload,
+                "provenance_json": {k: v for k, v in provenance.items() if k != "row_number"},
+            }
+            positionless_sha256 = hashlib.sha256(json.dumps(
+                positionless_payload, ensure_ascii=False, sort_keys=True, separators=(",", ":"),
+            ).encode("utf-8")).hexdigest()
         yield (
             key,
             hashlib.sha256(json.dumps(
@@ -752,7 +766,8 @@ def keyed_row_records(
             hashlib.sha256(json.dumps(
                 content_payload, ensure_ascii=False, sort_keys=True, separators=(",", ":"),
             ).encode("utf-8")).hexdigest(),
-            str(values.get("source_kind") or ""),
+            source_kind,
+            positionless_sha256,
         )
 
 
@@ -792,7 +807,10 @@ def compare_keyed_rows(
             )
             old_item = next(old_rows, None)
         else:
-            if new_item[1] != old_item[1]:
+            # The original row number remains in the audit record and exact
+            # report hashes. Moving an otherwise identical IDC fact is benign.
+            same_idc_fact = bool(new_item[4]) and new_item[4] == old_item[4]
+            if new_item[1] != old_item[1] and not same_idc_fact:
                 modified += 1
                 if len(examples) < max_items:
                     examples.append(("modified", new_item[0]))

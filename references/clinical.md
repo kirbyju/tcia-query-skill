@@ -580,6 +580,13 @@ stays available as untyped evidence, and typed IDC values remain in long-form
 facts. Analysis Results inherit the verified fields through their existing
 Collection links.
 
+IDC clinical rows retain their published identities when the source table,
+participant, and complete raw record match. New rows derive their identities
+from those same fields and an occurrence number for identical duplicates.
+Current source positions remain visible in provenance. The release gate
+ignores a position change on an otherwise identical IDC fact with the same
+ID.
+
 For reviewed TCGA cases with conflicting CDA and IDC vital statuses, the
 summary uses the GDC demographic status from the exact project and submitter
 ID match. CDA and IDC source facts remain available. A days-to-death interval
