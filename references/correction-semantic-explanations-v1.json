@@ -80689,6 +80689,226 @@
           "entity_table": "participant_assets"
         }
       ]
+    },
+    {
+      "batch_id": "ldct-v8-chest-coordinate-corrections-2026-12-18",
+      "reviewer": "Codex, recording the TCIA maintainer’s authorization of the version 8 spreadsheet correction",
+      "approved_at": "2026-12-18T14:52:04+00:00",
+      "rationale": "Approve the eight exact lesion_diagnosis fact-ID replacements caused by the documented LDCT chest spreadsheet coordinate corrections. Preserve the diagnoses, participant and source identities, all other row fields, and the published UCSD ages.",
+      "evidence_id": "tcia-ldct-version-8-chest-spreadsheet-2026-11-09",
+      "evidence": "TCIA collection version 8 notes https://www.cancerimagingarchive.net/collection/ldct-and-projection-data/#data-access. Compared official chest workbooks v11 SHA-256 da41dfbff8b983cd878e718526209ac19d26a16ca95443b41f9789e93d91ee38 and v12 SHA-256 e39b0df45196154203f6164f1fa14f1b5a5594f2c412b50b5012bf32eb7fb2a2 against IDC 25.0.5 and 26.0.0. Eight coordinate fields changed and all 101 chest snapshot checksums matched. The six detected rekey pairs and two additional exact removal/addition pairs have the same diagnosis and provenance. Retained source gate report 1b2a6cec2fe8874f6b730bda2371a1222482b3ce9d54989f982038f6f439c7a9 and baseline dc78af2d1ab3676620babba8c3b37bc10dc848482eab56ecb0b6804f552969c0.",
+      "change_count": 16,
+      "changes_sha256": "b5f04c1f46557200bffc2b49414d9a822357f645906f348c17bf866b5675668d",
+      "changes": [
+        {
+          "after_sha256": "",
+          "artifact": "clinical",
+          "before_sha256": "396dfe3ae903a2eb463d139716ac28f11e21e590687200fafd26a136257d3090",
+          "change_kind": "removed",
+          "primary_key": [
+            [
+              "fact_id",
+              "f14170bd32197f2552b27f0937d5af508ce5a96f637317c17825f4c12662de16"
+            ]
+          ],
+          "entity_table": "clinical_facts"
+        },
+        {
+          "after_sha256": "",
+          "artifact": "clinical",
+          "before_sha256": "41f7bf47249113e7733c0950d6a54c58768dee5a2dfa8afcc33855a1c0f1965d",
+          "change_kind": "removed",
+          "primary_key": [
+            [
+              "fact_id",
+              "2ca14a2f073698a0744876f28913c31f252c02ee669af86b19f662f64d65d61b"
+            ]
+          ],
+          "entity_table": "clinical_facts"
+        },
+        {
+          "after_sha256": "",
+          "artifact": "clinical",
+          "before_sha256": "4547d4a6031a792447a75978856024b3e0083c85b92ac2a80b34650553b31999",
+          "change_kind": "removed",
+          "primary_key": [
+            [
+              "fact_id",
+              "3100c397b2e0c99f552c69570944851ecf3cd7064ad415a08b1595a8cdd11c30"
+            ]
+          ],
+          "entity_table": "clinical_facts"
+        },
+        {
+          "after_sha256": "",
+          "artifact": "clinical",
+          "before_sha256": "86439ef183a0995819835af5f0b7635cfd824c0f9fb2511bdc64e4254ac5cbbf",
+          "change_kind": "removed",
+          "primary_key": [
+            [
+              "fact_id",
+              "fa0465145e6a946e59bc22c1cc76b197913f4dee353b79a8beb72c74c9d0a6f5"
+            ]
+          ],
+          "entity_table": "clinical_facts"
+        },
+        {
+          "after_sha256": "",
+          "artifact": "clinical",
+          "before_sha256": "994d9e7045f007a3d9712adf66d797c647540bd0b31276732dc1ee1226d53528",
+          "change_kind": "removed",
+          "primary_key": [
+            [
+              "fact_id",
+              "8d5c0adf497a5c02299da178ce0987d809a181acd4577bbe6a5de163b3a61dc6"
+            ]
+          ],
+          "entity_table": "clinical_facts"
+        },
+        {
+          "after_sha256": "",
+          "artifact": "clinical",
+          "before_sha256": "a0a16c573db9efaba46d81400ef87af19954d05378ec2108d6555f8678ed63c6",
+          "change_kind": "removed",
+          "primary_key": [
+            [
+              "fact_id",
+              "4c17480e5b96845dedfc735b7940c8c7bbcbc4751b27bada676d2eab10b9feae"
+            ]
+          ],
+          "entity_table": "clinical_facts"
+        },
+        {
+          "after_sha256": "",
+          "artifact": "clinical",
+          "before_sha256": "d7948f4bb806dde7077f4269e881a20384a1dc8e5fccbef2cecc7ba7ffe7f909",
+          "change_kind": "removed",
+          "primary_key": [
+            [
+              "fact_id",
+              "682ebeb07172e07c10260c2f3c811fe6141dcd6172b24a3e8fb94930a94567c3"
+            ]
+          ],
+          "entity_table": "clinical_facts"
+        },
+        {
+          "after_sha256": "",
+          "artifact": "clinical",
+          "before_sha256": "df4a9417325183b80b8dfefda536be4aad930e2e31a27c8f00e1c7a48fb0a1f0",
+          "change_kind": "removed",
+          "primary_key": [
+            [
+              "fact_id",
+              "180aedc56413526dff0d4eb343aa385203073204c1c317e4e2c3eb2d53ec0d6b"
+            ]
+          ],
+          "entity_table": "clinical_facts"
+        },
+        {
+          "after_sha256": "1909cd0b8298194aa847c14c7f7587668e47ef98917445f488f06cf33f6960aa",
+          "artifact": "clinical",
+          "before_sha256": "",
+          "change_kind": "added",
+          "primary_key": [
+            [
+              "fact_id",
+              "2ea67da63d48ab6fb7b0a02078cd580b69c69d7b040014193e797794d65b9b80"
+            ]
+          ],
+          "entity_table": "clinical_facts"
+        },
+        {
+          "after_sha256": "330363a0145e8f1b4caf208a112cafc58dfd7af384685a528782d69dbc4ab79c",
+          "artifact": "clinical",
+          "before_sha256": "",
+          "change_kind": "added",
+          "primary_key": [
+            [
+              "fact_id",
+              "2982e2997eadab54454ce9983469bfde9797547c91c3b7074ca42efdbad9aa0e"
+            ]
+          ],
+          "entity_table": "clinical_facts"
+        },
+        {
+          "after_sha256": "3e805963c726690c6fdaad148b2e4198905993f9aa22613a1f019bf91cf3abaf",
+          "artifact": "clinical",
+          "before_sha256": "",
+          "change_kind": "added",
+          "primary_key": [
+            [
+              "fact_id",
+              "e2a789d72836e1538e9f5f26d5f48002095c6e54d991e25c115e6f6cf81b065e"
+            ]
+          ],
+          "entity_table": "clinical_facts"
+        },
+        {
+          "after_sha256": "7f07cf03b1c8ea9f599ab239195456c712802ed9126ceda25cf0f20e91ca9c39",
+          "artifact": "clinical",
+          "before_sha256": "",
+          "change_kind": "added",
+          "primary_key": [
+            [
+              "fact_id",
+              "a4d58577b7136e2b7c8101842d0a300ccdf142bcb00131351b5eaea2dbfb1531"
+            ]
+          ],
+          "entity_table": "clinical_facts"
+        },
+        {
+          "after_sha256": "879e1b51e8ba39a946214be2fb4e96e389e1ee0c5cb535297f747b7f2a28f3a0",
+          "artifact": "clinical",
+          "before_sha256": "",
+          "change_kind": "added",
+          "primary_key": [
+            [
+              "fact_id",
+              "591cc809d9f59b1adae09082cda90877712be7a513d783ab27f4dc95009be38f"
+            ]
+          ],
+          "entity_table": "clinical_facts"
+        },
+        {
+          "after_sha256": "c8a1a8008ef17ada6cf1a2ab8ed45e1aaa48adf0e1353043bd6c11f97aa2e31f",
+          "artifact": "clinical",
+          "before_sha256": "",
+          "change_kind": "added",
+          "primary_key": [
+            [
+              "fact_id",
+              "c0322b0a4537f590f00e0689a9d5f9e8246a664e5e489133b3b4c831ce429dfe"
+            ]
+          ],
+          "entity_table": "clinical_facts"
+        },
+        {
+          "after_sha256": "caa09cc76091562142b1cd5d14d7cbe67f777c7b41d1ab0facea06e2d42edd59",
+          "artifact": "clinical",
+          "before_sha256": "",
+          "change_kind": "added",
+          "primary_key": [
+            [
+              "fact_id",
+              "4540aba4bf4dda25b98c05820ddc18ef700e6dad49f6b4caf1e3f59f54f00014"
+            ]
+          ],
+          "entity_table": "clinical_facts"
+        },
+        {
+          "after_sha256": "eaf1b8e54787e7db56ae1421c87abbf08be6ec72eacce076a2164122543c1690",
+          "artifact": "clinical",
+          "before_sha256": "",
+          "change_kind": "added",
+          "primary_key": [
+            [
+              "fact_id",
+              "4804e03d4df6a2f7233e5f48d63054628e47f18fddcaf78212e898e19ecb5816"
+            ]
+          ],
+          "entity_table": "clinical_facts"
+        }
+      ]
     }
   ],
   "migration_batches": [
