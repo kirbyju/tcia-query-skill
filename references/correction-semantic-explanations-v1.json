@@ -105934,6 +105934,135 @@
           "entity_table": "clinical_facts"
         }
       ]
+    },
+    {
+      "batch_id": "idc-v26-cptac-cm-verified-clinical-inferences-2026-12-18",
+      "reviewer": "Codex, recording the TCIA maintainer’s authorization of the verified CPTAC-CM clinical effects",
+      "approved_at": "2026-12-18T18:38:58+00:00",
+      "rationale": "Approve six collection-level inferred CPTAC-CM facts and their three new clinical subject summaries. Three verified IDC imaging records connect to existing published participant keys. The original GDC case records support the cutaneous melanoma and skin collection labels.",
+      "evidence_id": "tcia-cptac-cm-three-new-idc-clinical-subjects-v26",
+      "evidence": "Verified labels from https://www.cancerimagingarchive.net/collection/cptac-cm/ and diagnosis/site corroboration from three exact CPTAC-3 public GDC case records (SHA-256 e2ae18b846e0c3962e772c24acb323387c7ba6a39746bcf27a17ed3a50a50156). IDC v26@26.0.0 index SHA-256 776043abf0734ae9e75f3309a78b37658cded0548a317257c02cc80ebd81bde8. Published baseline dc78af2d1ab3676620babba8c3b37bc10dc848482eab56ecb0b6804f552969c0, candidate clinical SQLite SHA-256 9aeac772800a7fbd229fe92bd2a8ba7a7d214ddf5a6175cde89b0ca1c0dcaed8, and retained source gate report 94c959f602fe3795b6b3394584e6014467f781a29358f5752924a95e6d1f9ba4. Candidate provenance retains the collection-level inference designation.",
+      "change_count": 9,
+      "changes_sha256": "780a738a3a77f0ce4d5321b01a26b73feaae31b37903e386e8434e45253f850a",
+      "changes": [
+        {
+          "after_sha256": "32468f2a6375d19058e7781a55e7a738cf83049f9ecd9c7dc5ea1507dcd89b6a",
+          "artifact": "clinical",
+          "before_sha256": "",
+          "change_kind": "added",
+          "primary_key": [
+            [
+              "fact_id",
+              "81c7e3b2906d8705d8e38d8cbf8d621ae2672d231780ae1c96efa4fa7b6120ae"
+            ]
+          ],
+          "entity_table": "clinical_facts"
+        },
+        {
+          "after_sha256": "4d45e9883e2b72435607727f3976700acdec0d75b0edab1fcc46890f4fc99664",
+          "artifact": "clinical",
+          "before_sha256": "",
+          "change_kind": "added",
+          "primary_key": [
+            [
+              "fact_id",
+              "3fbc4c33fbad85cc2ea3f641ccde3e366a3fc7e196412fe443c0bb343c570009"
+            ]
+          ],
+          "entity_table": "clinical_facts"
+        },
+        {
+          "after_sha256": "64059224a0e4df88f374307c7eda18d48e325ad359b441c92a8a67e2c3a3c3ab",
+          "artifact": "clinical",
+          "before_sha256": "",
+          "change_kind": "added",
+          "primary_key": [
+            [
+              "fact_id",
+              "3cd84ceb4b5759a3544ec62aba21ee35f99a42aa0eeefc90df5c0a472e1f87c5"
+            ]
+          ],
+          "entity_table": "clinical_facts"
+        },
+        {
+          "after_sha256": "682b6f6a2bcc09b139cb039e803d2ee44917f3f910840cb025d7dc1dd5e98469",
+          "artifact": "clinical",
+          "before_sha256": "",
+          "change_kind": "added",
+          "primary_key": [
+            [
+              "subject_key",
+              "cptaccm:c3l-06933"
+            ]
+          ],
+          "entity_table": "clinical_subjects"
+        },
+        {
+          "after_sha256": "8538949db815b8a6a37c591c5277e33df9f9679893b9a11850a5ad1430c7686a",
+          "artifact": "clinical",
+          "before_sha256": "",
+          "change_kind": "added",
+          "primary_key": [
+            [
+              "fact_id",
+              "6edd15eae52d8be08938514ec01f5adb012f130613c3b7df07df7ef86a6a68a5"
+            ]
+          ],
+          "entity_table": "clinical_facts"
+        },
+        {
+          "after_sha256": "a92a4b6e1ac44d830e82996ff5a4d307040c6bae4c5004c926eed425d4375353",
+          "artifact": "clinical",
+          "before_sha256": "",
+          "change_kind": "added",
+          "primary_key": [
+            [
+              "subject_key",
+              "cptaccm:c3l-06715"
+            ]
+          ],
+          "entity_table": "clinical_subjects"
+        },
+        {
+          "after_sha256": "d074411531b8c1f881ef8a359850132d23fa44ac2c111e1368cb8fd5f4976adb",
+          "artifact": "clinical",
+          "before_sha256": "",
+          "change_kind": "added",
+          "primary_key": [
+            [
+              "fact_id",
+              "ae8f3e829545e62ad63b36332a4154e507d1f01eafb7170e26a6116496eb532c"
+            ]
+          ],
+          "entity_table": "clinical_facts"
+        },
+        {
+          "after_sha256": "dc33db26523ce2b897e96d51985b0bce2daa0b3b727cb8f42bb0cd0132d113dc",
+          "artifact": "clinical",
+          "before_sha256": "",
+          "change_kind": "added",
+          "primary_key": [
+            [
+              "subject_key",
+              "cptaccm:c3l-06435"
+            ]
+          ],
+          "entity_table": "clinical_subjects"
+        },
+        {
+          "after_sha256": "eb764de016e43e2fb846b4c3c7e4d9387c89c8d707b21645f9d11ee543ad8cf3",
+          "artifact": "clinical",
+          "before_sha256": "",
+          "change_kind": "added",
+          "primary_key": [
+            [
+              "fact_id",
+              "f941e58ecb0a775775508f0cd310c5f109f22a8a478f7a876a9c2535ad21145d"
+            ]
+          ],
+          "entity_table": "clinical_facts"
+        }
+      ]
     }
   ],
   "migration_batches": [
