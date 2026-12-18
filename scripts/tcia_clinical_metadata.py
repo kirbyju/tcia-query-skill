@@ -4310,8 +4310,10 @@ def apply_tcga_primary_diagnosis_stages(
     conn: sqlite3.Connection, *, timeout: int, max_bytes: int
 ) -> dict[str, int]:
     """Separate typed TCGA stages when the IDC and CDA summaries disagree."""
+    unsupported = {"", "unknown", "not reported", "not available", "not assigned",
+                   "not applicable", "--", "n/a", "na"}
     rows = conn.execute(
-        """SELECT f.*, s.source_date, r.has_imaging
+        """SELECT f.*, r.has_imaging
            FROM clinical_facts f JOIN clinical_sources s USING (source_id)
            JOIN clinical_rows r USING (source_row_id)
            WHERE f.short_title LIKE 'TCGA-%' AND f.qc_excluded = 0
@@ -4319,7 +4321,9 @@ def apply_tcga_primary_diagnosis_stages(
                OR (f.concept IN ('stage', 'clinical_stage', 'pathologic_stage')
                    AND f.source_kind = 'idc_clinical'
                    AND f.original_column IN ('clinical_stage', 'pathologic_stage')))
-           ORDER BY f.subject_key, COALESCE(s.source_date, '') DESC, f.source_id, f.fact_id"""
+           ORDER BY f.subject_key, COALESCE(s.source_date, '') DESC, f.source_id,
+                    CASE WHEN f.source_kind = 'cda' THEN f.fact_id END,
+                    f.subject_id, f.original_column, f.value_normalized, r.has_imaging DESC"""
     ).fetchall()
     cda = {}
     idc: dict[str, list[sqlite3.Row]] = {}
@@ -4328,18 +4332,19 @@ def apply_tcga_primary_diagnosis_stages(
             cda.setdefault(row["subject_key"], row["value_normalized"])
         else:
             idc.setdefault(row["subject_key"], []).append(row)
+
     candidates = {}
     for key in cda.keys() & idc.keys():
         leading = idc[key][0]
-        first = min(
-            (row for row in idc[key] if
-             (row["source_date"], row["source_id"]) == (leading["source_date"], leading["source_id"])),
-            key=lambda row: stable_id(
-                row["source_row_id"], "stage", row["value_normalized"], row["original_column"],
-            ),
-        )
-        if first["value_normalized"] != cda[key]:
-            candidates[key] = first
+        # CDA observation IDs are content-based. Compare its selected generic
+        # stage with both typed values from the preferred IDC source.
+        if any(
+            row["source_id"] == leading["source_id"]
+            and row["value_normalized"].strip("[]") not in unsupported
+            and row["value_normalized"] != cda[key]
+            for row in idc[key]
+        ):
+            candidates[key] = leading
     counts = {"candidates": len(candidates), "clinical_stage": 0, "pathologic_stage": 0, "held": 0}
     if not candidates:
         return counts
@@ -4355,8 +4360,6 @@ def apply_tcga_primary_diagnosis_stages(
         cases.setdefault(key, []).append(case)
 
     matches: dict[str, list[tuple[sqlite3.Row, dict[str, Any]]]] = {}
-    unsupported = {"", "unknown", "not reported", "not available", "not assigned",
-                   "not applicable", "--", "n/a", "na"}
     with conn:
         for key, fact in sorted(candidates.items()):
             hits = cases.get((fact["short_title"], normalize_subject(fact["subject_id"])), [])

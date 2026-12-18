@@ -571,6 +571,8 @@ Collection.
 
 For reviewed TCGA cases where the CDA and IDC stage summaries disagree, the
 subject views expose `clinical_stage` and `pathologic_stage` separately.
+The comparison uses both reported stage fields from the preferred IDC source.
+Either field can trigger review when it differs from the generic CDA stage.
 Each field requires agreement between the typed IDC value and the single GDC
 diagnosis record labeled primary for the exact project and submitter ID.
 Unverified fields remain empty in the summary. The original CDA `stage`

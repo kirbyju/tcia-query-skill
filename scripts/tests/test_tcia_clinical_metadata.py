@@ -710,6 +710,54 @@ class ClinicalMetadataTest(unittest.TestCase):
             "WHERE source_kind='idc_clinical' AND subject_id='held'"
         )}, {("clinical_stage", "Stage III"), ("pathologic_stage", "Stage II")})
 
+    def test_tcga_split_stage_is_independent_of_idc_row_position(self) -> None:
+        title = "TCGA-TEST"
+        observations = {
+            "matched": {"clinical_stage": "Stage II", "pathologic_stage": "Stage I"},
+            "same": {"clinical_stage": "Stage I", "pathologic_stage": "Stage I"},
+            "missing": {"clinical_stage": "Not Reported", "pathologic_stage": "Stage I"},
+        }
+        primary_case = {
+            "case_id": "case-matched",
+            "submitter_id": "MATCHED",
+            "project": {"project_id": title},
+            "diagnoses": [{
+                "classification_of_tumor": "primary",
+                "diagnosis_id": "diagnosis-matched",
+                "ajcc_clinical_stage": "Stage II",
+                "ajcc_pathologic_stage": "Stage I",
+            }],
+        }
+        for subjects in (("matched", "same", "missing"), ("missing", "matched", "same")):
+            with self.subTest(subjects=subjects):
+                conn = CLINICAL.init_db(Path(":memory:"), replace=False)
+                self.addCleanup(conn.close)
+                for source in ("cda", "idc_clinical"):
+                    CLINICAL.insert_source(
+                        conn, source_id=source, source_kind=source, short_title=title,
+                        source_signature_value=source,
+                    )
+                for index, subject in enumerate(subjects, start=1):
+                    for source, raw in (
+                        ("cda", {"stage": "Stage I"}),
+                        ("idc_clinical", observations[subject]),
+                    ):
+                        CLINICAL.insert_row_and_facts(
+                            conn, source_id=source, source_kind=source, short_title=title,
+                            subject_id=subject, table_name=source, row_number=index, row=raw,
+                            facts=[("stage", value, column, None) for column, value in raw.items()],
+                        )
+                with patch.object(CLINICAL, "fetch_gdc_project_cases", return_value=[primary_case]):
+                    self.assertEqual(
+                        CLINICAL.apply_tcga_primary_diagnosis_stages(conn, timeout=1, max_bytes=10000),
+                        {"candidates": 1, "clinical_stage": 1, "pathologic_stage": 1, "held": 0},
+                    )
+                CLINICAL.materialize_subjects(conn)
+                self.assertEqual([tuple(row) for row in conn.execute(
+                    """SELECT subject_id, clinical_stage, pathologic_stage
+                       FROM agent_clinical_all_subjects ORDER BY subject_id"""
+                )], [("matched", "Stage II", "Stage I"), ("missing", None, None), ("same", None, None)])
+
     def test_cptac_primary_site_requires_unique_gdc_case_and_preserves_observation(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
             conn = CLINICAL.init_db(Path(directory) / "sites.sqlite", replace=True)
