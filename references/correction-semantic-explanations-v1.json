@@ -98445,6 +98445,1188 @@
           "entity_table": "clinical_facts"
         }
       ]
+    },
+    {
+      "batch_id": "idc-v26-acrin-flt-breast-enrollment-age-summaries-2026-12-18",
+      "reviewer": "Codex, recording the TCIA maintainer’s authorization of the verified ACRIN-FLT-Breast clinical summaries",
+      "approved_at": "2026-12-18T16:36:01+00:00",
+      "rationale": "Approve the 90 clinical subject summary updates that fill the IDC-keyed enrollment age with the same ACRIN A0 age already published under the other ID spelling for the same trial case. Only the enrollment value and its resolved source are added.",
+      "evidence_id": "tcia-acrin-6688-a0-entryage-clinical-subject-verification",
+      "evidence": "Matched 90 records to the original A0 case numbers and entryage values in https://www.cancerimagingarchive.net/wp-content/uploads/ACRIN-FLT-Breast-6688-Clinical-Data.zip SHA-256 ef65d232527e2922b1579a8cd0dd367f8695a49518fcdcb57b7a0b5edfab3ced. The prior IDC clinical keys have blank enrollment ages. Each candidate entry is backed by the previously approved IDC fact and matches the published age on the other spelling of the same key. All other resolved values and sources compare equal. Retained source report 29dd31bca01cc8050d5c211888c74af2915038b9240f00621b1143fa7e8ea3cf, baseline dc78af2d1ab3676620babba8c3b37bc10dc848482eab56ecb0b6804f552969c0 and candidate clinical SQLite SHA-256 88ba55138ba32a7215b0b61ca36501058f444c8d245b5a2bac701d1644963bb7.",
+      "change_count": 90,
+      "changes_sha256": "576e0efc288228f7b61ad27ca96a1f52571507ee79135aa75649b9a02944a314",
+      "changes": [
+        {
+          "after_sha256": "00b28de4c0fee562f16fbf899e8aa3ad3c1d761909198e950c9fa849c103182f",
+          "artifact": "clinical",
+          "before_sha256": "a04d709bc90635d26939b3f72dcd645724f1badb5e14d74611c5204e97afd02a",
+          "change_kind": "modified",
+          "primary_key": [
+            [
+              "subject_key",
+              "acrinfltbreast:acrin-flt_breast_058"
+            ]
+          ],
+          "entity_table": "clinical_subjects"
+        },
+        {
+          "after_sha256": "06bc3e14998c4771d95b133b695023bcfa4d35fc460608a5d6c22900c7c3151d",
+          "artifact": "clinical",
+          "before_sha256": "e9e4a865928756e322ad3d74c1bb3cb5fd47f7255a992e722be95eda1137a12c",
+          "change_kind": "modified",
+          "primary_key": [
+            [
+              "subject_key",
+              "acrinfltbreast:acrin-flt_breast_020"
+            ]
+          ],
+          "entity_table": "clinical_subjects"
+        },
+        {
+          "after_sha256": "0ded18baa61e57d63e604e76687a99b92786b040a55427282d68f0062d08d34a",
+          "artifact": "clinical",
+          "before_sha256": "107d8ecbf3354fb2ba023aade94d4cb55a5f88df7b72831ac00d538f3ecb718d",
+          "change_kind": "modified",
+          "primary_key": [
+            [
+              "subject_key",
+              "acrinfltbreast:acrin-flt_breast_010"
+            ]
+          ],
+          "entity_table": "clinical_subjects"
+        },
+        {
+          "after_sha256": "117396c0e054d2ee771568b28ba0054cde05d7a8a336dac81827ad19698fe354",
+          "artifact": "clinical",
+          "before_sha256": "9f090f0750619ea401926a8ab18d81cf4f378a9d0ff10edf7172e18dd65caa0e",
+          "change_kind": "modified",
+          "primary_key": [
+            [
+              "subject_key",
+              "acrinfltbreast:acrin-flt_breast_080"
+            ]
+          ],
+          "entity_table": "clinical_subjects"
+        },
+        {
+          "after_sha256": "18f076365eebd8dc3ad3b08eb6fcacbdc719a25f55c3e80604a45fd2b481c063",
+          "artifact": "clinical",
+          "before_sha256": "2b73666b8ccf318e968a0c0d51ca3bf72b5174d622ea227d73e8129c386fd478",
+          "change_kind": "modified",
+          "primary_key": [
+            [
+              "subject_key",
+              "acrinfltbreast:acrin-flt_breast_089"
+            ]
+          ],
+          "entity_table": "clinical_subjects"
+        },
+        {
+          "after_sha256": "193050adde77b72b9fbc1692036dd92d3b5122781211361ca0acd8b9fd655e74",
+          "artifact": "clinical",
+          "before_sha256": "8afaff543adec60481ea2ae61787fd98809c196b5942d4d90cbc47a9896e2e52",
+          "change_kind": "modified",
+          "primary_key": [
+            [
+              "subject_key",
+              "acrinfltbreast:acrin-flt_breast_016"
+            ]
+          ],
+          "entity_table": "clinical_subjects"
+        },
+        {
+          "after_sha256": "1ab0362f49c61e752f518d1e1fa46714052db6e345cbe337c6f3df67ecc8e8bb",
+          "artifact": "clinical",
+          "before_sha256": "91a85f7969d23e32bbe9ae5770b8e3a6628cfb149deb058aee8c9686ed52f9a3",
+          "change_kind": "modified",
+          "primary_key": [
+            [
+              "subject_key",
+              "acrinfltbreast:acrin-flt_breast_062"
+            ]
+          ],
+          "entity_table": "clinical_subjects"
+        },
+        {
+          "after_sha256": "1c06b8fae2f34353f207f7ee8f166186ad4ff9bcea6c8236909bb799ff7e5856",
+          "artifact": "clinical",
+          "before_sha256": "5cfcd15fed4e1d1a5fe1f31f93df1b4ec85d57c06ec62260f903c0bc3936cb8b",
+          "change_kind": "modified",
+          "primary_key": [
+            [
+              "subject_key",
+              "acrinfltbreast:acrin-flt_breast_009"
+            ]
+          ],
+          "entity_table": "clinical_subjects"
+        },
+        {
+          "after_sha256": "2295c5579ca32c3c165151064fc9ed41654815377dfb9d145629186a9ca5c9b1",
+          "artifact": "clinical",
+          "before_sha256": "bdaa1e1ebf6e5e5cccd9dba2125573a8d7cef3516d9dcb2e90db15ad9cf54f94",
+          "change_kind": "modified",
+          "primary_key": [
+            [
+              "subject_key",
+              "acrinfltbreast:acrin-flt_breast_019"
+            ]
+          ],
+          "entity_table": "clinical_subjects"
+        },
+        {
+          "after_sha256": "2ada376a2243b3d2d355b1576c308e9eb0ab3332d43cca6ae3c2ef095c0bd2c6",
+          "artifact": "clinical",
+          "before_sha256": "2416d23c16a9d7dc36415f9e9c43f1bedd294e88aa51e64c4dcbedf43ded8485",
+          "change_kind": "modified",
+          "primary_key": [
+            [
+              "subject_key",
+              "acrinfltbreast:acrin-flt_breast_039"
+            ]
+          ],
+          "entity_table": "clinical_subjects"
+        },
+        {
+          "after_sha256": "2f8b0104a8e04678b3277c7bec3c34fbe4d9c388bed4747a281deb7229af98eb",
+          "artifact": "clinical",
+          "before_sha256": "d2d134d5a61222a9ad4e07ec85ffb6b5ac7d3959bcac9e3754f6c9b131792c8f",
+          "change_kind": "modified",
+          "primary_key": [
+            [
+              "subject_key",
+              "acrinfltbreast:acrin-flt_breast_007"
+            ]
+          ],
+          "entity_table": "clinical_subjects"
+        },
+        {
+          "after_sha256": "31796765d1ecffdda1d3e2ec7c290c673f649b27ab90483acfe8a37434f035b2",
+          "artifact": "clinical",
+          "before_sha256": "b12f484e97c50d6cb4126cebcd2b5f8f00ff6388763d2a189acb6975a33e8828",
+          "change_kind": "modified",
+          "primary_key": [
+            [
+              "subject_key",
+              "acrinfltbreast:acrin-flt_breast_034"
+            ]
+          ],
+          "entity_table": "clinical_subjects"
+        },
+        {
+          "after_sha256": "329dc7948c980b77151f838254cf603ba6b649f3e414c1e6418dd65b3c266b8f",
+          "artifact": "clinical",
+          "before_sha256": "5acf98bda6deb012a489d935ff7ebabbd69b582caac7de338acf147cde603ce1",
+          "change_kind": "modified",
+          "primary_key": [
+            [
+              "subject_key",
+              "acrinfltbreast:acrin-flt_breast_068"
+            ]
+          ],
+          "entity_table": "clinical_subjects"
+        },
+        {
+          "after_sha256": "34984c49a78164c023e92ded9f61f50c5174bea12aaa858591f2b669672f7ebc",
+          "artifact": "clinical",
+          "before_sha256": "9fbf549e7cbc881ffd11d2248465bfcab2077eeb232f3a31e5ad92345855e115",
+          "change_kind": "modified",
+          "primary_key": [
+            [
+              "subject_key",
+              "acrinfltbreast:acrin-flt_breast_052"
+            ]
+          ],
+          "entity_table": "clinical_subjects"
+        },
+        {
+          "after_sha256": "3a243701293aaf45aef38014148ce5ef069875db97ea47d836c46b32799c1560",
+          "artifact": "clinical",
+          "before_sha256": "e82f72ca6ba3c1804a1669d02273f91a49edec73ef34d1371e0f625a9f55dadb",
+          "change_kind": "modified",
+          "primary_key": [
+            [
+              "subject_key",
+              "acrinfltbreast:acrin-flt_breast_024"
+            ]
+          ],
+          "entity_table": "clinical_subjects"
+        },
+        {
+          "after_sha256": "3ca1f61ab3f6541958a0c081aa57c7526a5020d09b28bd5c3add095d57326ea0",
+          "artifact": "clinical",
+          "before_sha256": "5471b870c8abdab8e1b33f307aa0489526c96ec84d2e81c3ca9e7c0604dc2552",
+          "change_kind": "modified",
+          "primary_key": [
+            [
+              "subject_key",
+              "acrinfltbreast:acrin-flt_breast_017"
+            ]
+          ],
+          "entity_table": "clinical_subjects"
+        },
+        {
+          "after_sha256": "40a5675ab482f355626d7438f5920d28c7bda4d64381cda80572a3b4c0783850",
+          "artifact": "clinical",
+          "before_sha256": "5b176213b97c43c58a98f3446d9876a56130dc046e7951c4e533a41924ed5131",
+          "change_kind": "modified",
+          "primary_key": [
+            [
+              "subject_key",
+              "acrinfltbreast:acrin-flt_breast_086"
+            ]
+          ],
+          "entity_table": "clinical_subjects"
+        },
+        {
+          "after_sha256": "4179175826c1b2eb0caf03d5eda0ac226d66339db679455b40f771c1d946e352",
+          "artifact": "clinical",
+          "before_sha256": "7c16375f2a281a4a62f2b663f5810899b4286a949b88c59a4ed2c680a0d1fd7c",
+          "change_kind": "modified",
+          "primary_key": [
+            [
+              "subject_key",
+              "acrinfltbreast:acrin-flt_breast_008"
+            ]
+          ],
+          "entity_table": "clinical_subjects"
+        },
+        {
+          "after_sha256": "424dd4f1e16611212c1d0d7ae1edeb66f5424a41a3f1ece713ba284b2d5c89e3",
+          "artifact": "clinical",
+          "before_sha256": "f2ecc4f1a1e517c192d0b338621ce7f74e4320d6e95fe1241eefe98be4bf10c5",
+          "change_kind": "modified",
+          "primary_key": [
+            [
+              "subject_key",
+              "acrinfltbreast:acrin-flt_breast_032"
+            ]
+          ],
+          "entity_table": "clinical_subjects"
+        },
+        {
+          "after_sha256": "4393b627b900dabfea2fe70cab0bca975a32801cf4e40e4d8e463c0f0f1f8152",
+          "artifact": "clinical",
+          "before_sha256": "9f0b5014b9b2ea06fb8e79da4c5fdd4ff046bdc2ef3116df362200e4ef28c8b3",
+          "change_kind": "modified",
+          "primary_key": [
+            [
+              "subject_key",
+              "acrinfltbreast:acrin-flt_breast_022"
+            ]
+          ],
+          "entity_table": "clinical_subjects"
+        },
+        {
+          "after_sha256": "45259b90a483f962cecf927f3e398576c864a45301bab352f2572673709c32ee",
+          "artifact": "clinical",
+          "before_sha256": "1c9454b4f78e083c459465de9739b5b1596ce637148b524b7c5567dfcfaa7d67",
+          "change_kind": "modified",
+          "primary_key": [
+            [
+              "subject_key",
+              "acrinfltbreast:acrin-flt_breast_040"
+            ]
+          ],
+          "entity_table": "clinical_subjects"
+        },
+        {
+          "after_sha256": "459fed1e21d82f418aa9c0eb5bcc7682480d030bcff3672c6930361e30854177",
+          "artifact": "clinical",
+          "before_sha256": "01b7a7576487b299bcb459014ac2fd62c5ddd70f3ac6fcc66760cdce4b67aa06",
+          "change_kind": "modified",
+          "primary_key": [
+            [
+              "subject_key",
+              "acrinfltbreast:acrin-flt_breast_065"
+            ]
+          ],
+          "entity_table": "clinical_subjects"
+        },
+        {
+          "after_sha256": "4c3ac08e7fc958157e1592e9a0e24b2b8829e1a359ca22626ad1a60202fb0773",
+          "artifact": "clinical",
+          "before_sha256": "edd76d6d619dbccfa24c4ada28a4fcddae50dc8adab0ce6aac34542f64607716",
+          "change_kind": "modified",
+          "primary_key": [
+            [
+              "subject_key",
+              "acrinfltbreast:acrin-flt_breast_005"
+            ]
+          ],
+          "entity_table": "clinical_subjects"
+        },
+        {
+          "after_sha256": "51022dffe5d849fa2319cd868ec2627bdbe1d138d029a1eb162e15f2e8b34cf6",
+          "artifact": "clinical",
+          "before_sha256": "4846e7d7001c8ffe75a40d11f280ce50ff3dfbbd6a7198d2c8913dd16421780d",
+          "change_kind": "modified",
+          "primary_key": [
+            [
+              "subject_key",
+              "acrinfltbreast:acrin-flt_breast_054"
+            ]
+          ],
+          "entity_table": "clinical_subjects"
+        },
+        {
+          "after_sha256": "607c7d02a9f2621b18afb122cf4823deb37440142e144fde0c9d739c7f5e169c",
+          "artifact": "clinical",
+          "before_sha256": "c95aa00e751d934984b82595bdb8635899ce73c3fc8f68ccbd7de5298aae16a3",
+          "change_kind": "modified",
+          "primary_key": [
+            [
+              "subject_key",
+              "acrinfltbreast:acrin-flt_breast_082"
+            ]
+          ],
+          "entity_table": "clinical_subjects"
+        },
+        {
+          "after_sha256": "68eecb67920c61bfab5ea39bdbc54ce3d6d5324417f5f3fcc125509bed126f9f",
+          "artifact": "clinical",
+          "before_sha256": "210c7a956b3c29649df881561d8b49bbf827b2435a58be55bb5c4c2944252db2",
+          "change_kind": "modified",
+          "primary_key": [
+            [
+              "subject_key",
+              "acrinfltbreast:acrin-flt_breast_090"
+            ]
+          ],
+          "entity_table": "clinical_subjects"
+        },
+        {
+          "after_sha256": "6c58815ea8586bbc823beb053e42b839a4fe36ec57ac134d11d7935756f01c7a",
+          "artifact": "clinical",
+          "before_sha256": "c8c12d0d5b91ed980dcf102867fc86684b9fc8fcc093f4883b347c27d07c39d4",
+          "change_kind": "modified",
+          "primary_key": [
+            [
+              "subject_key",
+              "acrinfltbreast:acrin-flt_breast_046"
+            ]
+          ],
+          "entity_table": "clinical_subjects"
+        },
+        {
+          "after_sha256": "6db22da108a1a95df3a671c8b4ea248a0945956d0a63f85a1067729c0fea839b",
+          "artifact": "clinical",
+          "before_sha256": "d7b1645e5625f4c0cafa195e4985b61a425ffa6f97f8bf8e3a6b156775aa2b50",
+          "change_kind": "modified",
+          "primary_key": [
+            [
+              "subject_key",
+              "acrinfltbreast:acrin-flt_breast_076"
+            ]
+          ],
+          "entity_table": "clinical_subjects"
+        },
+        {
+          "after_sha256": "6f5ebab615268ce2a747c156a90b27a854e7f661b8bece10ae68b444b17c23e5",
+          "artifact": "clinical",
+          "before_sha256": "c3692db945e210ce368cdfd14346d59d149d38f034e7b1fe6b35d24f0cf43834",
+          "change_kind": "modified",
+          "primary_key": [
+            [
+              "subject_key",
+              "acrinfltbreast:acrin-flt_breast_053"
+            ]
+          ],
+          "entity_table": "clinical_subjects"
+        },
+        {
+          "after_sha256": "729e906e1d2771a438ca73ce7896a4d7c9d76812e01328f1d9ebee5b03b7b1f5",
+          "artifact": "clinical",
+          "before_sha256": "5e7ae9f06dd3ea9d73be36bb2e5830b2a3c17db446bb1815dc6e38660ecdf1aa",
+          "change_kind": "modified",
+          "primary_key": [
+            [
+              "subject_key",
+              "acrinfltbreast:acrin-flt_breast_067"
+            ]
+          ],
+          "entity_table": "clinical_subjects"
+        },
+        {
+          "after_sha256": "74f5753aa3db19768bfc0e300e29cdcf3bb8e944ad6418375200cb07542b3dea",
+          "artifact": "clinical",
+          "before_sha256": "1a129f05ea5662d25c1b4a0788a92708c53f11acdc500ba53d0ee021a69e6067",
+          "change_kind": "modified",
+          "primary_key": [
+            [
+              "subject_key",
+              "acrinfltbreast:acrin-flt_breast_014"
+            ]
+          ],
+          "entity_table": "clinical_subjects"
+        },
+        {
+          "after_sha256": "7552df5371decf86e83d7c43c411b1e5fb039f4e0b984ac36f72c8ec5d1a8310",
+          "artifact": "clinical",
+          "before_sha256": "1328b8fba184c52622d61a014d1580c786e7b3505b0472c68502aaa9ce577beb",
+          "change_kind": "modified",
+          "primary_key": [
+            [
+              "subject_key",
+              "acrinfltbreast:acrin-flt_breast_061"
+            ]
+          ],
+          "entity_table": "clinical_subjects"
+        },
+        {
+          "after_sha256": "78167fc452c8ea7a742e11a748545cacee6507d01c700d7e43775a4cbc1c10ce",
+          "artifact": "clinical",
+          "before_sha256": "46d45a2f23a9ff5e1a0139718c87e5a9c5b1f662f91245c85fdc946b72893ef8",
+          "change_kind": "modified",
+          "primary_key": [
+            [
+              "subject_key",
+              "acrinfltbreast:acrin-flt_breast_033"
+            ]
+          ],
+          "entity_table": "clinical_subjects"
+        },
+        {
+          "after_sha256": "7bed06c4ed4f2838e6dd8d349639e072da627c3feb59b020b9c8dd212586c590",
+          "artifact": "clinical",
+          "before_sha256": "c55deaa105af8f38b6d9ac17b562e0e07bb96f906203c2e6d675f18692b326ac",
+          "change_kind": "modified",
+          "primary_key": [
+            [
+              "subject_key",
+              "acrinfltbreast:acrin-flt_breast_041"
+            ]
+          ],
+          "entity_table": "clinical_subjects"
+        },
+        {
+          "after_sha256": "7f867f646e1acabb59d225e111599de043591fb3a4a4fee1f88abec30a1ca8ba",
+          "artifact": "clinical",
+          "before_sha256": "c1f377f756cc99e4babf838b3e2e8ba249fa1a7ca8e08e9de8bd4ff5d4394e52",
+          "change_kind": "modified",
+          "primary_key": [
+            [
+              "subject_key",
+              "acrinfltbreast:acrin-flt_breast_044"
+            ]
+          ],
+          "entity_table": "clinical_subjects"
+        },
+        {
+          "after_sha256": "811b43e5085a5c8e41e77b2d37352126fd056b524bae732cc55430d33bbfb89c",
+          "artifact": "clinical",
+          "before_sha256": "9e3e528bc06aef3e0e31fbc2b648c009e32838bccf3aaa9c1291d6e9941e0108",
+          "change_kind": "modified",
+          "primary_key": [
+            [
+              "subject_key",
+              "acrinfltbreast:acrin-flt_breast_015"
+            ]
+          ],
+          "entity_table": "clinical_subjects"
+        },
+        {
+          "after_sha256": "83c02674e29f774e973c7b1c54cd9cb9bae1d39fa81a5c12239836604f56a03e",
+          "artifact": "clinical",
+          "before_sha256": "8d0a51c3a1623fa355cd66b3e4871a312dc74970c3474a6bd19e24a3388439dc",
+          "change_kind": "modified",
+          "primary_key": [
+            [
+              "subject_key",
+              "acrinfltbreast:acrin-flt_breast_057"
+            ]
+          ],
+          "entity_table": "clinical_subjects"
+        },
+        {
+          "after_sha256": "90307026eaa8f24a231f9aa89a70771382991dfae82f4ddf069229f812b2dd67",
+          "artifact": "clinical",
+          "before_sha256": "b7757080b4c5c4568e2cf8a187ffb5e9ce5d4ee5d7fce668c5ca30ae72d178c1",
+          "change_kind": "modified",
+          "primary_key": [
+            [
+              "subject_key",
+              "acrinfltbreast:acrin-flt_breast_023"
+            ]
+          ],
+          "entity_table": "clinical_subjects"
+        },
+        {
+          "after_sha256": "98cc41cf3a909ede9ee2708123cb2881d628bbc4f7699821b5a9cec389d4e93f",
+          "artifact": "clinical",
+          "before_sha256": "2dce16908802cfa19a5305ef83a62a1e1623bd6da8687f9b68bf01aac1cbd66c",
+          "change_kind": "modified",
+          "primary_key": [
+            [
+              "subject_key",
+              "acrinfltbreast:acrin-flt_breast_083"
+            ]
+          ],
+          "entity_table": "clinical_subjects"
+        },
+        {
+          "after_sha256": "99287001f9d608c94ff7dbaaa159a070b748e1069307de0c2d7ab414cf5e3862",
+          "artifact": "clinical",
+          "before_sha256": "632fc1b70a52e07e56a02c1255a5798da8e8306c32c5ec14673d94203095f479",
+          "change_kind": "modified",
+          "primary_key": [
+            [
+              "subject_key",
+              "acrinfltbreast:acrin-flt_breast_056"
+            ]
+          ],
+          "entity_table": "clinical_subjects"
+        },
+        {
+          "after_sha256": "9aa24199de71604c522f7315b895e07a544b8c25da29230d417a12a819f0910e",
+          "artifact": "clinical",
+          "before_sha256": "67b087c7cad61277d3757bb7183e505cb675d425c8af12a74d5dd6bf42699b33",
+          "change_kind": "modified",
+          "primary_key": [
+            [
+              "subject_key",
+              "acrinfltbreast:acrin-flt_breast_013"
+            ]
+          ],
+          "entity_table": "clinical_subjects"
+        },
+        {
+          "after_sha256": "9b2cbe72a9098dd8602dc6f8d8e4e5652b4c021d1ce30d6102d80165e524c06c",
+          "artifact": "clinical",
+          "before_sha256": "b44c375a9331bb6671aeed202633ed8db78463229b02906af3d86a6c4456219e",
+          "change_kind": "modified",
+          "primary_key": [
+            [
+              "subject_key",
+              "acrinfltbreast:acrin-flt_breast_029"
+            ]
+          ],
+          "entity_table": "clinical_subjects"
+        },
+        {
+          "after_sha256": "9d2da4adbe1e5cc4f14a87dc335c389fb997a10f8d2ae636942cf5d4d2f6b196",
+          "artifact": "clinical",
+          "before_sha256": "af5c68e84a197e039a1a736d2a6627faab6d62e33d7df2ef33794c18b90ee935",
+          "change_kind": "modified",
+          "primary_key": [
+            [
+              "subject_key",
+              "acrinfltbreast:acrin-flt_breast_045"
+            ]
+          ],
+          "entity_table": "clinical_subjects"
+        },
+        {
+          "after_sha256": "9d3ed7c20e808581b1d48936c5c44e0d62ff12097b1ebb13fe6b5e7f754dfb9e",
+          "artifact": "clinical",
+          "before_sha256": "8d0a9ce51750b8798bb1137315c942aab65236e3455f8dfb020d6e0ac4fbc4ff",
+          "change_kind": "modified",
+          "primary_key": [
+            [
+              "subject_key",
+              "acrinfltbreast:acrin-flt_breast_059"
+            ]
+          ],
+          "entity_table": "clinical_subjects"
+        },
+        {
+          "after_sha256": "9f5c85a571eaf1694d1d2307874116cd917ca996cbf4d499f2bea6e2e5d5ff79",
+          "artifact": "clinical",
+          "before_sha256": "1d65a64a99ff80acc1eb74affd13cb72d4299a56039ca0b19f2f5d09e03affc5",
+          "change_kind": "modified",
+          "primary_key": [
+            [
+              "subject_key",
+              "acrinfltbreast:acrin-flt_breast_012"
+            ]
+          ],
+          "entity_table": "clinical_subjects"
+        },
+        {
+          "after_sha256": "a39fb69c8c97308b37625befcbde0f24b1a299e7cb54d360451dc4d5cfbcc048",
+          "artifact": "clinical",
+          "before_sha256": "b9c662038990279a21c2ed03209e893cb7c216767c824805925d7960f4d07d14",
+          "change_kind": "modified",
+          "primary_key": [
+            [
+              "subject_key",
+              "acrinfltbreast:acrin-flt_breast_063"
+            ]
+          ],
+          "entity_table": "clinical_subjects"
+        },
+        {
+          "after_sha256": "a62dd50fb691cbc5c984fe3c55346a9fb23f9878267d36c886a109fc6f0e3dd8",
+          "artifact": "clinical",
+          "before_sha256": "9e7f9e7062fced2022235cc5e35efd4080232b392cda29990b279d3f90baaafc",
+          "change_kind": "modified",
+          "primary_key": [
+            [
+              "subject_key",
+              "acrinfltbreast:acrin-flt_breast_055"
+            ]
+          ],
+          "entity_table": "clinical_subjects"
+        },
+        {
+          "after_sha256": "a814935b275d779239a022fadbdab77220e211170cd85a0828949c9710308ad1",
+          "artifact": "clinical",
+          "before_sha256": "f48d3566beca5dfa19b4af7a029fc76b3f7a13ec27b4798d1933d7c3e5e992c6",
+          "change_kind": "modified",
+          "primary_key": [
+            [
+              "subject_key",
+              "acrinfltbreast:acrin-flt_breast_001"
+            ]
+          ],
+          "entity_table": "clinical_subjects"
+        },
+        {
+          "after_sha256": "a92d4be62114a3ab350f0fd6fe053eb716245937c8b26365dea02cad6c01a16b",
+          "artifact": "clinical",
+          "before_sha256": "665b9b38982eebb35eea58bcabf6c9bd9319ff341a9e8ec7dee587bea1fcafab",
+          "change_kind": "modified",
+          "primary_key": [
+            [
+              "subject_key",
+              "acrinfltbreast:acrin-flt_breast_074"
+            ]
+          ],
+          "entity_table": "clinical_subjects"
+        },
+        {
+          "after_sha256": "aae7a50caee4318fd4819448a0f3f666983f5ae45e861586b0f1e8c93bb38510",
+          "artifact": "clinical",
+          "before_sha256": "0226959d45c106e36ae89e4937821083369440309202534926a13dc1e0bb87b1",
+          "change_kind": "modified",
+          "primary_key": [
+            [
+              "subject_key",
+              "acrinfltbreast:acrin-flt_breast_011"
+            ]
+          ],
+          "entity_table": "clinical_subjects"
+        },
+        {
+          "after_sha256": "ad65533cd617f82c25de71c9da59af161bcc27a93fe9ef5dc302a5bc761d32fc",
+          "artifact": "clinical",
+          "before_sha256": "6e5623bd7bdb5b36397f8403e5d99ac2a23fcd0d8cf490fda66503aee48e1aae",
+          "change_kind": "modified",
+          "primary_key": [
+            [
+              "subject_key",
+              "acrinfltbreast:acrin-flt_breast_051"
+            ]
+          ],
+          "entity_table": "clinical_subjects"
+        },
+        {
+          "after_sha256": "af2e85878ac19401506c47eaec56f924a2976d7af5a3d4cdb766506bda2fa680",
+          "artifact": "clinical",
+          "before_sha256": "a9c71065461e3d8e104fb1ff0cd4e6040735c98f25fa7a0be0cc782605f21360",
+          "change_kind": "modified",
+          "primary_key": [
+            [
+              "subject_key",
+              "acrinfltbreast:acrin-flt_breast_027"
+            ]
+          ],
+          "entity_table": "clinical_subjects"
+        },
+        {
+          "after_sha256": "b10fb819911c305cf6328cc5ba1370ddc11448cfa4676596a37959a4d100b2bc",
+          "artifact": "clinical",
+          "before_sha256": "96d385554f56ce8a65f165ab03646458d9538c4e503841b633525583cb0ea646",
+          "change_kind": "modified",
+          "primary_key": [
+            [
+              "subject_key",
+              "acrinfltbreast:acrin-flt_breast_085"
+            ]
+          ],
+          "entity_table": "clinical_subjects"
+        },
+        {
+          "after_sha256": "b35dbeea801cf2ea915ed462bc2aae85417d98eb8c3b8e627a606f31b3d8557a",
+          "artifact": "clinical",
+          "before_sha256": "cb5086f491b0e03c2e284219c96019a577608dd676a54391d8bbca58c664faa6",
+          "change_kind": "modified",
+          "primary_key": [
+            [
+              "subject_key",
+              "acrinfltbreast:acrin-flt_breast_088"
+            ]
+          ],
+          "entity_table": "clinical_subjects"
+        },
+        {
+          "after_sha256": "b4c3d5d3a981394dacf11fa06e9998e360da8606569f4425e202d7e2c5e69bb8",
+          "artifact": "clinical",
+          "before_sha256": "ab05087669c1e3ccb204742cf1855dfd2a4e956750cd53ae4234a9e25cb86454",
+          "change_kind": "modified",
+          "primary_key": [
+            [
+              "subject_key",
+              "acrinfltbreast:acrin-flt_breast_031"
+            ]
+          ],
+          "entity_table": "clinical_subjects"
+        },
+        {
+          "after_sha256": "b77b03aa3bc87f58083cdbc31b19244254ef126778816f3ffc19a97612ffc04a",
+          "artifact": "clinical",
+          "before_sha256": "a03ffbcc429a819ccca3602e3617d5fd0cbb3e1bea7bb5690d7e2494458eed00",
+          "change_kind": "modified",
+          "primary_key": [
+            [
+              "subject_key",
+              "acrinfltbreast:acrin-flt_breast_028"
+            ]
+          ],
+          "entity_table": "clinical_subjects"
+        },
+        {
+          "after_sha256": "bd5f3d8c1fef30231ab5f641ad9bc7ebb8e47711d98406a31e5bc45a6cb5c7e0",
+          "artifact": "clinical",
+          "before_sha256": "8fb4097b7bcc4d434ddc638a1c9f7fd24f25f446b97c8a516bd0cf1023679fb5",
+          "change_kind": "modified",
+          "primary_key": [
+            [
+              "subject_key",
+              "acrinfltbreast:acrin-flt_breast_026"
+            ]
+          ],
+          "entity_table": "clinical_subjects"
+        },
+        {
+          "after_sha256": "bd8a96f7f7ab831cd573406af8e1fe4db39b70077750cdd00a2b69bb2bd8b1ef",
+          "artifact": "clinical",
+          "before_sha256": "230906c24bc7e26afca078fa8208eb5ff70ca750fcd70294046b33b1092bd3a3",
+          "change_kind": "modified",
+          "primary_key": [
+            [
+              "subject_key",
+              "acrinfltbreast:acrin-flt_breast_069"
+            ]
+          ],
+          "entity_table": "clinical_subjects"
+        },
+        {
+          "after_sha256": "bf890e89f02c51588fac3126b13789b9f61c173f32a8f42830f59b8b88ebc4cc",
+          "artifact": "clinical",
+          "before_sha256": "ec50ad3f9460f561ace626ad70961de812c8d677d5649ef534ed2838b90fe356",
+          "change_kind": "modified",
+          "primary_key": [
+            [
+              "subject_key",
+              "acrinfltbreast:acrin-flt_breast_078"
+            ]
+          ],
+          "entity_table": "clinical_subjects"
+        },
+        {
+          "after_sha256": "c136725d8100046bf6aa6781206197a9938aefde25dec8ce63d77c3bb0d9af58",
+          "artifact": "clinical",
+          "before_sha256": "42b510b079193209e1a6eea4293bea846ca91d2fde661028f8b3f7a28318dcff",
+          "change_kind": "modified",
+          "primary_key": [
+            [
+              "subject_key",
+              "acrinfltbreast:acrin-flt_breast_003"
+            ]
+          ],
+          "entity_table": "clinical_subjects"
+        },
+        {
+          "after_sha256": "c2249f7b004ba2091bdab9fc40b86ce63e1b5befa012318be58469036f56c879",
+          "artifact": "clinical",
+          "before_sha256": "1c0642dc26ed1fae7f6fd67150d920183bbeb89ed4dd47dcc0199de66f186a8e",
+          "change_kind": "modified",
+          "primary_key": [
+            [
+              "subject_key",
+              "acrinfltbreast:acrin-flt_breast_075"
+            ]
+          ],
+          "entity_table": "clinical_subjects"
+        },
+        {
+          "after_sha256": "c49dd2736bf92af8374f3e52c1685ec92de68fd45cb7aa0c08f144b8cb469dc4",
+          "artifact": "clinical",
+          "before_sha256": "a4fad13a5c2eb102753783611459fbc64b39d48a28a04c386a1b3903b231c6e6",
+          "change_kind": "modified",
+          "primary_key": [
+            [
+              "subject_key",
+              "acrinfltbreast:acrin-flt_breast_037"
+            ]
+          ],
+          "entity_table": "clinical_subjects"
+        },
+        {
+          "after_sha256": "c51b0c14a834b120c5dcb0681816b11d88324f265a4696050d7d538a2b0d01fc",
+          "artifact": "clinical",
+          "before_sha256": "0bd7d02bb8d30fbd671bc7e912488ccd0f693d66b4132bb99b0172b89c51ac6e",
+          "change_kind": "modified",
+          "primary_key": [
+            [
+              "subject_key",
+              "acrinfltbreast:acrin-flt_breast_072"
+            ]
+          ],
+          "entity_table": "clinical_subjects"
+        },
+        {
+          "after_sha256": "c9630b4c22ee2e02c9a0b2b42ac8fd8436d87dfc1aa00dd10f907bca08703aa4",
+          "artifact": "clinical",
+          "before_sha256": "6dab189a54aab1ad53262fddd258a161b0f7c1fe019de15fed0b644b95ed23b8",
+          "change_kind": "modified",
+          "primary_key": [
+            [
+              "subject_key",
+              "acrinfltbreast:acrin-flt_breast_071"
+            ]
+          ],
+          "entity_table": "clinical_subjects"
+        },
+        {
+          "after_sha256": "cc17d0cc21a21785c2fda0553950e63217c7ec4a901c83fac4a9919de196633d",
+          "artifact": "clinical",
+          "before_sha256": "8001bb30ad0d409af617d66d38cf17d5052ac375b76ae75d0edccab265fa8d45",
+          "change_kind": "modified",
+          "primary_key": [
+            [
+              "subject_key",
+              "acrinfltbreast:acrin-flt_breast_066"
+            ]
+          ],
+          "entity_table": "clinical_subjects"
+        },
+        {
+          "after_sha256": "cd573e6fb95f3bb1d81949bf7b5cb04ae4b7688f73a7a9132f24b0d1ae35c5cf",
+          "artifact": "clinical",
+          "before_sha256": "e0d86e6831c4b05e6d274b6408773a00bc323571208a5f4794680f97b3fdffc2",
+          "change_kind": "modified",
+          "primary_key": [
+            [
+              "subject_key",
+              "acrinfltbreast:acrin-flt_breast_006"
+            ]
+          ],
+          "entity_table": "clinical_subjects"
+        },
+        {
+          "after_sha256": "d04c3014c978269da111590f81108cf0ea4a491e2e240390cdcc36eb2a4d6f89",
+          "artifact": "clinical",
+          "before_sha256": "76bfcd234fb48165c57c729a8e32e124ac47fb0c254efdf03f0cd6f0c2d2a9d2",
+          "change_kind": "modified",
+          "primary_key": [
+            [
+              "subject_key",
+              "acrinfltbreast:acrin-flt_breast_021"
+            ]
+          ],
+          "entity_table": "clinical_subjects"
+        },
+        {
+          "after_sha256": "d0fe9b7283155f5954601b9f5cc6cf61cd1ee797d66b434380c9d8b04bb331aa",
+          "artifact": "clinical",
+          "before_sha256": "8001e652f6ae7755d617ce8ef09a99eba4c1d1a2beeda5742a10e8c14029c14d",
+          "change_kind": "modified",
+          "primary_key": [
+            [
+              "subject_key",
+              "acrinfltbreast:acrin-flt_breast_043"
+            ]
+          ],
+          "entity_table": "clinical_subjects"
+        },
+        {
+          "after_sha256": "d27a4e929719da971faea1d4d793840d5e70db8bdcccb1db69c7fdd744b04bbe",
+          "artifact": "clinical",
+          "before_sha256": "825ce99aeffc6e1e47a74ed241338fb6d2d633664a7cb4c72461970964035934",
+          "change_kind": "modified",
+          "primary_key": [
+            [
+              "subject_key",
+              "acrinfltbreast:acrin-flt_breast_084"
+            ]
+          ],
+          "entity_table": "clinical_subjects"
+        },
+        {
+          "after_sha256": "d2b164424810e25d36b54fff02142050b54eca1802c0dc502f434b5f98ae1626",
+          "artifact": "clinical",
+          "before_sha256": "aa0e263f2c2d51a439fb7765fe4668daac9b4990eee370ae497858ee7ba49ecc",
+          "change_kind": "modified",
+          "primary_key": [
+            [
+              "subject_key",
+              "acrinfltbreast:acrin-flt_breast_073"
+            ]
+          ],
+          "entity_table": "clinical_subjects"
+        },
+        {
+          "after_sha256": "d50143a07ef36214e7263acb23b4efd49208e5f17021a6b5e4591e957958e573",
+          "artifact": "clinical",
+          "before_sha256": "63d0f4eb8db39b277113c0eb19545f83b5b59bcb441b2eb97ba90a357e374fc3",
+          "change_kind": "modified",
+          "primary_key": [
+            [
+              "subject_key",
+              "acrinfltbreast:acrin-flt_breast_036"
+            ]
+          ],
+          "entity_table": "clinical_subjects"
+        },
+        {
+          "after_sha256": "d616e2a68a3f55a1d25189c79c302400b40719d2fcef673a5428a281e80ffa5f",
+          "artifact": "clinical",
+          "before_sha256": "bd8cebdf5a4961c03da1f28317533c6178f184ed2e84f4da7c41bcb525b62fd4",
+          "change_kind": "modified",
+          "primary_key": [
+            [
+              "subject_key",
+              "acrinfltbreast:acrin-flt_breast_079"
+            ]
+          ],
+          "entity_table": "clinical_subjects"
+        },
+        {
+          "after_sha256": "d7df1372d06007dc3ad7676eb720c8b8e1de82158f4e183df3c18c787eeb5bb2",
+          "artifact": "clinical",
+          "before_sha256": "f4c5ce104848a3f8b826a61cc6bc82dba972a170ca38d5c53d23debfb6bc593e",
+          "change_kind": "modified",
+          "primary_key": [
+            [
+              "subject_key",
+              "acrinfltbreast:acrin-flt_breast_087"
+            ]
+          ],
+          "entity_table": "clinical_subjects"
+        },
+        {
+          "after_sha256": "de4438bfa91a793206ea5512b9c81db2487c006d98264f58dc07c200d1c470a2",
+          "artifact": "clinical",
+          "before_sha256": "15c5c461ec4d10b6f99d40f24afdba6a51812dc53a71dea2862b0a4e03ab40c4",
+          "change_kind": "modified",
+          "primary_key": [
+            [
+              "subject_key",
+              "acrinfltbreast:acrin-flt_breast_060"
+            ]
+          ],
+          "entity_table": "clinical_subjects"
+        },
+        {
+          "after_sha256": "df2a9b0bc2730384c6475ff2dc92c638586e51b40d121777f64c0eb86b9e3621",
+          "artifact": "clinical",
+          "before_sha256": "6f72479a4ae9fa45beecc0f1751d8cfd8bf9ca0a6feeb79576f470d396783cab",
+          "change_kind": "modified",
+          "primary_key": [
+            [
+              "subject_key",
+              "acrinfltbreast:acrin-flt_breast_048"
+            ]
+          ],
+          "entity_table": "clinical_subjects"
+        },
+        {
+          "after_sha256": "df8bda2181bf8bd28ebafde89b4129f2d3e04f2bb816231592fd890ecd43fa26",
+          "artifact": "clinical",
+          "before_sha256": "2264b4bf9d8e08caf79eb4299d891c758a233503c87e5b23104b13b85faf2f0b",
+          "change_kind": "modified",
+          "primary_key": [
+            [
+              "subject_key",
+              "acrinfltbreast:acrin-flt_breast_004"
+            ]
+          ],
+          "entity_table": "clinical_subjects"
+        },
+        {
+          "after_sha256": "e1476fad76216fa70f6dfe4681502745034087721f5d26abba94864737ea3785",
+          "artifact": "clinical",
+          "before_sha256": "4a2f25519d2ec24e9f3ed25a2d22b312128605c09a01bb2f73fe0d4ff27c4354",
+          "change_kind": "modified",
+          "primary_key": [
+            [
+              "subject_key",
+              "acrinfltbreast:acrin-flt_breast_050"
+            ]
+          ],
+          "entity_table": "clinical_subjects"
+        },
+        {
+          "after_sha256": "e18a1f1aeb327babbb5fc4d5d7684c3400c2cf9ecfa6111bad3e1f1a6c65d2f0",
+          "artifact": "clinical",
+          "before_sha256": "69bffd4699c10383855e06f8052b242f57a03916175c7c21d73bfb435dbaddfb",
+          "change_kind": "modified",
+          "primary_key": [
+            [
+              "subject_key",
+              "acrinfltbreast:acrin-flt_breast_077"
+            ]
+          ],
+          "entity_table": "clinical_subjects"
+        },
+        {
+          "after_sha256": "e197065275241c01add2be2eaba1e566255da27a73f32ed8f78ba4bd084c6962",
+          "artifact": "clinical",
+          "before_sha256": "e90926f07a38ed4b55a341b0e05f10023055fd8646033a8d8695a7a66c7fe16d",
+          "change_kind": "modified",
+          "primary_key": [
+            [
+              "subject_key",
+              "acrinfltbreast:acrin-flt_breast_025"
+            ]
+          ],
+          "entity_table": "clinical_subjects"
+        },
+        {
+          "after_sha256": "e672c64fa64dd67c4adf86658a3ec544fac18d9cfad7ca727b36f39ae013cbac",
+          "artifact": "clinical",
+          "before_sha256": "185db8fb625b80d141bb5e139ceb3d3832ddb888a3ab406a2dda819ffa95602f",
+          "change_kind": "modified",
+          "primary_key": [
+            [
+              "subject_key",
+              "acrinfltbreast:acrin-flt_breast_049"
+            ]
+          ],
+          "entity_table": "clinical_subjects"
+        },
+        {
+          "after_sha256": "e6c7224e8e4d90bfdf43d19c5ff47f2ceb7a37284c542fb671cfe80bdbbd1b44",
+          "artifact": "clinical",
+          "before_sha256": "4ce734c82556cce3a0955b6e841179bdd6f9f738656f923d5ddd9f68b4064ff0",
+          "change_kind": "modified",
+          "primary_key": [
+            [
+              "subject_key",
+              "acrinfltbreast:acrin-flt_breast_081"
+            ]
+          ],
+          "entity_table": "clinical_subjects"
+        },
+        {
+          "after_sha256": "e810fc89bc9f9ade147962c9854b22658cd057a12687b2e6b15602b20033e783",
+          "artifact": "clinical",
+          "before_sha256": "621533bf60f54703e777df6721fb74123aedf6f764f9b5a8c7b3a02161869685",
+          "change_kind": "modified",
+          "primary_key": [
+            [
+              "subject_key",
+              "acrinfltbreast:acrin-flt_breast_042"
+            ]
+          ],
+          "entity_table": "clinical_subjects"
+        },
+        {
+          "after_sha256": "e89792fa3c2d4bb9f6246f5b9128814f485c6da4dfcd691317b3efd16d34b080",
+          "artifact": "clinical",
+          "before_sha256": "22c0de99dfca83e2b07c3a118bff88b1d817f5c3254902f4622e2b0d9962cfe4",
+          "change_kind": "modified",
+          "primary_key": [
+            [
+              "subject_key",
+              "acrinfltbreast:acrin-flt_breast_030"
+            ]
+          ],
+          "entity_table": "clinical_subjects"
+        },
+        {
+          "after_sha256": "ecbf252168e3bbd516ae0a677e37e49a79e929a77ca428ab1e2fcbad42d96d56",
+          "artifact": "clinical",
+          "before_sha256": "79956fee05e88b61a7e73761f835e429482aff395e6de8e3d739dbaf15af6076",
+          "change_kind": "modified",
+          "primary_key": [
+            [
+              "subject_key",
+              "acrinfltbreast:acrin-flt_breast_047"
+            ]
+          ],
+          "entity_table": "clinical_subjects"
+        },
+        {
+          "after_sha256": "f03dc8df677730aca8e7164bebc8fd2ddebe2d5c930f99b751910409cd0248cf",
+          "artifact": "clinical",
+          "before_sha256": "9da2f0da71ee9e5bf08e26ba65ca998a15ae03d108902d77e057d0b4acf13463",
+          "change_kind": "modified",
+          "primary_key": [
+            [
+              "subject_key",
+              "acrinfltbreast:acrin-flt_breast_018"
+            ]
+          ],
+          "entity_table": "clinical_subjects"
+        },
+        {
+          "after_sha256": "f04e3b0eb44844c75b140ed79b86d71d21f9dab57a20e44cdf58a1ae3e439f69",
+          "artifact": "clinical",
+          "before_sha256": "13ae2945a385baacc03948ef04c95d7752bf6c6449de906b52a881296d6ab20a",
+          "change_kind": "modified",
+          "primary_key": [
+            [
+              "subject_key",
+              "acrinfltbreast:acrin-flt_breast_035"
+            ]
+          ],
+          "entity_table": "clinical_subjects"
+        },
+        {
+          "after_sha256": "f0e5d6838240cf29ae080901bfa7f80f7ed4d612282a5515d7f2b1db98b1d36e",
+          "artifact": "clinical",
+          "before_sha256": "ede6dc8de9e9ae5d14edd2594965a27721ddbfe52fab584838ced24d1490cc4a",
+          "change_kind": "modified",
+          "primary_key": [
+            [
+              "subject_key",
+              "acrinfltbreast:acrin-flt_breast_070"
+            ]
+          ],
+          "entity_table": "clinical_subjects"
+        },
+        {
+          "after_sha256": "f10b0caf89ae9438a9d705874a54c5e4a19a324ac183632486b7c35735462a31",
+          "artifact": "clinical",
+          "before_sha256": "976546517a00130b5d44af18b5f6376d3e211edf89c2d9cbf853a22c4dd0c697",
+          "change_kind": "modified",
+          "primary_key": [
+            [
+              "subject_key",
+              "acrinfltbreast:acrin-flt_breast_002"
+            ]
+          ],
+          "entity_table": "clinical_subjects"
+        },
+        {
+          "after_sha256": "fe382d08ed8f63b1b57b53e28ff2ef28f5e88bd0265b7ff550e0950ef9407ca5",
+          "artifact": "clinical",
+          "before_sha256": "ca5d63cbd3829ef7a104c5730db6cf580eef83a710435cfb749d3a994a7444de",
+          "change_kind": "modified",
+          "primary_key": [
+            [
+              "subject_key",
+              "acrinfltbreast:acrin-flt_breast_064"
+            ]
+          ],
+          "entity_table": "clinical_subjects"
+        },
+        {
+          "after_sha256": "ff80c7967a008238f22e27cda35ef2839e5bfed7fc2b381e23234159179d3c93",
+          "artifact": "clinical",
+          "before_sha256": "376adbc28ea39d9f6210c6762998a6936889a3800ecfdbdd4aaaaf360795ab49",
+          "change_kind": "modified",
+          "primary_key": [
+            [
+              "subject_key",
+              "acrinfltbreast:acrin-flt_breast_038"
+            ]
+          ],
+          "entity_table": "clinical_subjects"
+        }
+      ]
     }
   ],
   "migration_batches": [
