@@ -119969,6 +119969,57 @@
           "entity_table": "participant_identifiers"
         }
       ]
+    },
+    {
+      "batch_id": "idc-v26-ct4harmonization-multicentric-verified-v2-series-and-geometry-2026-12-18",
+      "reviewer": "Codex, recording the TCIA maintainer’s authorization for the verified CT4Harmonization-Multicentric inventory changes",
+      "approved_at": "2026-12-18T18:57:48+00:00",
+      "rationale": "Approve two removals of redundant NBIA supplement rows and one IDC asset version and geometry update. IDC v26 covers the same phantom and 1,378 study UIDs, all 2,756 current TCIA version 2 series, and all 206 series previously covered by the NBIA supplement. Three CT series regain 1, 1, and 6 slices respectively, and their IDC geometry checks change from irregular to regular.",
+      "evidence_id": "idc-v26-ct4harmonization-multicentric-exact-tcia-manifest-nbia-and-geometry",
+      "evidence": "TCIA v1 and v2 manifest SHA-256 94d70952acecc80a1c3f342e7fdc473c407306c1a69448d2be7cd9b4ea17d51e and 63cfe9109887dd66ba7ea8c5605157144260729c728b66cb3b18e72b771da80b. IDC v25 and v26 series index SHA-256 559808236662799938cec1da99778164fd15bbf1f6ca8dea607f6ca791d7b54c and 776043abf0734ae9e75f3309a78b37658cded0548a317257c02cc80ebd81bde8. IDC v25 and v26 geometry SHA-256 ebeda7073fb371189ce7756a179d1134ab7e1c57f507c84551e9b77ade5fe72a and 959a189675d5308acc5ed1aef5f39c9876493903a1238048204595b6623405a9. NBIA receipt SHA-256 6b69b177b81c0b3252a5fef89f18841b986458eb01b3b8467ad422c475c8be5d; published bundle dc78af2d1ab3676620babba8c3b37bc10dc848482eab56ecb0b6804f552969c0; candidate inventory SHA-256 7fb3020d1a1455c7bc47b44b700ece581eeeebe2adf34dfb72beaef88771c45c; verification receipt SHA-256 fb4a276574ec4e8b01d6ec538accb2db6369794444cb87299643f29b6fcb7c41; retained participant gate report SHA-256 0bf44886217e88849b7e89509edae37fda087f86be6a7651dee8d0c687805523.",
+      "change_count": 3,
+      "changes_sha256": "af25440bd93d820329f275f20c958e439d137fac570bf1795c02ebd19e47435b",
+      "changes": [
+        {
+          "after_sha256": "",
+          "artifact": "participant_inventory",
+          "before_sha256": "9ab733bc7e6e3528002f59b80643279946cf28da15f28b33eb2e3cc50101528c",
+          "change_kind": "removed",
+          "primary_key": [
+            [
+              "participant_identifier_id",
+              "pid_062c3e43f43070568ce35039"
+            ]
+          ],
+          "entity_table": "participant_identifiers"
+        },
+        {
+          "after_sha256": "",
+          "artifact": "participant_inventory",
+          "before_sha256": "ae9c125acf44e73a4cee34968adc0fd9cb09818cc1a34adc0b8581c0cf818861",
+          "change_kind": "removed",
+          "primary_key": [
+            [
+              "participant_asset_id",
+              "pa_9a85094983c8ae78e543c3c0"
+            ]
+          ],
+          "entity_table": "participant_assets"
+        },
+        {
+          "after_sha256": "9098367751052bdf6682abaf4f0b030bce1ad964fd1e8aa6f9d76dfe5d76b896",
+          "artifact": "participant_inventory",
+          "before_sha256": "b832c6a3587ae94b38b4f112d78d6819446e7d542dcccca356c115b6aecfd768",
+          "change_kind": "modified",
+          "primary_key": [
+            [
+              "participant_asset_id",
+              "pa_d56214b680c7deaaa6208d1c"
+            ]
+          ],
+          "entity_table": "participant_assets"
+        }
+      ]
     }
   ],
   "migration_batches": [
