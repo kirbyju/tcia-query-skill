@@ -105142,6 +105142,798 @@
           "entity_table": "clinical_facts"
         }
       ]
+    },
+    {
+      "batch_id": "idc-v26-exact-clinical-id-capitalization-2026-12-18",
+      "reviewer": "Codex, recording the TCIA maintainer’s conditional authorization after verifying the participant mapping",
+      "approved_at": "2026-12-18T18:35:36+00:00",
+      "rationale": "Approve 60 ExACT clinical fact modifications that change only subject ID capitalization. The 30 clinical subject keys and their one-to-one participant inventory mappings are identical in the published bundle and candidate. Clinical values and fact provenance are preserved.",
+      "evidence_id": "tcia-exact-case-only-clinical-subject-id-verification-v26",
+      "evidence": "Matched both ID spellings to the same dataset-scoped participant key in both participant inventories and to the same official ExACT clinical workbook subject key in both clinical databases. Recomputed the exact before and after row hashes. Baseline dc78af2d1ab3676620babba8c3b37bc10dc848482eab56ecb0b6804f552969c0; corrected clinical SQLite SHA-256 9aeac772800a7fbd229fe92bd2a8ba7a7d214ddf5a6175cde89b0ca1c0dcaed8; retained source gate report 6261a701abf5c46c424583107f20666458d848d4d88713e84342ec091d296660. This scope covers only clinical fact capitalization effects.",
+      "change_count": 60,
+      "changes_sha256": "9400881727367b476c7bbe6504210c24add2cf942548a1d26a343e6b84abe13c",
+      "changes": [
+        {
+          "after_sha256": "00287435f959671fbbee4da8f815cbb3181105d69bc81bd47c83c4a93cc3b220",
+          "artifact": "clinical",
+          "before_sha256": "23e6c82e9dc86fed7dc586685afddc879bd52947363ed479af2c3faba72beac6",
+          "change_kind": "modified",
+          "primary_key": [
+            [
+              "fact_id",
+              "9606df77238783c9ed83dc6f7d733cef8736c7a9efeba1444a6ac7fd8c421aec"
+            ]
+          ],
+          "entity_table": "clinical_facts"
+        },
+        {
+          "after_sha256": "0348227a220ad40f606f9b3a495fd0b46c8cbfdabacf72d6efcec1cca9b02019",
+          "artifact": "clinical",
+          "before_sha256": "c7a3502cb760c7b07e154de25da4e661166ca0677a6d33c8e8ed6315fee6b99a",
+          "change_kind": "modified",
+          "primary_key": [
+            [
+              "fact_id",
+              "c6a4b3f7e5c8a4aae411ab96f429e4ffd26fe6b022e51f88d3699966ee7d74de"
+            ]
+          ],
+          "entity_table": "clinical_facts"
+        },
+        {
+          "after_sha256": "0d51b18c773cbe6d4346b9bdda95b1baa6a7a20b33d7022f9defe5d64f956fd1",
+          "artifact": "clinical",
+          "before_sha256": "1de83b94c7a25fcecb5b9b2f28d2d772a6f3b6811c17f18799e9ed6c071ae861",
+          "change_kind": "modified",
+          "primary_key": [
+            [
+              "fact_id",
+              "4a3d691be89d0203266a05cbc5fdb27da60406d3a7e826a684fb6f03c2032e85"
+            ]
+          ],
+          "entity_table": "clinical_facts"
+        },
+        {
+          "after_sha256": "0d73128e7d1d4780d7c1952db2e89682ad92e89c98d7dff5e836d8bd3b8fc4a6",
+          "artifact": "clinical",
+          "before_sha256": "1408bc161f6af43ee1c2bde05697b9a4f4838ce3a46ae3191b2b5c668a7fdde8",
+          "change_kind": "modified",
+          "primary_key": [
+            [
+              "fact_id",
+              "4d5f886d827e1f88e213f75ebde461660e38ef9a2314def705953b2d51e24a67"
+            ]
+          ],
+          "entity_table": "clinical_facts"
+        },
+        {
+          "after_sha256": "105633d38c835a022ec0e136f9b0e29ce14bf0b0f2db1e074f4e9ef3690a504c",
+          "artifact": "clinical",
+          "before_sha256": "9d46fc3f27528edc337696783ef2ad1b2f468c059746dd9a9d24a61a90007d69",
+          "change_kind": "modified",
+          "primary_key": [
+            [
+              "fact_id",
+              "144bb2aca3cf630d101c0180bde30496720b014713a1ff3ccaec1e6d18b3a62f"
+            ]
+          ],
+          "entity_table": "clinical_facts"
+        },
+        {
+          "after_sha256": "1572edc3c06004eb0a08e3686d177aa8f20659579a6afeca8f672a5827556534",
+          "artifact": "clinical",
+          "before_sha256": "0d63aa365a28fc7df8768a9e1c7b2560dca681195b6cf8c52041de6aed58b9f7",
+          "change_kind": "modified",
+          "primary_key": [
+            [
+              "fact_id",
+              "dff44324de52de38fa9f188d086f89b912b8fd964be6582437caab3752e7e8e2"
+            ]
+          ],
+          "entity_table": "clinical_facts"
+        },
+        {
+          "after_sha256": "1a433637ccaa162f291d2d4c408444a94723923f7da884e4df251311a1394fc2",
+          "artifact": "clinical",
+          "before_sha256": "e85903940fae161e3786e030d5b9c87d2717e18aaae0df27d02c7b0b34fb7759",
+          "change_kind": "modified",
+          "primary_key": [
+            [
+              "fact_id",
+              "ce356a4cdfd3ce6796a3ae3c0e3243bfd277cf6f1422823ae32a4c4a7ff4990c"
+            ]
+          ],
+          "entity_table": "clinical_facts"
+        },
+        {
+          "after_sha256": "27dde383b4837f04780fefc5685b9a59a88804d4c265e147c68a3253fc98f5ac",
+          "artifact": "clinical",
+          "before_sha256": "8592773cb5d2632b8c3fce259b7db1e0e0a726858df68e56d8b9edd1f7cbd78e",
+          "change_kind": "modified",
+          "primary_key": [
+            [
+              "fact_id",
+              "7d96ff3815b0cb7ca5fa6fa52ebdf4aa05152f8f9d5f2ece99d4600597ef6db5"
+            ]
+          ],
+          "entity_table": "clinical_facts"
+        },
+        {
+          "after_sha256": "29fbc8b3f254ac85f56938ffe01582c06b58577eba7509fe560e3dda157bd650",
+          "artifact": "clinical",
+          "before_sha256": "f17f75b7b7ed31d782e977a36ec43dd1d2457e4a9153f87ab2f0e42a98fa3c8d",
+          "change_kind": "modified",
+          "primary_key": [
+            [
+              "fact_id",
+              "8016761d964011b42a77eebb0fc0da754bb8c7ae371d3fc0afa6944f70eee917"
+            ]
+          ],
+          "entity_table": "clinical_facts"
+        },
+        {
+          "after_sha256": "2b4b63bf625aeb24b5435964a7a09fecaf47814ee5a7552ca1c948151987ca57",
+          "artifact": "clinical",
+          "before_sha256": "eac825e67c7d1d8a80c45d5cf0d9402c79150183830a3467a3267310ccf26815",
+          "change_kind": "modified",
+          "primary_key": [
+            [
+              "fact_id",
+              "9c37aab0d6ead3c063af69a06857c1eebf80a16d1339dbb5c0ff449fdfa25ecc"
+            ]
+          ],
+          "entity_table": "clinical_facts"
+        },
+        {
+          "after_sha256": "2f3d0f96c5ffac030d3b280564d44f30a94f3c8ff181e646855b7aa2ade699e3",
+          "artifact": "clinical",
+          "before_sha256": "caf98cae407b7d94491e3f78ed39cf74aabcb449f0060569d7ee2659f184f9b1",
+          "change_kind": "modified",
+          "primary_key": [
+            [
+              "fact_id",
+              "6dc72f45007a49fc124d25145b496f8dbe229031bac4c88d0446c75ec38571aa"
+            ]
+          ],
+          "entity_table": "clinical_facts"
+        },
+        {
+          "after_sha256": "2f83879cca6877e840e9f705a7313636410d81181fbd7067d53968d129fa317f",
+          "artifact": "clinical",
+          "before_sha256": "4bce14c0d976cf3424abd44fd79d7698d7468c9bcf0c32d1993ef4a6cd2eb3a5",
+          "change_kind": "modified",
+          "primary_key": [
+            [
+              "fact_id",
+              "7e2926415f89aa99bc0dd4d1148bd4d539f4787a3e05fec4d5c6c1b2f838cea6"
+            ]
+          ],
+          "entity_table": "clinical_facts"
+        },
+        {
+          "after_sha256": "35396446a4f86af9c88b6912c2f6e563a56dd85b259f4a851bf2fb31bc8f38b3",
+          "artifact": "clinical",
+          "before_sha256": "ed5ff85471c115015ab30c1dbf2cfe9c6083bcac68849c1ffa6a0324199bafb0",
+          "change_kind": "modified",
+          "primary_key": [
+            [
+              "fact_id",
+              "1b0f68d837e1d91775070de40c55947e11973c3fb850a64827544ebf30d8d2db"
+            ]
+          ],
+          "entity_table": "clinical_facts"
+        },
+        {
+          "after_sha256": "37ecee5d1dd90ef4d76789596cce9e599143ef143d0eb209169a4edcdb321f91",
+          "artifact": "clinical",
+          "before_sha256": "e71583a87847e0b8b9f0c3ef90536f53c055444c16d34a552fe70c953dfcb724",
+          "change_kind": "modified",
+          "primary_key": [
+            [
+              "fact_id",
+              "d4524042e6c8a04ab75d07d3a19cc25a31b1b2e4af241241a44a8cafd80568a9"
+            ]
+          ],
+          "entity_table": "clinical_facts"
+        },
+        {
+          "after_sha256": "39eff47bf3adfb619c62773c7092c5bc16b3c21a989c64aa684cbf7de5e7edae",
+          "artifact": "clinical",
+          "before_sha256": "356bb9b211135b5f2f8947b34662cad1ade2b9fe74b938bc4c71ae158e9424a8",
+          "change_kind": "modified",
+          "primary_key": [
+            [
+              "fact_id",
+              "8c72621a2d2bd54b3be37ca3edb0b7da94958da25d8dcd01f146bd52d37c7eca"
+            ]
+          ],
+          "entity_table": "clinical_facts"
+        },
+        {
+          "after_sha256": "3e1d862dacf834011274ec1e334f641641b829663d35c3da39f3bcaabd02af7b",
+          "artifact": "clinical",
+          "before_sha256": "6924118b17f4eb31fc74663fc5a557b8372cc96c3abe04f178eacd0ad836e16d",
+          "change_kind": "modified",
+          "primary_key": [
+            [
+              "fact_id",
+              "e1ad7e833034ae96bc3d37fe7cf714ed727c0a43546bd047bafcb101ff151f24"
+            ]
+          ],
+          "entity_table": "clinical_facts"
+        },
+        {
+          "after_sha256": "4478899c4a6074463366793aeeeb6384c77cb1e0a8174552038b1f110637fa84",
+          "artifact": "clinical",
+          "before_sha256": "f835c7f55348dbf7e6be69a90a3bc171798f80d63e025717b2001f83c039431c",
+          "change_kind": "modified",
+          "primary_key": [
+            [
+              "fact_id",
+              "bf60dc7e2a5b0a8b3ed7f4199a8663efe243c662da5d2f5a6f0bfa5baa85d99f"
+            ]
+          ],
+          "entity_table": "clinical_facts"
+        },
+        {
+          "after_sha256": "462305beab2dd5a01d7f943ff468f136310a49f58eb80b8ac1737594bbe3087d",
+          "artifact": "clinical",
+          "before_sha256": "b5325aba64a30a6de9222ce15714c041f091a2f64ffab713c72138bb59725a7c",
+          "change_kind": "modified",
+          "primary_key": [
+            [
+              "fact_id",
+              "b352fbda284f9e70e0da4c18955f6b4abf377eb1b44f5a825ec73b9caed4ee8c"
+            ]
+          ],
+          "entity_table": "clinical_facts"
+        },
+        {
+          "after_sha256": "47a3d23c3a2c960e8ae7a4ce58cd2c1ce6e15bcbc31184142850d90d169de490",
+          "artifact": "clinical",
+          "before_sha256": "7bc313ef2061a08ee53798a02e2030c95b601caf63995b15319085e85ece1510",
+          "change_kind": "modified",
+          "primary_key": [
+            [
+              "fact_id",
+              "1d16dd0f51fbf55985c35681f0da88cdacf17e0e13c8f7e4cc4d0e4b13a98bf2"
+            ]
+          ],
+          "entity_table": "clinical_facts"
+        },
+        {
+          "after_sha256": "4c39140e00e2f04e2c22cb762b3bc7c28bff3f9c8ef5716135735729fcc54020",
+          "artifact": "clinical",
+          "before_sha256": "f3b99c0527cc1777b5b18d90942ee704214309d14bf784614a9cf0a951d8c451",
+          "change_kind": "modified",
+          "primary_key": [
+            [
+              "fact_id",
+              "bed794bb679a0fa67065dccf8d49af2453bd735fbe8bf8137ff45e5800f0fd95"
+            ]
+          ],
+          "entity_table": "clinical_facts"
+        },
+        {
+          "after_sha256": "54112c47663d7416ea1bc58f4e7eae550c557feed5757c551aef5dc95d99b120",
+          "artifact": "clinical",
+          "before_sha256": "e69ac25326a9feca8601be265286844ddd089a280c8b72e6bd788b71f660069a",
+          "change_kind": "modified",
+          "primary_key": [
+            [
+              "fact_id",
+              "497ef725ea4392e966d0f99752daa56f624d8de8a249aaea7cb14d6d0e78a9f0"
+            ]
+          ],
+          "entity_table": "clinical_facts"
+        },
+        {
+          "after_sha256": "55be591ffb5bca019f2f329515de97bcc5e4bf46f61fef64eda0c7b993416bd6",
+          "artifact": "clinical",
+          "before_sha256": "3fca75a9c6935da1797cc245256e5f4dff38e2da383e9ce6e44a9d1bfa337962",
+          "change_kind": "modified",
+          "primary_key": [
+            [
+              "fact_id",
+              "311e4c2448bf849abc9fb23c98aae909c81cb63586ed56d365f1b78670c7e348"
+            ]
+          ],
+          "entity_table": "clinical_facts"
+        },
+        {
+          "after_sha256": "5729e19f2bedff2c8e708608be0c71d6f72ece2bf0371c7ee834868557d6c3a1",
+          "artifact": "clinical",
+          "before_sha256": "4fa09d437a4b0dfd3eb8040b13e0463845838fa48a4613bef38a1810917973e4",
+          "change_kind": "modified",
+          "primary_key": [
+            [
+              "fact_id",
+              "d82adff234a201bc3e08502709f9154781c15c90f72d948cf63da2a60204a108"
+            ]
+          ],
+          "entity_table": "clinical_facts"
+        },
+        {
+          "after_sha256": "59600c46f55988a85900919e9b13f16d26d209e3e7bf883c06b0c3fcb78c34e5",
+          "artifact": "clinical",
+          "before_sha256": "92b6e1fdd5747ab828e56b2db9e4eaa40edb60f780574faec8442c1e342d1ce7",
+          "change_kind": "modified",
+          "primary_key": [
+            [
+              "fact_id",
+              "4d8403547e1f034bcc40746c28ee2b7c7139591c94c251761b55f0a54f1e3af1"
+            ]
+          ],
+          "entity_table": "clinical_facts"
+        },
+        {
+          "after_sha256": "69f2759412833cb517dee02abadbe3b6208478c5d2c9d27463b356702988c484",
+          "artifact": "clinical",
+          "before_sha256": "93790693aeb433ea8c040e810072612c1c76e46bb3eb96fe31e0d689be8052fc",
+          "change_kind": "modified",
+          "primary_key": [
+            [
+              "fact_id",
+              "c26616705fe1fc666275d6f3bbeb078d3d9834abd9fe9c2c8b942c14b1ea2be3"
+            ]
+          ],
+          "entity_table": "clinical_facts"
+        },
+        {
+          "after_sha256": "74c2aa4ae52a47c3ba4b844d32041f78cc66ef366f6cf17e329b248d68c30d81",
+          "artifact": "clinical",
+          "before_sha256": "82d36fb7769e2d2e3ab5f1ee564fec36090f5799f645ef152f12346d08e498d1",
+          "change_kind": "modified",
+          "primary_key": [
+            [
+              "fact_id",
+              "1e3b1ea039c5b95a9e980c2947a16ad6e07e3ddd2f1db17cbfd80d48b34bf516"
+            ]
+          ],
+          "entity_table": "clinical_facts"
+        },
+        {
+          "after_sha256": "784de5fe9938c029b1fa2faacc9d5f86ad9c6d2ace0c516eab71a02b0f278518",
+          "artifact": "clinical",
+          "before_sha256": "298976a35228ac5b0efd6e3f01715cc082da5629ae7ee5e2f49179bfbf368264",
+          "change_kind": "modified",
+          "primary_key": [
+            [
+              "fact_id",
+              "29b30cd71a100d278446db086921fae673efc4da76ad18c7033b35506be7ed21"
+            ]
+          ],
+          "entity_table": "clinical_facts"
+        },
+        {
+          "after_sha256": "7b2bb86e5e1238c4064c1b891a7b0075546cf9ee3c68f34144dbff7035a4717b",
+          "artifact": "clinical",
+          "before_sha256": "34049ed977a0cebb5127d4ebe6c7748add488e5f52e02d324120f733ac91cb36",
+          "change_kind": "modified",
+          "primary_key": [
+            [
+              "fact_id",
+              "a29947b66dc8f06ce772891d73f05ed32a6ce30920944019d58f8b7f11a000dd"
+            ]
+          ],
+          "entity_table": "clinical_facts"
+        },
+        {
+          "after_sha256": "7b3779fffcdaa444c9613be5b5f65558d71941e7c31ad2d0079fb1ac5c2f23b7",
+          "artifact": "clinical",
+          "before_sha256": "0f280e03b7dc9a0f6325b04bda2ccdba48d3513107e339b378df94f552a685cc",
+          "change_kind": "modified",
+          "primary_key": [
+            [
+              "fact_id",
+              "ccffd37d077137128252f780fd7de9d54a48d83de4b6cb8420c7d40635f91ba8"
+            ]
+          ],
+          "entity_table": "clinical_facts"
+        },
+        {
+          "after_sha256": "7bef0bebfda49798a5ec0db434135eeba210fec46fa5a79efbf0fe1667cf3472",
+          "artifact": "clinical",
+          "before_sha256": "131b4d27ee65057e2e00cb7d5aafb064456e1da7534b47c67019c3e0482558bf",
+          "change_kind": "modified",
+          "primary_key": [
+            [
+              "fact_id",
+              "7987985fd0548837271d3e444e79643f3dd0b8f08ff38a9e4b1c50f2000bf27a"
+            ]
+          ],
+          "entity_table": "clinical_facts"
+        },
+        {
+          "after_sha256": "7e6242c2c238d88b85e4983e8a86f15493c0922b1526ac6c55b5a3bfc371821f",
+          "artifact": "clinical",
+          "before_sha256": "5d93d858e8c358ff77a9cfa4a54e376ba838fe90f9e7d19d9703982760fbec4d",
+          "change_kind": "modified",
+          "primary_key": [
+            [
+              "fact_id",
+              "b26e16bdc959e57181818799d0ade1b0fe3d668ea1df6fb49cfd6bf4647c028c"
+            ]
+          ],
+          "entity_table": "clinical_facts"
+        },
+        {
+          "after_sha256": "8130a959463d615d37b1f60cc1ad5d8efdd71d96477c0943307773012bf74a39",
+          "artifact": "clinical",
+          "before_sha256": "07e61265d79fd2ced365330d1cf8aea29128159dde7e3e097a7e896e66640869",
+          "change_kind": "modified",
+          "primary_key": [
+            [
+              "fact_id",
+              "0015d88ccac29f8ab8a34424563e1e3395d0b6c9517de1f1e9c6b0343426c931"
+            ]
+          ],
+          "entity_table": "clinical_facts"
+        },
+        {
+          "after_sha256": "864f1d2c469436205530685a723f5f0e3b86f389e5e203a9836b6d173e37e4e1",
+          "artifact": "clinical",
+          "before_sha256": "09053f697e4a64854d38a6681213dff0527e2d92c90eac12f3ac7d20a674568c",
+          "change_kind": "modified",
+          "primary_key": [
+            [
+              "fact_id",
+              "67024fd5919b74bf182fb36c68f890ad70c3a58afa589ebbef657491bd4ffabb"
+            ]
+          ],
+          "entity_table": "clinical_facts"
+        },
+        {
+          "after_sha256": "86d9cc9abddfda0fc99ead0fc7dcf9292438cd19cb84fbe2e72ccfb1dd9e25e2",
+          "artifact": "clinical",
+          "before_sha256": "7466e7e517d75ed8340a1cfd412799088858b5763b649f04c15d3bd69b7f2e9f",
+          "change_kind": "modified",
+          "primary_key": [
+            [
+              "fact_id",
+              "adc876f1829cc1c7e9d7bb197f4b1c80d9420e1e92078daa985479d531583384"
+            ]
+          ],
+          "entity_table": "clinical_facts"
+        },
+        {
+          "after_sha256": "88dd8ccb4134d46a733da1c9e6851d59927e7d1769a0612436be4de799f09a4d",
+          "artifact": "clinical",
+          "before_sha256": "eace3f45c8757c28c4eea744416e4d01d78d5dba47abb2ae89691f696f7c452b",
+          "change_kind": "modified",
+          "primary_key": [
+            [
+              "fact_id",
+              "c234032e12cce456b490987367765442a76c60418005c5dd143174d8cc0aeb7b"
+            ]
+          ],
+          "entity_table": "clinical_facts"
+        },
+        {
+          "after_sha256": "8a76fdcdf1eb18370e724fdfd767c08c22726b98a63392d10851eee892ccac4e",
+          "artifact": "clinical",
+          "before_sha256": "e4b60ebd98c7a8dcfd117615fb482a330fc2298761f6e17b87079b1f8100a314",
+          "change_kind": "modified",
+          "primary_key": [
+            [
+              "fact_id",
+              "29bbd052aa36ba647c26340c2ba404c94fa67760c29251a128a7bf8a971b6388"
+            ]
+          ],
+          "entity_table": "clinical_facts"
+        },
+        {
+          "after_sha256": "9719daade9b06b72a093c9e7ee2d3feb151a419fa1a9dfe97e2d0966f6304eb4",
+          "artifact": "clinical",
+          "before_sha256": "744c339b8c6431ba75eb46c86db0dbdf9fee1c242df65609d85ba0df6f6ae927",
+          "change_kind": "modified",
+          "primary_key": [
+            [
+              "fact_id",
+              "b989a56cb0f4df070222c95e3abccd562d4b225e8968b988f5abdb85ced470d4"
+            ]
+          ],
+          "entity_table": "clinical_facts"
+        },
+        {
+          "after_sha256": "a91a556e1634039134660260a2779d8fdbc78d7bf1d7c1aa3d728b5e09b3662f",
+          "artifact": "clinical",
+          "before_sha256": "68241b5b949a45b44dcb06727e17f3a53e79110e9026632ca417dc513e08067a",
+          "change_kind": "modified",
+          "primary_key": [
+            [
+              "fact_id",
+              "ae9888f0c570a294750a14ac173e4ff3bec9ac81290cabef3d37b811746398be"
+            ]
+          ],
+          "entity_table": "clinical_facts"
+        },
+        {
+          "after_sha256": "b07c3a70d358f00d0b1e276d260db16d41897ec7ef4d6281fd932ffcba028db5",
+          "artifact": "clinical",
+          "before_sha256": "a31d29142cf96bb382285d22f5911fb8d84ccec03be29feab3cc8af0400f9675",
+          "change_kind": "modified",
+          "primary_key": [
+            [
+              "fact_id",
+              "abc6b3d180af33c022ad3c787562da42e657187bfafcf68b58679060b8eefb05"
+            ]
+          ],
+          "entity_table": "clinical_facts"
+        },
+        {
+          "after_sha256": "b41f2717d820d4820a1d25b2ce382dc123fef3747ac0b450a32f35da70a2482e",
+          "artifact": "clinical",
+          "before_sha256": "8ed47e4d20b1b5ef577ed7d69a309902af7b8ad83958dc96ebfd8f896d765c29",
+          "change_kind": "modified",
+          "primary_key": [
+            [
+              "fact_id",
+              "d0d60e12ee2228f31a0ce1b71672c8a23186509c6f7e5cb6a9e27545070c3e77"
+            ]
+          ],
+          "entity_table": "clinical_facts"
+        },
+        {
+          "after_sha256": "bf7813f99479623da08780e9f0eb5edeb90ef420c3c6764a0ad41204f1bd57f5",
+          "artifact": "clinical",
+          "before_sha256": "f578fe4d5246a8f2b78d3413853bad9e67a32413aea7fd5b6ce57bf794e4269d",
+          "change_kind": "modified",
+          "primary_key": [
+            [
+              "fact_id",
+              "67f30bc3cf1926625e7ac549352bb9effa5883ee6fb33476f0a234aba18af444"
+            ]
+          ],
+          "entity_table": "clinical_facts"
+        },
+        {
+          "after_sha256": "bff0231b2fa2492d8cb0fc03170463527459fd08f6ddd6ab5328e1e655bbbbb7",
+          "artifact": "clinical",
+          "before_sha256": "1141e67590fb1a81610a2809c9f580d3bc2dfe99a08f3980aeb4533ed49a1ed3",
+          "change_kind": "modified",
+          "primary_key": [
+            [
+              "fact_id",
+              "4b564ad54bfe08925e210207bf52984b2321506c91b1b7e8044774cd18f87837"
+            ]
+          ],
+          "entity_table": "clinical_facts"
+        },
+        {
+          "after_sha256": "c012d82e21da2fe4c53cb920207bc50cdcce365f93318ae30ab8196ed1a50f85",
+          "artifact": "clinical",
+          "before_sha256": "1f48c0e893cb6e9f9507f91e452750e4743268bf9f2d8aa5f884dce49a3ea272",
+          "change_kind": "modified",
+          "primary_key": [
+            [
+              "fact_id",
+              "15eb12b4bbf45b8401a1e5846642c7235d80b80aab60c6d53ee376d62e41431c"
+            ]
+          ],
+          "entity_table": "clinical_facts"
+        },
+        {
+          "after_sha256": "c14aae9c3d160f776fb47ff1b6581e411d2da59977c64b0d12e717baf2be14d7",
+          "artifact": "clinical",
+          "before_sha256": "cca43f03a14544dad7e22c596ee54c3fe2bcc6a44a860c80ec95634e0f1c885e",
+          "change_kind": "modified",
+          "primary_key": [
+            [
+              "fact_id",
+              "e754aa4dd3be0a01e81cf80d663508cd963909f6bcd417ca7e70a155cf8cf968"
+            ]
+          ],
+          "entity_table": "clinical_facts"
+        },
+        {
+          "after_sha256": "c268156f0edd5b59d6eeb95012e4b4ec0ad939094a425b97670ed2b5ec792521",
+          "artifact": "clinical",
+          "before_sha256": "c277c8900aa8e320434c4a68a4a25d3f733b911edb8d12195f6b44eae15a9a4f",
+          "change_kind": "modified",
+          "primary_key": [
+            [
+              "fact_id",
+              "9b4e3c00ab260b9a1cd1f1932f8b9306b0662d8e2bd9a48a8b5d7471769dfd2e"
+            ]
+          ],
+          "entity_table": "clinical_facts"
+        },
+        {
+          "after_sha256": "c3504ae3c866dbfe9c110a63620028ec1a83cdf09f066f7d293772346f234161",
+          "artifact": "clinical",
+          "before_sha256": "31b1ef830d9ae9af2c05c91bb941a8ef069175e469b93baa011b35eede26a5b2",
+          "change_kind": "modified",
+          "primary_key": [
+            [
+              "fact_id",
+              "a63569f9e94a5fbc6462e9b0dfff4407f0e4735a1aa8983b6c7e05ceb01237a2"
+            ]
+          ],
+          "entity_table": "clinical_facts"
+        },
+        {
+          "after_sha256": "c74eefb05b01f1cf901beb4a700bddf4f92d8afcf7b241e8a1fb24a0baf4d2bc",
+          "artifact": "clinical",
+          "before_sha256": "009332edf74596e8c968d8913aad092ce3063755aca5a36e5a29d2ebd75ca53b",
+          "change_kind": "modified",
+          "primary_key": [
+            [
+              "fact_id",
+              "9b80b9f269252edbc09f7982c4adfff76ab3619da20223ac0c0aa84f6ccbf928"
+            ]
+          ],
+          "entity_table": "clinical_facts"
+        },
+        {
+          "after_sha256": "ca0a4d47430535632abca6f0fcca36b12c4941a334d4d58939f509fdb100f247",
+          "artifact": "clinical",
+          "before_sha256": "b3f6be38702e0d5a317a9bf69dec1141ca0358a4b6bf892da0707ae979edb05e",
+          "change_kind": "modified",
+          "primary_key": [
+            [
+              "fact_id",
+              "cbdc0226f1f5aa540dfa54881b63847fc2032af884093b036c4b6ec08d774cdf"
+            ]
+          ],
+          "entity_table": "clinical_facts"
+        },
+        {
+          "after_sha256": "cac1d9a2a69f2ee2da2ba569fecf84bac13259e2ae2c282c99af78b5d1436c93",
+          "artifact": "clinical",
+          "before_sha256": "98a6708c660e8fbfbc0360d0cb792d4724ec179d835486a4915b5fa69b5db075",
+          "change_kind": "modified",
+          "primary_key": [
+            [
+              "fact_id",
+              "c7fa761b3942ea7bdcfa72cd953722c8e104a789ce700fbe1c4e84a6bd761289"
+            ]
+          ],
+          "entity_table": "clinical_facts"
+        },
+        {
+          "after_sha256": "cea4fb987e2c15e02654aac2a003c6bad305b2540ce588372ebef8237711c1f7",
+          "artifact": "clinical",
+          "before_sha256": "7147632e56f725a85460f080c69b48ce3f0d7514f7cda1afa7516f5cac1a55bc",
+          "change_kind": "modified",
+          "primary_key": [
+            [
+              "fact_id",
+              "6187269d1b76344fc212562d4519e21bed6bfe75eff6359522bf664c32a59850"
+            ]
+          ],
+          "entity_table": "clinical_facts"
+        },
+        {
+          "after_sha256": "cee7f9ed5c2223083bb669ac28e91c9e3907a34e8ac981a9c2cc658bbc9c7fa8",
+          "artifact": "clinical",
+          "before_sha256": "1bca771579eb9a961abbf42d4523d2d8c63507abbadadf86f02cac5fb4dcfffd",
+          "change_kind": "modified",
+          "primary_key": [
+            [
+              "fact_id",
+              "d3682573e5721f56d1ec02ef206b8d3160b74a57d19cf2cc6ef2cc1328d78bac"
+            ]
+          ],
+          "entity_table": "clinical_facts"
+        },
+        {
+          "after_sha256": "d6a8d51c16883625dcbc91c56084e1d076410054aa26ba1ffbff0296bb5bbb9a",
+          "artifact": "clinical",
+          "before_sha256": "df0af98ac10838bc7e882e2be22a8e5255a02113aafc9c74339603dc99f61588",
+          "change_kind": "modified",
+          "primary_key": [
+            [
+              "fact_id",
+              "b9be0d784613151bbbb9758b97400468910617622d8fbb2f8d05f4cc52f6b9f9"
+            ]
+          ],
+          "entity_table": "clinical_facts"
+        },
+        {
+          "after_sha256": "deddd27d0bfb072c263f1bf62a973edaf47b7b4e979f2bd2c677768494e8de83",
+          "artifact": "clinical",
+          "before_sha256": "7001b1d43717a5652e53ae65636882ef395e7471ab42d71570da01372d647c24",
+          "change_kind": "modified",
+          "primary_key": [
+            [
+              "fact_id",
+              "905847d0a4a7eeeb579608e9d3ddee740825cd0ad2e4bb7b9aae2ea64ca045a4"
+            ]
+          ],
+          "entity_table": "clinical_facts"
+        },
+        {
+          "after_sha256": "e3bdc6784176dbfb70d24d7ab50de5b4c7d19bd1a4ff94351496f1cca4857ab9",
+          "artifact": "clinical",
+          "before_sha256": "3cf0274428eb4116412afafd8d4e3fac07793142db1b7b62ac5f4a7d236f5be0",
+          "change_kind": "modified",
+          "primary_key": [
+            [
+              "fact_id",
+              "9e0edc83fb80ee04b3bb1bdbff7f675d72f44b4f6822d311808d14ae80353d3c"
+            ]
+          ],
+          "entity_table": "clinical_facts"
+        },
+        {
+          "after_sha256": "ef3f5b830eba9ddff71cfa5db975696256172b65d701594435e532bc2075baf0",
+          "artifact": "clinical",
+          "before_sha256": "07281ec0be688cf3cf62bbf72a06b048ab56d8308825d6f106c54b197b4c7735",
+          "change_kind": "modified",
+          "primary_key": [
+            [
+              "fact_id",
+              "37b8fa7efc8033cef98240c90f074d542368e6d41ef756c8ac5f45df620754e1"
+            ]
+          ],
+          "entity_table": "clinical_facts"
+        },
+        {
+          "after_sha256": "f0d2a6379b7c9126f6d3638a792fb81a5ccdcdf0e5e37913e6298b0cf0bf680f",
+          "artifact": "clinical",
+          "before_sha256": "b2fa95b32f195407691b07252e165d8ef205010e1ca3533b574a9f1db467c7e2",
+          "change_kind": "modified",
+          "primary_key": [
+            [
+              "fact_id",
+              "80cf7d361bfd98c822d08d8046cc5f956a125b2172a7dd634ca202d4774adc5f"
+            ]
+          ],
+          "entity_table": "clinical_facts"
+        },
+        {
+          "after_sha256": "f39756e5f73936939a2fddcfc5a4d9657023326c4cd6ba925fe2355adee82ed2",
+          "artifact": "clinical",
+          "before_sha256": "f2894f176011d73a074a135189c3fbf5a7e5ddcb6ea7e3fb97eab67cfff5b23e",
+          "change_kind": "modified",
+          "primary_key": [
+            [
+              "fact_id",
+              "30857f0c92eaa10913a033a3e3570537acdfeaecaddc08078c26f9d9b25db22b"
+            ]
+          ],
+          "entity_table": "clinical_facts"
+        },
+        {
+          "after_sha256": "f5e295bc16f550aa8c6e679b166ac7f8fc37f26a6b216d1e6ca4172987a333eb",
+          "artifact": "clinical",
+          "before_sha256": "9a0b1e4c14f4547f4a74046dea0577a0d3c1a6025c0491a3160dcf72bac2f618",
+          "change_kind": "modified",
+          "primary_key": [
+            [
+              "fact_id",
+              "762a59b32d9e55c97ba3766fbc20e8419dcbaa37f319c0a51268be06a098f44f"
+            ]
+          ],
+          "entity_table": "clinical_facts"
+        },
+        {
+          "after_sha256": "f7736830da150b7b645696ab0d677535fbddd189644099efbecc51f251de3d7e",
+          "artifact": "clinical",
+          "before_sha256": "e552cc64ea71ba6f6e9a6d413dd7298840a430004c64f8ea5f26b635b4a389af",
+          "change_kind": "modified",
+          "primary_key": [
+            [
+              "fact_id",
+              "c5b3e7ded7283e5c19600bbf080188f35a7be389070b7b659f06d02615fe00b0"
+            ]
+          ],
+          "entity_table": "clinical_facts"
+        },
+        {
+          "after_sha256": "fd15ada1b4dfd375bccf5fd5791b1b3f44ff8d3de29401c84d3040f38f619b59",
+          "artifact": "clinical",
+          "before_sha256": "87b06b6935805edd19bb76c175a501105328a18113c5de3a42d33ef30cbfd20a",
+          "change_kind": "modified",
+          "primary_key": [
+            [
+              "fact_id",
+              "178a6c99c417ea948e60f9fa92fac7f7e99cb8ebdfab7f311e266d97f61ee94e"
+            ]
+          ],
+          "entity_table": "clinical_facts"
+        }
+      ]
     }
   ],
   "migration_batches": [
