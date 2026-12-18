@@ -387,8 +387,8 @@ class CorrectionIdentityTests(unittest.TestCase):
         payload = json.loads(source.read_text())
         batches = payload["aggregate_explanation_batches"]
         self.assertEqual(payload["schema_version"], 4)
-        self.assertEqual(len(batches), 137)
-        self.assertEqual(sum(batch["change_count"] for batch in batches), 2596744)
+        self.assertEqual(len(batches), 140)
+        self.assertEqual(sum(batch["change_count"] for batch in batches), 2812219)
         by_id = {batch["batch_id"]: batch for batch in batches}
         self.assertEqual(
             by_id["pathdb-wordpress-canonical-alias-assets-2026-11-23"]["change_kind_counts"],

@@ -49,7 +49,7 @@
     "references/correction-assertions-v1.json": "bc18f600242fcecb8e046930fad6418db294d96871ed67450eee2cb8c6b758ba",
     "references/correction-lifecycle.md": "acbb74f68822f3ece08d701a0759a967b325787f694cf5a32df41812f6a64264",
     "references/correction-registry-v1.schema.json": "c9c3b967a3c90a99f7aaf828590a87678744a110aef95b762ef72464b59f91af",
-    "references/correction-semantic-explanations-v1.json": "0a2c57af300974506fd022c615227975f46e35ef4416a0dbd1b4b472295fc8af",
+    "references/correction-semantic-explanations-v1.json": "708c57ae02ecf63f7d91a6a742c80dbaf1c0ef484025bc5cbcf939765ec48925",
     "references/cptac_gbm_codex_inventory_v1.csv": "650f0c09da49a17ba58f10d861a0b80519e5aeeeaf745186f542e80ea19ada4d",
     "references/cptac_gbm_codex_inventory_v1.json": "6515bf199d8e84e28d48e6bf7b2ee0bceeeee66d41e719bf31d02c6befe94c00",
     "references/datacite-doi-relationships.md": "c47670a13b47701a6a3a39962b42e2afa67c5c34c13e9aa5cc15c5f34fc5c3db",
@@ -125,7 +125,7 @@
     "scripts/tcia_clinical_only_repairs.py": "de41d31357a8e3a7975379dd51af45ba224664a6a5357dda7595309e73deac98",
     "scripts/tcia_compact_research.py": "0cf46be9dabaac286a626c8cccd32af16400cf97f98d5835b63ac51237b69833",
     "scripts/tcia_controlled_access_metadata.py": "19e303b0fdba436596f9e12c007f03364691e3013290e635921007e8e3ae506e",
-    "scripts/tcia_correction_registry.py": "9881c0a550fcf1e5012031efdb7669289b77ee50ed753cdd9981354c5403cdeb",
+    "scripts/tcia_correction_registry.py": "8f18b6c1c3f501763d612f90b0b89d642504a4e462cf32822c4859309cf27e55",
     "scripts/tcia_create_data_retriever_csv.py": "ff351223974fba146ab2e6434b12891c7019c78eefed0d602b0d600f97ebe426",
     "scripts/tcia_current_collection_dicom.py": "55dd994754c4eae64628c4d46ecdc8c77ab9bb10335059fe2cb17c836ec7c997",
     "scripts/tcia_diagnostic_status.py": "2fb5c296bc1a361814cc04d23e40553a10761fa8ff0fef7a45ccdec63f8c93c0",
@@ -139,7 +139,7 @@
     "scripts/tcia_local_build_cache.py": "41bd7fcecf99aec57fb6403a687e2149bac709083265d823b4ad498bf441549d",
     "scripts/tcia_locator_indexes.py": "729ef875188697ed526ec945418cb4c5c6a516cf978b90cf7bbaa3a0fb5efb01",
     "scripts/tcia_manifest_series_uids.py": "2899cd84ec7f2e057e909db1ca39d43a1f89e0e29287acb4069bcc2d6d1dd9e5",
-    "scripts/tcia_metadata_change_report.py": "6b4c58643d653b57b0b4f402054306d94ff684550f3bcb1413c7a3c0e824342d",
+    "scripts/tcia_metadata_change_report.py": "fce131843b88c777fdb83cae7c2aa35a32dbf493e8cdf72787f10ac45d24f6ab",
     "scripts/tcia_missing_inventory_repairs.py": "dec8a42ee8a470cfece4ce084cb759713f62b7151d99df0148ae1c732d9acfd3",
     "scripts/tcia_nbia_public_inventory.py": "f835a5df7605a8aa9acc6f1fca9b483df46eacc185fb6124fa5973eb10ded9cc",
     "scripts/tcia_nifti_metadata.py": "1416b6f1dc899c6d47b06a1def5621e4fd72724aee689462a38699478ea2b42d",
@@ -169,7 +169,7 @@
     "scripts/tests/test_tcia_clinical_only_repairs.py": "87c94dabc0c124c5f69460fa7f7c0d34e0bd57c7c4e38ad767a7ce1822eacc55",
     "scripts/tests/test_tcia_compact_research.py": "2b00fda8f501508bf492f2113c4e3c85f06104d18849b856b0d196cad7104c2e",
     "scripts/tests/test_tcia_controlled_access_metadata.py": "3dfa6045e387278087abc4ec4e4d849a588c96c0b4b8bb181da8a06a3cb19156",
-    "scripts/tests/test_tcia_correction_registry.py": "9981f2396d8b9173a965f7139c23ca6aa050f653d635c0c425189d1c8f7cc595",
+    "scripts/tests/test_tcia_correction_registry.py": "da1d07dd1f911f860a3457a0208c523db5a45d4baf348989c51ab3b9e618f88c",
     "scripts/tests/test_tcia_diagnostic_status.py": "a00104b045e32288b56d43139f3ec9f9bb89926eac677dd356b07f97436397f5",
     "scripts/tests/test_tcia_dicom_reconciliation.py": "773812bcd244038de743b9ea05824b10a3f70eceebeba8b665970f7112c14401",
     "scripts/tests/test_tcia_dicom_source_scope.py": "80531d71e05c94c954d57d378446cd6f2364a83df955bc7b557b164403b7e984",
@@ -183,7 +183,7 @@
     "scripts/tests/test_tcia_local_build_cache.py": "712bc1aeb42486e9e6dad2ad135a1b445c37dfc5bedd139f06d7b9af0bd61c2f",
     "scripts/tests/test_tcia_locator_indexes.py": "8045ba1b9e0e38da1c6080ed7ef2a8b761434f7fcc2cb83a3f1d7830bffce881",
     "scripts/tests/test_tcia_manifest_participant_links.py": "1238bb87bf7616e3b17acef6d29ce6922d66243dada2325e3c2d9a6145c23db5",
-    "scripts/tests/test_tcia_metadata_change_report.py": "656f5705683f5ef96495ee93c039da06a68ca81bd86633a4e50f4f77b798b0d9",
+    "scripts/tests/test_tcia_metadata_change_report.py": "07ec4442055d97810c96d6621226907c485af708933aa31432d29f821fca7698",
     "scripts/tests/test_tcia_missing_inventory_repairs.py": "0ce227763234b772311bac60298061fba3ee436bd1046087ec6f06b748885156",
     "scripts/tests/test_tcia_nifti_metadata_harvest.py": "418f98cd06c6fb5a1126a9202a6ee851606c97acc83d380854b70d2f7517aa8f",
     "scripts/tests/test_tcia_nlst_payload_integrity.py": "aaab6b5206303f8e2e319090573760c31b3f537dd010e2a871e6fd6104a8e8cc",
@@ -202,6 +202,6 @@
     "scripts/tests/test_tcia_v2_staging.py": "e4c33f3dfd9b6d3ced7deecf8dc3fa6aa487737d42f90fe4522e39b40889bdf4"
   },
   "schema_version": 1,
-  "skill_version": "2026.12.18.3",
-  "updated_at_utc": "2026-12-18T14:21:00.886164+00:00"
+  "skill_version": "2026.12.18.4",
+  "updated_at_utc": "2026-12-18T14:30:52.014155+00:00"
 }

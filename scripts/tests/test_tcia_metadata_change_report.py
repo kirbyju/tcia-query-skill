@@ -1459,6 +1459,52 @@ class MetadataChangeReportTest(unittest.TestCase):
             self.assertEqual(duplicate.returncode, 2)
             self.assertTrue(json.loads(report.read_text())["semantic_explanations"]["duplicate_matches"])
 
+    def test_scoped_aggregate_accepts_exact_rows_and_leaves_other_changes(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            db = root / "corrections.sqlite"
+            declarations = root / "explanations.json"
+            common = {"artifact": "clinical", "table": "clinical_facts"}
+            approved = dict(common, primary_key=[["fact_id", "a"]], change_kind="modified",
+                            before_sha256="a" * 64, after_sha256="b" * 64)
+            separate_change = dict(approved, primary_key=[["fact_id", "b"]])
+            addition = dict(approved, primary_key=[["fact_id", "c"]], change_kind="added",
+                            before_sha256="")
+            batch = {
+                "batch_id": "verified-subset", "reviewer": "test",
+                "approved_at": "2026-09-17T18:30:00Z", "rationale": "Fixture",
+                "evidence_id": "test", "evidence": "Fixture",
+                "artifact": "clinical", "entity_table": "clinical_facts",
+                "change_count": 1, "change_kind_counts": {"modified": 1},
+                "changes_sha256": change_report.aggregate_explanation_identity([approved]),
+                "negative_scope": ["only the exact row"],
+                "excluded_primary_keys": [separate_change["primary_key"]],
+            }
+            declarations.write_text(json.dumps({
+                "schema_version": 4, "explanations": [], "aggregate_explanation_batches": [batch],
+            }))
+            registry.build_registry(db, semantic_explanations=declarations,
+                                    observed_at="2026-09-17T18:30:00Z")
+            effects, aggregates, malformed = change_report.load_explanations(db, allowed_artifacts={"clinical"})
+            self.assertEqual(malformed, [])
+            consumed, duplicates, unexplained, unused = change_report.match_semantic_explanations(
+                [approved, separate_change, addition], effects, aggregates,
+            )
+            self.assertEqual(len(consumed), 1)
+            self.assertEqual((duplicates, unexplained, unused), ([], [separate_change, addition], []))
+            changed_hash = dict(approved, after_sha256="d" * 64)
+            consumed, _, unexplained, unused = change_report.match_semantic_explanations(
+                [changed_hash, separate_change, addition], effects, aggregates,
+            )
+            self.assertEqual((consumed, unexplained, len(unused)), ([], [changed_hash, separate_change, addition], 1))
+            consumed, duplicates, unexplained, unused = change_report.match_semantic_explanations(
+                [approved, separate_change], effects, [*aggregates, dict(aggregates[0], effect_id="overlap")],
+            )
+            self.assertEqual(consumed, [])
+            self.assertEqual(len(duplicates), 2)
+            self.assertEqual(unexplained, [approved, separate_change])
+            self.assertEqual(len(unused), 2)
+
     def test_aggregate_explanation_requires_exact_table_count_and_change_digest(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)

@@ -945,7 +945,7 @@ def load_explanations(
                 if kind == "modified" and (not before or not after or before == after):
                     raise ValueError("modified effects require distinct before/after SHA-256 values")
                 if (
-                    len(primary_key) == 2
+                    len(primary_key) in {2, 4}
                     and primary_key[0][0] == "semantic_change_batch_sha256"
                     and primary_key[1][0] == "change_count"
                 ):
@@ -955,11 +955,33 @@ def load_explanations(
                         or change_count < 1
                     ):
                         raise ValueError("aggregate semantic batch effect is invalid")
-                    aggregate_explanations.append({
+                    batch = {
                         "effect_id": str(effect_id), "artifact": str(artifact),
                         "table": str(table), "change_count": change_count,
                         "changes_sha256": str(after),
-                    })
+                    }
+                    if len(primary_key) == 4:
+                        if [part[0] for part in primary_key[2:]] != [
+                            "change_kinds", "excluded_primary_keys"
+                        ]:
+                            raise ValueError("aggregate semantic batch scope is invalid")
+                        kinds = json.loads(primary_key[2][1])
+                        excluded = json.loads(primary_key[3][1])
+                        if not isinstance(kinds, list) or not kinds or any(
+                            item not in ("added", "removed", "modified") for item in kinds
+                        ) or not isinstance(excluded, list) or any(
+                            not isinstance(key, list) or not key or any(
+                                not isinstance(pair, list) or len(pair) != 2
+                                or not all(isinstance(part, str) for part in pair)
+                                for pair in key
+                            ) for key in excluded
+                        ):
+                            raise ValueError("aggregate semantic batch scope is invalid")
+                        batch["change_kinds"] = kinds
+                        batch["excluded_primary_keys"] = {
+                            tuple(tuple(pair) for pair in key) for key in excluded
+                        }
+                    aggregate_explanations.append(batch)
                     continue
             except (ValueError, TypeError, json.JSONDecodeError) as exc:
                 malformed.append(f"{effect_id}: {exc}")
@@ -1023,26 +1045,45 @@ def match_semantic_explanations(
             duplicates.append(identity)
         else:
             unmatched.append(change)
-    aggregate_by_identity: dict[tuple[str, str, int, str], list[dict[str, object]]] = {}
+    aggregates_by_table: dict[tuple[str, str], list[dict[str, object]]] = {}
     for explanation in aggregate_explanations:
-        identity = (
-            str(explanation["artifact"]), str(explanation["table"]),
-            int(explanation["change_count"]), str(explanation["changes_sha256"]),
-        )
-        aggregate_by_identity.setdefault(identity, []).append(explanation)
+        table_key = (str(explanation["artifact"]), str(explanation["table"]))
+        aggregates_by_table.setdefault(table_key, []).append(explanation)
     unexplained: list[dict[str, object]] = []
     grouped: dict[tuple[str, str], list[dict[str, object]]] = {}
     for change in unmatched:
         grouped.setdefault((str(change["artifact"]), str(change["table"])), []).append(change)
-    for (artifact, table), changes in grouped.items():
-        identity = (artifact, table, len(changes), aggregate_explanation_identity(changes))
-        matches = aggregate_by_identity.get(identity, [])
-        if len(matches) == 1:
-            consumed.append(str(matches[0]["effect_id"]))
-        elif len(matches) > 1:
-            duplicates.append(json.dumps(identity, separators=(",", ":")))
-        else:
-            unexplained.extend(changes)
+    for table_key, changes in grouped.items():
+        matches: list[tuple[str, set[int]]] = []
+        for batch in aggregates_by_table.get(table_key, []):
+            if "change_kinds" in batch:
+                selected = {
+                    index for index, change in enumerate(changes)
+                    if change["change_kind"] in batch["change_kinds"]
+                    and tuple(tuple(pair) for pair in change["primary_key"])
+                    not in batch["excluded_primary_keys"]
+                }
+            elif len(changes) == batch["change_count"]:
+                selected = set(range(len(changes)))
+            else:
+                continue
+            if len(selected) == batch["change_count"] and aggregate_explanation_identity(
+                [changes[index] for index in sorted(selected)]
+            ) == batch["changes_sha256"]:
+                matches.append((str(batch["effect_id"]), selected))
+        covered: set[int] = set()
+        overlap: set[int] = set()
+        for _, selected in matches:
+            overlap.update(covered & selected)
+            covered.update(selected)
+        approved: set[int] = set()
+        for effect_id, selected in matches:
+            if selected & overlap:
+                duplicates.append(effect_id)
+            else:
+                consumed.append(effect_id)
+                approved.update(selected)
+        unexplained.extend(change for index, change in enumerate(changes) if index not in approved)
     all_effects = explanations + aggregate_explanations
     consumed_set = set(consumed)
     unused = sorted(

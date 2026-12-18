@@ -1154,14 +1154,30 @@ def migrate_semantic_explanations(conn: sqlite3.Connection, path: Path) -> int:
             ["semantic_change_batch_sha256", changes_sha256],
             ["change_count", str(change_count)],
         ])
-        target = canonical_json({
+        target_fields = {
             "batch_id": batch["batch_id"],
             "artifact": batch["artifact"],
             "table": batch["entity_table"],
             "change_count": change_count,
             "change_kind_counts": kind_counts,
             "changes_sha256": changes_sha256,
-        })
+        }
+        if "excluded_primary_keys" in batch:
+            excluded = batch["excluded_primary_keys"]
+            if not isinstance(excluded, list) or any(
+                not isinstance(key, list) or not key or any(
+                    not isinstance(pair, list) or len(pair) != 2
+                    or not all(isinstance(part, str) for part in pair)
+                    for pair in key
+                ) for key in excluded
+            ) or len({canonical_json(key) for key in excluded}) != len(excluded):
+                raise ValueError("aggregate semantic explanation has invalid excluded primary keys")
+            entity_id = canonical_json(json.loads(entity_id) + [
+                ["change_kinds", canonical_json(sorted(kind_counts))],
+                ["excluded_primary_keys", canonical_json(excluded)],
+            ])
+            target_fields["excluded_primary_keys"] = excluded
+        target = canonical_json(target_fields)
         revision_id = make_reviewed_decision(
             conn, source_kind="semantic_change_explanation",
             dataset_type="release", short_title=str(batch["artifact"]),
