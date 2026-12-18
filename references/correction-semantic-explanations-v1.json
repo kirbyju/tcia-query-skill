@@ -119541,6 +119541,434 @@
           "entity_table": "participant_assets"
         }
       ]
+    },
+    {
+      "batch_id": "idc-v26-cptac-cm-verified-participant-inventory-2026-12-18",
+      "reviewer": "Codex, recording the TCIA maintainer’s authorization for the verified CPTAC-CM inventory changes",
+      "approved_at": "2026-12-18T18:53:40+00:00",
+      "rationale": "Approve 32 exact CPTAC-CM inventory effects. Twelve existing assets gain 683 SEG and 677 SR series in existing studies. Five studies add 78 CT series to five existing collection participants, including three pathology participants gaining IDC imaging. Those three participants retain their keys and receive case-equivalent identifiers, clinical metadata assets, and within-dataset identity evidence. All 150 previously indexed series on the modified assets retain their original participants and studies.",
+      "evidence_id": "idc-v26-cptac-cm-exact-inventory-imaging-and-identity-verification",
+      "evidence": "Matched exact series and study UIDs, participant identities, and source provenance. IDC v25 index SHA-256 559808236662799938cec1da99778164fd15bbf1f6ca8dea607f6ca791d7b54c; IDC v26 index SHA-256 776043abf0734ae9e75f3309a78b37658cded0548a317257c02cc80ebd81bde8; v26 geometry index SHA-256 959a189675d5308acc5ed1aef5f39c9876493903a1238048204595b6623405a9; GDC case receipt SHA-256 e2ae18b846e0c3962e772c24acb323387c7ba6a39746bcf27a17ed3a50a50156. Published bundle dc78af2d1ab3676620babba8c3b37bc10dc848482eab56ecb0b6804f552969c0; candidate inventory SHA-256 7fb3020d1a1455c7bc47b44b700ece581eeeebe2adf34dfb72beaef88771c45c; verification receipt SHA-256 98c1f12a594fcbd036370ef97225c9e93f4b75b7d1fb8de2c026c705fcd563f4; retained participant gate report SHA-256 519a038ef3f42829c586e6e1ec887d598ad204973b6c662622a33b6e1a243339.",
+      "change_count": 32,
+      "changes_sha256": "135395cf73073824f151131bf7fe9026cfff6f57d4d81dba0de189f2cfc849ea",
+      "changes": [
+        {
+          "after_sha256": "0b3f05e42c7c5d337d651f703de12c78f2d11e8cf52ea7273c1589a74b0ef88d",
+          "artifact": "participant_inventory",
+          "before_sha256": "804aa6556e3086acddc7c5934915aefe1d7c2f1ebfba8725af37e7fffdf68746",
+          "change_kind": "modified",
+          "primary_key": [
+            [
+              "participant_asset_id",
+              "pa_8776ee86251a1bfa669186e6"
+            ]
+          ],
+          "entity_table": "participant_assets"
+        },
+        {
+          "after_sha256": "11a4e11b5693aa8368c7bde60905768411bb589253e1c99c47e7533e48a87865",
+          "artifact": "participant_inventory",
+          "before_sha256": "bb281976f0e6326ae4a8197f4908750864d03b1309d9a9b9be0a46e1bc795104",
+          "change_kind": "modified",
+          "primary_key": [
+            [
+              "participant_asset_id",
+              "pa_cd8a78d23759f7ec02b1e912"
+            ]
+          ],
+          "entity_table": "participant_assets"
+        },
+        {
+          "after_sha256": "16ffc51c789fde25a70b00cda9c4120c82b0d200b300040dfa1bd1908923238c",
+          "artifact": "participant_inventory",
+          "before_sha256": "b48ce6a904251fe651039bad87df2d6a2440dc7132c7903627aa39f070d447a5",
+          "change_kind": "modified",
+          "primary_key": [
+            [
+              "participant_asset_id",
+              "pa_d49930d1c69b18c6dc818add"
+            ]
+          ],
+          "entity_table": "participant_assets"
+        },
+        {
+          "after_sha256": "1cec10fe7680041bf0a36e0709a967e144d780f32fb219a81ef725d4343e2521",
+          "artifact": "participant_inventory",
+          "before_sha256": "",
+          "change_kind": "added",
+          "primary_key": [
+            [
+              "identity_evidence_id",
+              "identity_evidence_d2dba2f173355c68c68d688b"
+            ]
+          ],
+          "entity_table": "participant_identity_evidence"
+        },
+        {
+          "after_sha256": "20cfa54a272b17c75892e155b7e1eb96d8cce93391e73ded6283520b1cd1c139",
+          "artifact": "participant_inventory",
+          "before_sha256": "5ede98a23adac601268d2387b621286be72999d880189f98bef0cab24c849aed",
+          "change_kind": "modified",
+          "primary_key": [
+            [
+              "participant_key",
+              "participant_6a7d07e7373be97e4114a6e0"
+            ]
+          ],
+          "entity_table": "participants"
+        },
+        {
+          "after_sha256": "21853f0a7d04005d584a5356d9d722050babc78058eb485936d3ca1570ce1038",
+          "artifact": "participant_inventory",
+          "before_sha256": "",
+          "change_kind": "added",
+          "primary_key": [
+            [
+              "identity_evidence_id",
+              "identity_evidence_be140d90b11180e8d246ed12"
+            ]
+          ],
+          "entity_table": "participant_identity_evidence"
+        },
+        {
+          "after_sha256": "21ba83f2d32746c8be2e8f25b6787744cf20734ae73ecfe7bdbbf98821adabb6",
+          "artifact": "participant_inventory",
+          "before_sha256": "",
+          "change_kind": "added",
+          "primary_key": [
+            [
+              "participant_asset_id",
+              "pa_f53dd4183e6bcd64b1e7cff0"
+            ]
+          ],
+          "entity_table": "participant_assets"
+        },
+        {
+          "after_sha256": "283b2202654fb72427968f510e3f4d3b6ff914ab2bf4ed0bec87056d478b85f4",
+          "artifact": "participant_inventory",
+          "before_sha256": "",
+          "change_kind": "added",
+          "primary_key": [
+            [
+              "participant_asset_id",
+              "pa_1f78009429c47d8851448769"
+            ]
+          ],
+          "entity_table": "participant_assets"
+        },
+        {
+          "after_sha256": "29541b49b3fcbb0d951bad2e1c1295c45ee3747ef7bc4416ab1cd95b4635dee4",
+          "artifact": "participant_inventory",
+          "before_sha256": "760130e9a33f622e9e690a324197a5088e6d60473381d1d1b3ce262a59893255",
+          "change_kind": "modified",
+          "primary_key": [
+            [
+              "participant_asset_id",
+              "pa_39c4ebf543a092445f095330"
+            ]
+          ],
+          "entity_table": "participant_assets"
+        },
+        {
+          "after_sha256": "2bef752327f7ba249d3623605d259dbd4bc8fd802a4421cf51f77801b04c5b5f",
+          "artifact": "participant_inventory",
+          "before_sha256": "e413af4671e4c3783d512e15b46f6fd3f398529185628bbff691d29ca1d4d6d0",
+          "change_kind": "modified",
+          "primary_key": [
+            [
+              "participant_asset_id",
+              "pa_3fc9b4c9d356ec7979c56f8b"
+            ]
+          ],
+          "entity_table": "participant_assets"
+        },
+        {
+          "after_sha256": "2eef116d51108b3f19b376e3b35403e367845d8c160a84c87389fca54473f72b",
+          "artifact": "participant_inventory",
+          "before_sha256": "a2cf5346a11957401ce8dcca6d0bb2f718a27a3f504f53041406c1711903b7af",
+          "change_kind": "modified",
+          "primary_key": [
+            [
+              "participant_asset_id",
+              "pa_3b259b54133f246f60411d1c"
+            ]
+          ],
+          "entity_table": "participant_assets"
+        },
+        {
+          "after_sha256": "33e5345198aba4385d2558bd0cb7edc5063802237b9d4cb175058705ffbea7c8",
+          "artifact": "participant_inventory",
+          "before_sha256": "33d175d92f7681b1a65825d869a325a1373d912b6052003dd8277d327814ab4e",
+          "change_kind": "modified",
+          "primary_key": [
+            [
+              "participant_asset_id",
+              "pa_99b9d52cac4a7b700f688ce8"
+            ]
+          ],
+          "entity_table": "participant_assets"
+        },
+        {
+          "after_sha256": "3d9df95a8c831e9e07e97959999d79aa948f95390e430e8c49363043b8e691fd",
+          "artifact": "participant_inventory",
+          "before_sha256": "",
+          "change_kind": "added",
+          "primary_key": [
+            [
+              "participant_asset_id",
+              "pa_2ae51519f28cc710804b8fc6"
+            ]
+          ],
+          "entity_table": "participant_assets"
+        },
+        {
+          "after_sha256": "42b86fa2b72c7a4a3197f1a2e91af18f27bc0f8d105956b1562fbbb92919604b",
+          "artifact": "participant_inventory",
+          "before_sha256": "",
+          "change_kind": "added",
+          "primary_key": [
+            [
+              "participant_identifier_id",
+              "pid_575e9dc16632b4c8f9a9975f"
+            ]
+          ],
+          "entity_table": "participant_identifiers"
+        },
+        {
+          "after_sha256": "57ed9931d9ec9e7566bfafb86528f253051791ede5e2fa50f4f0fd9689e82ba2",
+          "artifact": "participant_inventory",
+          "before_sha256": "",
+          "change_kind": "added",
+          "primary_key": [
+            [
+              "identity_evidence_id",
+              "identity_evidence_75bfbe1be4c56e6baf20ef09"
+            ]
+          ],
+          "entity_table": "participant_identity_evidence"
+        },
+        {
+          "after_sha256": "5a36814e05c3975a4860dc160c5c5d00569631de2caf2bf7d8cab234c3f78148",
+          "artifact": "participant_inventory",
+          "before_sha256": "",
+          "change_kind": "added",
+          "primary_key": [
+            [
+              "participant_identifier_id",
+              "pid_354365d4eec6682a04bba6b9"
+            ]
+          ],
+          "entity_table": "participant_identifiers"
+        },
+        {
+          "after_sha256": "642f123b844b6a5b44a3553dcc1e3cf0b19a2aaafd60859c4cc530d4c42a16bf",
+          "artifact": "participant_inventory",
+          "before_sha256": "",
+          "change_kind": "added",
+          "primary_key": [
+            [
+              "participant_asset_id",
+              "pa_ce8749e5a56bb62d5123521a"
+            ]
+          ],
+          "entity_table": "participant_assets"
+        },
+        {
+          "after_sha256": "688e373cd60588f9ddeba952438c4609183ed65ebe51a1dc9a55de4705bb934e",
+          "artifact": "participant_inventory",
+          "before_sha256": "",
+          "change_kind": "added",
+          "primary_key": [
+            [
+              "participant_identifier_id",
+              "pid_af5813ca5fdf73c664e910bb"
+            ]
+          ],
+          "entity_table": "participant_identifiers"
+        },
+        {
+          "after_sha256": "763f523b9932be70a4787d28a98a6d6fd625879f74734c36079e7fe5dbf7acc5",
+          "artifact": "participant_inventory",
+          "before_sha256": "fb80a18853c97e1ee76b3fa12dcd0428c9ef6c83d6f2e9be3332a5894a76eeab",
+          "change_kind": "modified",
+          "primary_key": [
+            [
+              "participant_asset_id",
+              "pa_0de92bf909c98d4cd93aa887"
+            ]
+          ],
+          "entity_table": "participant_assets"
+        },
+        {
+          "after_sha256": "7d54e09e59788a662264fc2fcf0ce3f3f11b5b44cbe895e001c943e7cb21a4c1",
+          "artifact": "participant_inventory",
+          "before_sha256": "9433d298c5921f1787b076155f158b09d67a33d1d17d68a39b753221f32bae6c",
+          "change_kind": "modified",
+          "primary_key": [
+            [
+              "participant_key",
+              "participant_08393a0fd731d675ec538733"
+            ]
+          ],
+          "entity_table": "participants"
+        },
+        {
+          "after_sha256": "9652fbdb59391814366076cbb6e05a5b3b8f013acf7825edd3bee2468edb1260",
+          "artifact": "participant_inventory",
+          "before_sha256": "",
+          "change_kind": "added",
+          "primary_key": [
+            [
+              "participant_identifier_id",
+              "pid_23d9569137ff3220b65f775c"
+            ]
+          ],
+          "entity_table": "participant_identifiers"
+        },
+        {
+          "after_sha256": "96b57d425ad800931699e2eddb2aa9dcde558cd4e61ae7aef8bfe52cbb00698b",
+          "artifact": "participant_inventory",
+          "before_sha256": "5a6cb4f357a9e5affa1478d3e8d9a95521c1016c8335ff3a6243ba7ff59ab9fb",
+          "change_kind": "modified",
+          "primary_key": [
+            [
+              "participant_asset_id",
+              "pa_cac982bd4df62e75fc0af0d3"
+            ]
+          ],
+          "entity_table": "participant_assets"
+        },
+        {
+          "after_sha256": "9b66d7ba8cc6659d200f53781d4d3d18dcc2e16e4ef2a93b4f02fe293758bb4f",
+          "artifact": "participant_inventory",
+          "before_sha256": "677b7cf4bece7f7f2668bb6f3d03630211b9a9aab5fb4e273810788315adc80b",
+          "change_kind": "modified",
+          "primary_key": [
+            [
+              "participant_asset_id",
+              "pa_6544bb5a767c7370e365f880"
+            ]
+          ],
+          "entity_table": "participant_assets"
+        },
+        {
+          "after_sha256": "a325470c047e2bd22483d94d541b4456c78ffd0dd8e00ae538199887f7e1d9ed",
+          "artifact": "participant_inventory",
+          "before_sha256": "",
+          "change_kind": "added",
+          "primary_key": [
+            [
+              "participant_asset_id",
+              "pa_e61444bc82424f3c1b497348"
+            ]
+          ],
+          "entity_table": "participant_assets"
+        },
+        {
+          "after_sha256": "ae20de76e5232b85ca4b09451812252fad700ffb4b8d70e64c59463e94831010",
+          "artifact": "participant_inventory",
+          "before_sha256": "79ec1d41f6d808ede4865c1c336c96a9086d5487d519874b95e849586b66a20a",
+          "change_kind": "modified",
+          "primary_key": [
+            [
+              "participant_key",
+              "participant_2a5d3ba9468932ea05694f0a"
+            ]
+          ],
+          "entity_table": "participants"
+        },
+        {
+          "after_sha256": "aee24c397551c3aad29f5f7efd350958d7b5b8242a9a6e0285ff1a3ca516e3bc",
+          "artifact": "participant_inventory",
+          "before_sha256": "d3e390e8852d645cc4f1781e1ba1c6f70c4f3cfb6e619ade7c2dfa5d34b843dd",
+          "change_kind": "modified",
+          "primary_key": [
+            [
+              "participant_asset_id",
+              "pa_fd1876133ade042b7a4c8770"
+            ]
+          ],
+          "entity_table": "participant_assets"
+        },
+        {
+          "after_sha256": "bf213b4ee949073c907b2d39692b9c7b3c20b3788d55e1253f483d4e83fb9f44",
+          "artifact": "participant_inventory",
+          "before_sha256": "5ef65248a11856c11e224fb852b564589a0442e4b7006814ef39fa665d11d319",
+          "change_kind": "modified",
+          "primary_key": [
+            [
+              "participant_asset_id",
+              "pa_34159a4eea9e438f035a8d75"
+            ]
+          ],
+          "entity_table": "participant_assets"
+        },
+        {
+          "after_sha256": "d1db7c60e772dd2300f3ff34751e39160071054fe2a09299ff39072c017cd6a7",
+          "artifact": "participant_inventory",
+          "before_sha256": "",
+          "change_kind": "added",
+          "primary_key": [
+            [
+              "participant_asset_id",
+              "pa_4eda956553ec77c1b5b2fe63"
+            ]
+          ],
+          "entity_table": "participant_assets"
+        },
+        {
+          "after_sha256": "d962b46e0aeec9bd35f405552a32fe0c6178577c651f976130197f2b2ce93d36",
+          "artifact": "participant_inventory",
+          "before_sha256": "58ebf804dfc9c31542cc6ca56b4b95cea7bd3675f7744562af9f12b2ab5a358d",
+          "change_kind": "modified",
+          "primary_key": [
+            [
+              "participant_asset_id",
+              "pa_6be50616295fd1b58fa96b20"
+            ]
+          ],
+          "entity_table": "participant_assets"
+        },
+        {
+          "after_sha256": "e154762b48cc4074a34d1d8928a00f7cdf0f59950142df9750cf9f21d2f63380",
+          "artifact": "participant_inventory",
+          "before_sha256": "1264329a6f6a818631e1e1549b41f6b3440318fd7b198bd0c0d649b0c8d7739e",
+          "change_kind": "modified",
+          "primary_key": [
+            [
+              "participant_asset_id",
+              "pa_7cf3615f3cf365065f258787"
+            ]
+          ],
+          "entity_table": "participant_assets"
+        },
+        {
+          "after_sha256": "e4521ac598d75654d9409f103980330f130227b321d94fc65c51a1e120bd399c",
+          "artifact": "participant_inventory",
+          "before_sha256": "",
+          "change_kind": "added",
+          "primary_key": [
+            [
+              "participant_identifier_id",
+              "pid_eed86ffe0b8bae391205b8a2"
+            ]
+          ],
+          "entity_table": "participant_identifiers"
+        },
+        {
+          "after_sha256": "f36760fde37fce7234f5adde179d1ca0c351b2290e83bcd37ade2d168bd0f51c",
+          "artifact": "participant_inventory",
+          "before_sha256": "",
+          "change_kind": "added",
+          "primary_key": [
+            [
+              "participant_identifier_id",
+              "pid_42c83ee6e61d414b238ec879"
+            ]
+          ],
+          "entity_table": "participant_identifiers"
+        }
+      ]
     }
   ],
   "migration_batches": [
