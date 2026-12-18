@@ -33898,16 +33898,16 @@
     },
     {
       "batch_id": "ucsd-vs-longitudinal-second-reader-public-mask-index-and-geometry-2026-12-17",
-      "reviewer": "Codex, recording the TCIA maintainer’s explicit approval",
-      "approved_at": "2026-12-17T19:51:25+00:00",
+      "reviewer": "Codex, recording the TCIA maintainer’s authorized full-build UCSD review",
+      "approved_at": "2026-12-18T13:41:06+00:00",
       "rationale": "Approve the exact compact public package record, 118 linked mask file records, 118 participant links, and 118 file metadata records. Preserve the verified geometry outcomes of 115 checked grids and three invalid qform/sform conflicts. No geometry or identity claims outside this package are approved.",
-      "evidence_id": "tcia-local-preview:ucsd-vs-reader2-public-mask-index-2026-12-17",
-      "evidence": "Compact research and Participant Inventory replay f593a90adde7bdb4dc540f84fa698af92d2474f03cd136a56c054b3a5644ec87 against published baseline dc78af2d1ab3676620babba8c3b37bc10dc848482eab56ecb0b6804f552969c0. Faspex package 1447, TCIA download 56794, and geometry seed tcia-geometry-results-2026.12.17.1. All 118 paths map uniquely to the published v2 clinical exam IDs and to 38 participants.",
+      "evidence_id": "tcia-local-full-candidate:ucsd-vs-mask-geometry-2026-12-18",
+      "evidence": "Full-candidate report dd425b9ef6ff1640f6384488abbbcd880b8c8c18fdeede6b484175db231bbf2e against release dc78af2d1ab3676620babba8c3b37bc10dc848482eab56ecb0b6804f552969c0. Reviewed Faspex inventory SHA-256 d08138660fa578ef2879f4d4d7a871a821fc85129002dd9fe6e2f208be10df1f; official v2 clinical TSV SHA-256 16a5db1f4210e5d90a0daaf4e32cae0f72926901c1314e5f4ccb241272821383. All 118 assessments match the independently reviewed results: 115 checked grids and three invalid-geometry findings. The imported assessments originate from immutable geometry seed SHA-256 81d345ab931ecc04e68ffd4eac1d60665fac1a1f542dcad1941ddbea17d944dc. Published clinical ages are retained under the separate age-continuity approvals. The existing exact effects for the public package record, 118 participant links and 118 file metadata rows replay unchanged.",
       "change_count": 355,
-      "changes_sha256": "cc3a74b5486c8eabf040856c26a443ec3399942723e942c950ec18f4497bdf09",
+      "changes_sha256": "d440d719130f4f579f48a5fadb7690eb73e5e90599bf69294d25ad8e40bb82ef",
       "changes": [
         {
-          "after_sha256": "00b63cb059c1476f6dc982623f7be720f1752497591b7cb972416380811e6259",
+          "after_sha256": "6720c21cd8c30de8d10392f597d396acb2ef90f70e4e406992761828766fba46",
           "artifact": "public_non_dicom",
           "before_sha256": "",
           "change_kind": "added",
@@ -33933,7 +33933,7 @@
           "entity_table": "public_non_dicom_asset_participants"
         },
         {
-          "after_sha256": "017d6877d83db6fda278b6beb886d72a8251ca1a9058104daeb9f77233c523dc",
+          "after_sha256": "cbe89bfd06a23e38eed5535f82adad6826a7f0ba26d1df44920ce0236adc5cc6",
           "artifact": "public_non_dicom",
           "before_sha256": "",
           "change_kind": "added",
@@ -33959,7 +33959,7 @@
           "entity_table": "public_non_dicom_image_metadata"
         },
         {
-          "after_sha256": "0243eb5d7629cad02640028a3821b94048f68d10c604729b53aee200dd7f222b",
+          "after_sha256": "b746fb811bf575ee54158b1d8867f31d1534d9a78542a488160c825ff2264078",
           "artifact": "public_non_dicom",
           "before_sha256": "",
           "change_kind": "added",
@@ -34024,7 +34024,7 @@
           "entity_table": "public_non_dicom_image_metadata"
         },
         {
-          "after_sha256": "0406c7599ec1bc5940f555bd4ad3177c90c35c52e15b407d5c7ebd6421a30600",
+          "after_sha256": "1d7b76894dd17ec461462374d09e60414f00b7053c47baec6646cd148c6200b0",
           "artifact": "public_non_dicom",
           "before_sha256": "",
           "change_kind": "added",
@@ -34050,7 +34050,7 @@
           "entity_table": "public_non_dicom_image_metadata"
         },
         {
-          "after_sha256": "06b3fe5f455f3ca6f038ac3312dd9a7b11054aea3863ac9edf845f125c90ce65",
+          "after_sha256": "b296865e5385b72dde290dd6acf2825587fc7d8cc047853cdd7fe1a704803562",
           "artifact": "public_non_dicom",
           "before_sha256": "",
           "change_kind": "added",
@@ -34180,7 +34180,7 @@
           "entity_table": "public_non_dicom_asset_participants"
         },
         {
-          "after_sha256": "17b5e2e22db0d66c1fbfc485e57c92f35b3699c55c93ccc89246b557f8163cd4",
+          "after_sha256": "1bed6efcc81eca05e0e8d43bc71df8f40cd470fa3e98f633b4266e331f7735cb",
           "artifact": "public_non_dicom",
           "before_sha256": "",
           "change_kind": "added",
@@ -34245,7 +34245,7 @@
           "entity_table": "public_non_dicom_asset_participants"
         },
         {
-          "after_sha256": "1b898427191c1394752eea748e5e788b219f11f248e7f356f9bf4b5a3bb5e354",
+          "after_sha256": "1b51765324be3ee02f6d3959297132b14314c925d096ab9cd14bf6818c9a46a8",
           "artifact": "public_non_dicom",
           "before_sha256": "",
           "change_kind": "added",
@@ -34271,7 +34271,7 @@
           "entity_table": "public_non_dicom_asset_participants"
         },
         {
-          "after_sha256": "1f9898e78cde24ed052601b8c4efccc7c0fa651505cdc9d05c46a5c7be3fd8ea",
+          "after_sha256": "59eb1d0e5243232dc6068a9a0451a6078719e633cea0d20f4e26658a85d8ed74",
           "artifact": "public_non_dicom",
           "before_sha256": "",
           "change_kind": "added",
@@ -34375,7 +34375,7 @@
           "entity_table": "public_non_dicom_image_metadata"
         },
         {
-          "after_sha256": "26b0309197b2aed411ba7d1414540ce3741cc28e82a70680cbc793021adc40d9",
+          "after_sha256": "c1a1ff4a1b4582b5ac3376c1d3e757b97a9f5e612b17690ac59721a83a9d6b32",
           "artifact": "public_non_dicom",
           "before_sha256": "",
           "change_kind": "added",
@@ -34414,7 +34414,7 @@
           "entity_table": "public_non_dicom_image_metadata"
         },
         {
-          "after_sha256": "286c9ebb1aca72acf895eaece69a4c3c138c83e98b4431fda12e32eef9add4d3",
+          "after_sha256": "625b3c5e04ef481e1d8b8837ead25a5f43d1b0a97d7519a0fd2c4704a6d36953",
           "artifact": "public_non_dicom",
           "before_sha256": "",
           "change_kind": "added",
@@ -34453,7 +34453,7 @@
           "entity_table": "public_non_dicom_image_metadata"
         },
         {
-          "after_sha256": "2946bab465fe454c911c7cd18a441c3ff6a2ff750713fe0bbba71218c9ad190c",
+          "after_sha256": "95932ab700ae6f30e4901c7c1a0c9d445af316f7af98939ce10464fcdf06f1bc",
           "artifact": "public_non_dicom",
           "before_sha256": "",
           "change_kind": "added",
@@ -34466,7 +34466,7 @@
           "entity_table": "public_non_dicom_assets"
         },
         {
-          "after_sha256": "2a07534e4413ad3eb818d23712a8589f792d8023908a4f4498d53d6b5df8ecb7",
+          "after_sha256": "1b16aa1e93f42655f36ac59271da89440175fbb5d17888e52a4c88cb46755fa7",
           "artifact": "public_non_dicom",
           "before_sha256": "",
           "change_kind": "added",
@@ -34505,7 +34505,7 @@
           "entity_table": "public_non_dicom_image_metadata"
         },
         {
-          "after_sha256": "2afde58f7fd4a0f5c7947a753e3d81ffff6551483b9c109fb8e219ed76b11292",
+          "after_sha256": "5098c3f1d2a4775e7162174369d577dddace49c758a5366be358b1c49b8df13f",
           "artifact": "public_non_dicom",
           "before_sha256": "",
           "change_kind": "added",
@@ -34583,7 +34583,7 @@
           "entity_table": "public_non_dicom_asset_participants"
         },
         {
-          "after_sha256": "2ef92ddf5aa6d0ea43c9c6bf2c3b18a96280caba4079f49150466255e5558cd6",
+          "after_sha256": "3d3f5067fd73e789fe5e45ea62dcbccbbd1724c6822b6cd79c9811942ef5fe1d",
           "artifact": "public_non_dicom",
           "before_sha256": "",
           "change_kind": "added",
@@ -34674,7 +34674,7 @@
           "entity_table": "public_non_dicom_image_metadata"
         },
         {
-          "after_sha256": "37176b67c9a89e1c80e22378da60aed0c0bb37355e3cd643a9be42ad9153f7ca",
+          "after_sha256": "5f95083c40969efadd6107ff6b15ce2aa7cec596a508aeb297609c9888888c38",
           "artifact": "public_non_dicom",
           "before_sha256": "",
           "change_kind": "added",
@@ -34726,7 +34726,7 @@
           "entity_table": "public_non_dicom_asset_participants"
         },
         {
-          "after_sha256": "3c29956968f43dd4cd1ee7bb6b527572d31030dc9668acd1d17c476ac2fda0a7",
+          "after_sha256": "889aa7474d0da47e3215c874be9f438079c162d4d3f6c16e4c47abd5b9d98e88",
           "artifact": "public_non_dicom",
           "before_sha256": "",
           "change_kind": "added",
@@ -34739,7 +34739,7 @@
           "entity_table": "public_non_dicom_assets"
         },
         {
-          "after_sha256": "3c5301109196bfd0ac1a8a40b8b40a8adc99b9a90b2da03811ab36bd732471d1",
+          "after_sha256": "a13cede52d9e85664e57116c86f064800315cb3d35fdde44a7030e5129242e4a",
           "artifact": "public_non_dicom",
           "before_sha256": "",
           "change_kind": "added",
@@ -34765,7 +34765,7 @@
           "entity_table": "public_non_dicom_image_metadata"
         },
         {
-          "after_sha256": "3d2018ccd6717873fb42da268f70524b3aa215980efe4e047becb8a886d624b8",
+          "after_sha256": "ddcc52404d6a662f16e9396cba2877b5f6655c93dae0e618cd45cdc11f99bed3",
           "artifact": "public_non_dicom",
           "before_sha256": "",
           "change_kind": "added",
@@ -34830,7 +34830,7 @@
           "entity_table": "public_non_dicom_asset_participants"
         },
         {
-          "after_sha256": "4132e96173f940311f1e4312ca70f8a0afb5b9d26aca1a276a26d2aacabdcf6e",
+          "after_sha256": "36f2999df308ec7aab0e3470a470ad94c38a6f75c05c174a87b4411d80559e96",
           "artifact": "public_non_dicom",
           "before_sha256": "",
           "change_kind": "added",
@@ -34869,7 +34869,7 @@
           "entity_table": "public_non_dicom_asset_participants"
         },
         {
-          "after_sha256": "4590d6bf8004b0a06dbbe480e44b389c7036e4d5cc1e8fb6aef67c107cc0d376",
+          "after_sha256": "bbc5ceeb5f73cf91d20715d54602fc0fc19e26a6f8facc2f16014e8648b922e6",
           "artifact": "public_non_dicom",
           "before_sha256": "",
           "change_kind": "added",
@@ -34908,7 +34908,7 @@
           "entity_table": "public_non_dicom_asset_participants"
         },
         {
-          "after_sha256": "471b99feca244624a6d724f8d00e03ee78e7f7cfcc87fbc647c2b7e5b5b5bdd4",
+          "after_sha256": "7aa0666720f049c7bedd9561e9c62b9cd1297342070bd93c77f2e15f3ececc8a",
           "artifact": "public_non_dicom",
           "before_sha256": "",
           "change_kind": "added",
@@ -34921,7 +34921,7 @@
           "entity_table": "public_non_dicom_assets"
         },
         {
-          "after_sha256": "48841314dbc3ec3d108857eb0e64c64641d9287c280f105388f0f55c7d6368b5",
+          "after_sha256": "80ad1450b4a2f13f300d2925cbc931951e06d4a312b65385dc2850661ac1d51d",
           "artifact": "public_non_dicom",
           "before_sha256": "",
           "change_kind": "added",
@@ -34947,7 +34947,7 @@
           "entity_table": "public_non_dicom_asset_participants"
         },
         {
-          "after_sha256": "4b0d32a5986391d4ab68b1bb39f8fab8c36d43cfdde83a613169b65cf68b91b1",
+          "after_sha256": "f14d6d25c4b326937eb908fd5d62dd311a1d490182e14cff34c8bcc6147d0bec",
           "artifact": "public_non_dicom",
           "before_sha256": "",
           "change_kind": "added",
@@ -35038,7 +35038,7 @@
           "entity_table": "public_non_dicom_image_metadata"
         },
         {
-          "after_sha256": "51e7e1158b52f64c18d67e3cd006da6cf00f007fd5fa81a2cc43860aa3b25a9c",
+          "after_sha256": "edf9e73e7ed2ad2d2b91f4b85fbe2ddb87fdd228b3732fcac541d448e6d81acf",
           "artifact": "public_non_dicom",
           "before_sha256": "",
           "change_kind": "added",
@@ -35064,7 +35064,7 @@
           "entity_table": "public_non_dicom_asset_participants"
         },
         {
-          "after_sha256": "5250465a101b789db6cf3c140fcde7b79fa8c093a62b934049fbee77a6106778",
+          "after_sha256": "438938eaa628277de667208164a9a028acac4f0e619690496d16a5a1cb02a644",
           "artifact": "public_non_dicom",
           "before_sha256": "",
           "change_kind": "added",
@@ -35077,7 +35077,7 @@
           "entity_table": "public_non_dicom_assets"
         },
         {
-          "after_sha256": "5282c3804d467bad7bd5b87701d8b511c9f510ffe62bb9a68c378e3e3cc08750",
+          "after_sha256": "aea7917a65d9dbea4a2e3a6d8fed031d14cb7ac5e503fe333c40a8251553712d",
           "artifact": "public_non_dicom",
           "before_sha256": "",
           "change_kind": "added",
@@ -35090,7 +35090,7 @@
           "entity_table": "public_non_dicom_assets"
         },
         {
-          "after_sha256": "528b9419ac4433816a5d5d611c52d95df3ce12b6851490bc900e059706a06aea",
+          "after_sha256": "480c1b90c894d97ab8c41a5710231b2341cd3657225259041c62b9228f6fe761",
           "artifact": "public_non_dicom",
           "before_sha256": "",
           "change_kind": "added",
@@ -35116,7 +35116,7 @@
           "entity_table": "public_non_dicom_asset_participants"
         },
         {
-          "after_sha256": "5382c55e6b8f6ee9d4aaeac4df79284a3fa0def09acd7427fe047baeb6efb128",
+          "after_sha256": "7c212ee95a6ae1cbb10553da1a9fe2526710a164d1fe2b419b547c5295b8bfd0",
           "artifact": "public_non_dicom",
           "before_sha256": "",
           "change_kind": "added",
@@ -35155,7 +35155,7 @@
           "entity_table": "public_non_dicom_asset_participants"
         },
         {
-          "after_sha256": "56ce3393b5925a3fb8ed98fd341f6ceba1a2b2518c4e9b619cc869edc0a4cd4e",
+          "after_sha256": "a30a0089c75776353dcfced01866211467d0a6e19fa09eefcb8bc3f6b5ff9806",
           "artifact": "public_non_dicom",
           "before_sha256": "",
           "change_kind": "added",
@@ -35181,7 +35181,7 @@
           "entity_table": "public_non_dicom_asset_participants"
         },
         {
-          "after_sha256": "58a87dd813d84f09863c1ad8d632ce4821a15c9ed72a7c7452c35014e9a74b8a",
+          "after_sha256": "2d9880f081f69359a50c2dee9c183e2fe14fddb931b0e70b3b81d3747833acee",
           "artifact": "public_non_dicom",
           "before_sha256": "",
           "change_kind": "added",
@@ -35272,7 +35272,7 @@
           "entity_table": "public_non_dicom_image_metadata"
         },
         {
-          "after_sha256": "5dacc818a2b9ed96cdbca2fd625c556716a02840f788c77966775949c3ff68b2",
+          "after_sha256": "cce3ed1dbb88d059efdd815abcc37a0ca3f20a4fc87185c79144a114d66ecd42",
           "artifact": "public_non_dicom",
           "before_sha256": "",
           "change_kind": "added",
@@ -35285,7 +35285,7 @@
           "entity_table": "public_non_dicom_assets"
         },
         {
-          "after_sha256": "5e9875ef94285e0376a30b8acceb66f099816c6de0b287b29b5f1bfb2e865798",
+          "after_sha256": "c5238f58259c9a4807621b05c014f6592bf276227922e854763291ab3d6831f4",
           "artifact": "public_non_dicom",
           "before_sha256": "",
           "change_kind": "added",
@@ -35363,7 +35363,7 @@
           "entity_table": "public_non_dicom_image_metadata"
         },
         {
-          "after_sha256": "63560608046bdb109be00992cd1f5180123919e645dba4402da62f44ca78d90e",
+          "after_sha256": "e41abdacc9e5801546f2fad6685b1b2d8495976a7483d54d9f1c6c35c89c9759",
           "artifact": "public_non_dicom",
           "before_sha256": "",
           "change_kind": "added",
@@ -35376,7 +35376,7 @@
           "entity_table": "public_non_dicom_assets"
         },
         {
-          "after_sha256": "64181fd3145b0a24afd67ace38c56b53d35c6c74b507161c7cd60ab8296cf39f",
+          "after_sha256": "7d8eadd0032458b45f8619b75e55fb9e73e99c0dfb7cb76482db89a5b7dda563",
           "artifact": "public_non_dicom",
           "before_sha256": "",
           "change_kind": "added",
@@ -35389,7 +35389,7 @@
           "entity_table": "public_non_dicom_assets"
         },
         {
-          "after_sha256": "6719c7c2905a27d224c6048d5c5d25c80bd2698dc5ec19095255b0cd346a2368",
+          "after_sha256": "4d46670888ea358382dcdbdee3f44289d3e66cb8c8061bbd3b39d5efe75cb4d6",
           "artifact": "public_non_dicom",
           "before_sha256": "",
           "change_kind": "added",
@@ -35428,7 +35428,7 @@
           "entity_table": "public_non_dicom_image_metadata"
         },
         {
-          "after_sha256": "681d31d8024183e892e2878101616e47a519aa8fcf0bd85bd88c7752766131b5",
+          "after_sha256": "3cfbd3ab45056d23e95f6a093724dc15914a568dac34fbd6fd97707ad8013677",
           "artifact": "public_non_dicom",
           "before_sha256": "",
           "change_kind": "added",
@@ -35493,7 +35493,7 @@
           "entity_table": "public_non_dicom_asset_participants"
         },
         {
-          "after_sha256": "6a211bfa06bd721ff7e7a9af53ee5291d8faac594cbdd64c9eefa593c32849c9",
+          "after_sha256": "f6fcf8e140426ea730c3149e6e55ce97c3dacd7a33daeeff77a82ac14c58dc1e",
           "artifact": "public_non_dicom",
           "before_sha256": "",
           "change_kind": "added",
@@ -35545,7 +35545,7 @@
           "entity_table": "public_non_dicom_asset_participants"
         },
         {
-          "after_sha256": "6e1f9b2fb4ea907cde456a77044d61d570b1f2192e190beb9e09983bfeb48864",
+          "after_sha256": "a8e78caf2621e1f6d53822e6a07080f33f0f1c0d88142b8454361200abf8efe2",
           "artifact": "public_non_dicom",
           "before_sha256": "",
           "change_kind": "added",
@@ -35558,7 +35558,7 @@
           "entity_table": "public_non_dicom_assets"
         },
         {
-          "after_sha256": "6e62ba0fd8b4fd93702c2f6bce48810b4882516f278e80b53deed3877bf9a193",
+          "after_sha256": "71069e30875d2831b2a5d5c8ff715fb4e3306d3d307b545511340c5adaa3f2ef",
           "artifact": "public_non_dicom",
           "before_sha256": "",
           "change_kind": "added",
@@ -35636,7 +35636,7 @@
           "entity_table": "public_non_dicom_image_metadata"
         },
         {
-          "after_sha256": "70cfdefb579f5413df21f651374a6a6bc43efb7623770edfb612b4c621a11396",
+          "after_sha256": "cbbc2932aeb82afbf239c88a13113625b16edb15e90aa161c66dfc0b8d9bd532",
           "artifact": "public_non_dicom",
           "before_sha256": "",
           "change_kind": "added",
@@ -35662,7 +35662,7 @@
           "entity_table": "public_non_dicom_image_metadata"
         },
         {
-          "after_sha256": "71063d1d3d03218b77786634055cc275b408607445e93c7c63eee2f99eff65e8",
+          "after_sha256": "5fefaccdedc4bd330ee914c7da0c4a9c5da2ec7872d4a31905aa9f986968a422",
           "artifact": "public_non_dicom",
           "before_sha256": "",
           "change_kind": "added",
@@ -35740,7 +35740,7 @@
           "entity_table": "public_non_dicom_image_metadata"
         },
         {
-          "after_sha256": "7647b51ef9ec6591906e4136f6e41cc881c7be11543d9c6198600de277fb1d21",
+          "after_sha256": "70a5e3f44a1a9f5fa67e6a7bbf01f409515f9835199c89d6495cd7e50c5bebdd",
           "artifact": "public_non_dicom",
           "before_sha256": "",
           "change_kind": "added",
@@ -35818,7 +35818,7 @@
           "entity_table": "public_non_dicom_asset_participants"
         },
         {
-          "after_sha256": "77d694774869e3fb8c6d2c9fdb806794fe0ac74927a2d03ebe62b68ae080ab81",
+          "after_sha256": "8f30a1139006723d55b87c176558a5471ef8c16c67ac305d04927a651b72cdcd",
           "artifact": "public_non_dicom",
           "before_sha256": "",
           "change_kind": "added",
@@ -35935,7 +35935,7 @@
           "entity_table": "public_non_dicom_asset_participants"
         },
         {
-          "after_sha256": "7e3ddad7ddf0453995d642eadfa6aaca06e55256f74018d8a0750be58e099ecd",
+          "after_sha256": "964e4b7eeeaa45dadc7b52e41de58431795bd593c04ba6e6f382ddd30e430716",
           "artifact": "public_non_dicom",
           "before_sha256": "",
           "change_kind": "added",
@@ -35961,7 +35961,7 @@
           "entity_table": "public_non_dicom_image_metadata"
         },
         {
-          "after_sha256": "820e90925d3374a81903ebcae0e6b56167aca2cc07458d54fe05c9a9c4343caa",
+          "after_sha256": "f3479c785a83bbdaf6a04f35af237039804b9935c7d7063ac2f15b2b544456a5",
           "artifact": "public_non_dicom",
           "before_sha256": "",
           "change_kind": "added",
@@ -36078,7 +36078,7 @@
           "entity_table": "public_non_dicom_image_metadata"
         },
         {
-          "after_sha256": "88d29e50c3a44758d868854ec8b1af4b44f4c2831ba849aac4803a86af730ca2",
+          "after_sha256": "70ea202442eccb2cba889c36e478a674a2bcd2f0a8a2898638b24e2b7116f0dc",
           "artifact": "public_non_dicom",
           "before_sha256": "",
           "change_kind": "added",
@@ -36104,7 +36104,7 @@
           "entity_table": "public_non_dicom_asset_participants"
         },
         {
-          "after_sha256": "8c63d28c2c73dbabbaa7214748ff503b4c5c849d5a8f4b4209f7cc50450f0d1b",
+          "after_sha256": "b34521d99e1bbbf02b9049593cccef20fa16a9a7397df74491b78776605e55c4",
           "artifact": "public_non_dicom",
           "before_sha256": "",
           "change_kind": "added",
@@ -36143,7 +36143,7 @@
           "entity_table": "public_non_dicom_image_metadata"
         },
         {
-          "after_sha256": "8ed7d389604553916e7c0b3f7e02b9fae19572395251be313876c187100d918a",
+          "after_sha256": "e364b7c46372735c251522343a2d08d60667aace2a0b0629cae8bcc8328b9e52",
           "artifact": "public_non_dicom",
           "before_sha256": "",
           "change_kind": "added",
@@ -36169,7 +36169,7 @@
           "entity_table": "public_non_dicom_asset_participants"
         },
         {
-          "after_sha256": "8ff7d6bc7f1fd05b234873673b4f4f0e64fe243075cf8c6a0cce429f9ddcf000",
+          "after_sha256": "d08ea6afd1042bb63a8fbfd7c794c98a1c130d829a9a8037d14dcf255dc27270",
           "artifact": "public_non_dicom",
           "before_sha256": "",
           "change_kind": "added",
@@ -36221,7 +36221,7 @@
           "entity_table": "public_non_dicom_image_metadata"
         },
         {
-          "after_sha256": "9103d1500034aa6ca188fd8583162df7ff1dc54009ffc89fc581bd365a8265ad",
+          "after_sha256": "f2833c05323d10cda0a0c63552abe6818e757fe2661d3917bca6e98f01741ce7",
           "artifact": "public_non_dicom",
           "before_sha256": "",
           "change_kind": "added",
@@ -36260,7 +36260,7 @@
           "entity_table": "public_non_dicom_asset_participants"
         },
         {
-          "after_sha256": "91f2368ee0972bbbcc0e78d2388af43164d2409b2b22d1ca03b9996e0a139505",
+          "after_sha256": "dadcb7ef61db71938083ef921b9b2aa5f99b5f7bc2580b607923cfdf8f601162",
           "artifact": "public_non_dicom",
           "before_sha256": "",
           "change_kind": "added",
@@ -36273,7 +36273,7 @@
           "entity_table": "public_non_dicom_assets"
         },
         {
-          "after_sha256": "927bb0dcf109d37464b2d792ccd784e6711bda9d94efa55fbc8bceb794e36e3f",
+          "after_sha256": "6fca956cb8e6b2c80170644cb6fd392fbfb7e0640d6b249f0a33b3badd891b6d",
           "artifact": "public_non_dicom",
           "before_sha256": "",
           "change_kind": "added",
@@ -36286,7 +36286,7 @@
           "entity_table": "public_non_dicom_assets"
         },
         {
-          "after_sha256": "929244843d1e74ab1a0206a8da720ec64febc3dfc21e6db160678b358b34edf6",
+          "after_sha256": "15ea1e6e63573a6379716424dd729f0410f00b3baf183a5dd76558d911a55928",
           "artifact": "public_non_dicom",
           "before_sha256": "",
           "change_kind": "added",
@@ -36325,7 +36325,7 @@
           "entity_table": "public_non_dicom_image_metadata"
         },
         {
-          "after_sha256": "93bd77a9005c4a4991df6840c0013e92260457968b8ce384286fb08ad52c626a",
+          "after_sha256": "44693035186888986cce204ed408bf6f5d8ea0cdd97f0467910c8cde04495ed6",
           "artifact": "public_non_dicom",
           "before_sha256": "",
           "change_kind": "added",
@@ -36364,7 +36364,7 @@
           "entity_table": "public_non_dicom_asset_participants"
         },
         {
-          "after_sha256": "955454b2a7112b399713905e8e86bbebb8fcb034fca006157c803a448fed92be",
+          "after_sha256": "33d7be3529d5bdc2b2907c3e03fed14c786af180ca96bbf77a483dae16fa365e",
           "artifact": "public_non_dicom",
           "before_sha256": "",
           "change_kind": "added",
@@ -36468,7 +36468,7 @@
           "entity_table": "public_non_dicom_image_metadata"
         },
         {
-          "after_sha256": "9c270c1ba261e0d6d539a1a292f91b902e6457a1636c877c7ae243ae500a7d6c",
+          "after_sha256": "3867db54b0da834047855191d63a4a424b936fe775fd0875d697cd2a8b45bbbb",
           "artifact": "public_non_dicom",
           "before_sha256": "",
           "change_kind": "added",
@@ -36481,7 +36481,7 @@
           "entity_table": "public_non_dicom_assets"
         },
         {
-          "after_sha256": "9d2bc374f284d8fcb6adf14a79c6d34cc53f246924023c56af75ba836a7b482c",
+          "after_sha256": "d346f05ee8e031d7d742e7f371a9310e1476475be1d8ce6e8f1ee89ad5e147b3",
           "artifact": "public_non_dicom",
           "before_sha256": "",
           "change_kind": "added",
@@ -36494,7 +36494,7 @@
           "entity_table": "public_non_dicom_assets"
         },
         {
-          "after_sha256": "9d3ef7332333e626002c34a2aa4080fbe77ab273d64a3537710d65d9a436c51a",
+          "after_sha256": "58a6baeff573cc0c53b0ecb72ca6853971b0ad80ed804b9cd6169339c7ff02e6",
           "artifact": "public_non_dicom",
           "before_sha256": "",
           "change_kind": "added",
@@ -36533,7 +36533,7 @@
           "entity_table": "public_non_dicom_image_metadata"
         },
         {
-          "after_sha256": "9dadd98024346d763d4d82ca476872d02c984f3b78ba31f269a546e18c24fb0b",
+          "after_sha256": "a894bb563ecafe304672d28355bdcd2dd6d4555e5c7eda829d88f82e227460b7",
           "artifact": "public_non_dicom",
           "before_sha256": "",
           "change_kind": "added",
@@ -36546,7 +36546,7 @@
           "entity_table": "public_non_dicom_assets"
         },
         {
-          "after_sha256": "9dc4d72dc95a75df767a435ffde699ace1cfa420fbeb6dff62c74a394d97584d",
+          "after_sha256": "2de5dc0ec8e9e116184cc3b4f97f1037252925152027cc6db86cdb4af61fa004",
           "artifact": "public_non_dicom",
           "before_sha256": "",
           "change_kind": "added",
@@ -36598,7 +36598,7 @@
           "entity_table": "public_non_dicom_image_metadata"
         },
         {
-          "after_sha256": "9fa40c873346e2a56cee4e9b797faf1c4e356c88a5a675f3d07d9589f1304ad3",
+          "after_sha256": "fd77870fe6baa7099244a06530939b6fef07eece503183d325144684912ff634",
           "artifact": "public_non_dicom",
           "before_sha256": "",
           "change_kind": "added",
@@ -36624,7 +36624,7 @@
           "entity_table": "public_non_dicom_image_metadata"
         },
         {
-          "after_sha256": "a06f85f51e6f63793a009c06df4c8a65bd5b70ac50ca9793e12232ee669fd702",
+          "after_sha256": "187522029af18e5b59e71a2298d3d2f3a8b780968059e57b4ceb3014388d06cc",
           "artifact": "public_non_dicom",
           "before_sha256": "",
           "change_kind": "added",
@@ -36650,7 +36650,7 @@
           "entity_table": "public_non_dicom_image_metadata"
         },
         {
-          "after_sha256": "a1952f45df129867218f6c504f0e2359f6acee3a3f304110c776a98fbaadc9cf",
+          "after_sha256": "11462cae68eca427e15a5cd80a0ec943bd047ac3666b6bbc7210a3f9163415c1",
           "artifact": "public_non_dicom",
           "before_sha256": "",
           "change_kind": "added",
@@ -36663,7 +36663,7 @@
           "entity_table": "public_non_dicom_assets"
         },
         {
-          "after_sha256": "a2cdebfbfa51c0da13d52f919b6384ee4fd03e4d871a23cf23c5dd4ade781026",
+          "after_sha256": "2c03c3a1855cd40875dee95e05669c55e1d5927867b8d1f183f347e053d0466d",
           "artifact": "public_non_dicom",
           "before_sha256": "",
           "change_kind": "added",
@@ -36676,7 +36676,7 @@
           "entity_table": "public_non_dicom_assets"
         },
         {
-          "after_sha256": "a3f2aef4759e005d40e4137b95abc6f024fa5b1a7bde7be1c2801648c2ad9001",
+          "after_sha256": "a28a9d1de1f1d37a643de4adf51c580f143c609a5efd7597c73f12bfdbe40085",
           "artifact": "public_non_dicom",
           "before_sha256": "",
           "change_kind": "added",
@@ -36689,7 +36689,7 @@
           "entity_table": "public_non_dicom_assets"
         },
         {
-          "after_sha256": "a43c5f1c4efed098bb3330b17617a3b69f257315ed1b22a6136ec1d51e8b6c9e",
+          "after_sha256": "714201f8e18783e10f501227b0d9ee8f82d541eeef52c4137e2f3481ac08f309",
           "artifact": "public_non_dicom",
           "before_sha256": "",
           "change_kind": "added",
@@ -36780,7 +36780,7 @@
           "entity_table": "public_non_dicom_image_metadata"
         },
         {
-          "after_sha256": "abb8738dd1f7cd1c039b7f36e0ca562e209bf78a1ba04a2b78a1b298a884ff6a",
+          "after_sha256": "93665e514a48a4b73587ca97c88a404b36472812cef5df44604247a161d11da6",
           "artifact": "public_non_dicom",
           "before_sha256": "",
           "change_kind": "added",
@@ -36806,7 +36806,7 @@
           "entity_table": "public_non_dicom_image_metadata"
         },
         {
-          "after_sha256": "ad5b18ff642c9d1ba7f89dfcaffcac2642770c0a1465e94324d25356f5772581",
+          "after_sha256": "94e27d1c0b1c847360f2676f04995489569f09c4f0eb65096b537b725f19a281",
           "artifact": "public_non_dicom",
           "before_sha256": "",
           "change_kind": "added",
@@ -36832,7 +36832,7 @@
           "entity_table": "public_non_dicom_asset_participants"
         },
         {
-          "after_sha256": "ade9688584cce36f3d33e694435e4cabd463884a7d6aed6f04bd186381848de4",
+          "after_sha256": "e45012468b395b979caa92ff6010f68b241b5a3c5df062fab9b19d80e49bb180",
           "artifact": "public_non_dicom",
           "before_sha256": "",
           "change_kind": "added",
@@ -36871,7 +36871,7 @@
           "entity_table": "public_non_dicom_asset_participants"
         },
         {
-          "after_sha256": "ae9410fbe2a169869372c14d9cb80681604687d2b7c25520e38baa57532b1994",
+          "after_sha256": "f9ba578dcedcf3534ff30e3fb953e1960e60a38e7bc694da8afc05232706181e",
           "artifact": "public_non_dicom",
           "before_sha256": "",
           "change_kind": "added",
@@ -36910,7 +36910,7 @@
           "entity_table": "public_non_dicom_asset_participants"
         },
         {
-          "after_sha256": "af1c554fd3505321014af3f7f92e5aa50bfbf00edce02ec16c6d105be0ca0d11",
+          "after_sha256": "e996ec5228dd7e29173e5a9aba416d71d047c16cb636466f09c0075e8390d4d9",
           "artifact": "public_non_dicom",
           "before_sha256": "",
           "change_kind": "added",
@@ -36923,7 +36923,7 @@
           "entity_table": "public_non_dicom_assets"
         },
         {
-          "after_sha256": "af35136b60e57716027064e52588f5eb61a9d5c590c2e9eb19b15896a7543868",
+          "after_sha256": "93d0db88117ba2431b7e5f21cf665e20d92769ac3af069f331287fb236041208",
           "artifact": "public_non_dicom",
           "before_sha256": "",
           "change_kind": "added",
@@ -36936,7 +36936,7 @@
           "entity_table": "public_non_dicom_assets"
         },
         {
-          "after_sha256": "b070d29ad63720c18a3402a221ee11e604a460625fd8714b96925b742706cf20",
+          "after_sha256": "46744f123302477b64ca79f4a5edd391e2afdf88aa0c092d68931d7835c6a4ee",
           "artifact": "public_non_dicom",
           "before_sha256": "",
           "change_kind": "added",
@@ -36949,7 +36949,7 @@
           "entity_table": "public_non_dicom_assets"
         },
         {
-          "after_sha256": "b0bc6a3a0d71014ab9194f64619502e3835962a7aaca4259edf30ebccc098277",
+          "after_sha256": "7562dd3827613b24405b379c04410f9b58a3344119067bede8ea97d754322b97",
           "artifact": "public_non_dicom",
           "before_sha256": "",
           "change_kind": "added",
@@ -36962,7 +36962,7 @@
           "entity_table": "public_non_dicom_assets"
         },
         {
-          "after_sha256": "b11d92400ae73de7c8926f675bba6746ffeaea8dbedb4a2d6bd9b86efb923a20",
+          "after_sha256": "c781e657b0ca09653834500dcc907b7dd698213bf0c416361d0107019374fd65",
           "artifact": "public_non_dicom",
           "before_sha256": "",
           "change_kind": "added",
@@ -37027,7 +37027,7 @@
           "entity_table": "public_non_dicom_image_metadata"
         },
         {
-          "after_sha256": "b98a62b9a169b501acc0187cb938d70c51f4e7c0cdcc0808ac5f2123814f065a",
+          "after_sha256": "50add652282a5da51d52b8a0bc62c4ac03be39e2d476da983028df3aba0ae8f5",
           "artifact": "public_non_dicom",
           "before_sha256": "",
           "change_kind": "added",
@@ -37053,7 +37053,7 @@
           "entity_table": "public_non_dicom_image_metadata"
         },
         {
-          "after_sha256": "baec4f366cde71751c1e6d78498633ff911b8c34c0f70b8b7b0b7b5d77858fa6",
+          "after_sha256": "973f66628736e3106e350a9bbd3ecef5d6cdaa772c6cfe56fb911ef7bbe1e3a7",
           "artifact": "public_non_dicom",
           "before_sha256": "",
           "change_kind": "added",
@@ -37079,7 +37079,7 @@
           "entity_table": "public_non_dicom_image_metadata"
         },
         {
-          "after_sha256": "bc5906a2fed0f3c8e820442786325bb48b0a87934fb9c2402a55febcddec3e2e",
+          "after_sha256": "8fe293082b28d8c6a50ea4eb4bdc1bdb08a8ce91a5e58123d2c98b398d21fe0c",
           "artifact": "public_non_dicom",
           "before_sha256": "",
           "change_kind": "added",
@@ -37131,7 +37131,7 @@
           "entity_table": "public_non_dicom_asset_participants"
         },
         {
-          "after_sha256": "bdac4f82dab8ed7986b953c93fa4497cee64b9eccfbc114580e4b0cfd77d91fd",
+          "after_sha256": "1bcf99e6472f7ae359ab4e30460613b120f8d4e12ef130ec28821f10410b9a30",
           "artifact": "public_non_dicom",
           "before_sha256": "",
           "change_kind": "added",
@@ -37144,7 +37144,7 @@
           "entity_table": "public_non_dicom_assets"
         },
         {
-          "after_sha256": "be22903d284cb73b8edf7c0ca55296eabcd8e0628eeff881a5d1800d835153de",
+          "after_sha256": "50a7aaaba50dac33903738a53c633674306cc21c40b82a61bdaa8dad2d064506",
           "artifact": "public_non_dicom",
           "before_sha256": "",
           "change_kind": "added",
@@ -37196,7 +37196,7 @@
           "entity_table": "public_non_dicom_image_metadata"
         },
         {
-          "after_sha256": "bf010c0930100cee2dcf79cab049055b5e18c243bde851e97bf0be8ce4553408",
+          "after_sha256": "0f38c9cd7934d4254acba618a7cdc86316ca2df794a5eaf965cbb21df4da36a7",
           "artifact": "public_non_dicom",
           "before_sha256": "",
           "change_kind": "added",
@@ -37235,7 +37235,7 @@
           "entity_table": "public_non_dicom_asset_participants"
         },
         {
-          "after_sha256": "c183f92441a45b01fd8bfe06a4e9f76c2bdbbb5f4c9ab795180f31e8d9428194",
+          "after_sha256": "8459934e5d517821a7ffdc40fbbb631ae36ef8dc8a744cd74bf2b94ca56d763b",
           "artifact": "public_non_dicom",
           "before_sha256": "",
           "change_kind": "added",
@@ -37274,7 +37274,7 @@
           "entity_table": "public_non_dicom_image_metadata"
         },
         {
-          "after_sha256": "c5056efef9eb07b4e9c61fcec3528a9c39bf42f806a4d278191ad14f4ec32f7a",
+          "after_sha256": "a8abe4a312c9d39cf2a95010c741ef99c9931fba11c87f5e94987689c34a50c4",
           "artifact": "public_non_dicom",
           "before_sha256": "",
           "change_kind": "added",
@@ -37326,7 +37326,7 @@
           "entity_table": "public_non_dicom_asset_participants"
         },
         {
-          "after_sha256": "c718d79ce0a6a4f61c9da6e7d2f937f8abaf5a68f6f59f3cbac389e6506efe1c",
+          "after_sha256": "d0fe9c22002ddb8ae637d27e3324ac7a9e88791f24429155f0f4d52c9e5c18c4",
           "artifact": "public_non_dicom",
           "before_sha256": "",
           "change_kind": "added",
@@ -37339,7 +37339,7 @@
           "entity_table": "public_non_dicom_assets"
         },
         {
-          "after_sha256": "c7dcafd3585f9ceb0bf76de3df1a3584fb8b5067e1b5143d5056717a421961ae",
+          "after_sha256": "a41d41ceabbcbdf9ce6da4ced4bbfddfe4ab65d6b1f532e417537e144520548c",
           "artifact": "public_non_dicom",
           "before_sha256": "",
           "change_kind": "added",
@@ -37352,7 +37352,7 @@
           "entity_table": "public_non_dicom_assets"
         },
         {
-          "after_sha256": "c8265581bc3e8e6254cd7c8785546b806be83a6a58d587e77b4effed7e0806bf",
+          "after_sha256": "6f7ae05665e28f60483a0afe8a42b25c7322ad30acfd65b5a6c15640881883d9",
           "artifact": "public_non_dicom",
           "before_sha256": "",
           "change_kind": "added",
@@ -37365,7 +37365,7 @@
           "entity_table": "public_non_dicom_assets"
         },
         {
-          "after_sha256": "c92f7c9b8d985348fb618d1f105338ea45af9b35f44bc0feeff13c010c767cae",
+          "after_sha256": "799efd8f355b2ca1767b1b490bd2b356addbd567294243ee7563c4fc72ea775f",
           "artifact": "public_non_dicom",
           "before_sha256": "",
           "change_kind": "added",
@@ -37417,7 +37417,7 @@
           "entity_table": "public_non_dicom_image_metadata"
         },
         {
-          "after_sha256": "ce3a8e06320d2b67d3bb79b2a3e31a8f19cecd4dd1a45b8fd37d5eaed9acb37d",
+          "after_sha256": "f6b3d41faa1e8e921db974f804037c8dc55f0ac484dc13f7d84812f9331e8fa8",
           "artifact": "public_non_dicom",
           "before_sha256": "",
           "change_kind": "added",
@@ -37456,7 +37456,7 @@
           "entity_table": "public_non_dicom_image_metadata"
         },
         {
-          "after_sha256": "d0019f6bb001db5824173e83e483d2b35c6abda29e0a8b0b5ace627f1476ab24",
+          "after_sha256": "ad373d962530cbaa960116ee72898bf92ac6b3731aaf7d160d3aff6c85f4e21f",
           "artifact": "public_non_dicom",
           "before_sha256": "",
           "change_kind": "added",
@@ -37469,7 +37469,7 @@
           "entity_table": "public_non_dicom_assets"
         },
         {
-          "after_sha256": "d17b923c64586b8bbe1fa78297357f4f0f8925685af17891c8a1d3b9fe91bebf",
+          "after_sha256": "65d9ab01f0a072c733b87c45ea6e3560a4d905fe0c00b9d32c8d2a88ce870435",
           "artifact": "public_non_dicom",
           "before_sha256": "",
           "change_kind": "added",
@@ -37495,7 +37495,7 @@
           "entity_table": "public_non_dicom_image_metadata"
         },
         {
-          "after_sha256": "d21950cd1829c3f5f1a5ef204ebe36960f3f689c6ae94645a63920b7fc9a0c2a",
+          "after_sha256": "7a39b02470dbf4e39fbe54f7a98797dd7bf0393394395bcbf456a7f5ecb3b2e0",
           "artifact": "public_non_dicom",
           "before_sha256": "",
           "change_kind": "added",
@@ -37508,7 +37508,7 @@
           "entity_table": "public_non_dicom_assets"
         },
         {
-          "after_sha256": "d3a94d2aec4e2eaacdd805b8d50470d4c72fd8c8fc76f56211e73f060beb02de",
+          "after_sha256": "b4c37a7582156040c301328e8814f04c58eb68d65b5411775430739f6e0a009b",
           "artifact": "public_non_dicom",
           "before_sha256": "",
           "change_kind": "added",
@@ -37521,7 +37521,7 @@
           "entity_table": "public_non_dicom_assets"
         },
         {
-          "after_sha256": "d3df5d1c9aff154e780ebb82d240e012d0c7b09bd96c521a79d909e663b1a421",
+          "after_sha256": "6caf9af77ca91fd8e230f2572451f41502a8903c332a58b09478ba76055f0b61",
           "artifact": "public_non_dicom",
           "before_sha256": "",
           "change_kind": "added",
@@ -37534,7 +37534,7 @@
           "entity_table": "public_non_dicom_assets"
         },
         {
-          "after_sha256": "d42850d57eaa8b8259b3d3e3d8f1ff08ea4691a0fc9e80020beaf24fa8c97cfa",
+          "after_sha256": "6c719f76bb5e9f85c49e25b98c2090044b62b0a1512fb8ea1b9f19a926cf92e7",
           "artifact": "public_non_dicom",
           "before_sha256": "",
           "change_kind": "added",
@@ -37547,7 +37547,7 @@
           "entity_table": "public_non_dicom_assets"
         },
         {
-          "after_sha256": "d45834e9affc840b2444752dd2e596e8b9ebf9e00495987beb77726a3b225d62",
+          "after_sha256": "890b61bda767586c3d0ae3e90d813d4c7d43f8c24f551960871d865c61203b4a",
           "artifact": "public_non_dicom",
           "before_sha256": "",
           "change_kind": "added",
@@ -37560,7 +37560,7 @@
           "entity_table": "public_non_dicom_assets"
         },
         {
-          "after_sha256": "d4f13ab5974b8e71364dcf258532b3651593c59b33d910b13fb70d5b86b47272",
+          "after_sha256": "eec2bd3dd6201a71a1f5acc38a614afe04018ed44304e43569fbb22fd9397ad2",
           "artifact": "public_non_dicom",
           "before_sha256": "",
           "change_kind": "added",
@@ -37599,7 +37599,7 @@
           "entity_table": "public_non_dicom_asset_participants"
         },
         {
-          "after_sha256": "d602ad7f18d4da2b8737c4dd22a7c2c9e16266422c30dd193beb044b46be4abf",
+          "after_sha256": "058900923dc8d15afb5213c55e8227f36475952aa97b716560827a17902c0e77",
           "artifact": "public_non_dicom",
           "before_sha256": "",
           "change_kind": "added",
@@ -37612,7 +37612,7 @@
           "entity_table": "public_non_dicom_assets"
         },
         {
-          "after_sha256": "d688b68d3542d6b1bf9fcbbb64de347bca1ce8a63c9f20eedbd04f293dff568f",
+          "after_sha256": "e20ab68265d18fce0ab728c87eb76aff6e412a6ed07624763187d49681c88be2",
           "artifact": "public_non_dicom",
           "before_sha256": "",
           "change_kind": "added",
@@ -37625,7 +37625,7 @@
           "entity_table": "public_non_dicom_assets"
         },
         {
-          "after_sha256": "d70600a9d0275bf73c4a99fe4e3cece82b4851f441b211022eb79cdf6d8648ad",
+          "after_sha256": "53e5056791237ab2809dcc50895adf7016e3da9054bcbeb3660869d8230aeaeb",
           "artifact": "public_non_dicom",
           "before_sha256": "",
           "change_kind": "added",
@@ -37651,7 +37651,7 @@
           "entity_table": "public_non_dicom_image_metadata"
         },
         {
-          "after_sha256": "d8d5c18823ab0fc78fdc20c28f0c2e6ce76acd78e0c11268a1c300581c301ebb",
+          "after_sha256": "97dbe6869f8b4d6c7a5ca461fb09966086bb36b479c6ac90dbf91ac3ca2c0d72",
           "artifact": "public_non_dicom",
           "before_sha256": "",
           "change_kind": "added",
@@ -37664,7 +37664,7 @@
           "entity_table": "public_non_dicom_assets"
         },
         {
-          "after_sha256": "d96ef0c42c84895940bd6b8011222af8582979d97fce1e9663109cb33f70611a",
+          "after_sha256": "15a4c4bbf37f986df4fa5f2f7771b5de3d09a7a4ac0cd1ca22c4b50dac726040",
           "artifact": "public_non_dicom",
           "before_sha256": "",
           "change_kind": "added",
@@ -37677,7 +37677,7 @@
           "entity_table": "public_non_dicom_assets"
         },
         {
-          "after_sha256": "d9cb754d1338d74e4588fa0fe1209974e572a45bbee3b9e335d4f7da25fc8e0d",
+          "after_sha256": "45376110983d8387c1d6d57edfd4caee42e714c23387d41a558f59151cd826e6",
           "artifact": "public_non_dicom",
           "before_sha256": "",
           "change_kind": "added",
@@ -37690,7 +37690,7 @@
           "entity_table": "public_non_dicom_assets"
         },
         {
-          "after_sha256": "da1a594e65899178afffeca81c84448931389046966e1bbde074877c0213d02f",
+          "after_sha256": "f1a1aad7ba3b36dc9ccf29a40aaf14d412d87de6ff36f46f5fa94ffda77e634c",
           "artifact": "public_non_dicom",
           "before_sha256": "",
           "change_kind": "added",
@@ -37833,7 +37833,7 @@
           "entity_table": "public_non_dicom_asset_participants"
         },
         {
-          "after_sha256": "e46fdc23b37d1a3ca6e7aa68c73b11d0f5c3eb9006549dbc95e101afffeba972",
+          "after_sha256": "0e95570f3170c22a54acb4b90e0551743a62298e6fb27ff0fb1852db2efb4774",
           "artifact": "public_non_dicom",
           "before_sha256": "",
           "change_kind": "added",
@@ -37859,7 +37859,7 @@
           "entity_table": "public_non_dicom_asset_participants"
         },
         {
-          "after_sha256": "e55cb19953b049c1fda8b1c11603dada1704aa3ec297585d89d76f9e8529a88f",
+          "after_sha256": "54a0bd75e1bbb771d28256c029df0705bb7daad8f4f140e227fd6293b228c1a0",
           "artifact": "public_non_dicom",
           "before_sha256": "",
           "change_kind": "added",
@@ -37976,7 +37976,7 @@
           "entity_table": "public_non_dicom_image_metadata"
         },
         {
-          "after_sha256": "e96800469b9fcc682256af9657273af92c735dd3d7343f03bafc2295805992b4",
+          "after_sha256": "0cc4e23f5efa352b48f9a9f932f3bbd64d5655703eec091a184690759fba5d45",
           "artifact": "public_non_dicom",
           "before_sha256": "",
           "change_kind": "added",
@@ -37989,7 +37989,7 @@
           "entity_table": "public_non_dicom_assets"
         },
         {
-          "after_sha256": "eb1ea573bcedcd7f764a2a6a234d0e063c11daf6a42824720fecc7b74d8eb1af",
+          "after_sha256": "18f8a16fe55204c2e0a852de46ee5306a053683fefcec6d0b1abfa86e4117f91",
           "artifact": "public_non_dicom",
           "before_sha256": "",
           "change_kind": "added",
@@ -38028,7 +38028,7 @@
           "entity_table": "public_non_dicom_image_metadata"
         },
         {
-          "after_sha256": "ebd94c8cfc8e977e76bf3802cfd358fe19d9335827aefe604b5b2690d20f700c",
+          "after_sha256": "7491f0608424692adfd339ec75be9c6cea7f43f5c05b7b7af920df9f5677f49d",
           "artifact": "public_non_dicom",
           "before_sha256": "",
           "change_kind": "added",
@@ -38041,7 +38041,7 @@
           "entity_table": "public_non_dicom_assets"
         },
         {
-          "after_sha256": "ec7a20884db53ae70139cec438a6c632f3bad3f8dd9a8c5d13bf99b7cd2f4fa7",
+          "after_sha256": "1d33c6c226fedfa13ed4dbed3c172d2c65e3ecd1b602606d3b7bcaf2cb2f2111",
           "artifact": "public_non_dicom",
           "before_sha256": "",
           "change_kind": "added",
@@ -38145,7 +38145,7 @@
           "entity_table": "public_non_dicom_asset_participants"
         },
         {
-          "after_sha256": "f0de2da19e57fe54e45b02bfa75fa8516ff627e2655beae10868f02097ae40ca",
+          "after_sha256": "7e0339f59da5d5d6b8b8d2e4c065746197cda8ad09ce252a77d256f307684df8",
           "artifact": "public_non_dicom",
           "before_sha256": "",
           "change_kind": "added",
@@ -38171,7 +38171,7 @@
           "entity_table": "public_non_dicom_image_metadata"
         },
         {
-          "after_sha256": "f26b382880ac0c9ba4a0cddea7d79be2703402bc861f7d98e4ab2c55164d4644",
+          "after_sha256": "ee2d76ac434144638a66087e233d8d993cca95b88d0b909806bc64948021b063",
           "artifact": "public_non_dicom",
           "before_sha256": "",
           "change_kind": "added",
@@ -38301,7 +38301,7 @@
           "entity_table": "public_non_dicom_asset_participants"
         },
         {
-          "after_sha256": "f63c5c9346b364d7bc9bcb1501591aed97551c38631eaeee3b33a2c3e41e9a7d",
+          "after_sha256": "085d52c923a4152d504c5aa64b66e53939e3311fc5c19ff69985f4177ce39fe0",
           "artifact": "public_non_dicom",
           "before_sha256": "",
           "change_kind": "added",
@@ -38353,7 +38353,7 @@
           "entity_table": "public_non_dicom_image_metadata"
         },
         {
-          "after_sha256": "f846d8b0e0d59173ca5a1726e506ee93de4a6b8fba102401c04cb294c319d5e3",
+          "after_sha256": "c9a0701440e57e621f4ba7a06a1592bf7c8b730540b453e5e35ef28e0b509cb0",
           "artifact": "public_non_dicom",
           "before_sha256": "",
           "change_kind": "added",
@@ -38366,7 +38366,7 @@
           "entity_table": "public_non_dicom_assets"
         },
         {
-          "after_sha256": "f881cd3c6ecdf7d03605585cbdf7c1770465d62d07c51b4a7385b82d73249a5d",
+          "after_sha256": "72e5cf1279ae97c96225e74c9cb97ad6f980cb848ebb0026e58f7b7b01da5bc5",
           "artifact": "public_non_dicom",
           "before_sha256": "",
           "change_kind": "added",
@@ -38405,7 +38405,7 @@
           "entity_table": "public_non_dicom_asset_participants"
         },
         {
-          "after_sha256": "fb7a47c7701da6364d17705432318f116479d4aa64374dfc2e7b092cb09294aa",
+          "after_sha256": "24622133dc58ba2c3c588e689b2b4853caca3c5aece5f604ab598991281d25f4",
           "artifact": "public_non_dicom",
           "before_sha256": "",
           "change_kind": "added",
@@ -38431,7 +38431,7 @@
           "entity_table": "public_non_dicom_image_metadata"
         },
         {
-          "after_sha256": "fc8ec8759d36aa6a54d84b00739d93a1030e073ccfc6a743b96be5bf29845b44",
+          "after_sha256": "42df98307caf78e533f3f0eff0787365d3dc4ba6aa75a0d86118b9776bd12803",
           "artifact": "public_non_dicom",
           "before_sha256": "",
           "change_kind": "added",
@@ -38457,7 +38457,7 @@
           "entity_table": "public_non_dicom_image_metadata"
         },
         {
-          "after_sha256": "fcfd7b0339509392acdafedff3403cdd4850c0e07500de0500f2fcbd32945f33",
+          "after_sha256": "1637753ba6cfdaae317b6344f2957073b11005cd7b95dd21a7669211559a3bdb",
           "artifact": "public_non_dicom",
           "before_sha256": "",
           "change_kind": "added",
@@ -38470,7 +38470,7 @@
           "entity_table": "public_non_dicom_assets"
         },
         {
-          "after_sha256": "ff211b6365a410570bf05c7756eab28956a001dbecf4cc742300282a67034dab",
+          "after_sha256": "98ace958a4f00061bc34d820ffd442e7755ece888e25aca1c7e12b38d1372516",
           "artifact": "public_non_dicom",
           "before_sha256": "",
           "change_kind": "added",
@@ -38525,16 +38525,16 @@
     },
     {
       "batch_id": "ucsd-vs-longitudinal-second-reader-participant-mask-summaries-2026-12-17",
-      "reviewer": "Codex, recording the TCIA maintainer’s explicit approval",
-      "approved_at": "2026-12-17T19:51:25+00:00",
+      "reviewer": "Codex, recording the TCIA maintainer’s authorized full-build UCSD review",
+      "approved_at": "2026-12-18T13:41:06+00:00",
       "rationale": "Approve 38 exact file-backed UCSD mask summaries on existing participant identities. The summaries count 118 masks with 115 checked grids and three invalid grids. No new participant identities or clinical summaries are approved.",
-      "evidence_id": "tcia-local-preview:ucsd-vs-reader2-participant-mask-summaries-2026-12-17",
-      "evidence": "Compact research and Participant Inventory replay f593a90adde7bdb4dc540f84fa698af92d2474f03cd136a56c054b3a5644ec87 against published baseline dc78af2d1ab3676620babba8c3b37bc10dc848482eab56ecb0b6804f552969c0. Faspex package 1447, TCIA download 56794, and geometry seed tcia-geometry-results-2026.12.17.1. The published baseline has no corresponding Aspera segmentation asset rows, and all 38 participant keys already exist in the Collection.",
+      "evidence_id": "tcia-local-full-candidate:ucsd-vs-participant-mask-summaries-2026-12-18",
+      "evidence": "Full-candidate report dd425b9ef6ff1640f6384488abbbcd880b8c8c18fdeede6b484175db231bbf2e against release dc78af2d1ab3676620babba8c3b37bc10dc848482eab56ecb0b6804f552969c0. Reviewed Faspex inventory SHA-256 d08138660fa578ef2879f4d4d7a871a821fc85129002dd9fe6e2f208be10df1f; official v2 clinical TSV SHA-256 16a5db1f4210e5d90a0daaf4e32cae0f72926901c1314e5f4ccb241272821383. The retained audit companion supplies the provenance. The per-participant file counts reconcile exactly to the 118 verified members of public Aspera download 56794. Published clinical ages are retained under the separate age-continuity approvals.",
       "change_count": 38,
-      "changes_sha256": "ad3cac91b8e2af259682ee2e93eb0057c60235e4f4a35b657136b096a72c5a96",
+      "changes_sha256": "adfe04b5b60c59740104cebf8a66f906c94a787d92e74044b10a56a80aa6b8b6",
       "changes": [
         {
-          "after_sha256": "081e29690c1c0fa14909c4986682267146c6cb797226626a8e1c87ef1ad4597b",
+          "after_sha256": "69eb83c5e7752eabba315a200a1fd77f860cd0520424a86676fce1d0c61f03e0",
           "artifact": "participant_inventory",
           "before_sha256": "",
           "change_kind": "added",
@@ -38547,7 +38547,7 @@
           "entity_table": "participant_assets"
         },
         {
-          "after_sha256": "0c3fb8d26f69743019b56969b1a0247f1c2ced4bb1727ad292dcf2de29b4c411",
+          "after_sha256": "5a481edb2f55b1ea1df2dc2464128a545d314d9e1f68048d119a6d698dd543fb",
           "artifact": "participant_inventory",
           "before_sha256": "",
           "change_kind": "added",
@@ -38560,7 +38560,7 @@
           "entity_table": "participant_assets"
         },
         {
-          "after_sha256": "2f2810de4620cd2da1a2b6fea5b22c71602bb604ed6297e1aa6a81d3883a12f0",
+          "after_sha256": "02cad7b5e701998c93b321f310e1920f3b10baf3d6375f294a531f30b0d3b15e",
           "artifact": "participant_inventory",
           "before_sha256": "",
           "change_kind": "added",
@@ -38573,7 +38573,7 @@
           "entity_table": "participant_assets"
         },
         {
-          "after_sha256": "3c2bf46f88cedbb23a621c1448263ad5fd66292f89ce623f11ac1adef9638843",
+          "after_sha256": "9c65fe32ab08707a450d0faaf19486ac08cb35e1f8eba35144f8c3fa2912266e",
           "artifact": "participant_inventory",
           "before_sha256": "",
           "change_kind": "added",
@@ -38586,7 +38586,7 @@
           "entity_table": "participant_assets"
         },
         {
-          "after_sha256": "420219ee1cdbceb36d90661b749d8655345fa81da4e13e1eb2fa61482beab185",
+          "after_sha256": "1a5f4299a8d81b44b71071fcd2ac81a6775050d1192f6e332b19f28273541b88",
           "artifact": "participant_inventory",
           "before_sha256": "",
           "change_kind": "added",
@@ -38599,7 +38599,7 @@
           "entity_table": "participant_assets"
         },
         {
-          "after_sha256": "47654fc5cd04d7f473b39760b9a8e561b718d5eaae029280a18cb909f2ec57ab",
+          "after_sha256": "3fff6ca811313622257901322201c3d02e16051199c8da5a46fbf700ea974ce2",
           "artifact": "participant_inventory",
           "before_sha256": "",
           "change_kind": "added",
@@ -38612,7 +38612,7 @@
           "entity_table": "participant_assets"
         },
         {
-          "after_sha256": "492294dda9b0bd024f330c0df3c639b86bc776ff671b52b9af7877304994a1a1",
+          "after_sha256": "2c3154bfb87f337f89cbd03db8812d3133301e7bba9c552d4c04a38b49809550",
           "artifact": "participant_inventory",
           "before_sha256": "",
           "change_kind": "added",
@@ -38625,7 +38625,7 @@
           "entity_table": "participant_assets"
         },
         {
-          "after_sha256": "4b33881d7614ae5a5446568f25dc063d7f3f6a62a1d5b072e5758ed988c7d107",
+          "after_sha256": "ae7eaf980aa23e4a44fef0a7b5336acaf155c7330eabdf6e37487821cea71f50",
           "artifact": "participant_inventory",
           "before_sha256": "",
           "change_kind": "added",
@@ -38638,7 +38638,7 @@
           "entity_table": "participant_assets"
         },
         {
-          "after_sha256": "4ea73085f5b514f86bdbfc4c05f7cda789e34eb17ed59c104bc76c5143caf688",
+          "after_sha256": "18bd46d5647b247cdb4b8b551f143beaff719ec5581fd4193c11688c68b082f0",
           "artifact": "participant_inventory",
           "before_sha256": "",
           "change_kind": "added",
@@ -38651,7 +38651,7 @@
           "entity_table": "participant_assets"
         },
         {
-          "after_sha256": "510635537078ad4b4ee97493b26cb539638b50392155bb35ca1fc33de1f62dfc",
+          "after_sha256": "dd4f3f94aa4d3af031f009976120026c64dc8b1045976d0e2dd27ef7d624cb38",
           "artifact": "participant_inventory",
           "before_sha256": "",
           "change_kind": "added",
@@ -38664,7 +38664,7 @@
           "entity_table": "participant_assets"
         },
         {
-          "after_sha256": "5dd2aa0e6e0977cbaf6f3624f720b527d03ec7ce5cac30a42548040c2d973cb4",
+          "after_sha256": "768c7d1c663f81c2c3dc17ad8cde2c58940e511ead3ec941eeb23220a37b5f8f",
           "artifact": "participant_inventory",
           "before_sha256": "",
           "change_kind": "added",
@@ -38677,7 +38677,7 @@
           "entity_table": "participant_assets"
         },
         {
-          "after_sha256": "62a1f71fd4297f3c3cbb81c7509dd78034e75847b0bdd200c32833baff75c591",
+          "after_sha256": "3ea81d48702c8d054194dc97c117da10b32f9275d0aec2deacd391d319baf410",
           "artifact": "participant_inventory",
           "before_sha256": "",
           "change_kind": "added",
@@ -38690,7 +38690,7 @@
           "entity_table": "participant_assets"
         },
         {
-          "after_sha256": "6b45bc61206c1612d501a2bf23e7a39be1ba394ab7ba3408ca3bc750efaaf12b",
+          "after_sha256": "99db4ccb4dc5bd66ca7d47702ac391a4be26178b3bd806e81aad03ab4dfa2ae1",
           "artifact": "participant_inventory",
           "before_sha256": "",
           "change_kind": "added",
@@ -38703,7 +38703,7 @@
           "entity_table": "participant_assets"
         },
         {
-          "after_sha256": "6d283bda67993a478b610986050cf70bfed051edbb005b6507955278f7be974c",
+          "after_sha256": "a7d0cab4b9e0895a8e1582933604f05721d29f0d599a7b782e29223e7c1f9f7c",
           "artifact": "participant_inventory",
           "before_sha256": "",
           "change_kind": "added",
@@ -38716,7 +38716,7 @@
           "entity_table": "participant_assets"
         },
         {
-          "after_sha256": "6dcf549e8b0ed4ab263e38d4a1b5878c83fad8850b031d026ae9abcce870e5f3",
+          "after_sha256": "4e90b08b876dd000cbdc8ef4bee860b233c1f10c82934f1622d3ac17c150d2d5",
           "artifact": "participant_inventory",
           "before_sha256": "",
           "change_kind": "added",
@@ -38729,7 +38729,7 @@
           "entity_table": "participant_assets"
         },
         {
-          "after_sha256": "7406684a2098220acfae0c8031be9736da4058ee236bdc6b841a1bff94ef98a6",
+          "after_sha256": "b6e5636713af9b8cbdcabc09c3e8719302f52b4cc29459720b43aea71c3236b0",
           "artifact": "participant_inventory",
           "before_sha256": "",
           "change_kind": "added",
@@ -38742,7 +38742,7 @@
           "entity_table": "participant_assets"
         },
         {
-          "after_sha256": "7e55f8b95c5c03825e603204ed48005da309f12645bc72b7f81a18721f8c6145",
+          "after_sha256": "6c20e1d525fb4f082b1275e25f56655b5ad5117b403f08925060fbec5fca2a7d",
           "artifact": "participant_inventory",
           "before_sha256": "",
           "change_kind": "added",
@@ -38755,7 +38755,7 @@
           "entity_table": "participant_assets"
         },
         {
-          "after_sha256": "80ab7e098b2880a832d7f5bbd4f4d7feb30c381ab4e19835ca05daeeec1fbac3",
+          "after_sha256": "c4d04dfe70a9b9a60d2cdf67d015c06169732987906a4900e046aeb860de7805",
           "artifact": "participant_inventory",
           "before_sha256": "",
           "change_kind": "added",
@@ -38768,7 +38768,7 @@
           "entity_table": "participant_assets"
         },
         {
-          "after_sha256": "8294a59ac08e4af609a40e4d543d05af93ff855cf89841280edc191368155cee",
+          "after_sha256": "20edc9eb18ba21b31d77c03d9084f4f12a7afbc0687ed9734cd8bb51c6456035",
           "artifact": "participant_inventory",
           "before_sha256": "",
           "change_kind": "added",
@@ -38781,7 +38781,7 @@
           "entity_table": "participant_assets"
         },
         {
-          "after_sha256": "83a3be2e12d6fbe844979d1dfa075418906f381b3c34669e40780931de904afa",
+          "after_sha256": "579526fdff70b0e9a90f4919fbf522836aaba9f0cd3134aaebb5a9ab80afa0ca",
           "artifact": "participant_inventory",
           "before_sha256": "",
           "change_kind": "added",
@@ -38794,7 +38794,7 @@
           "entity_table": "participant_assets"
         },
         {
-          "after_sha256": "84435124c3127751774af09b898c07a60c8060337da7f1e545a9d3cfd3d2f817",
+          "after_sha256": "996a6c4fb66d8cc8bb6165447942b8bee40113c618ac38f79b29abc2804be542",
           "artifact": "participant_inventory",
           "before_sha256": "",
           "change_kind": "added",
@@ -38807,7 +38807,7 @@
           "entity_table": "participant_assets"
         },
         {
-          "after_sha256": "8522c0df65419a862e3a1e217ae32e44c3c484e8594710fdb08548ca3264a3f1",
+          "after_sha256": "f475ae34145b5ebb430dcfddd90fab4cac88aea7e04d7936a17e3d3503846129",
           "artifact": "participant_inventory",
           "before_sha256": "",
           "change_kind": "added",
@@ -38820,7 +38820,7 @@
           "entity_table": "participant_assets"
         },
         {
-          "after_sha256": "8df85b96f6b24139af72267f17fce61f77cb8c4841b561bff47473b1e7789dc8",
+          "after_sha256": "40f744fa2a53eb5796c7aadf659c5d2a19c1802d6ba4b1c6c83259f9f72caba6",
           "artifact": "participant_inventory",
           "before_sha256": "",
           "change_kind": "added",
@@ -38833,7 +38833,7 @@
           "entity_table": "participant_assets"
         },
         {
-          "after_sha256": "8f1b8994b220a844132c558cd8e4472ce8963cd3cfd4d6108389879c40790bb9",
+          "after_sha256": "cbc54df2de4ffa77b971ec919564b41d0c6ef0a0431112fc52a8049819c20b22",
           "artifact": "participant_inventory",
           "before_sha256": "",
           "change_kind": "added",
@@ -38846,7 +38846,7 @@
           "entity_table": "participant_assets"
         },
         {
-          "after_sha256": "96f49d285a51eb75c3f238cafb56d9ff55d9eab5393f156398a159de9c7d9e1a",
+          "after_sha256": "9ee4b375d08c0945d7fcf0bfc7ed1710a97922975036e5c6dfc4f1b12f54ee6c",
           "artifact": "participant_inventory",
           "before_sha256": "",
           "change_kind": "added",
@@ -38859,7 +38859,7 @@
           "entity_table": "participant_assets"
         },
         {
-          "after_sha256": "a5e4432346f1d40fd557debb94bd0f587fe40fa568cf9e8b09786ce2f7a778dc",
+          "after_sha256": "7e848ebe59e245e4282e17a642fe36882d0f49d1fabb6bf0b364365dd667b228",
           "artifact": "participant_inventory",
           "before_sha256": "",
           "change_kind": "added",
@@ -38872,7 +38872,7 @@
           "entity_table": "participant_assets"
         },
         {
-          "after_sha256": "a66ad07ced54680c7d3a913edce8277250901e29aea0cb85942e42ef6d75e3b5",
+          "after_sha256": "6f12a96120632d044906e8d01242042509f174c462c1e2ca6b90daccc30485b6",
           "artifact": "participant_inventory",
           "before_sha256": "",
           "change_kind": "added",
@@ -38885,7 +38885,7 @@
           "entity_table": "participant_assets"
         },
         {
-          "after_sha256": "ab608d4794b01cb9637ea089f4de319cce31df01cfb82771dff6e2d547ed439b",
+          "after_sha256": "bd38d3df1d40ce18e1eb79de09c7bc49fbff88818dc2d18d35f80f44a484d643",
           "artifact": "participant_inventory",
           "before_sha256": "",
           "change_kind": "added",
@@ -38898,7 +38898,7 @@
           "entity_table": "participant_assets"
         },
         {
-          "after_sha256": "bfe0e8b8ab1949065b152e14375cf9ab6901d1c39723c6db6d481d0b6d850006",
+          "after_sha256": "b1ec123b43534ccefa34ed877e8abbccd84d5949cab77aae195af7925f2cab07",
           "artifact": "participant_inventory",
           "before_sha256": "",
           "change_kind": "added",
@@ -38911,7 +38911,7 @@
           "entity_table": "participant_assets"
         },
         {
-          "after_sha256": "c977cda3978c4e9ba4a664efdcea978d29f911cde4d308ad861be79a2a40e230",
+          "after_sha256": "fa0aef68544cf617c89da510b06d598649f1249de37d74f47d167a13e5b6d8fc",
           "artifact": "participant_inventory",
           "before_sha256": "",
           "change_kind": "added",
@@ -38924,7 +38924,7 @@
           "entity_table": "participant_assets"
         },
         {
-          "after_sha256": "cf142510a8c97a39c8d0673c72d90c1901e5e158fe262fe8cedf34726e96155a",
+          "after_sha256": "302bf52c21a91a6e73d59162f56e76921c5177ba90a792a97cb6ef1519ff991c",
           "artifact": "participant_inventory",
           "before_sha256": "",
           "change_kind": "added",
@@ -38937,7 +38937,7 @@
           "entity_table": "participant_assets"
         },
         {
-          "after_sha256": "d04e383668503dd3bcf42c30226c1efc8efb227761aca6ad2c262b722b0f621d",
+          "after_sha256": "2b5ac5bab59723a330b157b240a3ee2f03daf64680a02ec49b86da7940e01438",
           "artifact": "participant_inventory",
           "before_sha256": "",
           "change_kind": "added",
@@ -38950,7 +38950,7 @@
           "entity_table": "participant_assets"
         },
         {
-          "after_sha256": "d3644e224b4e9379b3344584cccaa2c5bbadd60258e4ae5c59bcf9780a273fa7",
+          "after_sha256": "b45cd53949395a476591e482e37bd73299ade0e2f05b543dcd1ffa1c71fd475a",
           "artifact": "participant_inventory",
           "before_sha256": "",
           "change_kind": "added",
@@ -38963,7 +38963,7 @@
           "entity_table": "participant_assets"
         },
         {
-          "after_sha256": "d68994220895335551471ac3cf9e3cd0723d361f31cb054ecda063398d5914ad",
+          "after_sha256": "fb98b6846dc65bc605066e218abe5fcf4a1208b30b0d62e50b8047ea8697902c",
           "artifact": "participant_inventory",
           "before_sha256": "",
           "change_kind": "added",
@@ -38976,7 +38976,7 @@
           "entity_table": "participant_assets"
         },
         {
-          "after_sha256": "d7495121c7860edcb6646421818d8914b495d9937f217136183052118c30f8b6",
+          "after_sha256": "5c78d29baf640bddcb946695a47af21a6b88299cdb867d9dfc901ff86ee5fa8e",
           "artifact": "participant_inventory",
           "before_sha256": "",
           "change_kind": "added",
@@ -38989,7 +38989,7 @@
           "entity_table": "participant_assets"
         },
         {
-          "after_sha256": "d9ccd8595e44e028698108854a9ae8cda7dc8b68915543dcec8f8396ab11db73",
+          "after_sha256": "46b1464d61e5ce003fc7bb6b0123fd0c98ef50f04ea69f03dcb7b709a7c9cd15",
           "artifact": "participant_inventory",
           "before_sha256": "",
           "change_kind": "added",
@@ -39002,7 +39002,7 @@
           "entity_table": "participant_assets"
         },
         {
-          "after_sha256": "e7ca9ccba43d35200c3e7f93a7198ccb3949f76da137b2b3b5cacd06cce7d2f6",
+          "after_sha256": "5fa75f95fb4ee19a3fd9d306514fa4e8330bfbe0b422e3ee5e1c580c5d03eafa",
           "artifact": "participant_inventory",
           "before_sha256": "",
           "change_kind": "added",
@@ -39015,7 +39015,7 @@
           "entity_table": "participant_assets"
         },
         {
-          "after_sha256": "f97d656cd3339b4a10f54feabbe40bd2fe674fbd302c151b82b3b8a9af8d51c7",
+          "after_sha256": "1b5be69b3e546a8b24e8d1f3908714ec101dcdde9acf009c66a18a173eb9da1e",
           "artifact": "participant_inventory",
           "before_sha256": "",
           "change_kind": "added",
@@ -66272,6 +66272,512 @@
           "entity_table": "clinical_subjects"
         }
       ]
+    },
+    {
+      "batch_id": "ucsd-vs-longitudinal-full-build-aspera-aliases-2026-12-18",
+      "reviewer": "Codex, recording the TCIA maintainer’s authorized full-build UCSD review",
+      "approved_at": "2026-12-18T13:41:06+00:00",
+      "rationale": "Approve 38 dataset-scoped Aspera aliases for existing UCSD-VS-Longitudinal participants.",
+      "evidence_id": "tcia-local-full-candidate:ucsd-vs-aspera-aliases-2026-12-18",
+      "evidence": "Full-candidate report dd425b9ef6ff1640f6384488abbbcd880b8c8c18fdeede6b484175db231bbf2e against release dc78af2d1ab3676620babba8c3b37bc10dc848482eab56ecb0b6804f552969c0. Reviewed Faspex inventory SHA-256 d08138660fa578ef2879f4d4d7a871a821fc85129002dd9fe6e2f208be10df1f; official v2 clinical TSV SHA-256 16a5db1f4210e5d90a0daaf4e32cae0f72926901c1314e5f4ccb241272821383. Each filename Exam ID joins to its exact Patient ID in the reviewed v2 TSV. All 38 resolve one-to-one to the same published participant keys. There are no participant additions or cross-dataset identity assertions. Published clinical ages are retained under the separate age-continuity approvals.",
+      "changes": [
+        {
+          "after_sha256": "012823ef0bfc43ab750a8203726a1dcaf0e757a7982268439fb462d97fcf9c94",
+          "artifact": "participant_inventory",
+          "before_sha256": "",
+          "change_kind": "added",
+          "primary_key": [
+            [
+              "participant_identifier_id",
+              "pid_e9534dccf268ea2e3bb6adaa"
+            ]
+          ],
+          "entity_table": "participant_identifiers"
+        },
+        {
+          "after_sha256": "066d736d71ffd75265e2a9c931477f164934f7e3391bed383f0b9255d79938e8",
+          "artifact": "participant_inventory",
+          "before_sha256": "",
+          "change_kind": "added",
+          "primary_key": [
+            [
+              "participant_identifier_id",
+              "pid_faeebaa7e37f5a46840bcdd2"
+            ]
+          ],
+          "entity_table": "participant_identifiers"
+        },
+        {
+          "after_sha256": "1cfeaf55b5e3231c467934a71eeb756b143c898763dcfd528c5ed254ff6ce06b",
+          "artifact": "participant_inventory",
+          "before_sha256": "",
+          "change_kind": "added",
+          "primary_key": [
+            [
+              "participant_identifier_id",
+              "pid_f62830548dd757f7dd0201b8"
+            ]
+          ],
+          "entity_table": "participant_identifiers"
+        },
+        {
+          "after_sha256": "1eab4768fd13f359588e4e4c0df740cb4299f4c179a2b452b910ca1c0ee7fd14",
+          "artifact": "participant_inventory",
+          "before_sha256": "",
+          "change_kind": "added",
+          "primary_key": [
+            [
+              "participant_identifier_id",
+              "pid_848b1419ea8750536290c60b"
+            ]
+          ],
+          "entity_table": "participant_identifiers"
+        },
+        {
+          "after_sha256": "2fa1a7140a7c882262e11728342a861f9adfef0a007e24e3ec6de14542a97af1",
+          "artifact": "participant_inventory",
+          "before_sha256": "",
+          "change_kind": "added",
+          "primary_key": [
+            [
+              "participant_identifier_id",
+              "pid_ceab68ceccf943e6ae841341"
+            ]
+          ],
+          "entity_table": "participant_identifiers"
+        },
+        {
+          "after_sha256": "3460781a271ec63b4b001c817829d256a3ebfca117762175465b8b01728330e5",
+          "artifact": "participant_inventory",
+          "before_sha256": "",
+          "change_kind": "added",
+          "primary_key": [
+            [
+              "participant_identifier_id",
+              "pid_bd7192fb3f5328a87e198add"
+            ]
+          ],
+          "entity_table": "participant_identifiers"
+        },
+        {
+          "after_sha256": "3f8f2ceb20acb741f2cce7fceb2d88f727ad506068c2f5576af4528953578462",
+          "artifact": "participant_inventory",
+          "before_sha256": "",
+          "change_kind": "added",
+          "primary_key": [
+            [
+              "participant_identifier_id",
+              "pid_49066124ef0a41428377982a"
+            ]
+          ],
+          "entity_table": "participant_identifiers"
+        },
+        {
+          "after_sha256": "400c9a1f84d21bbfd250d82d7605d300eebda73f69de99c041e640241f687914",
+          "artifact": "participant_inventory",
+          "before_sha256": "",
+          "change_kind": "added",
+          "primary_key": [
+            [
+              "participant_identifier_id",
+              "pid_b3facac0cb0a2d3c25537e00"
+            ]
+          ],
+          "entity_table": "participant_identifiers"
+        },
+        {
+          "after_sha256": "43cd07c57f1a407566ccca460118b5d00e3d1e180b3ea11b837bc3ff0a84a242",
+          "artifact": "participant_inventory",
+          "before_sha256": "",
+          "change_kind": "added",
+          "primary_key": [
+            [
+              "participant_identifier_id",
+              "pid_f7ee7612275a9a18c79e33a8"
+            ]
+          ],
+          "entity_table": "participant_identifiers"
+        },
+        {
+          "after_sha256": "48ad2b492ce8317d052bfe0ba81825c52cdd7b9a350c29306d0ca603b21b6246",
+          "artifact": "participant_inventory",
+          "before_sha256": "",
+          "change_kind": "added",
+          "primary_key": [
+            [
+              "participant_identifier_id",
+              "pid_e0c7254b121bf6dd245a6b12"
+            ]
+          ],
+          "entity_table": "participant_identifiers"
+        },
+        {
+          "after_sha256": "4a108e21012498b772664cfb5f420bad4d40e07950e9eb0e211c0e0b55c9330d",
+          "artifact": "participant_inventory",
+          "before_sha256": "",
+          "change_kind": "added",
+          "primary_key": [
+            [
+              "participant_identifier_id",
+              "pid_f4c7eef992006d9b680fbfbb"
+            ]
+          ],
+          "entity_table": "participant_identifiers"
+        },
+        {
+          "after_sha256": "4fa99c8633137155a1e691ae018b3cddaee6484415e13a17294a3a4de46e0948",
+          "artifact": "participant_inventory",
+          "before_sha256": "",
+          "change_kind": "added",
+          "primary_key": [
+            [
+              "participant_identifier_id",
+              "pid_1aeb282c4fe434b3b64865a0"
+            ]
+          ],
+          "entity_table": "participant_identifiers"
+        },
+        {
+          "after_sha256": "50d091a2e4a741c68433ccddeae6546185b316363f499ac6a92aae477e9f8c16",
+          "artifact": "participant_inventory",
+          "before_sha256": "",
+          "change_kind": "added",
+          "primary_key": [
+            [
+              "participant_identifier_id",
+              "pid_d2dc913442b46da06838ab7b"
+            ]
+          ],
+          "entity_table": "participant_identifiers"
+        },
+        {
+          "after_sha256": "5274fca8495d452d10a08e21ec8c59d264433d157fb7d46914a5afd1d30fd8d6",
+          "artifact": "participant_inventory",
+          "before_sha256": "",
+          "change_kind": "added",
+          "primary_key": [
+            [
+              "participant_identifier_id",
+              "pid_a79723001499c28a6b716eae"
+            ]
+          ],
+          "entity_table": "participant_identifiers"
+        },
+        {
+          "after_sha256": "5d221ed35f6040781ffa77c09b8a86f3706356ebc88485520da6fd58593dfe6a",
+          "artifact": "participant_inventory",
+          "before_sha256": "",
+          "change_kind": "added",
+          "primary_key": [
+            [
+              "participant_identifier_id",
+              "pid_63fd28d36e41d5e53a2b1d82"
+            ]
+          ],
+          "entity_table": "participant_identifiers"
+        },
+        {
+          "after_sha256": "60705eae069cdccf4a96b18d86bfe20fe662bf0e686e499f37a4a545ad1ca13d",
+          "artifact": "participant_inventory",
+          "before_sha256": "",
+          "change_kind": "added",
+          "primary_key": [
+            [
+              "participant_identifier_id",
+              "pid_cdfa647355f2be208b486464"
+            ]
+          ],
+          "entity_table": "participant_identifiers"
+        },
+        {
+          "after_sha256": "63f460f9b0fffedab3310fec2b0c2f373b2a9e0d953f55bcd92423fe4c6ac534",
+          "artifact": "participant_inventory",
+          "before_sha256": "",
+          "change_kind": "added",
+          "primary_key": [
+            [
+              "participant_identifier_id",
+              "pid_81ad84c0c2074123d7f31715"
+            ]
+          ],
+          "entity_table": "participant_identifiers"
+        },
+        {
+          "after_sha256": "7e8cfe9fb021e56be22cd66e3041863c2156d1fd150b45b6fe82f3d0f5af7ae1",
+          "artifact": "participant_inventory",
+          "before_sha256": "",
+          "change_kind": "added",
+          "primary_key": [
+            [
+              "participant_identifier_id",
+              "pid_2f3bee902f5ee80d856877d0"
+            ]
+          ],
+          "entity_table": "participant_identifiers"
+        },
+        {
+          "after_sha256": "8345d8431a280770fce74402311ac8a55b6d71f44434d468b0eac84779d33738",
+          "artifact": "participant_inventory",
+          "before_sha256": "",
+          "change_kind": "added",
+          "primary_key": [
+            [
+              "participant_identifier_id",
+              "pid_ae15a9c4c615bbe1c890dcdb"
+            ]
+          ],
+          "entity_table": "participant_identifiers"
+        },
+        {
+          "after_sha256": "89040f993c4d2a25e4d9f3f124be83c58f5d8d9191e73c12823c967546cbe810",
+          "artifact": "participant_inventory",
+          "before_sha256": "",
+          "change_kind": "added",
+          "primary_key": [
+            [
+              "participant_identifier_id",
+              "pid_24feccc183dc81ba59910a3d"
+            ]
+          ],
+          "entity_table": "participant_identifiers"
+        },
+        {
+          "after_sha256": "8a91836a42813cb23dd9c9d70e87e794e8c93c5723b2f1ed6864cd5058f17599",
+          "artifact": "participant_inventory",
+          "before_sha256": "",
+          "change_kind": "added",
+          "primary_key": [
+            [
+              "participant_identifier_id",
+              "pid_99ac2ac7ada7bd9d57183337"
+            ]
+          ],
+          "entity_table": "participant_identifiers"
+        },
+        {
+          "after_sha256": "9e8dcae01f90bd29ed5c0e8d1aa8c056cd3bdaa50181a6860d1165cf5e8dfc1d",
+          "artifact": "participant_inventory",
+          "before_sha256": "",
+          "change_kind": "added",
+          "primary_key": [
+            [
+              "participant_identifier_id",
+              "pid_dd82da479c225c45504a553c"
+            ]
+          ],
+          "entity_table": "participant_identifiers"
+        },
+        {
+          "after_sha256": "a053f9fb5c7c9277a5971346342a8d218321a7ffb7e0733f2d95034124a74f7b",
+          "artifact": "participant_inventory",
+          "before_sha256": "",
+          "change_kind": "added",
+          "primary_key": [
+            [
+              "participant_identifier_id",
+              "pid_25708ba46ee4cdf035e70e93"
+            ]
+          ],
+          "entity_table": "participant_identifiers"
+        },
+        {
+          "after_sha256": "a890d5c8792b8a255d1711b6772075e188cb9611d9a539911de4cb4aba57ab81",
+          "artifact": "participant_inventory",
+          "before_sha256": "",
+          "change_kind": "added",
+          "primary_key": [
+            [
+              "participant_identifier_id",
+              "pid_7b16a7d92df895d235eee3e9"
+            ]
+          ],
+          "entity_table": "participant_identifiers"
+        },
+        {
+          "after_sha256": "af61474605144e03c8ecef8ffd44cf22fd7aa0f1f8b4a19be8ce1c59e993f654",
+          "artifact": "participant_inventory",
+          "before_sha256": "",
+          "change_kind": "added",
+          "primary_key": [
+            [
+              "participant_identifier_id",
+              "pid_a0d8e27cdee5efedd1f3b3a1"
+            ]
+          ],
+          "entity_table": "participant_identifiers"
+        },
+        {
+          "after_sha256": "b098f518293c42fe29e6362ae6218aa4cd7fca45d39507aa0f2756aa4f9d2ada",
+          "artifact": "participant_inventory",
+          "before_sha256": "",
+          "change_kind": "added",
+          "primary_key": [
+            [
+              "participant_identifier_id",
+              "pid_d65ad7dedf6cbdac45e6f17f"
+            ]
+          ],
+          "entity_table": "participant_identifiers"
+        },
+        {
+          "after_sha256": "bcc286c5a0bb7465bd88ec66b81b689c9cffb047678249299460b1875b6fe085",
+          "artifact": "participant_inventory",
+          "before_sha256": "",
+          "change_kind": "added",
+          "primary_key": [
+            [
+              "participant_identifier_id",
+              "pid_69fe19a4dd6daec6fa300569"
+            ]
+          ],
+          "entity_table": "participant_identifiers"
+        },
+        {
+          "after_sha256": "be0aff4976028d34d9d2d7d452e592a739e21c6ae560e5e2a37a0bc3ad98a963",
+          "artifact": "participant_inventory",
+          "before_sha256": "",
+          "change_kind": "added",
+          "primary_key": [
+            [
+              "participant_identifier_id",
+              "pid_af76805274036334aa9e084f"
+            ]
+          ],
+          "entity_table": "participant_identifiers"
+        },
+        {
+          "after_sha256": "ca25a5e81260472fffd6681a6a190265b638a95d1a8bb6e33bb48c14dc6d5010",
+          "artifact": "participant_inventory",
+          "before_sha256": "",
+          "change_kind": "added",
+          "primary_key": [
+            [
+              "participant_identifier_id",
+              "pid_afea374018b1df0702ce0fcf"
+            ]
+          ],
+          "entity_table": "participant_identifiers"
+        },
+        {
+          "after_sha256": "ca9864e7be44a8ceaaedf0e1a98bc61cb8e92e93f193209ec2188a2de9a402b4",
+          "artifact": "participant_inventory",
+          "before_sha256": "",
+          "change_kind": "added",
+          "primary_key": [
+            [
+              "participant_identifier_id",
+              "pid_bb78c0bf5729549e1dfaffb1"
+            ]
+          ],
+          "entity_table": "participant_identifiers"
+        },
+        {
+          "after_sha256": "de265581a279e61201b00ad62b237ef63b297b2d25092d91b59118275603919f",
+          "artifact": "participant_inventory",
+          "before_sha256": "",
+          "change_kind": "added",
+          "primary_key": [
+            [
+              "participant_identifier_id",
+              "pid_35bcc3312199ca64c90a20e8"
+            ]
+          ],
+          "entity_table": "participant_identifiers"
+        },
+        {
+          "after_sha256": "df6ba13195dd5eda62e05cbca3ecf81f43a25f7925d9dbfc33eb36068156dc90",
+          "artifact": "participant_inventory",
+          "before_sha256": "",
+          "change_kind": "added",
+          "primary_key": [
+            [
+              "participant_identifier_id",
+              "pid_a51fbb2075ee9500a44c0ea3"
+            ]
+          ],
+          "entity_table": "participant_identifiers"
+        },
+        {
+          "after_sha256": "e4ef1a9e061059a1d2d87063771b0ef94baf81aae53a7730ef3d7937492f23be",
+          "artifact": "participant_inventory",
+          "before_sha256": "",
+          "change_kind": "added",
+          "primary_key": [
+            [
+              "participant_identifier_id",
+              "pid_6fc3afa45795fe60790c2529"
+            ]
+          ],
+          "entity_table": "participant_identifiers"
+        },
+        {
+          "after_sha256": "e7060b3f124dd8b75dd3bee23a9c8de9f784cba00aca50b999ed5effb8c1e223",
+          "artifact": "participant_inventory",
+          "before_sha256": "",
+          "change_kind": "added",
+          "primary_key": [
+            [
+              "participant_identifier_id",
+              "pid_be3ded4fc986cb684ed1ced4"
+            ]
+          ],
+          "entity_table": "participant_identifiers"
+        },
+        {
+          "after_sha256": "f7a9cfa185b0e03a60a4f6e737d3719dfececc9a48f2875c00ff2d6b88837574",
+          "artifact": "participant_inventory",
+          "before_sha256": "",
+          "change_kind": "added",
+          "primary_key": [
+            [
+              "participant_identifier_id",
+              "pid_a103d1e14787e306000db89f"
+            ]
+          ],
+          "entity_table": "participant_identifiers"
+        },
+        {
+          "after_sha256": "f7f72ab6720bd749390666401381496e68edea80d3b7319b0ae5a9acf129a2f9",
+          "artifact": "participant_inventory",
+          "before_sha256": "",
+          "change_kind": "added",
+          "primary_key": [
+            [
+              "participant_identifier_id",
+              "pid_25709f2729df5f7ffefd77c9"
+            ]
+          ],
+          "entity_table": "participant_identifiers"
+        },
+        {
+          "after_sha256": "f8eb4d3977dec0fa09cd3856c4293e21e2cfecb21cd078da5d0e8a4105d4af19",
+          "artifact": "participant_inventory",
+          "before_sha256": "",
+          "change_kind": "added",
+          "primary_key": [
+            [
+              "participant_identifier_id",
+              "pid_2a57fcece57ed030905da3f9"
+            ]
+          ],
+          "entity_table": "participant_identifiers"
+        },
+        {
+          "after_sha256": "fd32c9121ac326f5c9ad67c88e4b01c81ee2ab610138a0505d557835e3d2721a",
+          "artifact": "participant_inventory",
+          "before_sha256": "",
+          "change_kind": "added",
+          "primary_key": [
+            [
+              "participant_identifier_id",
+              "pid_bc6356c415454db66a7127b8"
+            ]
+          ],
+          "entity_table": "participant_identifiers"
+        }
+      ],
+      "change_count": 38,
+      "changes_sha256": "3c421af4fc54734bee1705ec9eba5284973cf843610f4e91450a507c30b21209"
     }
   ],
   "migration_batches": [

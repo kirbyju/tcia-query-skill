@@ -246,7 +246,17 @@ class CorrectionIdentityTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             db = root / "registry.sqlite"
-            registry.build_registry(db, observed_at="2026-09-14T12:55:00Z")
+            scoped = root / "rhuh-explanations.json"
+            scoped.write_text(json.dumps({
+                "schema_version": payload["schema_version"],
+                "explanations": [],
+                "explanation_batches": batches,
+            }))
+            registry.build_registry(
+                db,
+                observed_at="2026-09-14T12:55:00Z",
+                semantic_explanations=scoped,
+            )
             with sqlite3.connect(db) as conn:
                 effects = conn.execute(
                     """SELECT entity_table,effect_kind,before_sha256,after_sha256

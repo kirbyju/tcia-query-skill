@@ -29,6 +29,48 @@ snapshot_model = load("tcia_snapshot")
 
 
 class VocabularyTests(unittest.TestCase):
+    def test_reviewed_reference_metadata_keeps_published_source_id(self):
+        import sqlite3
+
+        kind, locator = "reviewed_aim_inventory", "references/tcga_gbm_qi_radiogenomics_aim_inventory_v1.csv"
+        legacy_locator = "/home/runner/work/tcia-query-skill/tcia-query-skill/" + locator
+        with sqlite3.connect(":memory:") as conn:
+            conn.executescript(public.SCHEMA)
+            public.insert_vocab(conn)
+            conn.execute(
+                """INSERT INTO public_non_dicom_assets
+                   (asset_id, dataset_type, short_title, asset_granularity,
+                    file_format, media_kind, imaging_domain, object_role,
+                    representation_provenance_class, source_system)
+                   VALUES ('example', 'Analysis Result', 'TCGA-GBM-QI-Radiogenomics',
+                           'file', 'XML', 'geometric_annotation', 'radiology',
+                           'aim_segmentation_annotation', 'file_inventory', 'tcia_aspera')"""
+            )
+            args = {
+                "value_role": "source_raw", "source_kind": kind,
+                "inference_method": "direct_aim_xml_attributes", "confidence": "high",
+                "priority": 110, "short_title": "TCGA-GBM-QI-Radiogenomics", "assume_new": True,
+            }
+            public.merge_image_metadata(
+                conn, "example", {"modality": "MR"}, source_locator=legacy_locator,
+                evidence={"source_file": legacy_locator, "source_row": 3}, **args,
+            )
+            published_id = conn.execute("SELECT source_id FROM public_non_dicom_metadata_sources").fetchone()[0]
+            conn.execute("DELETE FROM public_non_dicom_image_metadata")
+            public.merge_image_metadata(
+                conn, "example", {"modality": "MR"}, source_locator=locator,
+                evidence={"source_file": locator, "source_row": 3}, **args,
+            )
+            self.assertEqual(conn.execute(
+                "SELECT source_id, source_locator FROM public_non_dicom_metadata_sources"
+            ).fetchall(), [(published_id, locator)])
+            field_ids, provenance = conn.execute(
+                "SELECT field_source_ids_json, field_provenance_json FROM public_non_dicom_image_metadata"
+            ).fetchone()
+            self.assertEqual(json.loads(field_ids), {"modality": published_id})
+            self.assertEqual(json.loads(provenance)["_sources"][published_id]["source_locator"], locator)
+            self.assertEqual(json.loads(provenance)["_sources"][published_id]["evidence"]["source_file"], locator)
+
     def test_correction_assertions_are_declarative_and_evidence_linked(self):
         assertions = public.load_correction_assertions()
         self.assertEqual(assertions["brats_crosswalk"]["expected"]["brats_participants"], 1470)
@@ -1722,6 +1764,7 @@ class BuilderTests(unittest.TestCase):
                 snapshot_db=snapshot,
                 idc_db=base / "missing-idc.sqlite",
                 dataset_types=dataset_types,
+                clinical_db=base / "missing-clinical.sqlite",
                 reviewed_relationships=reviewed,
             )
             self.assertEqual(counts["linked_source_collection"], 2)

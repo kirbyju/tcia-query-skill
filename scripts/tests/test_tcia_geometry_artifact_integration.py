@@ -104,6 +104,20 @@ class GeometryArtifactIntegrationTests(unittest.TestCase):
                 ).fetchone()[0]
             self.assertNotEqual(changed_source, first_source)
 
+            for path in (first, second):
+                with sqlite3.connect(path) as conn:
+                    conn.execute("CREATE TABLE geometry_seed_meta (key TEXT, value TEXT)")
+                    conn.executemany("INSERT INTO geometry_seed_meta VALUES (?,?)", (
+                        ("scope", "public_non_dicom_current_unchanged_jobs"),
+                        ("source_seed_sha256", "a" * 64),
+                    ))
+                public_metadata.import_geometry_database(public_db, path)
+                with sqlite3.connect(public_db) as conn:
+                    source = conn.execute(
+                        "SELECT geometry_assessment_source FROM public_non_dicom_assets"
+                    ).fetchone()[0]
+                self.assertEqual(source, "geometry_results.sqlite:sha256:" + "a" * 64)
+
     def test_reset_geometry_surface_clears_evidence_and_resets_all_assets(self):
         with sqlite3.connect(":memory:") as conn:
             conn.row_factory = sqlite3.Row

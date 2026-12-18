@@ -80,6 +80,15 @@ DEFAULT_CPTAC_GBM_CODEX_INVENTORY = SKILL_ROOT / "references" / "cptac_gbm_codex
 DEFAULT_CPTAC_GBM_CODEX_PROVENANCE = SKILL_ROOT / "references" / "cptac_gbm_codex_inventory_v1.json"
 DEFAULT_TCGA_GBM_QI_AIM_INVENTORY = SKILL_ROOT / "references" / "tcga_gbm_qi_radiogenomics_aim_inventory_v1.csv"
 DEFAULT_TCGA_GBM_QI_AIM_PROVENANCE = SKILL_ROOT / "references" / "tcga_gbm_qi_radiogenomics_aim_inventory_v1.json"
+
+# Keep the published IDs for these three reference inventories. This prefix is
+# an identity namespace used for hashing only. Stored provenance uses repo paths.
+_PUBLISHED_REFERENCE_ID_ROOT = "/home/runner/work/tcia-query-skill/tcia-query-skill/"
+_PUBLISHED_REFERENCE_IDENTITIES = {
+    ("reviewed_aim_inventory", f"references/{DEFAULT_TCGA_GBM_QI_AIM_INVENTORY.name}"),
+    ("reviewed_manifest_and_dicom_digest", f"references/{DEFAULT_TCGA_LGG_MASK_INVENTORY.name}"),
+    ("reviewed_vasari_inventory", f"references/{DEFAULT_TCGA_LGG_MASK_VASARI.name}"),
+}
 DEFAULT_REVIEWED_PARTICIPANT_INVENTORY = SKILL_ROOT / "references" / "reviewed_analysis_result_participants_v1.csv"
 DEFAULT_REVIEWED_PARTICIPANT_PROVENANCE = SKILL_ROOT / "references" / "reviewed_analysis_result_participants_v1.json"
 DEFAULT_CORRECTION_ASSERTIONS = SKILL_ROOT / "references" / "correction-assertions-v1.json"
@@ -854,6 +863,12 @@ def source_meta(path: Path) -> dict[str, Any]:
     }
 
 
+def reviewed_inventory_locator(path: Path, reference: Path) -> str:
+    if path.name == reference.name:
+        return f"references/{reference.name}"
+    return f"reviewed-inventory:{path.name}"
+
+
 def file_sha256(path: Path) -> str:
     digest = hashlib.sha256()
     with path.open("rb") as handle:
@@ -1169,14 +1184,23 @@ def ingest_geometry_results(conn: sqlite3.Connection, path: Path | None) -> dict
         return counts
     if not path.is_file():
         raise FileNotFoundError(f"Geometry result database not found: {path}")
-    source_digest = file_sha256(path)
-    source_artifact = f"geometry_results.sqlite:sha256:{source_digest}"
+    result_digest = file_sha256(path)
     matched_asset_ids: set[str] = set()
     valid_asset_ids, assets_by_download = geometry_asset_index(conn)
     unmatched_examples: list[str] = []
     with closing(connect(path)) as source:
         if not table_exists(source, "geometry_assessments"):
             raise RuntimeError("Geometry result database is missing geometry_assessments")
+        # A filtered seed carries the parent release's assessments. Its SQLite
+        # bytes include run-time bookkeeping and vary between equivalent builds.
+        source_digest = result_digest
+        if table_exists(source, "geometry_seed_meta"):
+            seed_meta = dict(source.execute("SELECT key, value FROM geometry_seed_meta"))
+            if seed_meta.get("scope") == "public_non_dicom_current_unchanged_jobs":
+                source_digest = seed_meta.get("source_seed_sha256", "")
+                if not re.fullmatch(r"[a-f0-9]{64}", source_digest):
+                    raise RuntimeError("Filtered geometry seed lacks a valid parent SHA-256")
+        source_artifact = f"geometry_results.sqlite:sha256:{source_digest}"
         for row in source.execute(
             """
             SELECT assessment_id, short_title, download_id, asset_id,
@@ -1226,7 +1250,7 @@ def ingest_geometry_results(conn: sqlite3.Connection, path: Path | None) -> dict
                 ) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)
                 """,
                 (
-                    stable_id("geometry", source_digest, row["assessment_id"]),
+                    stable_id("geometry", result_digest, row["assessment_id"]),
                     asset_id,
                     str(row["analyzer"] or ""),
                     str(row["analyzer_version"] or ""),
@@ -1465,12 +1489,29 @@ def merge_image_metadata(
         "priority": priority,
         "evidence": evidence or {},
     }
-    source_id = hashlib.sha256(json_dumps(source_definition).encode("utf-8")).hexdigest()[:12]
+    identity_definition = source_definition
+    if (source_kind, source_locator) in _PUBLISHED_REFERENCE_IDENTITIES:
+        published_locator = _PUBLISHED_REFERENCE_ID_ROOT + source_locator
+        identity_definition = {
+            **source_definition,
+            "source_locator": published_locator,
+        }
+        if source_definition["evidence"].get("source_file") == source_locator:
+            identity_definition["evidence"] = {
+                **source_definition["evidence"], "source_file": published_locator,
+            }
+    source_id = hashlib.sha256(json_dumps(identity_definition).encode("utf-8")).hexdigest()[:12]
     provenance_sources[source_id] = source_definition
     conn.execute(
         "INSERT OR IGNORE INTO public_non_dicom_metadata_sources VALUES (?, ?, ?)",
         (source_id, source_kind, source_locator),
     )
+    if identity_definition is not source_definition:
+        conn.execute(
+            """UPDATE public_non_dicom_metadata_sources SET source_locator=?
+               WHERE source_id=? AND source_kind=? AND source_locator=?""",
+            (source_locator, source_id, source_kind, identity_definition["source_locator"]),
+        )
     changed = 0
     for field_name, raw_value in values.items():
         if not meaningful_metadata_value(raw_value):
@@ -3231,6 +3272,7 @@ def ingest_tcga_gbm_qi_aim_inventory(
     rows, provenance = load_tcga_gbm_qi_aim_inventory(
         inventory_path, provenance_path
     )
+    inventory_locator = reviewed_inventory_locator(inventory_path, DEFAULT_TCGA_GBM_QI_AIM_INVENTORY)
     with closing(connect(snapshot_db)) as source:
         dataset_present = source.execute(
             """SELECT 1 FROM agent_current_downloads
@@ -3342,7 +3384,7 @@ def ingest_tcga_gbm_qi_aim_inventory(
             reviewed_at,
             json_dumps(
                 {
-                    "source_file": str(provenance_path),
+                    "source_file": reviewed_inventory_locator(provenance_path, DEFAULT_TCGA_GBM_QI_AIM_PROVENANCE),
                     "source_zip_sha256": provenance.get("source_zip_sha256"),
                     "source_collection": "TCGA-GBM",
                 }
@@ -3362,7 +3404,7 @@ def ingest_tcga_gbm_qi_aim_inventory(
             "asset", "tcga_gbm_qi_aim_xml", "45557", row["file_name"]
         )
         evidence = {
-            "source_file": str(inventory_path),
+            "source_file": inventory_locator,
             "source_row": row_number,
             "patient_id": patient_id,
             "study_instance_uid": study_uid,
@@ -3489,7 +3531,7 @@ def ingest_tcga_gbm_qi_aim_inventory(
             },
             value_role="source_raw",
             source_kind="reviewed_aim_inventory",
-            source_locator=str(inventory_path),
+            source_locator=inventory_locator,
             inference_method="direct_aim_xml_attributes",
             confidence="high",
             priority=110,
@@ -3552,6 +3594,8 @@ def ingest_tcga_lgg_mask_inventory(
     required = (mask_inventory_path, vasari_inventory_path, provenance_path)
     if not all(path.is_file() for path in required):
         return counts
+    mask_locator = reviewed_inventory_locator(mask_inventory_path, DEFAULT_TCGA_LGG_MASK_INVENTORY)
+    vasari_locator = reviewed_inventory_locator(vasari_inventory_path, DEFAULT_TCGA_LGG_MASK_VASARI)
     provenance = json.loads(provenance_path.read_text(encoding="utf-8"))
     expected = provenance.get("counts") or {}
     reference_files = provenance.get("reference_files") or {}
@@ -3608,7 +3652,10 @@ def ingest_tcga_lgg_mask_inventory(
             "Patient folders provide TCGA-LGG PatientIDs and every MATLAB filename exactly matches one Series Instance UID in both the published manifest and DICOM digest.",
             page_url,
             reviewed_at,
-            json_dumps({"source_file": str(provenance_path), "review_status": provenance.get("review_status")}),
+            json_dumps({
+                "source_file": reviewed_inventory_locator(provenance_path, DEFAULT_TCGA_LGG_MASK_PROVENANCE),
+                "review_status": provenance.get("review_status"),
+            }),
         ),
     )
 
@@ -3625,7 +3672,7 @@ def ingest_tcga_lgg_mask_inventory(
             "asset", "tcga_lgg_mask", "45753", package_path, subject_id
         )
         evidence = {
-            "source_file": str(mask_inventory_path),
+            "source_file": mask_locator,
             "source_row": row_number,
             "series_instance_uid": series_uid,
             "study_instance_uid": row["study_instance_uid"],
@@ -3748,7 +3795,7 @@ def ingest_tcga_lgg_mask_inventory(
             },
             value_role="source_raw",
             source_kind="reviewed_manifest_and_dicom_digest",
-            source_locator=str(mask_inventory_path),
+            source_locator=mask_locator,
             inference_method="package_patient_and_exact_series_uid",
             confidence="high",
             priority=110,
@@ -3828,7 +3875,7 @@ def ingest_tcga_lgg_mask_inventory(
         subject_id = str(row["subject_id"]).strip()
         complete_numeric = int(row["complete_numeric"])
         evidence = {
-            "source_file": str(vasari_inventory_path),
+            "source_file": vasari_locator,
             "source_row": int(row["source_row"]),
             "complete_numeric": bool(complete_numeric),
             "non_numeric_or_missing_fields": json.loads(
@@ -3884,7 +3931,7 @@ def ingest_tcga_lgg_mask_inventory(
         },
         value_role="source_raw",
         source_kind="reviewed_vasari_inventory",
-        source_locator=str(vasari_inventory_path),
+        source_locator=vasari_locator,
         inference_method="participant_row_inventory",
         confidence="high",
         priority=110,
@@ -3975,7 +4022,10 @@ def ingest_tcga_lgg_mask_inventory(
             "The VASARI CSV contains 188 participant rows; mixed-case source spellings are normalized and TCGA-EZ-7264A is retained as a curator-reviewed alias of TCGA-EZ-7264. The PDF is companion feature documentation.",
             page_url,
             reviewed_at,
-            json_dumps({"source_file": str(provenance_path), "review_status": provenance.get("review_status")}),
+            json_dumps({
+                "source_file": reviewed_inventory_locator(provenance_path, DEFAULT_TCGA_LGG_MASK_PROVENANCE),
+                "review_status": provenance.get("review_status"),
+            }),
         ),
     )
     add_dataset_metadata_note(
