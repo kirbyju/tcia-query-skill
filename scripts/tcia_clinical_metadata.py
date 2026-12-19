@@ -9868,8 +9868,6 @@ def build(args: argparse.Namespace) -> None:
     )
     conn.commit()
 
-    # Import secondary sources only after official/IDC rows establish the
-    # TCIA subject allowlist.
     if args.legacy_seed_db:
         seed_counts = import_legacy_seed(
             conn,
@@ -9877,6 +9875,21 @@ def build(args: argparse.Namespace) -> None:
             allowed_short_titles,
         )
         insert_meta(conn, "legacy_seed_counts", seed_counts)
+    elif previous_db and previous_db.exists():
+        copied = copy_nonofficial_previous(
+            conn,
+            previous_db,
+            allowed_short_titles,
+            excluded_source_kinds={"cda"},
+        )
+        insert_meta(conn, "previous_nonofficial_sources_reused", copied)
+
+    # Include the reviewed imaging cohorts in CDA's exact-ID allowlist.
+    reviewed_id_cohort_result = promote_reviewed_official_id_cohorts(conn, snapshot_db)
+    insert_meta(conn, "reviewed_official_id_cohort_result", reviewed_id_cohort_result)
+    conn.commit()
+
+    if args.legacy_seed_db:
         cda_result = {
             "status": "legacy_seed",
             "release_fingerprint": "",
@@ -9891,14 +9904,6 @@ def build(args: argparse.Namespace) -> None:
             no_fetch=args.no_fetch_cda,
             batch_size=args.cda_batch_size,
         )
-        if previous_db and previous_db.exists():
-            copied = copy_nonofficial_previous(
-                conn,
-                previous_db,
-                allowed_short_titles,
-                excluded_source_kinds={"cda"},
-            )
-            insert_meta(conn, "previous_nonofficial_sources_reused", copied)
     insert_meta(conn, "cda_clinical_result", cda_result)
     insert_meta(
         conn,
@@ -9956,14 +9961,6 @@ def build(args: argparse.Namespace) -> None:
         conn,
         "hungarian_colorectal_icd10_result",
         hungarian_colorectal_result,
-    )
-    reviewed_id_cohort_result = promote_reviewed_official_id_cohorts(
-        conn, snapshot_db
-    )
-    insert_meta(
-        conn,
-        "reviewed_official_id_cohort_result",
-        reviewed_id_cohort_result,
     )
     insert_meta(conn, "verified_inventory_cohort_result", promote_verified_inventory_cohorts(conn))
     tompei_cmmd_result = promote_tompei_cmmd_package_cohort(

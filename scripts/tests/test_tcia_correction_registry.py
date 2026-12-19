@@ -387,9 +387,15 @@ class CorrectionIdentityTests(unittest.TestCase):
         payload = json.loads(source.read_text())
         batches = payload["aggregate_explanation_batches"]
         self.assertEqual(payload["schema_version"], 4)
-        self.assertEqual(len(batches), 140)
-        self.assertEqual(sum(batch["change_count"] for batch in batches), 2812219)
+        self.assertEqual(len(batches), 139)
+        self.assertEqual(sum(batch["change_count"] for batch in batches), 2694993)
         by_id = {batch["batch_id"]: batch for batch in batches}
+        inheritance_batch = by_id["idc-v26-clinical-inheritance-provenance-2026-12-18"]
+        self.assertEqual(inheritance_batch["change_kind_counts"], {"modified": 17426})
+        self.assertEqual(
+            inheritance_batch["changes_sha256"],
+            "5929875e10d1e4c7d01dcf20328070bd404503237260af306663ea722e7e0ead",
+        )
         self.assertEqual(
             by_id["pathdb-wordpress-canonical-alias-assets-2026-11-23"]["change_kind_counts"],
             {"added": 171743, "removed": 171743},
