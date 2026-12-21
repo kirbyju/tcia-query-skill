@@ -5299,6 +5299,94 @@ W22,file-2
             self.assertEqual(resolved[0], resolved[1])
         self.assertEqual(observed[0], observed[1])
 
+    def test_idc_reviewed_aliases_keep_clinical_ids_and_raw_source_rows(self) -> None:
+        cases = [
+            (
+                "CBIS-DDSM", "cbis_ddsm", "cbis_ddsm_calc_case_description_test_set",
+                "P_00038", "Calc-Test_P_00038_LEFT_CC_1",
+                {"patient_id": "P_00038", "image_file_path": "Calc-Test_P_00038_LEFT_CC/study/series/file.dcm"},
+                "pathology", "pathological grading (differentiation)",
+                "Well differentiated", "Poorly differentiated",
+            ),
+            (
+                "ACRIN-FLT-Breast", "acrin_flt_breast", "acrin_flt_breast_A0",
+                "ACRIN-FLT_Breast_016", "ACRIN-FLT-Breast_016", {"cn": "16"},
+                "entryage", "age at enrollment", "52", "55",
+            ),
+        ]
+        with tempfile.TemporaryDirectory() as directory:
+            for title, collection, table, case_id, alias, fields, column, label, value, changed_value in cases:
+                with self.subTest(dataset=title):
+                    class Client:
+                        indices_data_dir = "/tmp/idc-index-data/26.0.0"
+                        clinical_index = CLINICAL.SimpleFrame(
+                            ["collection_id", "short_table_name", "column", "column_label"],
+                            [{"collection_id": collection, "short_table_name": table,
+                              "column": column, "column_label": label}],
+                        )
+                        index = CLINICAL.SimpleFrame(
+                            ["collection_id", "PatientID"], [{"collection_id": collection, "PatientID": alias}],
+                        )
+
+                        def __init__(self, raw_id, source_value):
+                            self.row = {**fields, "dicom_patient_id": raw_id, column: source_value}
+
+                        def get_idc_version(self):
+                            return "v26"
+
+                        def fetch_index(self, _name):
+                            pass
+
+                        def get_clinical_table(self, _table_name):
+                            return CLINICAL.SimpleFrame(list(self.row), [self.row])
+
+                    prior_path = Path(directory) / f"{collection}.sqlite"
+                    baseline = CLINICAL.init_db(prior_path, replace=True)
+                    with baseline:
+                        CLINICAL.ingest_idc_clinical(
+                            baseline, allowed_short_titles={title}, previous_db=None,
+                            refresh=True, no_fetch=False, client=Client(case_id, value),
+                        )
+                    expected = [tuple(row) for row in baseline.execute(
+                        "SELECT fact_id, subject_id, value_text FROM clinical_facts"
+                    )]
+                    self.assertTrue(expected)
+                    baseline.close()
+                    live = CLINICAL.init_db(Path(":memory:"), replace=False)
+                    self.addCleanup(live.close)
+                    CLINICAL.ingest_idc_clinical(
+                        live, allowed_short_titles={title}, previous_db=prior_path,
+                        refresh=True, no_fetch=False, client=Client(alias, value),
+                    )
+                    self.assertEqual([tuple(row) for row in live.execute(
+                        "SELECT fact_id, subject_id, value_text FROM clinical_facts"
+                    )], expected)
+                    self.assertEqual(live.execute(
+                        "SELECT json_extract(row_json, '$.dicom_patient_id') FROM clinical_rows"
+                    ).fetchone()[0], alias)
+                    changed = CLINICAL.init_db(Path(":memory:"), replace=False)
+                    self.addCleanup(changed.close)
+                    CLINICAL.ingest_idc_clinical(
+                        changed, allowed_short_titles={title}, previous_db=prior_path,
+                        refresh=True, no_fetch=False, client=Client(alias, changed_value),
+                    )
+                    found = changed.execute(
+                        "SELECT fact_id, subject_id, value_text FROM clinical_facts"
+                    ).fetchone()
+                    self.assertNotEqual(found[0], expected[0][0])
+                    self.assertEqual(tuple(found)[1:], (case_id, changed_value))
+
+    def test_idc_reviewed_aliases_require_the_source_case_and_remain_dataset_scoped(self) -> None:
+        mapping = CLINICAL.idc_reviewed_clinical_id
+        cbis = {
+            "patient_id": "P_00038", "dicom_patient_id": "Calc-Test_P_00039_LEFT_CC_1",
+            "image_file_path": "Calc-Test_P_00038_LEFT_CC/study/series/file.dcm",
+        }
+        flt = {"dicom_patient_id": "ACRIN-FLT-Breast_016", "cn": "17"}
+        self.assertIsNone(mapping("CBIS-DDSM", "cbis_ddsm_calc_case_description_test_set", cbis))
+        self.assertIsNone(mapping("ACRIN-FLT-Breast", "acrin_flt_breast_A0", flt))
+        self.assertIsNone(mapping("Other", "acrin_flt_breast_A0", {**flt, "cn": "16"}))
+
     def test_idc_dictionary_lineage_and_image_linked_view(self) -> None:
         class FakeIDCClient:
             def __init__(self) -> None:

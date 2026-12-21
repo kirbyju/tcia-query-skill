@@ -44,6 +44,11 @@ from pathlib import Path
 from typing import Any, Iterable
 from xml.etree import ElementTree
 
+try:
+    from tcia_reviewed_identity import idc_reviewed_clinical_id
+except ModuleNotFoundError:
+    from scripts.tcia_reviewed_identity import idc_reviewed_clinical_id
+
 
 SCHEMA_VERSION = 18
 CLINICAL_ASSET = "clinical_metadata.sqlite.gz"
@@ -3749,6 +3754,11 @@ def idc_prior_row_ids(
                WHERE short_title=? AND source_id=? AND table_name=?
                ORDER BY source_row_id""", (short_title, source_id, table_name),
         ):
+            if short_title in {"CBIS-DDSM", "ACRIN-FLT-Breast"}:
+                row = json.loads(row_json)
+                reviewed_id = idc_reviewed_clinical_id(short_title, table_name, row)
+                if reviewed_id and row.get("dicom_patient_id") != reviewed_id:
+                    row_json = json_dumps({**row, "dicom_patient_id": reviewed_id})
             result[subject_key, row_json].append(row_id)
     return result
 
@@ -4078,6 +4088,8 @@ def ingest_idc_clinical(
                 subject_id = clean_value(record.get("dicom_patient_id"))
                 if not subject_id:
                     continue
+                reviewed_id = idc_reviewed_clinical_id(short_title, table_name, record)
+                subject_id = reviewed_id or subject_id
                 normalized_subject = normalize_subject(subject_id)
                 has_imaging = normalized_subject in imaging_by_collection.get(
                     collection_id, set()
@@ -4088,14 +4100,16 @@ def ingest_idc_clinical(
                 # instead of copying every row into every collection.
                 if table_collection_counts.get(table_name, 0) > 1 and not has_imaging:
                     continue
-                row_json = json_dumps({
-                    str(key): clean_value(value) for key, value in record.items()
-                })
+                cleaned_row = {str(key): clean_value(value) for key, value in record.items()}
+                row_json = json_dumps(cleaned_row)
                 record_bytes = row_json.encode("utf-8") + b"\n"
                 artifact_digest.update(record_bytes)
                 artifact_bytes += len(record_bytes)
                 subject_key = f"{normalize_name(short_title)}:{normalized_subject}"
-                row_key = (subject_key, row_json)
+                identity_json = row_json
+                if reviewed_id and cleaned_row["dicom_patient_id"] != reviewed_id:
+                    identity_json = json_dumps({**cleaned_row, "dicom_patient_id": reviewed_id})
+                row_key = (subject_key, identity_json)
                 if prior_ids[row_key]:
                     source_row_id = prior_ids[row_key].popleft()
                 else:

@@ -8,6 +8,50 @@ from contextlib import closing
 from pathlib import Path
 
 DEFAULT_REFERENCE = Path(__file__).resolve().parents[1] / 'references/reviewed_participant_identity_v1.json'
+CBIS_CASE_TABLES = frozenset(
+    f"cbis_ddsm_{kind}_case_description_{split}_set"
+    for kind in ("calc", "mass") for split in ("train", "test")
+)
+CBIS_SCAN_ID = re.compile(
+    r"(?:(?:Calc|Mass)-(?:Test|Training)_)?(P_\d{5})_"
+    r"(?:LEFT|RIGHT)_(?:CC|MLO)(?:_\d+)?(?:\.dcm)?"
+)
+
+
+def cbis_case_id(row: dict[str, object]) -> str | None:
+    """Verify case ownership with the row's explicit case ID and image path."""
+    case = row.get("patient_id")
+    if not isinstance(case, str) or not re.fullmatch(r"P_\d{5}", case):
+        return None
+    prefixes = tuple(
+        f"{kind}-{split}_{case}_"
+        for kind in ("Calc", "Mass") for split in ("Test", "Training")
+    )
+    if any(str(row.get(field, "")).startswith(prefixes) for field in (
+        "image_file_path", "cropped_image_file_path", "roi_mask_file_path",
+    )):
+        return case
+    return None
+
+
+def idc_reviewed_clinical_id(
+    short_title: str, table_name: str, row: dict[str, object],
+) -> str | None:
+    """Return the published clinical key spelling for a verified IDC alias."""
+    raw_id = str(row.get("dicom_patient_id") or "").strip()
+    if short_title == "CBIS-DDSM" and table_name in CBIS_CASE_TABLES:
+        case = cbis_case_id(row)
+        scan = CBIS_SCAN_ID.fullmatch(raw_id)
+        if case and (raw_id == case or (scan and scan[1] == case)):
+            return case
+    if short_title == "ACRIN-FLT-Breast" and re.fullmatch(r"acrin_flt_breast_[A-Z0-9]{2}", table_name):
+        alias = re.fullmatch(r"ACRIN-FLT[-_]Breast_(\d{3})", raw_id)
+        case = str(row.get("cn") or "").strip()
+        if alias and re.fullmatch(r"[0-9]{1,3}", case) and alias[1] == case.zfill(3):
+            # Keep the published IDC clinical spelling. The TCIA workbook
+            # already supplies its own independently linked summary.
+            return f"ACRIN-FLT_Breast_{alias[1]}"
+    return None
 
 
 def merge_alias(conn, alias_key, canonical_key):
@@ -41,28 +85,19 @@ def apply_cbis_ddsm_aliases(conn, clinical_db, *, api):
         for subject_id, table, payload, digest in source.execute(
             "SELECT subject_id,table_name,row_json,row_sha256 FROM clinical_rows "
             "WHERE short_title='CBIS-DDSM'"):
-            if table not in {
-                f'cbis_ddsm_{kind}_case_description_{split}_set'
-                for kind in ('calc', 'mass') for split in ('train', 'test')
-            }:
+            if table not in CBIS_CASE_TABLES:
                 continue
             row = json.loads(payload)
-            # Require the source's own patient field, not an inferred owner.
-            if row.get('patient_id') != subject_id or not re.fullmatch(r'P_\d{5}', subject_id):
-                raise RuntimeError('CBIS-DDSM clinical patient identity mismatch')
-            if not any(str(row.get(field, '')).startswith(
-                (f'Calc-Test_{subject_id}_', f'Calc-Training_{subject_id}_',
-                 f'Mass-Test_{subject_id}_', f'Mass-Training_{subject_id}_'))
-                for field in ('image_file_path', 'cropped_image_file_path', 'roi_mask_file_path')):
-                raise RuntimeError('CBIS-DDSM source row lacks its patient-specific image path')
+            if cbis_case_id(row) != subject_id:
+                raise RuntimeError('CBIS-DDSM clinical case ID or patient-specific image path mismatch')
+            if row.get("dicom_patient_id") not in (None, subject_id):
+                if idc_reviewed_clinical_id("CBIS-DDSM", table, row) != subject_id:
+                    raise RuntimeError('CBIS-DDSM clinical scan ID disagrees with the source case')
             owners.setdefault(subject_id, []).append(digest)
-    pattern = re.compile(
-        r'(?:(?:Calc|Mass)-(?:Test|Training)_)?(P_\d{5})_'
-        r'(?:LEFT|RIGHT)_(?:CC|MLO)(?:_\d+)?(?:\.dcm)?')
     rows = conn.execute("SELECT participant_key,display_participant_id FROM participants "
                         "WHERE dataset_type='Collection' AND short_title='CBIS-DDSM'").fetchall()
     for alias_key, raw in rows:
-        match = pattern.fullmatch(raw)
+        match = CBIS_SCAN_ID.fullmatch(raw)
         if not match or match[1] not in owners:
             continue
         canonical_key = api.participant_key('Collection', 'CBIS-DDSM', match[1])
