@@ -53,7 +53,7 @@
     "references/cptac_gbm_codex_inventory_v1.csv": "650f0c09da49a17ba58f10d861a0b80519e5aeeeaf745186f542e80ea19ada4d",
     "references/cptac_gbm_codex_inventory_v1.json": "6515bf199d8e84e28d48e6bf7b2ee0bceeeee66d41e719bf31d02c6befe94c00",
     "references/datacite-doi-relationships.md": "c47670a13b47701a6a3a39962b42e2afa67c5c34c13e9aa5cc15c5f34fc5c3db",
-    "references/download-requirements.md": "d191beba689e0aafe960024bdb1dbde55c78b9e85dfa26f850113da6637c9a8f",
+    "references/download-requirements.md": "e30b8286cfa90ffe636038b3cff4f52018fbbde0e5cf97316a622aa7da7c4813",
     "references/duke_breast_cancer_mri_nrrd_participants_v1.json": "358ce131c3a1e9573041494a2217155360fde9d4943bd3cf8d330d0aea7b5fe0",
     "references/duke_breast_cancer_mri_nrrd_test_ids_v1.csv": "b58fe90e61a6a93e2aa1893c27bcd3901f41b872e3405a4c7089e7f223d7dcc9",
     "references/duke_breast_cancer_mri_nrrd_train_ids_v1.csv": "095de7febcc37a8665a51ff60c5266a54454055b6a2d8d76ab96a7cfdafd76db",
@@ -202,6 +202,6 @@
     "scripts/tests/test_tcia_v2_staging.py": "e4c33f3dfd9b6d3ced7deecf8dc3fa6aa487737d42f90fe4522e39b40889bdf4"
   },
   "schema_version": 1,
-  "skill_version": "2026.12.21.2",
-  "updated_at_utc": "2026-12-21T17:19:31.771220+00:00"
+  "skill_version": "2026.12.21.3",
+  "updated_at_utc": "2026-12-21T17:25:48.276893+00:00"
 }
