@@ -67,7 +67,9 @@ CONTROLLED_ACCESS_PRODUCER_PATHS = {
 
 CLINICAL_PRODUCER_PATHS = {
     "requirements-build.lock",
+    "references/cda-december-2026-resolutions.json",
     "references/reviewed_analysis_result_participants_v1.csv",
+    "scripts/tcia_cda_reviewed_resolutions.py",
     "scripts/tcia_clinical_metadata.py",
     "scripts/tcia_dicom_source_scope.py",
 }

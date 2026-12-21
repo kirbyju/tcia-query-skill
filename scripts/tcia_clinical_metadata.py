@@ -1577,7 +1577,7 @@ def canonical_display_map(
         """SELECT concept, value_normalized, value_resolved,
                   COUNT(*) AS frequency, MAX(source_priority) AS max_priority
            FROM clinical_facts
-           WHERE qc_excluded = 0
+           WHERE qc_excluded = 0 AND source_kind <> 'cda_review_history'
            GROUP BY concept, value_normalized, value_resolved
            ORDER BY concept, value_normalized"""
     ).fetchall()
@@ -3108,6 +3108,7 @@ def copy_nonofficial_previous(
                       'gdc_tcga_primary_stage',
                       'gdc_tcga_vital_status',
                       'gdc_tcga_kirc_sex_at_birth',
+                      'cda_review_history',
                       'tcia_collection_subject_inheritance',
                       'wordpress_dataset_inference')"""
         ).fetchall()
@@ -8637,7 +8638,12 @@ def materialize_clinical_qc(conn: sqlite3.Connection) -> dict[str, int]:
     }
 
 
-def materialize_subjects(conn: sqlite3.Connection) -> None:
+def materialize_subjects(
+    conn: sqlite3.Connection,
+    reviewed: dict[tuple[str, str], tuple[str, str]] | None = None,
+) -> None:
+    reviewed = reviewed or {}
+    pending = set(reviewed)
     conn.execute("DELETE FROM clinical_subjects")
     display_values = canonical_display_map(conn)
     cursor = conn.execute(
@@ -8693,7 +8699,16 @@ def materialize_subjects(conn: sqlite3.Connection) -> None:
                 for fact in grouped.get("vital_status", ())
             ):
                 continue
-            if concept in TYPED_STAGE_CONCEPTS:
+            reviewed_value = reviewed.get((subject_key, concept))
+            if reviewed_value is not None:
+                fact_id, value = reviewed_value
+                winner = next(
+                    (fact for fact in concept_facts if fact["fact_id"] == fact_id), None
+                )
+                if winner is None:
+                    raise ValueError(f"Missing eligible reviewed CDA fact for {subject_key}/{concept}")
+                pending.remove((subject_key, concept))
+            elif concept in TYPED_STAGE_CONCEPTS:
                 winner = next(
                     (fact for fact in concept_facts if fact["source_kind"] in
                      {"gdc_tcga_primary_stage", "tcia_collection_subject_inheritance"}),
@@ -8717,8 +8732,10 @@ def materialize_subjects(conn: sqlite3.Connection) -> None:
                 )
             else:
                 winner = concept_facts[0]
-            resolved[concept] = display_values.get(
-                (concept, winner["value_normalized"]), winner["value_resolved"]
+            resolved[concept] = (
+                value if reviewed_value is not None else display_values.get(
+                    (concept, winner["value_normalized"]), winner["value_resolved"]
+                )
             )
             resolved_sources[concept] = {
                 "source_kind": winner["source_kind"],
@@ -8782,6 +8799,8 @@ def materialize_subjects(conn: sqlite3.Connection) -> None:
         current_key = fact["subject_key"]
         current_facts.append(fact)
     write_subject(current_facts)
+    if pending:
+        raise ValueError(f"Unmaterialized reviewed CDA fields: {sorted(pending)}")
 
 
 def harmonize_nlst_clinical_facts(conn: sqlite3.Connection) -> dict[str, int]:
@@ -10003,13 +10022,20 @@ def build(args: argparse.Namespace) -> None:
         insert_meta(conn, "ucsd_v1_scan_age_hold", ucsd_age_hold)
     # Resolve source Collection subjects first, then use WordPress-confirmed
     # relationships plus exact PatientID matches to backfill Analysis Results.
+    from tcia_cda_reviewed_resolutions import reviewed_resolutions
+
     materialize_clinical_qc(conn)
-    materialize_subjects(conn)
+    reviewed_cda, reviewed_cda_result = reviewed_resolutions(
+        conn, previous_db, cda_result.get("release_fingerprint", ""), stable_id=stable_id
+    )
+    if reviewed_cda_result is not None:
+        insert_meta(conn, "cda_reviewed_resolutions", reviewed_cda_result)
+    materialize_subjects(conn, reviewed_cda)
     inheritance_result = inherit_analysis_result_clinical_facts(
         conn, snapshot_db, manifest_scope=manifest_scope
     )
     qc_result = materialize_clinical_qc(conn)
-    materialize_subjects(conn)
+    materialize_subjects(conn, reviewed_cda)
     source_fingerprints = [
         tuple(row)
         for row in conn.execute(
@@ -10082,6 +10108,7 @@ def build(args: argparse.Namespace) -> None:
                         "idc_version": manifest_scope["idc_version"],
                         "relationships": manifest_scope["relationships"],
                     } if manifest_scope is not None else None),
+                    *([reviewed_cda_result] if reviewed_cda_result is not None else []),
                 ]
             )
         ),
