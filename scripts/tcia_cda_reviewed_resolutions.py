@@ -136,6 +136,55 @@ def _retain_missing_ctdc_status(conn, previous, decision, stable_id):
     return fact_id
 
 
+def _retain_treatment_history(conn, previous, events, stable_id):
+    """Restore linked CTDC rows without selecting a participant-level therapy."""
+    seen = set()
+    for event in events:
+        subject = event["subject"]
+        source = "cda:" + subject.split(":")[0]
+        active = conn.execute(
+            """SELECT 1 FROM clinical_facts f JOIN clinical_rows r USING (source_row_id)
+               WHERE f.subject_key=? AND f.source_id=? AND f.source_kind='cda'
+                 AND r.table_name='cda.observation'
+                 AND json_extract(r.row_json, '$.data_source')='CTDC'
+                 AND json_extract(r.row_json, '$.subject_id')=? LIMIT 1""",
+            (subject, source, event["ctdc_subject_id"]),
+        ).fetchone()
+        current = conn.execute(
+            """SELECT 1 FROM clinical_facts WHERE subject_key=? AND source_kind!=?
+               AND concept IN ('treatment_type','therapeutic_agent','treatment_anatomic_site')
+               LIMIT 1""", (subject, HISTORY_KIND),
+        ).fetchone()
+        if not active or current:
+            raise ValueError(f"Changed December CTDC treatment evidence for {subject}")
+        row_ids = set()
+        for concept, evidence in event["fields"].items():
+            decision = dict(subject=subject, concept=concept, historical_source_id=source,
+                            retained_evidence=dict(evidence, row_sha256=event["row_sha256"]))
+            fact_id = _recover_observation(conn, previous, decision, stable_id)
+            row = conn.execute(
+                """SELECT r.source_row_id, r.row_json FROM clinical_facts f
+                   JOIN clinical_rows r USING (source_row_id)
+                   JOIN clinical_sources s ON s.source_id=f.source_id
+                   WHERE f.fact_id=? AND f.source_kind=? AND f.source_id=?
+                     AND s.source_date='2026-09-24' AND r.table_name='cda.treatment'""",
+                (fact_id, HISTORY_KIND, f"{HISTORY_KIND}:{source}"),
+            ).fetchone()
+            if not row:
+                raise ValueError(f"Unexpected CTDC treatment source for {subject}")
+            row_ids.add(row[0])
+            record = json.loads(row[1])
+        if len(row_ids) != 1 or seen.intersection(row_ids):
+            raise ValueError(f"Invalid CTDC treatment linkage for {subject}")
+        fields = {k for k in ("treatment_type", "therapeutic_agent", "treatment_anatomic_site")
+                  if record.get(k)}
+        if (record["data_source"] != "CTDC" or record["subject_id"] != event["ctdc_subject_id"]
+                or fields != set(event["fields"])):
+            raise ValueError(f"Incomplete CTDC treatment evidence for {subject}")
+        seen.update(row_ids)
+    return len(seen)
+
+
 def reviewed_resolutions(conn, previous_db, release_fingerprint, *, stable_id):
     raw = REFERENCE.read_bytes()
     review = json.loads(raw)
@@ -148,6 +197,9 @@ def reviewed_resolutions(conn, previous_db, release_fingerprint, *, stable_id):
         if previous_db is not None and previous_db.is_file():
             previous = sqlite3.connect(f"{previous_db.resolve().as_uri()}?mode=ro", uri=True)
             previous.row_factory = sqlite3.Row
+        treatment_rows = _retain_treatment_history(
+            conn, previous, review.get("historical_treatments", []), stable_id
+        )
         approved = 0
         historical = 0
         for decision in review["decisions"]:
@@ -181,6 +233,7 @@ def reviewed_resolutions(conn, previous_db, release_fingerprint, *, stable_id):
         "approved": approved,
         "held": len(resolutions) - approved,
         "historical_observations": historical,
+        "historical_treatment_rows": treatment_rows,
         "review_manifest_sha256": hashlib.sha256(raw).hexdigest(),
         "reviewed_source_report_digest": review["reviewed_source_report_digest"],
     }

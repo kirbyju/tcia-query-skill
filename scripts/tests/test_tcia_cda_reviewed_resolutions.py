@@ -76,3 +76,67 @@ class MissingStatusTest(unittest.TestCase):
         self.previous = None
         with self.assertRaisesRegex(ValueError, "Missing reviewed CDA observation"):
             self.resolve()
+
+    def add_treatment_history(self):
+        import sqlite3
+
+        old = sqlite3.connect(self.previous)
+        old.row_factory = sqlite3.Row
+        self.addCleanup(old.close)
+        events = []
+        for number, values in enumerate((
+            {"treatment_type": "targeted drug therapy"},
+            {"treatment_type": "RT + Chemo", "treatment_anatomic_site": "parietal lobe"},
+            {"treatment_type": "non-targeted drug therapy", "therapeutic_agent": "Temozolomide"},
+        ), 2):
+            c.insert_row_and_facts(
+                old, source_id="cda:cmbmel", source_kind="cda", short_title="CMB-MEL",
+                subject_id="MSB-TEST", table_name="cda.treatment", row_number=number,
+                row={"data_source": "CTDC", "subject_id": "cmb_mel.MSB-TEST", **values},
+                facts=[(k, v, k, None) for k, v in values.items()],
+            )
+            fields = old.execute(
+                "SELECT concept, fact_id, row_sha256, value_normalized FROM clinical_facts "
+                "JOIN clinical_rows USING (source_row_id) WHERE row_number=?", (number,),
+            ).fetchall()
+            events.append(dict(
+                subject="cmbmel:msb-test", ctdc_subject_id="cmb_mel.MSB-TEST",
+                row_sha256=fields[0]["row_sha256"],
+                fields={f["concept"]: dict(fact_id=f["fact_id"], value_normalized=f["value_normalized"])
+                        for f in fields},
+            ))
+        old.commit()
+        data = json.loads(review.REFERENCE.read_text())
+        data["historical_treatments"] = events
+        review.REFERENCE.write_text(json.dumps(data))
+
+    def test_treatment_history_keeps_event_links_without_summary_fields(self):
+        self.add_treatment_history()
+        result, meta = self.resolve()
+        self.assertEqual(meta["historical_treatment_rows"], 3)
+        self.assertEqual(self.resolve(), (result, meta))
+        c.materialize_clinical_qc(self.db)
+        c.materialize_subjects(self.db, result)
+        values = json.loads(self.db.execute("SELECT resolved_values_json FROM clinical_subjects").fetchone()[0])
+        self.assertFalse({"treatment_type", "therapeutic_agent", "treatment_anatomic_site"} & values.keys())
+        rows = self.db.execute(
+            "SELECT r.row_json, count(*) FROM clinical_rows r JOIN clinical_facts USING(source_row_id) "
+            "WHERE table_name='cda.treatment' GROUP BY r.source_row_id"
+        )
+        counts = {json.loads(row[0])["treatment_type"]: row[1] for row in rows}
+        self.assertEqual(counts, {"targeted drug therapy": 1, "RT + Chemo": 2,
+                                  "non-targeted drug therapy": 2})
+
+    def test_missing_treatment_field_requires_review(self):
+        self.add_treatment_history()
+        data = json.loads(review.REFERENCE.read_text())
+        del data["historical_treatments"][1]["fields"]["treatment_anatomic_site"]
+        review.REFERENCE.write_text(json.dumps(data))
+        with self.assertRaisesRegex(ValueError, "Incomplete CTDC treatment"):
+            self.resolve()
+
+    def test_returning_treatment_blocks_history(self):
+        self.add_treatment_history()
+        self.add_observation(self.db, "treatment_type", "RT + Chemo")
+        with self.assertRaisesRegex(ValueError, "Changed December CTDC treatment"):
+            self.resolve()

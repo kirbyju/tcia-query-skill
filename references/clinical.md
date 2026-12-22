@@ -974,3 +974,12 @@ blocks the decision. Each retained value requires its exact historical fact
 and source row from the predecessor or a prior replay. These decisions are
 scoped to the reviewed December CDA fingerprint and do not apply automatically
 to future releases.
+
+### Historical CMB treatment events
+
+The December review retains 21 September CTDC treatment rows for 10 CMB
+participants as evidence only. The manifest binds all fields on each row to
+the same source hash. Keep the original row links when reading the history.
+Historical treatment facts do not supply a participant-level treatment type,
+agent or anatomical site. A returning treatment fact, changed CTDC identity
+or missing historical field requires another review.

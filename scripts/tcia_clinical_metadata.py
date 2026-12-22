@@ -9198,6 +9198,7 @@ def materialize_subjects(
            JOIN clinical_sources s USING (source_id)
            JOIN clinical_rows r USING (source_row_id)
            WHERE f.qc_excluded = 0
+             AND NOT (f.source_kind='cda_review_history' AND r.table_name='cda.treatment')
            ORDER BY f.subject_key, f.concept, f.source_priority DESC,
                     COALESCE(s.source_date, '') DESC, f.source_id, f.fact_id"""
     )
