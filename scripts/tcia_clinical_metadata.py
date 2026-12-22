@@ -4835,7 +4835,7 @@ def apply_cptac_death_intervals(conn: sqlite3.Connection, cases: list[dict] | No
                 or item["index_date"] != "Diagnosis" or item["pdc_days_to_death"] != days
                 or item["demographic_id"] != status["demographic"]
                 or item["case_id"] != status["gdc_case"]
-                or item["pdc_case_id"] not in status["pdc_cases"].split("|")):
+                or sorted(item["pdc_case_ids"]) != sorted(status["pdc_cases"].split("|"))):
             raise ValueError(f"Invalid CPTAC interval approval for {key}")
         seen.add(key)
         owner = conn.execute(
@@ -9035,6 +9035,8 @@ def materialize_clinical_qc(conn: sqlite3.Connection) -> dict[str, int]:
         "SELECT * FROM clinical_facts WHERE source_kind='gdc_cptac_death_interval'"
     ):
         evidence = json.loads(fact["provenance_json"])
+        if "prior_field" not in evidence:
+            continue
         insert_qc_finding(
             conn, rule_id="reviewed_cptac_death_interval", severity="warning",
             disposition="accepted_skip", short_title=fact["short_title"],

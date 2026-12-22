@@ -939,3 +939,10 @@ explicit GDC interval corroborated by the recorded PDC evidence. A changed
 live demographic, index date or interval requires review. Offline builds use
 the pinned evidence. Keep earlier values and follow-up discrepancies visible
 in clinical QC under `reviewed_cptac_death_interval`.
+
+For concordant CPTAC batches, pin all matching PDC case IDs per participant.
+Multiple PDC records do not create extra participants. Approve vital status
+and death intervals independently. Leave unapproved intervals out of the
+demographic import. Only decisions with earlier conflicting evidence generate
+a historical discrepancy warning. Analysis results inherit the approved values
+through the existing collection and participant crosswalk.

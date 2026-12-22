@@ -89,3 +89,18 @@ class VitalStatusTest(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "Changed GDC death interval"):
                 c.apply_cptac_death_intervals(self.db, cases)
         self.assertEqual(c.apply_cptac_death_intervals(self.db, None), 1)
+
+    def test_batch_approval_separates_status_from_interval_and_warning(self):
+        self.add_subject("C3L-00455", "CPTAC-AML")
+        self.add_subject("C3N-00310", "CPTAC-CCRCC")
+        self.assertEqual(c.apply_cptac_vital_status(self.db, None)["matched"], 3)
+        self.assertEqual(c.apply_cptac_death_intervals(self.db, None), 2)
+        c.materialize_clinical_qc(self.db)
+        c.materialize_subjects(self.db)
+        results = {r["subject_id"]: (r["vital_status"], r["days_to_death"])
+                   for r in self.db.execute("SELECT * FROM clinical_subjects")}
+        self.assertEqual(results["C3L-00455"], ("Dead", "521"))
+        self.assertEqual(results["C3N-00310"], ("Dead", None))
+        warnings = self.db.execute("SELECT subject_id FROM clinical_qc_findings "
+                                   "WHERE rule_id='reviewed_cptac_death_interval'")
+        self.assertEqual([r[0] for r in warnings], ["C3N-01645"])

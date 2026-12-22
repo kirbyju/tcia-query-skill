@@ -4,27 +4,2198 @@
     "subject": "C3N-00307",
     "case_id": "84241945-5bfc-4b3a-ba89-ed0e1d184b97",
     "demographic_id": "f42ec0b4-fd75-4142-8438-b02ad3303b37",
-    "pdc_case_id": "df4eb3f1-8f98-11ea-b1fd-0aad30af8a83",
     "index_date": "Diagnosis",
     "days_to_death": 270,
     "pdc_days_to_death": 270,
     "prior_field": "days_to_death",
     "prior_days": 199,
     "prior_record_id": "f42ec0b4-fd75-4142-8438-b02ad3303b37",
-    "review_note": "Current demographic supersedes the earlier death interval."
+    "review_note": "Current demographic supersedes the earlier death interval.",
+    "pdc_case_ids": [
+      "df4eb3f1-8f98-11ea-b1fd-0aad30af8a83"
+    ]
   },
   {
     "dataset": "CPTAC-HNSCC",
     "subject": "C3N-01645",
     "case_id": "8bbfa9fc-6d12-4376-8c42-5cd436ee260b",
     "demographic_id": "0976863e-765d-4486-8747-08c80565a9fb",
-    "pdc_case_id": "df4eca22-8f98-11ea-b1fd-0aad30af8a83",
     "index_date": "Diagnosis",
     "days_to_death": 563,
     "pdc_days_to_death": 563,
     "prior_field": "days_to_follow_up",
     "prior_days": 584,
     "prior_record_id": "d99f6c9e-9e37-4c7a-9a6a-915fc486ec02",
-    "review_note": "Historical follow-up exceeds the approved death interval. Retain separately."
+    "review_note": "Historical follow-up exceeds the approved death interval. Retain separately.",
+    "pdc_case_ids": [
+      "df4eca22-8f98-11ea-b1fd-0aad30af8a83"
+    ]
+  },
+  {
+    "dataset": "CPTAC-AML",
+    "subject": "C3L-00455",
+    "case_id": "b71d54cf-9e98-4963-9219-62bc308ed4fb",
+    "demographic_id": "e5524171-eab2-44a0-897e-965196f006f4",
+    "pdc_case_ids": [
+      "6b6edf5f-fd5a-4a3e-bf19-1a59c30e4dc2"
+    ],
+    "index_date": "Diagnosis",
+    "days_to_death": 521,
+    "pdc_days_to_death": 521
+  },
+  {
+    "dataset": "CPTAC-AML",
+    "subject": "C3L-00458",
+    "case_id": "cf012c49-0f9a-4b3c-a5fe-708a87dca5fd",
+    "demographic_id": "3ae32265-fe49-4029-b968-32e503df7bfa",
+    "pdc_case_ids": [
+      "42c2cb12-eeb3-4496-8853-a15aa549278b"
+    ],
+    "index_date": "Diagnosis",
+    "days_to_death": 393,
+    "pdc_days_to_death": 393
+  },
+  {
+    "dataset": "CPTAC-AML",
+    "subject": "C3L-05811",
+    "case_id": "d012ecb9-911b-4701-a9ed-c0a971f602f0",
+    "demographic_id": "a2624d53-567c-4743-80f0-beeaf421935a",
+    "pdc_case_ids": [
+      "9570640b-c957-4463-b626-5c00aea3fb1b"
+    ],
+    "index_date": "Diagnosis",
+    "days_to_death": 411,
+    "pdc_days_to_death": 411
+  },
+  {
+    "dataset": "CPTAC-CCRCC",
+    "subject": "C3L-00079",
+    "case_id": "929e18d5-41fa-4ee2-957f-2812e4501b93",
+    "demographic_id": "11441f68-d6c8-4391-8171-4a9a9ae1180f",
+    "pdc_case_ids": [
+      "b2aeaffe-1fb8-11e9-b7f8-0a80fada099c"
+    ],
+    "index_date": "Diagnosis",
+    "days_to_death": 274,
+    "pdc_days_to_death": 274
+  },
+  {
+    "dataset": "CPTAC-CCRCC",
+    "subject": "C3L-00103",
+    "case_id": "f53d22a7-314a-48c0-b8b1-9799149ccc1e",
+    "demographic_id": "6a56b0fc-85e1-40ef-8aaf-ed0ead07fbc6",
+    "pdc_case_ids": [
+      "b9017fed-1fb8-11e9-b7f8-0a80fada099c"
+    ],
+    "index_date": "Diagnosis",
+    "days_to_death": 1659,
+    "pdc_days_to_death": 1659
+  },
+  {
+    "dataset": "CPTAC-CCRCC",
+    "subject": "C3L-00581",
+    "case_id": "80d14fd9-4413-4fce-9d75-f7ec4711e285",
+    "demographic_id": "cd54c025-c777-4c3f-bdf7-9723fb938a83",
+    "pdc_case_ids": [
+      "caf0e98e-1fb8-11e9-b7f8-0a80fada099c"
+    ],
+    "index_date": "Diagnosis",
+    "days_to_death": 1230,
+    "pdc_days_to_death": 1230
+  },
+  {
+    "dataset": "CPTAC-CCRCC",
+    "subject": "C3L-00606",
+    "case_id": "12246e82-cb5f-4b7e-a6bd-a120e000db49",
+    "demographic_id": "476a6dc0-35de-4d11-aefa-4a2bcd88236c",
+    "pdc_case_ids": [
+      "ce22af84-1fb8-11e9-b7f8-0a80fada099c"
+    ],
+    "index_date": "Diagnosis",
+    "days_to_death": 1045,
+    "pdc_days_to_death": 1045
+  },
+  {
+    "dataset": "CPTAC-CCRCC",
+    "subject": "C3L-01665",
+    "case_id": "dbeb0624-b7ec-4555-a3af-6760c5b5e774",
+    "demographic_id": "26c9510a-1a8b-48c6-8e3a-e729bf3d9220",
+    "pdc_case_ids": [
+      "fa05727b-01b1-48c3-9b1d-93d2a1cc0cef"
+    ],
+    "index_date": "Diagnosis",
+    "days_to_death": 1175,
+    "pdc_days_to_death": 1175
+  },
+  {
+    "dataset": "CPTAC-CCRCC",
+    "subject": "C3L-01681",
+    "case_id": "8eb888ed-42e4-4109-8636-4e43503728d9",
+    "demographic_id": "0d8241e6-a99d-4b9a-a184-01f4e7be28da",
+    "pdc_case_ids": [
+      "a55164b4-5970-4737-8947-968a9fb766e0"
+    ],
+    "index_date": "Diagnosis",
+    "days_to_death": 1534,
+    "pdc_days_to_death": 1534
+  },
+  {
+    "dataset": "CPTAC-CCRCC",
+    "subject": "C3L-02211",
+    "case_id": "e2a5d6ff-d0ce-4a73-93f4-4a7e8a0fe2be",
+    "demographic_id": "1cce80db-a841-44f3-8c70-697a4b88385d",
+    "pdc_case_ids": [
+      "1b2350ca-cd83-4fa7-8b67-08723698df89"
+    ],
+    "index_date": "Diagnosis",
+    "days_to_death": 330,
+    "pdc_days_to_death": 330
+  },
+  {
+    "dataset": "CPTAC-CCRCC",
+    "subject": "C3L-02544",
+    "case_id": "faf81be5-f575-49a6-b8aa-40add7d3fa2f",
+    "demographic_id": "e2577086-98a9-43a9-97df-39e8592c820e",
+    "pdc_case_ids": [
+      "34eda8e1-69d9-4e62-8350-95337f1cb0c7"
+    ],
+    "index_date": "Diagnosis",
+    "days_to_death": 912,
+    "pdc_days_to_death": 912
+  },
+  {
+    "dataset": "CPTAC-CCRCC",
+    "subject": "C3N-00317",
+    "case_id": "0d81506b-7823-4ef2-8c94-d8fa624a51a1",
+    "demographic_id": "bda91ce4-ce18-4c14-81dc-69970cb3039a",
+    "pdc_case_ids": [
+      "7bfae873-1fb9-11e9-b7f8-0a80fada099c"
+    ],
+    "index_date": "Diagnosis",
+    "days_to_death": 1363,
+    "pdc_days_to_death": 1363
+  },
+  {
+    "dataset": "CPTAC-CCRCC",
+    "subject": "C3N-01200",
+    "case_id": "9ff6d022-6e23-4f44-a480-1b61929e6ee3",
+    "demographic_id": "25f72145-33be-43e7-b43f-7110233d7838",
+    "pdc_case_ids": [
+      "a4300f90-1fb9-11e9-b7f8-0a80fada099c"
+    ],
+    "index_date": "Diagnosis",
+    "days_to_death": 47,
+    "pdc_days_to_death": 47
+  },
+  {
+    "dataset": "CPTAC-CCRCC",
+    "subject": "C3N-02440",
+    "case_id": "851e6d64-d753-4eae-a115-7d0100cd15a5",
+    "demographic_id": "669246b4-415e-429a-9a72-fee9571263c5",
+    "pdc_case_ids": [
+      "f23c05b5-5411-4775-8aab-a265a79b8415"
+    ],
+    "index_date": "Diagnosis",
+    "days_to_death": 976,
+    "pdc_days_to_death": 976
+  },
+  {
+    "dataset": "CPTAC-CCRCC",
+    "subject": "C3N-02818",
+    "case_id": "55749713-adac-43a3-9929-db85f66b2c11",
+    "demographic_id": "e1f9bcd2-7746-44c7-9e98-c4eebc0e2b95",
+    "pdc_case_ids": [
+      "698c5895-aaad-438d-aeed-075f8692710a"
+    ],
+    "index_date": "Diagnosis",
+    "days_to_death": 1224,
+    "pdc_days_to_death": 1224
+  },
+  {
+    "dataset": "CPTAC-CCRCC",
+    "subject": "C3N-03020",
+    "case_id": "82ac2853-17a0-446c-90b0-307a72c961d1",
+    "demographic_id": "10bee7f7-cc73-46e5-951a-17eb21a0b578",
+    "pdc_case_ids": [
+      "b43c7c9d-ec92-47f1-9c61-7e68554cf66b"
+    ],
+    "index_date": "Diagnosis",
+    "days_to_death": 1210,
+    "pdc_days_to_death": 1210
+  },
+  {
+    "dataset": "CPTAC-CM",
+    "subject": "C3L-01063",
+    "case_id": "780fb6da-c1a4-4131-9385-93cda408c39c",
+    "demographic_id": "5a0ce1cc-3172-4287-a472-44fd97321033",
+    "pdc_case_ids": [
+      "7ff9ffbb-024d-44f4-9a8d-1ce41e3e1592"
+    ],
+    "index_date": "Diagnosis",
+    "days_to_death": 285,
+    "pdc_days_to_death": 285
+  },
+  {
+    "dataset": "CPTAC-CM",
+    "subject": "C3L-04331",
+    "case_id": "c5a61a3e-2e35-40c2-aa83-5f90040dfc53",
+    "demographic_id": "9aefa76c-9527-409e-908e-48d93c477433",
+    "pdc_case_ids": [
+      "32aaac66-4abd-4245-a2a8-82037809bab4"
+    ],
+    "index_date": "Diagnosis",
+    "days_to_death": 364,
+    "pdc_days_to_death": 364
+  },
+  {
+    "dataset": "CPTAC-CM",
+    "subject": "C3L-04732",
+    "case_id": "9a2afc64-13b5-472d-9317-7ce61057ea0a",
+    "demographic_id": "22ce6801-09fa-4b29-a784-2a9a22864c8b",
+    "pdc_case_ids": [
+      "db82373d-acab-4cb4-a5da-c2e88cb0ad3b"
+    ],
+    "index_date": "Diagnosis",
+    "days_to_death": 690,
+    "pdc_days_to_death": 690
+  },
+  {
+    "dataset": "CPTAC-CM",
+    "subject": "C3L-04760",
+    "case_id": "696486f9-2549-46d8-8e97-d55db69eecc9",
+    "demographic_id": "96b8f658-f8c9-40a7-8bad-56ac817c9763",
+    "pdc_case_ids": [
+      "982cd424-010f-48f5-8a22-3bacd9ffe3d3"
+    ],
+    "index_date": "Diagnosis",
+    "days_to_death": 494,
+    "pdc_days_to_death": 494
+  },
+  {
+    "dataset": "CPTAC-CM",
+    "subject": "C3L-05262",
+    "case_id": "63ed186b-32da-4ca2-bd3b-27d7a7b17d1f",
+    "demographic_id": "405a5622-5efb-49d0-a2b1-3dd51c885b90",
+    "pdc_case_ids": [
+      "9c8c1772-198c-4970-992b-711735296517"
+    ],
+    "index_date": "Diagnosis",
+    "days_to_death": 449,
+    "pdc_days_to_death": 449
+  },
+  {
+    "dataset": "CPTAC-CM",
+    "subject": "C3N-00874",
+    "case_id": "37957266-33b1-4787-8733-fde83f219c3e",
+    "demographic_id": "0435bcf2-a321-4014-9e0a-fab191e58a9a",
+    "pdc_case_ids": [
+      "12b95c08-454e-437c-affd-091bb811afd5"
+    ],
+    "index_date": "Diagnosis",
+    "days_to_death": 486,
+    "pdc_days_to_death": 486
+  },
+  {
+    "dataset": "CPTAC-CM",
+    "subject": "C3N-01533",
+    "case_id": "b909628b-0523-4542-92a4-5d55b940a544",
+    "demographic_id": "5ee182a0-60bd-48c1-9d64-0c9ae68fd966",
+    "pdc_case_ids": [
+      "996d965b-05a2-4c6d-b828-a4d35d13904b"
+    ],
+    "index_date": "Diagnosis",
+    "days_to_death": 1661,
+    "pdc_days_to_death": 1661
+  },
+  {
+    "dataset": "CPTAC-CM",
+    "subject": "C3N-02270",
+    "case_id": "82ea2e83-5656-425f-810c-f090e2f33de9",
+    "demographic_id": "8d12c92a-5a34-4f3d-a0dd-b6c0a725855d",
+    "pdc_case_ids": [
+      "ae3bf1d8-14fd-4bcf-a287-d41643ac6fe9"
+    ],
+    "index_date": "Diagnosis",
+    "days_to_death": 297,
+    "pdc_days_to_death": 297
+  },
+  {
+    "dataset": "CPTAC-CM",
+    "subject": "C3N-02327",
+    "case_id": "54729c4f-cc5b-45ad-a054-5ae7f7670a19",
+    "demographic_id": "2a391cff-5795-4338-8a10-07594b336399",
+    "pdc_case_ids": [
+      "08a993e3-ffb3-46d8-80e6-90ea36d71038"
+    ],
+    "index_date": "Diagnosis",
+    "days_to_death": 859,
+    "pdc_days_to_death": 859
+  },
+  {
+    "dataset": "CPTAC-CM",
+    "subject": "C3N-02330",
+    "case_id": "4520fa85-cfa5-4d32-86cb-bb5d58c9ada6",
+    "demographic_id": "4c7bb6ed-359e-41c2-a98d-1d81e9d9d7e1",
+    "pdc_case_ids": [
+      "25040594-0a1c-4f54-99e0-f7fbeca57562"
+    ],
+    "index_date": "Diagnosis",
+    "days_to_death": 454,
+    "pdc_days_to_death": 454
+  },
+  {
+    "dataset": "CPTAC-CM",
+    "subject": "C3N-04293",
+    "case_id": "c7b9cd75-21c0-4c73-b81c-addbf9692409",
+    "demographic_id": "8c64ab79-f5de-4db7-9532-b1901dff1317",
+    "pdc_case_ids": [
+      "35bfd968-0adb-4693-8ee1-610e3f754482"
+    ],
+    "index_date": "Diagnosis",
+    "days_to_death": 245,
+    "pdc_days_to_death": 245
+  },
+  {
+    "dataset": "CPTAC-CM",
+    "subject": "C3N-04294",
+    "case_id": "5959a640-1b1d-4016-ae24-715f98c9f28b",
+    "demographic_id": "bfeec348-6837-4e6c-ba2f-bcb0d7704fea",
+    "pdc_case_ids": [
+      "9cdfeebb-760b-4da4-8cf0-81fd181bdf1c"
+    ],
+    "index_date": "Diagnosis",
+    "days_to_death": 211,
+    "pdc_days_to_death": 211
+  },
+  {
+    "dataset": "CPTAC-CM",
+    "subject": "C3N-05623",
+    "case_id": "95a1e062-c59c-4351-8ffa-02973a35441e",
+    "demographic_id": "344baf74-94ba-446d-8894-ea7025dc8c44",
+    "pdc_case_ids": [
+      "083624a3-8d67-4713-8dfe-2e93bd66cd1d"
+    ],
+    "index_date": "Diagnosis",
+    "days_to_death": 661,
+    "pdc_days_to_death": 661
+  },
+  {
+    "dataset": "CPTAC-GBM",
+    "subject": "C3L-00674",
+    "case_id": "e1bd6dfa-0567-46e7-991c-63eefaf5bd7a",
+    "demographic_id": "9c3b9c8b-b2f3-4b6a-833f-13c3b5597228",
+    "pdc_case_ids": [
+      "104c0976-2139-11ea-aee1-0e1aae319e49"
+    ],
+    "index_date": "Diagnosis",
+    "days_to_death": 478,
+    "pdc_days_to_death": 478
+  },
+  {
+    "dataset": "CPTAC-GBM",
+    "subject": "C3L-01046",
+    "case_id": "5838a973-c162-47cd-a93d-e28fd92f1ca5",
+    "demographic_id": "844af88b-5c0c-401e-96f7-3a918d8567d7",
+    "pdc_case_ids": [
+      "104c101f-2139-11ea-aee1-0e1aae319e49"
+    ],
+    "index_date": "Diagnosis",
+    "days_to_death": 349,
+    "pdc_days_to_death": 349
+  },
+  {
+    "dataset": "CPTAC-GBM",
+    "subject": "C3L-01327",
+    "case_id": "c5d83fdb-5a16-44c2-b392-8deb1a3c5b57",
+    "demographic_id": "1126a726-5bf3-43e0-acf2-594e295297e5",
+    "pdc_case_ids": [
+      "104c1d05-2139-11ea-aee1-0e1aae319e49"
+    ],
+    "index_date": "Diagnosis",
+    "days_to_death": 646,
+    "pdc_days_to_death": 646
+  },
+  {
+    "dataset": "CPTAC-GBM",
+    "subject": "C3L-01887",
+    "case_id": "8b0ed6bd-7eea-4a99-b901-a0a8a858d97a",
+    "demographic_id": "60da7d85-02f5-43ea-af4b-4519a673c678",
+    "pdc_case_ids": [
+      "104c2075-2139-11ea-aee1-0e1aae319e49"
+    ],
+    "index_date": "Diagnosis",
+    "days_to_death": 1703,
+    "pdc_days_to_death": 1703
+  },
+  {
+    "dataset": "CPTAC-GBM",
+    "subject": "C3L-02504",
+    "case_id": "ba4f0ba9-f184-458e-81ba-9c4b1c521336",
+    "demographic_id": "2dfa9f71-1757-4a5e-a3b7-5f9aaeb55aca",
+    "pdc_case_ids": [
+      "104c2495-2139-11ea-aee1-0e1aae319e49"
+    ],
+    "index_date": "Diagnosis",
+    "days_to_death": 873,
+    "pdc_days_to_death": 873
+  },
+  {
+    "dataset": "CPTAC-GBM",
+    "subject": "C3L-02542",
+    "case_id": "7e9b66d3-39c9-4cd4-b1ac-1cb132b97221",
+    "demographic_id": "e130cc74-b4c1-477b-a382-948862155488",
+    "pdc_case_ids": [
+      "104c257c-2139-11ea-aee1-0e1aae319e49"
+    ],
+    "index_date": "Diagnosis",
+    "days_to_death": 180,
+    "pdc_days_to_death": 180
+  },
+  {
+    "dataset": "CPTAC-GBM",
+    "subject": "C3L-02644",
+    "case_id": "ca540923-722b-4ecd-9590-57ec28619dde",
+    "demographic_id": "6295bb1d-de03-41ca-b700-91da1dce143a",
+    "pdc_case_ids": [
+      "26cd6af4-4aa2-4992-bf20-84418a330b18"
+    ],
+    "index_date": "Diagnosis",
+    "days_to_death": 457,
+    "pdc_days_to_death": 457
+  },
+  {
+    "dataset": "CPTAC-GBM",
+    "subject": "C3L-02900",
+    "case_id": "1e5eaf10-f6f1-4ab1-b0bf-fc3e0718b6bb",
+    "demographic_id": "3b74df6f-b5a0-47e2-be6e-39e4106cd8db",
+    "pdc_case_ids": [
+      "104c2c9e-2139-11ea-aee1-0e1aae319e49"
+    ],
+    "index_date": "Diagnosis",
+    "days_to_death": 1053,
+    "pdc_days_to_death": 1053
+  },
+  {
+    "dataset": "CPTAC-GBM",
+    "subject": "C3L-02955",
+    "case_id": "42c00ea2-17e5-4f68-af9f-8c1f1bebed25",
+    "demographic_id": "91b61016-9ed3-4a48-ba40-2029607f48cb",
+    "pdc_case_ids": [
+      "104c2e6e-2139-11ea-aee1-0e1aae319e49"
+    ],
+    "index_date": "Diagnosis",
+    "days_to_death": 378,
+    "pdc_days_to_death": 378
+  },
+  {
+    "dataset": "CPTAC-GBM",
+    "subject": "C3L-03260",
+    "case_id": "d86c3d4a-861b-4211-9bcd-c9669fcc480b",
+    "demographic_id": "e5644e4e-4308-47c0-90f5-145860b5e4b6",
+    "pdc_case_ids": [
+      "104c3202-2139-11ea-aee1-0e1aae319e49"
+    ],
+    "index_date": "Diagnosis",
+    "days_to_death": 43,
+    "pdc_days_to_death": 43
+  },
+  {
+    "dataset": "CPTAC-GBM",
+    "subject": "C3L-03727",
+    "case_id": "4b29f9c4-3e7b-470d-be52-44af8733f056",
+    "demographic_id": "dbebc04a-7ced-45fd-aba2-3b9bde1eb947",
+    "pdc_case_ids": [
+      "104c3d6f-2139-11ea-aee1-0e1aae319e49"
+    ],
+    "index_date": "Diagnosis",
+    "days_to_death": 721,
+    "pdc_days_to_death": 721
+  },
+  {
+    "dataset": "CPTAC-GBM",
+    "subject": "C3L-03748",
+    "case_id": "097d76e4-0811-4ac5-85b8-4e3704e8d6c2",
+    "demographic_id": "185a6559-05d5-4c92-8db9-1398a49a6322",
+    "pdc_case_ids": [
+      "104c43cc-2139-11ea-aee1-0e1aae319e49"
+    ],
+    "index_date": "Diagnosis",
+    "days_to_death": 401,
+    "pdc_days_to_death": 401
+  },
+  {
+    "dataset": "CPTAC-GBM",
+    "subject": "C3L-04084",
+    "case_id": "0345c668-0597-49a9-80b6-17cc9cc9cae7",
+    "demographic_id": "f98b2e7a-d9c1-4fb7-abac-2666629e1352",
+    "pdc_case_ids": [
+      "104c46fd-2139-11ea-aee1-0e1aae319e49"
+    ],
+    "index_date": "Diagnosis",
+    "days_to_death": 274,
+    "pdc_days_to_death": 274
+  },
+  {
+    "dataset": "CPTAC-GBM",
+    "subject": "C3L-04537",
+    "case_id": "3588bd0a-acb3-4eec-aea7-903a2e2d9c6a",
+    "demographic_id": "511b493a-31f8-40a1-8652-bd0c1ed568c9",
+    "pdc_case_ids": [
+      "b31e973b-53fc-452b-b24f-b0fcad593324"
+    ],
+    "index_date": "Diagnosis",
+    "days_to_death": 456,
+    "pdc_days_to_death": 456
+  },
+  {
+    "dataset": "CPTAC-GBM",
+    "subject": "C3L-04539",
+    "case_id": "2a389115-1c85-46bf-be0f-72928ef33796",
+    "demographic_id": "51882cac-20b3-4160-a1ee-d635255d917c",
+    "pdc_case_ids": [
+      "314c0972-019e-478a-8ea8-0112161cb445"
+    ],
+    "index_date": "Diagnosis",
+    "days_to_death": 409,
+    "pdc_days_to_death": 409
+  },
+  {
+    "dataset": "CPTAC-GBM",
+    "subject": "C3N-01367",
+    "case_id": "4a21fc0b-d84d-4bc3-be3b-b2c0b14b97be",
+    "demographic_id": "91d6266d-1257-483b-a207-3fee60dcf6f2",
+    "pdc_case_ids": [
+      "104c524a-2139-11ea-aee1-0e1aae319e49"
+    ],
+    "index_date": "Diagnosis",
+    "days_to_death": 349,
+    "pdc_days_to_death": 349
+  },
+  {
+    "dataset": "CPTAC-GBM",
+    "subject": "C3N-01798",
+    "case_id": "bb1a6a1e-a0fb-46d6-9de2-893efe6717df",
+    "demographic_id": "0a189f4b-dd82-4d70-a609-26bc88e69e08",
+    "pdc_case_ids": [
+      "104c5b6d-2139-11ea-aee1-0e1aae319e49"
+    ],
+    "index_date": "Diagnosis",
+    "days_to_death": 590,
+    "pdc_days_to_death": 590
+  },
+  {
+    "dataset": "CPTAC-GBM",
+    "subject": "C3N-01818",
+    "case_id": "2573f4bb-998a-4424-b241-3ada0627a92e",
+    "demographic_id": "cd3b8f40-657c-4c2f-8018-caa77a5140a9",
+    "pdc_case_ids": [
+      "104c6019-2139-11ea-aee1-0e1aae319e49"
+    ],
+    "index_date": "Diagnosis",
+    "days_to_death": 270,
+    "pdc_days_to_death": 270
+  },
+  {
+    "dataset": "CPTAC-GBM",
+    "subject": "C3N-01856",
+    "case_id": "1eec8bfd-1ab9-4569-b635-c47bce7702f1",
+    "demographic_id": "4c459904-a446-4bc5-916a-668b13569dd5",
+    "pdc_case_ids": [
+      "104c63cb-2139-11ea-aee1-0e1aae319e49"
+    ],
+    "index_date": "Diagnosis",
+    "days_to_death": 382,
+    "pdc_days_to_death": 382
+  },
+  {
+    "dataset": "CPTAC-GBM",
+    "subject": "C3N-01857",
+    "case_id": "9b84c1a2-d24d-4085-b597-eff3d2203756",
+    "demographic_id": "aea33cfe-2b29-40e9-8204-7398a28e65d6",
+    "pdc_case_ids": [
+      "104c65ee-2139-11ea-aee1-0e1aae319e49"
+    ],
+    "index_date": "Diagnosis",
+    "days_to_death": 651,
+    "pdc_days_to_death": 651
+  },
+  {
+    "dataset": "CPTAC-GBM",
+    "subject": "C3N-02188",
+    "case_id": "96ddb2ea-c179-46d2-9676-4fa88dba1d93",
+    "demographic_id": "f0ac4ec5-3acd-4926-8241-c776d124315d",
+    "pdc_case_ids": [
+      "104c6ce5-2139-11ea-aee1-0e1aae319e49"
+    ],
+    "index_date": "Diagnosis",
+    "days_to_death": 411,
+    "pdc_days_to_death": 411
+  },
+  {
+    "dataset": "CPTAC-GBM",
+    "subject": "C3N-02259",
+    "case_id": "c91e8fc4-22d0-45e5-81b1-256c02cf2550",
+    "demographic_id": "ac6d34c4-c09b-4afd-9130-db0255319ed5",
+    "pdc_case_ids": [
+      "75363ef8-0ede-4eb8-8ccc-1c6cc3e91167"
+    ],
+    "index_date": "Diagnosis",
+    "days_to_death": 181,
+    "pdc_days_to_death": 181
+  },
+  {
+    "dataset": "CPTAC-GBM",
+    "subject": "C3N-02681",
+    "case_id": "27623cf1-4afb-44a1-a194-b761579c439b",
+    "demographic_id": "2b367c56-09cf-4bee-9d60-7531f92a6470",
+    "pdc_case_ids": [
+      "73d3b827-40fb-4737-8bad-e997bc7c318b"
+    ],
+    "index_date": "Diagnosis",
+    "days_to_death": 1009,
+    "pdc_days_to_death": 1009
+  },
+  {
+    "dataset": "CPTAC-GBM",
+    "subject": "C3N-02785",
+    "case_id": "1ee67b45-5469-45e1-9dc0-8f68aa8d7cff",
+    "demographic_id": "4c9c0f93-dce3-4e1c-bbfa-c93ca653ec09",
+    "pdc_case_ids": [
+      "104c780c-2139-11ea-aee1-0e1aae319e49"
+    ],
+    "index_date": "Diagnosis",
+    "days_to_death": 546,
+    "pdc_days_to_death": 546
+  },
+  {
+    "dataset": "CPTAC-GBM",
+    "subject": "C3N-03180",
+    "case_id": "e8ca3e74-4d65-4612-8f70-c7fde1dfdd27",
+    "demographic_id": "0c001af2-ebdf-41d2-a453-57a8d07efe3d",
+    "pdc_case_ids": [
+      "104c7e20-2139-11ea-aee1-0e1aae319e49"
+    ],
+    "index_date": "Diagnosis",
+    "days_to_death": 511,
+    "pdc_days_to_death": 511
+  },
+  {
+    "dataset": "CPTAC-GBM",
+    "subject": "C3N-03186",
+    "case_id": "fa2f2edc-18b6-4379-8b63-d389f1c82df2",
+    "demographic_id": "5343ba89-8ce7-4d0a-a3d6-dcd4499d8bab",
+    "pdc_case_ids": [
+      "104c8277-2139-11ea-aee1-0e1aae319e49"
+    ],
+    "index_date": "Diagnosis",
+    "days_to_death": 646,
+    "pdc_days_to_death": 646
+  },
+  {
+    "dataset": "CPTAC-GBM",
+    "subject": "C3N-03452",
+    "case_id": "f54ddbc9-5251-4db0-ba83-0dae7d2ce40c",
+    "demographic_id": "be2e05da-1138-40b9-96a6-a944277e0145",
+    "pdc_case_ids": [
+      "20d515c6-c7cb-46b3-a5a8-a94759ee0bb3"
+    ],
+    "index_date": "Diagnosis",
+    "days_to_death": 59,
+    "pdc_days_to_death": 59
+  },
+  {
+    "dataset": "CPTAC-GBM",
+    "subject": "C3N-03453",
+    "case_id": "383c6940-9268-4d63-b9ed-335dd9ab4f89",
+    "demographic_id": "29592c13-1bae-4960-84c5-b240d53150fb",
+    "pdc_case_ids": [
+      "99a77a34-75ff-4cc1-a75d-407bcbd56c02"
+    ],
+    "index_date": "Diagnosis",
+    "days_to_death": 302,
+    "pdc_days_to_death": 302
+  },
+  {
+    "dataset": "CPTAC-GBM",
+    "subject": "C3N-03473",
+    "case_id": "93ed8440-c99e-472b-a99f-0b2d78553c38",
+    "demographic_id": "6634c40d-d1c5-456f-974f-108ad4771099",
+    "pdc_case_ids": [
+      "104c852f-2139-11ea-aee1-0e1aae319e49"
+    ],
+    "index_date": "Diagnosis",
+    "days_to_death": 297,
+    "pdc_days_to_death": 297
+  },
+  {
+    "dataset": "CPTAC-GBM",
+    "subject": "C3N-03935",
+    "case_id": "e371d470-6f0d-4725-8170-db8785149ee9",
+    "demographic_id": "05d46b0c-ddac-4cb8-b774-fcee940e23f9",
+    "pdc_case_ids": [
+      "c3097a74-bbde-4c2e-8e58-7187b2e773a4"
+    ],
+    "index_date": "Diagnosis",
+    "days_to_death": 571,
+    "pdc_days_to_death": 571
+  },
+  {
+    "dataset": "CPTAC-GBM",
+    "subject": "C3N-04094",
+    "case_id": "e7c95836-b9f9-40ce-8ba8-14fd7befdb9d",
+    "demographic_id": "8f27daa0-2c1c-4cbc-aba3-54c93f43d5ef",
+    "pdc_case_ids": [
+      "eec7fcfb-1016-4463-9540-8490ad88777b"
+    ],
+    "index_date": "Diagnosis",
+    "days_to_death": 639,
+    "pdc_days_to_death": 639
+  },
+  {
+    "dataset": "CPTAC-GBM",
+    "subject": "C3N-04113",
+    "case_id": "a629e6ae-5baf-41b8-957e-7657559dd9ec",
+    "demographic_id": "f1b91cab-4000-4ba8-baaf-b084bda76879",
+    "pdc_case_ids": [
+      "219fe210-4592-4fd7-8e2c-45b2910ea300"
+    ],
+    "index_date": "Diagnosis",
+    "days_to_death": 402,
+    "pdc_days_to_death": 402
+  },
+  {
+    "dataset": "CPTAC-HNSCC",
+    "subject": "C3L-00977",
+    "case_id": "b18f1b80-72f1-465c-816b-65e06d2b1fa6",
+    "demographic_id": "2bf01e21-0152-48aa-87d1-de690d7ba19f",
+    "pdc_case_ids": [
+      "df4e907e-8f98-11ea-b1fd-0aad30af8a83"
+    ],
+    "index_date": "Diagnosis",
+    "days_to_death": 1537,
+    "pdc_days_to_death": 1537
+  },
+  {
+    "dataset": "CPTAC-HNSCC",
+    "subject": "C3N-00295",
+    "case_id": "7c455009-ab89-4f3a-b804-b13b1318d8e1",
+    "demographic_id": "a3d39fda-dbc0-4ce8-aeb5-a3018a454740",
+    "pdc_case_ids": [
+      "df4eaf8f-8f98-11ea-b1fd-0aad30af8a83"
+    ],
+    "index_date": "Diagnosis",
+    "days_to_death": 1687,
+    "pdc_days_to_death": 1687
+  },
+  {
+    "dataset": "CPTAC-HNSCC",
+    "subject": "C3N-00306",
+    "case_id": "9339d250-6cb2-4282-b198-65ce7ae3a091",
+    "demographic_id": "af3e6bc1-3bda-4cae-8b30-46536a2a74e8",
+    "pdc_case_ids": [
+      "df4eb2e7-8f98-11ea-b1fd-0aad30af8a83"
+    ],
+    "index_date": "Diagnosis",
+    "days_to_death": 645,
+    "pdc_days_to_death": 645
+  },
+  {
+    "dataset": "CPTAC-HNSCC",
+    "subject": "C3N-00829",
+    "case_id": "2169c52a-6977-4313-99c2-8c434d2cc986",
+    "demographic_id": "a5f43ee4-4aa6-4f9c-a815-3d2feae05bd3",
+    "pdc_case_ids": [
+      "df4ebbd7-8f98-11ea-b1fd-0aad30af8a83"
+    ],
+    "index_date": "Diagnosis",
+    "days_to_death": 958,
+    "pdc_days_to_death": 958
+  },
+  {
+    "dataset": "CPTAC-HNSCC",
+    "subject": "C3N-00857",
+    "case_id": "e1d68cfb-04e7-43cb-b8c5-b523cf917636",
+    "demographic_id": "78d44d8c-b5ed-4c16-ad04-4a85da9b942b",
+    "pdc_case_ids": [
+      "df4ebebb-8f98-11ea-b1fd-0aad30af8a83"
+    ],
+    "index_date": "Diagnosis",
+    "days_to_death": 636,
+    "pdc_days_to_death": 636
+  },
+  {
+    "dataset": "CPTAC-HNSCC",
+    "subject": "C3N-01338",
+    "case_id": "ef730c6c-0231-4c58-b633-c327451cda42",
+    "demographic_id": "0d187a58-e052-4823-bbec-4547cae5dd03",
+    "pdc_case_ids": [
+      "df4ec26a-8f98-11ea-b1fd-0aad30af8a83"
+    ],
+    "index_date": "Diagnosis",
+    "days_to_death": 585,
+    "pdc_days_to_death": 585
+  },
+  {
+    "dataset": "CPTAC-HNSCC",
+    "subject": "C3N-01752",
+    "case_id": "9f7f63e0-fdc2-4e33-937a-ca1d77b3b7a1",
+    "demographic_id": "1dea225d-5bf9-4442-85c3-208baca52333",
+    "pdc_case_ids": [
+      "df4ecafb-8f98-11ea-b1fd-0aad30af8a83"
+    ],
+    "index_date": "Diagnosis",
+    "days_to_death": 998,
+    "pdc_days_to_death": 998
+  },
+  {
+    "dataset": "CPTAC-HNSCC",
+    "subject": "C3N-01859",
+    "case_id": "1120a28b-67d7-4275-827e-9ecc86fc68f2",
+    "demographic_id": "58a9e6c8-84ae-402f-8d20-f299aecce8a1",
+    "pdc_case_ids": [
+      "df4ed42c-8f98-11ea-b1fd-0aad30af8a83"
+    ],
+    "index_date": "Diagnosis",
+    "days_to_death": 1039,
+    "pdc_days_to_death": 1039
+  },
+  {
+    "dataset": "CPTAC-HNSCC",
+    "subject": "C3N-01943",
+    "case_id": "93a3c9d9-3bc8-4f9e-b6a3-170268e78035",
+    "demographic_id": "945d9023-0db4-41c3-b78c-ac9ca3449b28",
+    "pdc_case_ids": [
+      "df4ed504-8f98-11ea-b1fd-0aad30af8a83"
+    ],
+    "index_date": "Diagnosis",
+    "days_to_death": 852,
+    "pdc_days_to_death": 852
+  },
+  {
+    "dataset": "CPTAC-HNSCC",
+    "subject": "C3N-01945",
+    "case_id": "7708ac98-2c65-4a68-8646-6a46bd65fa6c",
+    "demographic_id": "883ed7dd-6134-4d75-924f-a965904becbc",
+    "pdc_case_ids": [
+      "df4ed786-8f98-11ea-b1fd-0aad30af8a83"
+    ],
+    "index_date": "Diagnosis",
+    "days_to_death": 1115,
+    "pdc_days_to_death": 1115
+  },
+  {
+    "dataset": "CPTAC-HNSCC",
+    "subject": "C3N-03008",
+    "case_id": "92f9a812-668e-49e2-915a-4751401ace57",
+    "demographic_id": "c834adfb-388e-4fbd-a728-94ac762ff952",
+    "pdc_case_ids": [
+      "df4eef1c-8f98-11ea-b1fd-0aad30af8a83"
+    ],
+    "index_date": "Diagnosis",
+    "days_to_death": 158,
+    "pdc_days_to_death": 158
+  },
+  {
+    "dataset": "CPTAC-HNSCC",
+    "subject": "C3N-03009",
+    "case_id": "affe193e-8e8a-42e2-aa14-67b115a25493",
+    "demographic_id": "96d8579e-4164-4f5e-b930-799551deae1c",
+    "pdc_case_ids": [
+      "df4ef039-8f98-11ea-b1fd-0aad30af8a83"
+    ],
+    "index_date": "Diagnosis",
+    "days_to_death": 655,
+    "pdc_days_to_death": 655
+  },
+  {
+    "dataset": "CPTAC-HNSCC",
+    "subject": "C3N-03012",
+    "case_id": "0e6fc7ff-95b9-4b68-8bbb-799609f16e8d",
+    "demographic_id": "2a4c5200-2d9b-4822-af60-25c7cbbf3e00",
+    "pdc_case_ids": [
+      "df4ef2ab-8f98-11ea-b1fd-0aad30af8a83"
+    ],
+    "index_date": "Diagnosis",
+    "days_to_death": 1333,
+    "pdc_days_to_death": 1333
+  },
+  {
+    "dataset": "CPTAC-HNSCC",
+    "subject": "C3N-03433",
+    "case_id": "cf958f8c-f1c7-4adb-ad0f-fab5133042ed",
+    "demographic_id": "3bb6ce8d-0268-4e09-9fac-aae9c91abe8f",
+    "pdc_case_ids": [
+      "df4efd1a-8f98-11ea-b1fd-0aad30af8a83"
+    ],
+    "index_date": "Diagnosis",
+    "days_to_death": 960,
+    "pdc_days_to_death": 960
+  },
+  {
+    "dataset": "CPTAC-HNSCC",
+    "subject": "C3N-03781",
+    "case_id": "abfd83bc-976a-47a6-8506-f76c2a9dde8e",
+    "demographic_id": "41c695bc-b26a-44ae-bddf-4739e1b19e8b",
+    "pdc_case_ids": [
+      "df4f0b7a-8f98-11ea-b1fd-0aad30af8a83"
+    ],
+    "index_date": "Diagnosis",
+    "days_to_death": 1235,
+    "pdc_days_to_death": 1235
+  },
+  {
+    "dataset": "CPTAC-HNSCC",
+    "subject": "C3N-03841",
+    "case_id": "e905fc64-be21-47b8-928e-2e1d14c19438",
+    "demographic_id": "992b92bd-92a1-4cdb-8b18-efbcd1d59ba0",
+    "pdc_case_ids": [
+      "df4f1268-8f98-11ea-b1fd-0aad30af8a83"
+    ],
+    "index_date": "Diagnosis",
+    "days_to_death": 753,
+    "pdc_days_to_death": 753
+  },
+  {
+    "dataset": "CPTAC-HNSCC",
+    "subject": "C3N-04273",
+    "case_id": "701129b7-d95a-4fac-a9be-0d0da0642a81",
+    "demographic_id": "7918c030-4e7d-4017-9ed7-3feda0119c47",
+    "pdc_case_ids": [
+      "df4f1c60-8f98-11ea-b1fd-0aad30af8a83"
+    ],
+    "index_date": "Diagnosis",
+    "days_to_death": 425,
+    "pdc_days_to_death": 425
+  },
+  {
+    "dataset": "CPTAC-HNSCC",
+    "subject": "C3N-04279",
+    "case_id": "8ed163a6-eae6-4bf5-9b0c-80de5dd4935b",
+    "demographic_id": "b5e73741-669c-4979-9e4d-16dd655740e9",
+    "pdc_case_ids": [
+      "df4f22b3-8f98-11ea-b1fd-0aad30af8a83"
+    ],
+    "index_date": "Diagnosis",
+    "days_to_death": 1557,
+    "pdc_days_to_death": 1557
+  },
+  {
+    "dataset": "CPTAC-LSCC",
+    "subject": "C3L-00904",
+    "case_id": "a3d3b5eb-500d-4859-97c5-71b6111326d3",
+    "demographic_id": "90068687-09b0-4011-827c-fa98d5441aed",
+    "pdc_case_ids": [
+      "1c63d424-d028-11ea-b1fd-0aad30af8a83"
+    ],
+    "index_date": "Diagnosis",
+    "days_to_death": 795,
+    "pdc_days_to_death": 795
+  },
+  {
+    "dataset": "CPTAC-LSCC",
+    "subject": "C3L-01663",
+    "case_id": "7a1dfdd0-effb-4ade-ae0c-a7a0892c778d",
+    "demographic_id": "2ebcdcc0-99bb-4dd0-97a3-49807d9cface",
+    "pdc_case_ids": [
+      "1c63ddae-d028-11ea-b1fd-0aad30af8a83"
+    ],
+    "index_date": "Diagnosis",
+    "days_to_death": 1729,
+    "pdc_days_to_death": 1729
+  },
+  {
+    "dataset": "CPTAC-LSCC",
+    "subject": "C3L-02649",
+    "case_id": "b8f09d8d-2806-4d9a-b44c-8c949bc30e38",
+    "demographic_id": "eb1f0bf5-5fc5-491d-b33a-63641e57b1ff",
+    "pdc_case_ids": [
+      "1c63f5f6-d028-11ea-b1fd-0aad30af8a83"
+    ],
+    "index_date": "Diagnosis",
+    "days_to_death": 1072,
+    "pdc_days_to_death": 1072
+  },
+  {
+    "dataset": "CPTAC-LSCC",
+    "subject": "C3L-02660",
+    "case_id": "07eacca6-8691-436b-8a5b-b595b6388b5a",
+    "demographic_id": "49843d27-8906-4124-b93f-672e2c0db5c6",
+    "pdc_case_ids": [
+      "1c63f908-d028-11ea-b1fd-0aad30af8a83"
+    ],
+    "index_date": "Diagnosis",
+    "days_to_death": 355,
+    "pdc_days_to_death": 355
+  },
+  {
+    "dataset": "CPTAC-LSCC",
+    "subject": "C3L-02963",
+    "case_id": "8f7bf749-60a0-4007-a75b-212e065d3e95",
+    "demographic_id": "eb2066d7-bf17-469d-b49f-eea8d1971351",
+    "pdc_case_ids": [
+      "1c63ffbf-d028-11ea-b1fd-0aad30af8a83"
+    ],
+    "index_date": "Diagnosis",
+    "days_to_death": 1584,
+    "pdc_days_to_death": 1584
+  },
+  {
+    "dataset": "CPTAC-LSCC",
+    "subject": "C3L-03678",
+    "case_id": "58447c8d-2e24-4f06-b477-c8a5785ed852",
+    "demographic_id": "42151fc2-d20f-488f-8868-d9e7ead37679",
+    "pdc_case_ids": [
+      "1c6407fd-d028-11ea-b1fd-0aad30af8a83"
+    ],
+    "index_date": "Diagnosis",
+    "days_to_death": 485,
+    "pdc_days_to_death": 485
+  },
+  {
+    "dataset": "CPTAC-LSCC",
+    "subject": "C3N-01846",
+    "case_id": "8d1b6812-9c39-4e83-b6d4-8091f9ff6018",
+    "demographic_id": "00710c07-0bc2-4d7d-95e6-701b8fb59134",
+    "pdc_case_ids": [
+      "1c6424b9-d028-11ea-b1fd-0aad30af8a83"
+    ],
+    "index_date": "Diagnosis",
+    "days_to_death": 533,
+    "pdc_days_to_death": 533
+  },
+  {
+    "dataset": "CPTAC-LSCC",
+    "subject": "C3N-01892",
+    "case_id": "1e887511-098d-4cd6-818e-aa1087118d7c",
+    "demographic_id": "6e37ee61-ec46-4a12-b168-4bc37308274b",
+    "pdc_case_ids": [
+      "1c6426b6-d028-11ea-b1fd-0aad30af8a83"
+    ],
+    "index_date": "Diagnosis",
+    "days_to_death": 903,
+    "pdc_days_to_death": 903
+  },
+  {
+    "dataset": "CPTAC-LSCC",
+    "subject": "C3N-01893",
+    "case_id": "0dc59702-55ac-4678-a9a2-adb268497e95",
+    "demographic_id": "a5439e47-8cd3-42f5-9b5d-91cdeb5c0732",
+    "pdc_case_ids": [
+      "1c64279e-d028-11ea-b1fd-0aad30af8a83"
+    ],
+    "index_date": "Diagnosis",
+    "days_to_death": 663,
+    "pdc_days_to_death": 663
+  },
+  {
+    "dataset": "CPTAC-LSCC",
+    "subject": "C3N-02575",
+    "case_id": "df705995-5310-43be-a3ef-d97ab439bc86",
+    "demographic_id": "cf07d783-0a59-42ac-939b-56674c3476c0",
+    "pdc_case_ids": [
+      "1c6440b1-d028-11ea-b1fd-0aad30af8a83"
+    ],
+    "index_date": "Diagnosis",
+    "days_to_death": 540,
+    "pdc_days_to_death": 540
+  },
+  {
+    "dataset": "CPTAC-LSCC",
+    "subject": "C3N-03051",
+    "case_id": "c162cd70-4f27-4361-94f5-882259f41522",
+    "demographic_id": "a07f0928-886d-4d7f-bcfd-24838330c935",
+    "pdc_case_ids": [
+      "1c644364-d028-11ea-b1fd-0aad30af8a83"
+    ],
+    "index_date": "Diagnosis",
+    "days_to_death": 842,
+    "pdc_days_to_death": 842
+  },
+  {
+    "dataset": "CPTAC-LSCC",
+    "subject": "C3N-03848",
+    "case_id": "46f4f8c7-bd28-4f38-b783-b6320deffcab",
+    "demographic_id": "008ab3a9-a2c0-4b89-ae05-d4df440da420",
+    "pdc_case_ids": [
+      "1c64527c-d028-11ea-b1fd-0aad30af8a83"
+    ],
+    "index_date": "Diagnosis",
+    "days_to_death": 727,
+    "pdc_days_to_death": 727
+  },
+  {
+    "dataset": "CPTAC-LSCC",
+    "subject": "C3N-03877",
+    "case_id": "ac8ce1f4-d475-4da0-89cb-30067c2a37d6",
+    "demographic_id": "8aa1951d-09f6-406d-888f-51975e3d28fd",
+    "pdc_case_ids": [
+      "1c6457de-d028-11ea-b1fd-0aad30af8a83"
+    ],
+    "index_date": "Diagnosis",
+    "days_to_death": 745,
+    "pdc_days_to_death": 745
+  },
+  {
+    "dataset": "CPTAC-LSCC",
+    "subject": "C3N-03882",
+    "case_id": "d16c18db-df31-4394-a146-c3964ad9b49b",
+    "demographic_id": "5f2c7489-1200-4097-8b65-ce72d71b8336",
+    "pdc_case_ids": [
+      "1c645b1c-d028-11ea-b1fd-0aad30af8a83"
+    ],
+    "index_date": "Diagnosis",
+    "days_to_death": 1642,
+    "pdc_days_to_death": 1642
+  },
+  {
+    "dataset": "CPTAC-LUAD",
+    "subject": "C3L-00009",
+    "case_id": "208b87e8-f96f-419c-a659-c94a1b4c12b7",
+    "demographic_id": "fc6fcc87-fb5c-4641-b8fe-a73b238bee3b",
+    "pdc_case_ids": [
+      "f1ed99fb-cf1e-11e9-9a07-0a80fada099c"
+    ],
+    "index_date": "Diagnosis",
+    "days_to_death": 577,
+    "pdc_days_to_death": 577
+  },
+  {
+    "dataset": "CPTAC-LUAD",
+    "subject": "C3L-00412",
+    "case_id": "07057080-464f-455d-a267-2301c721ded2",
+    "demographic_id": "d32019e5-fa82-4a65-af84-58ec3d8a1079",
+    "pdc_case_ids": [
+      "f1eda701-cf1e-11e9-9a07-0a80fada099c"
+    ],
+    "index_date": "Diagnosis",
+    "days_to_death": 162,
+    "pdc_days_to_death": 162
+  },
+  {
+    "dataset": "CPTAC-LUAD",
+    "subject": "C3L-01862",
+    "case_id": "a12b206e-2906-45ee-92fd-ba09bda930d5",
+    "demographic_id": "a091f6fe-40fb-47ae-bc16-9d33d5187865",
+    "pdc_case_ids": [
+      "f1edb635-cf1e-11e9-9a07-0a80fada099c"
+    ],
+    "index_date": "Diagnosis",
+    "days_to_death": 594,
+    "pdc_days_to_death": 594
+  },
+  {
+    "dataset": "CPTAC-LUAD",
+    "subject": "C3L-02219",
+    "case_id": "8e044f20-ff60-47ab-b547-fbee99155c4a",
+    "demographic_id": "63c8d724-1b0f-4ebd-afcc-6422313e4c8e",
+    "pdc_case_ids": [
+      "f1edbacb-cf1e-11e9-9a07-0a80fada099c"
+    ],
+    "index_date": "Diagnosis",
+    "days_to_death": 931,
+    "pdc_days_to_death": 931
+  },
+  {
+    "dataset": "CPTAC-LUAD",
+    "subject": "C3L-02549",
+    "case_id": "8353437c-ec0a-4fca-b619-74e6c4e5b375",
+    "demographic_id": "626ec730-aeb6-4c39-970b-2334729d2dd7",
+    "pdc_case_ids": [
+      "f1edcd99-cf1e-11e9-9a07-0a80fada099c"
+    ],
+    "index_date": "Diagnosis",
+    "days_to_death": 447,
+    "pdc_days_to_death": 447
+  },
+  {
+    "dataset": "CPTAC-LUAD",
+    "subject": "C3L-02601",
+    "case_id": "bf3941c0-1430-4b99-8d2e-b0e685cbf0b1",
+    "demographic_id": "66f80cff-c61d-4f62-ad23-01cbb4fb69d4",
+    "pdc_case_ids": [
+      "e3efccf4-7caf-49b7-aa8c-030ec9a8b3ad"
+    ],
+    "index_date": "Diagnosis",
+    "days_to_death": 201,
+    "pdc_days_to_death": 201
+  },
+  {
+    "dataset": "CPTAC-LUAD",
+    "subject": "C3L-02643",
+    "case_id": "057d0d06-872c-455c-bb25-408233ebcf68",
+    "demographic_id": "efd8f3f8-2b94-4dc5-b5e7-8fb2f82dab71",
+    "pdc_case_ids": [
+      "6518a88a-2b27-4554-902b-7f0ef0b3ef66"
+    ],
+    "index_date": "Diagnosis",
+    "days_to_death": 1023,
+    "pdc_days_to_death": 1023
+  },
+  {
+    "dataset": "CPTAC-LUAD",
+    "subject": "C3L-02954",
+    "case_id": "81df2de0-6770-4d6f-a656-3ed96cb1327c",
+    "demographic_id": "094c3038-ce28-420c-8d96-cc3ab66be2ad",
+    "pdc_case_ids": [
+      "db9e3c9e-6ee6-470e-926d-7fc8a79be8f4"
+    ],
+    "index_date": "Diagnosis",
+    "days_to_death": 637,
+    "pdc_days_to_death": 637
+  },
+  {
+    "dataset": "CPTAC-LUAD",
+    "subject": "C3L-03642",
+    "case_id": "59122a43-606a-4669-806b-6747e0ac9985",
+    "demographic_id": "95d99045-af1e-4492-ba35-7e76e0f833ef",
+    "pdc_case_ids": [
+      "b82eb2f6-f602-4edc-accc-492c516b1263"
+    ],
+    "index_date": "Diagnosis",
+    "days_to_death": 1175,
+    "pdc_days_to_death": 1175
+  },
+  {
+    "dataset": "CPTAC-LUAD",
+    "subject": "C3L-03976",
+    "case_id": "4897cf93-43ac-45d2-b5f9-3065246317ce",
+    "demographic_id": "547d92f4-5436-4013-aa4f-506e6aa9277a",
+    "pdc_case_ids": [
+      "d1d78657-77ac-43c9-b9ad-c6b06a966254"
+    ],
+    "index_date": "Diagnosis",
+    "days_to_death": 301,
+    "pdc_days_to_death": 301
+  },
+  {
+    "dataset": "CPTAC-LUAD",
+    "subject": "C3N-02087",
+    "case_id": "a8f815ad-c476-4f80-ab06-aec2a3131865",
+    "demographic_id": "218e8288-8395-4dde-8584-07cd972f8fcd",
+    "pdc_case_ids": [
+      "f1ee331b-cf1e-11e9-9a07-0a80fada099c"
+    ],
+    "index_date": "Diagnosis",
+    "days_to_death": 303,
+    "pdc_days_to_death": 303
+  },
+  {
+    "dataset": "CPTAC-LUAD",
+    "subject": "C3N-02281",
+    "case_id": "bbc25ce8-d6cf-4920-a60b-a7eea2182f64",
+    "demographic_id": "6724e5ff-cb4b-4495-bcab-3978556a6153",
+    "pdc_case_ids": [
+      "21703de8-9b5e-4990-bd97-605226e27255"
+    ],
+    "index_date": "Diagnosis",
+    "days_to_death": 1436,
+    "pdc_days_to_death": 1436
+  },
+  {
+    "dataset": "CPTAC-LUAD",
+    "subject": "C3N-02290",
+    "case_id": "3058d791-5c14-43d3-96e7-caa33b5982dc",
+    "demographic_id": "dc77a0d3-1bc3-40d7-a9f0-a8c2167dc559",
+    "pdc_case_ids": [
+      "1de062a0-ed5e-4045-bcd6-fd75ddfc0e28"
+    ],
+    "index_date": "Diagnosis",
+    "days_to_death": 414,
+    "pdc_days_to_death": 414
+  },
+  {
+    "dataset": "CPTAC-LUAD",
+    "subject": "C3N-02379",
+    "case_id": "cfc61554-67b2-4ab4-813c-5f9b72bc325e",
+    "demographic_id": "333eb911-a3c8-46de-a450-262763c941d1",
+    "pdc_case_ids": [
+      "f1ee39ee-cf1e-11e9-9a07-0a80fada099c"
+    ],
+    "index_date": "Diagnosis",
+    "days_to_death": 443,
+    "pdc_days_to_death": 443
+  },
+  {
+    "dataset": "CPTAC-LUAD",
+    "subject": "C3N-02422",
+    "case_id": "dd2d4fc9-3422-4548-85fe-43e5b8da5ed3",
+    "demographic_id": "b715fda9-47b9-4079-b8a4-1fba526bd759",
+    "pdc_case_ids": [
+      "f1ee3d65-cf1e-11e9-9a07-0a80fada099c"
+    ],
+    "index_date": "Diagnosis",
+    "days_to_death": 650,
+    "pdc_days_to_death": 650
+  },
+  {
+    "dataset": "CPTAC-LUAD",
+    "subject": "C3N-02433",
+    "case_id": "d4cf7bc6-5c0e-432f-9db7-659c3a2f40b5",
+    "demographic_id": "663b5931-163f-4ae0-8f36-6afa31e19f62",
+    "pdc_case_ids": [
+      "f1ee40d4-cf1e-11e9-9a07-0a80fada099c"
+    ],
+    "index_date": "Diagnosis",
+    "days_to_death": 1225,
+    "pdc_days_to_death": 1225
+  },
+  {
+    "dataset": "CPTAC-LUAD",
+    "subject": "C3N-02582",
+    "case_id": "dd186a1e-eb82-4482-ab00-855acddf7992",
+    "demographic_id": "676fa98b-330d-4ae3-b88d-ae60ea625aee",
+    "pdc_case_ids": [
+      "f1ee4435-cf1e-11e9-9a07-0a80fada099c"
+    ],
+    "index_date": "Diagnosis",
+    "days_to_death": 888,
+    "pdc_days_to_death": 888
+  },
+  {
+    "dataset": "CPTAC-LUAD",
+    "subject": "C3N-02588",
+    "case_id": "860584c4-94e9-455b-96c0-833414095091",
+    "demographic_id": "7ca49f1d-ba8d-4ccd-89f9-f24c998e6310",
+    "pdc_case_ids": [
+      "f1ee47a8-cf1e-11e9-9a07-0a80fada099c"
+    ],
+    "index_date": "Diagnosis",
+    "days_to_death": 1189,
+    "pdc_days_to_death": 1189
+  },
+  {
+    "dataset": "CPTAC-LUAD",
+    "subject": "C3N-02729",
+    "case_id": "86877ca3-33ae-45f2-99a9-7ca5c238c2d4",
+    "demographic_id": "370211ad-55ed-483c-a400-5876295a2e8b",
+    "pdc_case_ids": [
+      "f1ee48c6-cf1e-11e9-9a07-0a80fada099c"
+    ],
+    "index_date": "Diagnosis",
+    "days_to_death": 820,
+    "pdc_days_to_death": 820
+  },
+  {
+    "dataset": "CPTAC-LUAD",
+    "subject": "C3N-02758",
+    "case_id": "b29fe526-e170-47ae-827a-bb9df018a633",
+    "demographic_id": "e3902eea-cb00-4c00-83d5-2cc94751beca",
+    "pdc_case_ids": [
+      "679cad5b-c524-4d9f-aaca-6046ed39289f"
+    ],
+    "index_date": "Diagnosis",
+    "days_to_death": 1170,
+    "pdc_days_to_death": 1170
+  },
+  {
+    "dataset": "CPTAC-LUAD",
+    "subject": "C3N-02950",
+    "case_id": "8841ad4f-ca95-4584-9994-b92dea65b18a",
+    "demographic_id": "27290f73-d048-4026-97e7-d58160fb0119",
+    "pdc_case_ids": [
+      "9c8e5daf-9ee0-4fbe-81a3-35a0f3e40610"
+    ],
+    "index_date": "Diagnosis",
+    "days_to_death": 1359,
+    "pdc_days_to_death": 1359
+  },
+  {
+    "dataset": "CPTAC-LUAD",
+    "subject": "C3N-03073",
+    "case_id": "c359d07b-0379-44af-ac0a-e57c0de129f3",
+    "demographic_id": "a7838440-1eb0-4d44-bfb3-abd7e455e7d3",
+    "pdc_case_ids": [
+      "3fb09440-02e6-4a27-8182-5952cc5ad8b3"
+    ],
+    "index_date": "Diagnosis",
+    "days_to_death": 1439,
+    "pdc_days_to_death": 1439
+  },
+  {
+    "dataset": "CPTAC-LUAD",
+    "subject": "C3N-03202",
+    "case_id": "837ed611-5452-4918-a04b-e6e46413a8f1",
+    "demographic_id": "92656a8f-a39e-4987-8c88-d0a5988cec66",
+    "pdc_case_ids": [
+      "c8f90c1e-a50e-49ac-8721-18a55fe2455a"
+    ],
+    "index_date": "Diagnosis",
+    "days_to_death": 1305,
+    "pdc_days_to_death": 1305
+  },
+  {
+    "dataset": "CPTAC-LUAD",
+    "subject": "C3N-03765",
+    "case_id": "4762e4eb-bed9-43b9-a5d9-ebe93c0f7541",
+    "demographic_id": "84e92de5-9a1f-4bb2-9ebc-802e9507e4eb",
+    "pdc_case_ids": [
+      "d0726c69-3e75-4b7c-8a78-a3bd51abba58"
+    ],
+    "index_date": "Diagnosis",
+    "days_to_death": 827,
+    "pdc_days_to_death": 827
+  },
+  {
+    "dataset": "CPTAC-PDA",
+    "subject": "C3L-00102",
+    "case_id": "adeb86f4-17ca-4ab1-b5aa-30ea0f5bdf56",
+    "demographic_id": "9cd0293c-d631-4900-a0e2-81c0d66f8c9a",
+    "pdc_case_ids": [
+      "890f123e-71fe-4f22-9533-1019138d6aa3"
+    ],
+    "index_date": "Diagnosis",
+    "days_to_death": 249,
+    "pdc_days_to_death": 249
+  },
+  {
+    "dataset": "CPTAC-PDA",
+    "subject": "C3L-00189",
+    "case_id": "b595f6fa-22b0-4646-9dfd-c49f53623587",
+    "demographic_id": "add56efa-05f3-4cb6-9a66-e36d82912a68",
+    "pdc_case_ids": [
+      "82d3a5be-aa16-4d9c-a1d0-ed5e29ea9e21",
+      "e7ee4f4f-418f-4f96-aed6-0856d94f02f2"
+    ],
+    "index_date": "Diagnosis",
+    "days_to_death": 1036,
+    "pdc_days_to_death": 1036
+  },
+  {
+    "dataset": "CPTAC-PDA",
+    "subject": "C3L-00401",
+    "case_id": "b8bda40b-9820-47a9-abb4-4ebcb2cf8b62",
+    "demographic_id": "9a311e78-e604-4a2e-9fb5-382461ec8d21",
+    "pdc_case_ids": [
+      "72dabc4e-ff33-4ecb-8676-234e6ae27a8b",
+      "de2e348d-64fe-4557-92f8-14845edcfcf0"
+    ],
+    "index_date": "Diagnosis",
+    "days_to_death": 1262,
+    "pdc_days_to_death": 1262
+  },
+  {
+    "dataset": "CPTAC-PDA",
+    "subject": "C3L-00622",
+    "case_id": "5f7accb9-d655-45fb-bae0-d8cd02c11285",
+    "demographic_id": "c0d77f33-9ae3-46e6-ab6e-5a69ca19e711",
+    "pdc_case_ids": [
+      "7f27f837-dec4-4002-af74-0194c1f59720",
+      "81d2f222-b6ea-4593-9ccd-1619546ab73b"
+    ],
+    "index_date": "Diagnosis",
+    "days_to_death": 1041,
+    "pdc_days_to_death": 1041
+  },
+  {
+    "dataset": "CPTAC-PDA",
+    "subject": "C3L-00625",
+    "case_id": "465c6020-db87-4c81-a52c-1b23a78d5adc",
+    "demographic_id": "16695dad-6960-4b02-83a7-3460df3d229d",
+    "pdc_case_ids": [
+      "1ac4306f-37f6-4a6d-9155-d0d70caeb5b6",
+      "5aff3251-f272-4dcc-8bbd-b4ee767469f4"
+    ],
+    "index_date": "Diagnosis",
+    "days_to_death": 1198,
+    "pdc_days_to_death": 1198
+  },
+  {
+    "dataset": "CPTAC-PDA",
+    "subject": "C3L-00819",
+    "case_id": "3569f880-3672-4b78-b675-c1c2c0a43d1a",
+    "demographic_id": "51eec59a-cabb-4a30-92d5-833a1d6849f7",
+    "pdc_case_ids": [
+      "9a0345e6-ba08-4f07-b768-79a039ba14f2"
+    ],
+    "index_date": "Diagnosis",
+    "days_to_death": 603,
+    "pdc_days_to_death": 603
+  },
+  {
+    "dataset": "CPTAC-PDA",
+    "subject": "C3L-01158",
+    "case_id": "ce26f122-5633-4cb4-b2ce-b2e7bb758462",
+    "demographic_id": "a6978dab-993b-41e7-a2da-1f1735e69e06",
+    "pdc_case_ids": [
+      "b3c36b01-fa4a-43d6-b387-b99a3eabf2af"
+    ],
+    "index_date": "Diagnosis",
+    "days_to_death": 980,
+    "pdc_days_to_death": 980
+  },
+  {
+    "dataset": "CPTAC-PDA",
+    "subject": "C3L-01598",
+    "case_id": "325984b4-c283-4b06-aeb8-8f1c76b44dc3",
+    "demographic_id": "f125ffda-60f3-471a-abf8-bc9e4d1d132c",
+    "pdc_case_ids": [
+      "1ce589d3-f145-422b-8f7a-85f1e608fc39"
+    ],
+    "index_date": "Diagnosis",
+    "days_to_death": 913,
+    "pdc_days_to_death": 913
+  },
+  {
+    "dataset": "CPTAC-PDA",
+    "subject": "C3L-01637",
+    "case_id": "81c1e904-8a47-462c-bd2c-f2ecbb6c1b19",
+    "demographic_id": "286e11cb-c043-47fe-9669-e82e20d35dec",
+    "pdc_case_ids": [
+      "25bac97e-ae38-44eb-b61a-1d8d383f0085"
+    ],
+    "index_date": "Diagnosis",
+    "days_to_death": 715,
+    "pdc_days_to_death": 715
+  },
+  {
+    "dataset": "CPTAC-PDA",
+    "subject": "C3L-01687",
+    "case_id": "f9f0c320-a695-4e5c-b1e9-8b6d013a0a9b",
+    "demographic_id": "38d66ff5-6a2f-470f-8509-377c50c3f096",
+    "pdc_case_ids": [
+      "04606c9c-ff6f-4acb-a9bd-e0122bf19ee1",
+      "b90ab369-2cb3-4c71-b84f-8b9bac660652"
+    ],
+    "index_date": "Diagnosis",
+    "days_to_death": 376,
+    "pdc_days_to_death": 376
+  },
+  {
+    "dataset": "CPTAC-PDA",
+    "subject": "C3L-01689",
+    "case_id": "28a38be6-215d-42b6-bab1-495e0df755b7",
+    "demographic_id": "b6eb22eb-ba74-4186-bab4-a5d6dc0d51b2",
+    "pdc_case_ids": [
+      "354aa1db-a43e-4972-a704-6536c164b6f5",
+      "d82c11c7-0a5c-4910-bacf-e22d6f14eee7"
+    ],
+    "index_date": "Diagnosis",
+    "days_to_death": 594,
+    "pdc_days_to_death": 594
+  },
+  {
+    "dataset": "CPTAC-PDA",
+    "subject": "C3L-02115",
+    "case_id": "38f93ca8-4971-4932-b592-0a17eaece2ad",
+    "demographic_id": "4f03de66-ed6f-49d1-b547-a5137bb13cfb",
+    "pdc_case_ids": [
+      "d60cef22-c433-4f23-8353-c4040ce0c2a8",
+      "f4c7d3bb-f214-4fb6-b2d7-bc173b715220"
+    ],
+    "index_date": "Diagnosis",
+    "days_to_death": 723,
+    "pdc_days_to_death": 723
+  },
+  {
+    "dataset": "CPTAC-PDA",
+    "subject": "C3L-02116",
+    "case_id": "d2f97b9f-30fc-48cf-8120-e7d1d3c4f71f",
+    "demographic_id": "8280b3af-2624-4ea6-aaf7-fc34f2abd345",
+    "pdc_case_ids": [
+      "349919b1-5297-4ed9-8274-fd65c3a81ce2",
+      "f78c3797-dd47-4d93-aacd-1d406cfcf36e"
+    ],
+    "index_date": "Diagnosis",
+    "days_to_death": 1063,
+    "pdc_days_to_death": 1063
+  },
+  {
+    "dataset": "CPTAC-PDA",
+    "subject": "C3L-02118",
+    "case_id": "6eacd8a4-483d-4935-95c0-873464493949",
+    "demographic_id": "e7d410bd-28f9-43b3-a5be-9fe2650be68e",
+    "pdc_case_ids": [
+      "5b9d1a9e-f16b-4197-b65d-1376e91f700a",
+      "c4452d81-fb01-488e-998e-032af8453e4b"
+    ],
+    "index_date": "Diagnosis",
+    "days_to_death": 632,
+    "pdc_days_to_death": 632
+  },
+  {
+    "dataset": "CPTAC-PDA",
+    "subject": "C3L-02606",
+    "case_id": "0960f27b-1262-4bbe-a8f8-a2aec454f5c6",
+    "demographic_id": "66fa6aea-3571-4878-8e6b-1079c46757b1",
+    "pdc_case_ids": [
+      "fc5b03d9-405b-4514-9a4b-4b64761c48fd"
+    ],
+    "index_date": "Diagnosis",
+    "days_to_death": 403,
+    "pdc_days_to_death": 403
+  },
+  {
+    "dataset": "CPTAC-PDA",
+    "subject": "C3L-02610",
+    "case_id": "71d68d14-e1ec-4d01-9a9a-2f2a2f8e4297",
+    "demographic_id": "6bb4c738-09fc-4478-a66c-50b79b099322",
+    "pdc_case_ids": [
+      "78081bea-6b0b-404b-b9a1-f64ced91f728",
+      "df0bc1f3-51c7-4c7f-9dbd-3ac56f1f5ca3"
+    ],
+    "index_date": "Diagnosis",
+    "days_to_death": 190,
+    "pdc_days_to_death": 190
+  },
+  {
+    "dataset": "CPTAC-PDA",
+    "subject": "C3L-02613",
+    "case_id": "a49c8868-66dd-404d-94c5-2fe4e59fbab5",
+    "demographic_id": "3acd480b-935a-4550-bcea-e0650e2df8be",
+    "pdc_case_ids": [
+      "48772971-6230-4918-b9a7-dd1b5af9aade"
+    ],
+    "index_date": "Diagnosis",
+    "days_to_death": 211,
+    "pdc_days_to_death": 211
+  },
+  {
+    "dataset": "CPTAC-PDA",
+    "subject": "C3L-02888",
+    "case_id": "b75b5b06-a90a-460d-924e-245ec4414aa1",
+    "demographic_id": "7758f472-7018-4033-ac64-1edbad31a5ed",
+    "pdc_case_ids": [
+      "421c43ec-df99-4e7b-830a-bad7835a4a78",
+      "ff4f4da9-619e-4d58-8e9c-8ad40e50f974"
+    ],
+    "index_date": "Diagnosis",
+    "days_to_death": 1213,
+    "pdc_days_to_death": 1213
+  },
+  {
+    "dataset": "CPTAC-PDA",
+    "subject": "C3L-03348",
+    "case_id": "faf4ac5d-1873-495c-86d4-7a9760f06339",
+    "demographic_id": "e1a076fc-ae1f-402e-bc96-776a8e113311",
+    "pdc_case_ids": [
+      "a0ddc659-d393-4469-b1d1-d61dcdbc5b06",
+      "c04e8d52-b201-438e-a67a-6b94167ec0a8"
+    ],
+    "index_date": "Diagnosis",
+    "days_to_death": 256,
+    "pdc_days_to_death": 256
+  },
+  {
+    "dataset": "CPTAC-PDA",
+    "subject": "C3L-03628",
+    "case_id": "bab46316-532b-4444-9a46-d70b63b878fb",
+    "demographic_id": "6dd01f33-bdfb-479f-b4bc-408824b38662",
+    "pdc_case_ids": [
+      "47f2962e-1c0c-49da-bcd4-93d9c1874ec2",
+      "6cde6fc4-b517-4b52-a422-ffc8cf82ef28"
+    ],
+    "index_date": "Diagnosis",
+    "days_to_death": 596,
+    "pdc_days_to_death": 596
+  },
+  {
+    "dataset": "CPTAC-PDA",
+    "subject": "C3L-03639",
+    "case_id": "0b2f0141-88e1-4117-a668-f284ec7670ff",
+    "demographic_id": "526c96ba-4e31-48cf-b96e-7afd7677bdcf",
+    "pdc_case_ids": [
+      "2520fc29-cf79-4fdc-ae0c-b18c45624ed7",
+      "9e815dee-cfa4-46a0-a284-741ca0547c92"
+    ],
+    "index_date": "Diagnosis",
+    "days_to_death": 246,
+    "pdc_days_to_death": 246
+  },
+  {
+    "dataset": "CPTAC-PDA",
+    "subject": "C3L-03743",
+    "case_id": "aa767a6a-fb5f-4020-bb7f-7d3984182a11",
+    "demographic_id": "ac47d76c-de5a-40c0-96a4-87c36ae12730",
+    "pdc_case_ids": [
+      "dc7b5f90-ea1e-4e4d-8445-ec2950cf5d55"
+    ],
+    "index_date": "Diagnosis",
+    "days_to_death": 732,
+    "pdc_days_to_death": 732
+  },
+  {
+    "dataset": "CPTAC-PDA",
+    "subject": "C3L-04475",
+    "case_id": "ac1dcb50-a6e2-4956-ab3e-2278d51bc4e1",
+    "demographic_id": "96c3a5b8-9788-4ba2-9aa3-e70dec344288",
+    "pdc_case_ids": [
+      "05383404-1c2c-478d-8586-ec3ec38e92f0",
+      "2cb645f4-0733-48c8-9021-c880ebf23c4b"
+    ],
+    "index_date": "Diagnosis",
+    "days_to_death": 893,
+    "pdc_days_to_death": 893
+  },
+  {
+    "dataset": "CPTAC-PDA",
+    "subject": "C3L-04479",
+    "case_id": "e76a3513-b8d8-43f6-bc1b-30e44f0cbac4",
+    "demographic_id": "ce9dd74e-8263-4cb4-81ef-bc4439cc747e",
+    "pdc_case_ids": [
+      "c69ea7f6-c61e-48e6-bf01-858b76e4f107",
+      "dfbdbf47-7379-4d98-b6e4-175cd09ff0a4"
+    ],
+    "index_date": "Diagnosis",
+    "days_to_death": 1590,
+    "pdc_days_to_death": 1590
+  },
+  {
+    "dataset": "CPTAC-PDA",
+    "subject": "C3L-04495",
+    "case_id": "188f9191-e4e2-4b00-80cf-c1e1424580a7",
+    "demographic_id": "85909f8c-87ad-4a4f-bf98-b0359c82982f",
+    "pdc_case_ids": [
+      "33b7d571-65f8-4010-931f-92e726874304",
+      "daabb823-5e5e-4446-b14b-6962cd3d1111"
+    ],
+    "index_date": "Diagnosis",
+    "days_to_death": 288,
+    "pdc_days_to_death": 288
+  },
+  {
+    "dataset": "CPTAC-PDA",
+    "subject": "C3L-04848",
+    "case_id": "8bbe311a-bcb7-409c-9bf4-999ee9c3416b",
+    "demographic_id": "6dc1ae45-c0d5-4773-b452-028ce73023ea",
+    "pdc_case_ids": [
+      "28a5eab9-751c-4a55-a2af-29ae1df1ab4c",
+      "6abdfa5b-ab89-4ac9-974f-427a4007a133"
+    ],
+    "index_date": "Diagnosis",
+    "days_to_death": 196,
+    "pdc_days_to_death": 196
+  },
+  {
+    "dataset": "CPTAC-PDA",
+    "subject": "C3L-04853",
+    "case_id": "19f3ac85-8452-4b14-943c-eefad5541599",
+    "demographic_id": "03050caf-df94-4228-9721-fc3b1bfe60ee",
+    "pdc_case_ids": [
+      "28c67334-e064-4692-8868-add8d830e983",
+      "4e34275a-f76e-4c03-b9e3-c66bbbdddd68"
+    ],
+    "index_date": "Diagnosis",
+    "days_to_death": 279,
+    "pdc_days_to_death": 279
+  },
+  {
+    "dataset": "CPTAC-PDA",
+    "subject": "C3N-00303",
+    "case_id": "cf806878-386b-4416-a840-96d104ecb123",
+    "demographic_id": "1ef42538-3a8b-42a0-940b-c7b242b8614f",
+    "pdc_case_ids": [
+      "86b39157-8b7f-4b7a-a79e-e73d538b7a06"
+    ],
+    "index_date": "Diagnosis",
+    "days_to_death": 599,
+    "pdc_days_to_death": 599
+  },
+  {
+    "dataset": "CPTAC-PDA",
+    "subject": "C3N-00512",
+    "case_id": "95d0e985-cdb7-4a85-a82d-60e008ce7be1",
+    "demographic_id": "c03c0b84-7efe-4c88-8c66-5b6b261ca762",
+    "pdc_case_ids": [
+      "2657813b-ca46-4047-889c-f98ed05f2796"
+    ],
+    "index_date": "Diagnosis",
+    "days_to_death": 1006,
+    "pdc_days_to_death": 1006
+  },
+  {
+    "dataset": "CPTAC-PDA",
+    "subject": "C3N-00516",
+    "case_id": "c06b2ea9-e346-4768-965b-a831db43e252",
+    "demographic_id": "aea35323-e920-4fdd-9659-d9628b701a88",
+    "pdc_case_ids": [
+      "95fc8706-06da-4652-bcbb-0c02c4faeedd"
+    ],
+    "index_date": "Diagnosis",
+    "days_to_death": 1152,
+    "pdc_days_to_death": 1152
+  },
+  {
+    "dataset": "CPTAC-PDA",
+    "subject": "C3N-01166",
+    "case_id": "832d8529-0cb1-427d-a613-adb7cb8f33bc",
+    "demographic_id": "5a7f0551-09f4-40a0-9182-dd5b3290c4f7",
+    "pdc_case_ids": [
+      "a3e3b167-2d2b-462d-9d3b-849a5f7ddea6"
+    ],
+    "index_date": "Diagnosis",
+    "days_to_death": 1170,
+    "pdc_days_to_death": 1170
+  },
+  {
+    "dataset": "CPTAC-PDA",
+    "subject": "C3N-01167",
+    "case_id": "a94807e0-0212-4c5a-b666-74ac828b3791",
+    "demographic_id": "c8cbe843-9852-4321-be47-4abb4435b954",
+    "pdc_case_ids": [
+      "28294208-46e9-4581-ae2f-27f239f8ae78"
+    ],
+    "index_date": "Diagnosis",
+    "days_to_death": 754,
+    "pdc_days_to_death": 754
+  },
+  {
+    "dataset": "CPTAC-PDA",
+    "subject": "C3N-01381",
+    "case_id": "f948cb15-6d54-4fb6-a5f0-9e99e632182e",
+    "demographic_id": "f5e11b79-74ea-480d-89b9-963194d8d2d4",
+    "pdc_case_ids": [
+      "81d7909d-4c3a-40ed-8283-0cbc599ac942"
+    ],
+    "index_date": "Diagnosis",
+    "days_to_death": 455,
+    "pdc_days_to_death": 455
+  },
+  {
+    "dataset": "CPTAC-PDA",
+    "subject": "C3N-01383",
+    "case_id": "48737b20-3e04-490b-9b39-921bf2c09e52",
+    "demographic_id": "62bfe97a-5c21-46f9-a214-471b6d806644",
+    "pdc_case_ids": [
+      "83672c84-e1f2-413a-8e9d-8c13d45f5291"
+    ],
+    "index_date": "Diagnosis",
+    "days_to_death": 791,
+    "pdc_days_to_death": 791
+  },
+  {
+    "dataset": "CPTAC-PDA",
+    "subject": "C3N-01719",
+    "case_id": "3bba88bf-3a0c-4788-940f-5407b9e86971",
+    "demographic_id": "3ae26def-2b76-4649-83a3-36e8a490ccbe",
+    "pdc_case_ids": [
+      "cfd7ba3c-afab-465b-a121-c951b3fca259"
+    ],
+    "index_date": "Diagnosis",
+    "days_to_death": 547,
+    "pdc_days_to_death": 547
+  },
+  {
+    "dataset": "CPTAC-PDA",
+    "subject": "C3N-02579",
+    "case_id": "89b2249f-eb4c-4e81-a844-f7fcf1a25cd0",
+    "demographic_id": "24a3be14-fef8-4be1-9864-9b091b9049e4",
+    "pdc_case_ids": [
+      "71565a38-0036-4748-b4e4-e4b921ad1f72"
+    ],
+    "index_date": "Diagnosis",
+    "days_to_death": 358,
+    "pdc_days_to_death": 358
+  },
+  {
+    "dataset": "CPTAC-PDA",
+    "subject": "C3N-02585",
+    "case_id": "ed385672-539d-4736-a289-07fbfe75928d",
+    "demographic_id": "7681873c-243c-41c1-8aa0-ee728539cc87",
+    "pdc_case_ids": [
+      "0774e352-a193-4c70-8351-11f40108fd03"
+    ],
+    "index_date": "Diagnosis",
+    "days_to_death": 1189,
+    "pdc_days_to_death": 1189
+  },
+  {
+    "dataset": "CPTAC-PDA",
+    "subject": "C3N-03007",
+    "case_id": "ab0750f5-2589-4ec3-a1f0-841eb456dec9",
+    "demographic_id": "112f987f-036e-48b1-a29c-fda80bb7475d",
+    "pdc_case_ids": [
+      "6fa52ee6-5dc2-4bed-8f6b-c6d4471fb81a"
+    ],
+    "index_date": "Diagnosis",
+    "days_to_death": 58,
+    "pdc_days_to_death": 58
+  },
+  {
+    "dataset": "CPTAC-PDA",
+    "subject": "C3N-03190",
+    "case_id": "dd64c107-1f1c-4d3a-b047-557b58000c0a",
+    "demographic_id": "52fb4f25-e2f1-4248-9d3e-47ab1e8aaba4",
+    "pdc_case_ids": [
+      "66180ee3-f012-4749-97a4-fb622843bd1a"
+    ],
+    "index_date": "Diagnosis",
+    "days_to_death": 398,
+    "pdc_days_to_death": 398
+  },
+  {
+    "dataset": "CPTAC-PDA",
+    "subject": "C3N-03430",
+    "case_id": "4d46f586-4fa3-455a-8fd5-c87afc57d315",
+    "demographic_id": "1ad8f442-f63d-448e-990d-57ccdf341b1c",
+    "pdc_case_ids": [
+      "fdc414bb-04a1-4990-8921-baa6c205f1a9"
+    ],
+    "index_date": "Diagnosis",
+    "days_to_death": 39,
+    "pdc_days_to_death": 39
+  },
+  {
+    "dataset": "CPTAC-PDA",
+    "subject": "C3N-03439",
+    "case_id": "45ded902-e7b6-4eeb-9e24-f1a179f14a85",
+    "demographic_id": "d3d79fbb-aa1f-438c-8b9b-dcb9fcf7ab5d",
+    "pdc_case_ids": [
+      "ebe993cd-c210-459b-85c6-30c03fcca5f0"
+    ],
+    "index_date": "Diagnosis",
+    "days_to_death": 458,
+    "pdc_days_to_death": 458
+  },
+  {
+    "dataset": "CPTAC-PDA",
+    "subject": "C3N-03666",
+    "case_id": "45ce258a-9334-44ed-b4e7-2b492d6dc984",
+    "demographic_id": "6abffc6a-659a-48da-993a-0d6b8519d365",
+    "pdc_case_ids": [
+      "1641e669-51eb-420d-92e3-cec18d23ea0d"
+    ],
+    "index_date": "Diagnosis",
+    "days_to_death": 701,
+    "pdc_days_to_death": 701
+  },
+  {
+    "dataset": "CPTAC-PDA",
+    "subject": "C3N-03754",
+    "case_id": "0cd609d4-6eea-4fa8-a12b-6609830996e1",
+    "demographic_id": "b2a0fc50-6994-48e4-9c4f-dd5ea6da52cb",
+    "pdc_case_ids": [
+      "f61386d0-dcb2-4d44-adf7-7b2cdae98b7c"
+    ],
+    "index_date": "Diagnosis",
+    "days_to_death": 815,
+    "pdc_days_to_death": 815
+  },
+  {
+    "dataset": "CPTAC-PDA",
+    "subject": "C3N-03840",
+    "case_id": "5ee53fa7-8ebd-4ad8-9adc-affdd8b76bbb",
+    "demographic_id": "c5010aa4-7ad1-4a4c-a9bd-2b250d416603",
+    "pdc_case_ids": [
+      "d9465f75-1a21-4c4f-8b6f-14e0600dffda"
+    ],
+    "index_date": "Diagnosis",
+    "days_to_death": 1065,
+    "pdc_days_to_death": 1065
+  },
+  {
+    "dataset": "CPTAC-PDA",
+    "subject": "C3N-03853",
+    "case_id": "fed33fff-0310-42ad-a7dc-d563792f18cc",
+    "demographic_id": "449a07a8-ce95-466a-afb1-6e70e81b4818",
+    "pdc_case_ids": [
+      "69987aea-3042-4eb0-a30f-361caddde015"
+    ],
+    "index_date": "Diagnosis",
+    "days_to_death": 393,
+    "pdc_days_to_death": 393
+  },
+  {
+    "dataset": "CPTAC-UCEC",
+    "subject": "C3L-00086",
+    "case_id": "477d73a2-9776-46fb-9075-5d62e8cda29b",
+    "demographic_id": "739025a7-86d0-4f3a-a346-76b49d4924ff",
+    "pdc_case_ids": [
+      "fe090773-9de2-4fbb-b832-7cc057bc1862"
+    ],
+    "index_date": "Diagnosis",
+    "days_to_death": 1578,
+    "pdc_days_to_death": 1578
+  },
+  {
+    "dataset": "CPTAC-UCEC",
+    "subject": "C3L-00139",
+    "case_id": "8cf7fd21-a16f-426d-b722-53edc5161f89",
+    "demographic_id": "c6637aef-a74c-4ecd-bdf5-2262fbd61aca",
+    "pdc_case_ids": [
+      "d898b2a0-1189-11e9-afb9-0a9c39d33490"
+    ],
+    "index_date": "Diagnosis",
+    "days_to_death": 422,
+    "pdc_days_to_death": 422
+  },
+  {
+    "dataset": "CPTAC-UCEC",
+    "subject": "C3L-00157",
+    "case_id": "afb7729c-4ee9-4a64-8382-422dc3d8052f",
+    "demographic_id": "e0b13999-41fa-4fb1-93a5-a42e755aa433",
+    "pdc_case_ids": [
+      "e67bed99-1189-11e9-afb9-0a9c39d33490"
+    ],
+    "index_date": "Diagnosis",
+    "days_to_death": 1396,
+    "pdc_days_to_death": 1396
+  },
+  {
+    "dataset": "CPTAC-UCEC",
+    "subject": "C3L-00356",
+    "case_id": "b9aedaec-788a-4f8f-8d56-773745b802b9",
+    "demographic_id": "65491405-21ee-41c3-afc7-3f66463e615d",
+    "pdc_case_ids": [
+      "f610bc43-1189-11e9-afb9-0a9c39d33490"
+    ],
+    "index_date": "Diagnosis",
+    "days_to_death": 1351,
+    "pdc_days_to_death": 1351
+  },
+  {
+    "dataset": "CPTAC-UCEC",
+    "subject": "C3L-00771",
+    "case_id": "074c8f3c-b4aa-4c10-ba83-2a874f88c478",
+    "demographic_id": "c6fa39ae-80c9-4aaf-959c-57ea7d906b18",
+    "pdc_case_ids": [
+      "1cc0625d-118a-11e9-afb9-0a9c39d33490"
+    ],
+    "index_date": "Diagnosis",
+    "days_to_death": 134,
+    "pdc_days_to_death": 134
+  },
+  {
+    "dataset": "CPTAC-UCEC",
+    "subject": "C3L-00961",
+    "case_id": "0f0d4692-5e90-4cc6-bc4c-769baa3e3a1e",
+    "demographic_id": "8032ef27-a6fe-497d-919a-89f5c4c338c0",
+    "pdc_case_ids": [
+      "596e1d74-118a-11e9-afb9-0a9c39d33490"
+    ],
+    "index_date": "Diagnosis",
+    "days_to_death": 1290,
+    "pdc_days_to_death": 1290
+  },
+  {
+    "dataset": "CPTAC-UCEC",
+    "subject": "C3L-01631",
+    "case_id": "d28c7ed6-339d-49d7-b571-9dd08019ff67",
+    "demographic_id": "d728b5af-3c5e-4ad3-9cb9-634c7802d76a",
+    "pdc_case_ids": [
+      "97b079c8-c207-41ea-8e2f-4b6117dd8dd5"
+    ],
+    "index_date": "Diagnosis",
+    "days_to_death": 798,
+    "pdc_days_to_death": 798
+  },
+  {
+    "dataset": "CPTAC-UCEC",
+    "subject": "C3L-02894",
+    "case_id": "727aded8-f047-485f-b9cc-edd54aa940af",
+    "demographic_id": "f7be135e-5996-4d4c-8a60-0d085e2abe19",
+    "pdc_case_ids": [
+      "b89cddd6-7cfb-44c7-8e16-a2e55810dc83"
+    ],
+    "index_date": "Diagnosis",
+    "days_to_death": 431,
+    "pdc_days_to_death": 431
+  },
+  {
+    "dataset": "CPTAC-UCEC",
+    "subject": "C3L-03143",
+    "case_id": "78a36c6a-fa58-401a-97e8-b34f6e7d0ada",
+    "demographic_id": "44bebc9f-8c6b-44f6-956a-55556d8f1bf8",
+    "pdc_case_ids": [
+      "7f53bd9a-71e0-4c91-982a-f7ec8496bf4e"
+    ],
+    "index_date": "Diagnosis",
+    "days_to_death": 1025,
+    "pdc_days_to_death": 1025
+  },
+  {
+    "dataset": "CPTAC-UCEC",
+    "subject": "C3L-05848",
+    "case_id": "8b323efd-18a5-4a3a-b9ee-0e9f3be15736",
+    "demographic_id": "c1a7927f-184c-406a-8303-a71abb17b31b",
+    "pdc_case_ids": [
+      "f3f4d99e-152f-4e65-8eef-6521081b1ba7"
+    ],
+    "index_date": "Diagnosis",
+    "days_to_death": 153,
+    "pdc_days_to_death": 153
+  },
+  {
+    "dataset": "CPTAC-UCEC",
+    "subject": "C3N-00200",
+    "case_id": "b95cf6b8-f71b-4422-b8a7-ca5438b1ac66",
+    "demographic_id": "63e051d6-75e3-4d8b-9f76-12e7132fdd97",
+    "pdc_case_ids": [
+      "82d09fee-118a-11e9-afb9-0a9c39d33490"
+    ],
+    "index_date": "Diagnosis",
+    "days_to_death": 732,
+    "pdc_days_to_death": 732
+  },
+  {
+    "dataset": "CPTAC-UCEC",
+    "subject": "C3N-00520",
+    "case_id": "4364e1d8-eabb-4d1f-9f45-829573ef8d54",
+    "demographic_id": "b15cee9d-d25d-4a06-955f-d54dbd2abd65",
+    "pdc_case_ids": [
+      "fdf5a66b-89af-467f-b6d1-26a5821bf22c"
+    ],
+    "index_date": "Diagnosis",
+    "days_to_death": 1239,
+    "pdc_days_to_death": 1239
+  },
+  {
+    "dataset": "CPTAC-UCEC",
+    "subject": "C3N-01003",
+    "case_id": "14d9e460-63cb-43e4-b323-fee2bb408eab",
+    "demographic_id": "87c55f3d-a9b0-41ef-8131-3fa580b082a4",
+    "pdc_case_ids": [
+      "b9bcc643-118a-11e9-afb9-0a9c39d33490"
+    ],
+    "index_date": "Diagnosis",
+    "days_to_death": 759,
+    "pdc_days_to_death": 759
+  },
+  {
+    "dataset": "CPTAC-UCEC",
+    "subject": "C3N-01344",
+    "case_id": "5ecbf75e-5f00-4df5-9632-e3e139ee00ce",
+    "demographic_id": "ffe70ccb-9ac3-4425-923d-65247234234a",
+    "pdc_case_ids": [
+      "9b4f319e-9d9d-4069-9fd8-2b5fd2c13aad"
+    ],
+    "index_date": "Diagnosis",
+    "days_to_death": 1359,
+    "pdc_days_to_death": 1359
+  },
+  {
+    "dataset": "CPTAC-UCEC",
+    "subject": "C3N-02274",
+    "case_id": "a964c26c-0c5a-4410-b560-06a6c5f46577",
+    "demographic_id": "579da59b-6409-49e5-b12e-1a9c09cf8191",
+    "pdc_case_ids": [
+      "e9c69663-652f-428e-8f4c-d0e4545a0fdd"
+    ],
+    "index_date": "Diagnosis",
+    "days_to_death": 1102,
+    "pdc_days_to_death": 1102
+  },
+  {
+    "dataset": "CPTAC-UCEC",
+    "subject": "C3N-03415",
+    "case_id": "cc761597-8e99-48a2-967e-b5f9f1cb8135",
+    "demographic_id": "0c75775a-5820-43c1-8804-a078459a0642",
+    "pdc_case_ids": [
+      "ea711b96-7083-4514-93ce-701a345052a3"
+    ],
+    "index_date": "Diagnosis",
+    "days_to_death": 1047,
+    "pdc_days_to_death": 1047
+  },
+  {
+    "dataset": "CPTAC-UCEC",
+    "subject": "C3N-03767",
+    "case_id": "79ea2d3a-7ab5-4312-a09d-ff7571057e64",
+    "demographic_id": "ca5081b7-b0fb-4c0e-92ea-c9b07afdd438",
+    "pdc_case_ids": [
+      "202a6ed9-9417-4436-bebd-30d8d560276b"
+    ],
+    "index_date": "Diagnosis",
+    "days_to_death": 1002,
+    "pdc_days_to_death": 1002
   }
 ]
