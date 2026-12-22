@@ -872,3 +872,14 @@ degrades stable-release source health. `ingest_failed` means the artifact was
 retrieved but its format or contents could not be converted into supported
 patient rows; it remains an explicit coverage warning and count in the clinical
 manifest, but is not misreported as an upstream availability failure.
+
+### December 2026 primary-site review
+
+The [reviewed case list](cda-december-2026-primary-sites.json) applies to 381
+dataset-scoped subjects on the specified CDA release. The build verifies a
+sorted multiset of raw observation hashes per subject, independent of row
+numbers. For these cases CTDC diagnosis `primary_disease_site` or PDC case
+`primary_site` supplies the summary. The original CDA `observed_anatomic_site`
+remains in clinical facts for observation-level queries. It may describe a
+sample, recurrence or metastasis. A changed observation or new competing
+direct source requires review. Unlisted cases retain the prior mapping.

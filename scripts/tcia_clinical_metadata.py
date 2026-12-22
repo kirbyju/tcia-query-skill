@@ -89,6 +89,8 @@ VICTRE_LOCATION_ARCHIVE_URLS = {
 SOURCE_PRIORITIES = {
     "tcia_clinical_download": 400,
     "tcia_linked_external_clinical": 350,
+    "ctdc_primary_site": 325,
+    "pdc_primary_site": 325,
     "gdc_cptac_primary_site": 325,
     "gdc_tcga_primary_stage": 325,
     "gdc_tcga_vital_status": 325,
@@ -1573,13 +1575,27 @@ def canonical_display_map(
     conn: sqlite3.Connection,
 ) -> dict[tuple[str, str], str]:
     """Choose one display spelling while retaining every raw clinical fact."""
+    # Keep the spelling vote for unreviewed subjects stable. The scoped
+    # reclassification must not recase unrelated datasets. This projection
+    # affects display labels only, never eligibility or the stored facts.
     rows = conn.execute(
-        """SELECT concept, value_normalized, value_resolved,
+        """WITH spellings AS (
+               SELECT CASE WHEN concept='observed_anatomic_site' AND source_kind='cda'
+                                AND subject_key IN (
+                                    SELECT subject_key FROM clinical_facts
+                                    WHERE source_kind IN ('ctdc_primary_site','pdc_primary_site')
+                                )
+                           THEN 'primary_site' ELSE concept END AS label_concept,
+                      value_normalized, value_resolved, source_priority
+               FROM clinical_facts
+               WHERE qc_excluded=0 AND source_kind NOT IN
+                   ('cda_review_history','ctdc_primary_site','pdc_primary_site')
+           )
+           SELECT label_concept AS concept, value_normalized, value_resolved,
                   COUNT(*) AS frequency, MAX(source_priority) AS max_priority
-           FROM clinical_facts
-           WHERE qc_excluded = 0 AND source_kind <> 'cda_review_history'
-           GROUP BY concept, value_normalized, value_resolved
-           ORDER BY concept, value_normalized"""
+           FROM spellings
+           GROUP BY label_concept, value_normalized, value_resolved
+           ORDER BY label_concept, value_normalized"""
     ).fetchall()
 
     def case_rank(value: str) -> int:
@@ -3104,6 +3120,7 @@ def copy_nonofficial_previous(
                WHERE source_kind NOT IN
                      ('tcia_clinical_download',
                       'tcia_linked_external_clinical', 'idc_clinical',
+                      'ctdc_primary_site', 'pdc_primary_site',
                       'gdc_cptac_primary_site',
                       'gdc_tcga_primary_stage',
                       'gdc_tcga_vital_status',
@@ -4252,6 +4269,81 @@ def fetch_gdc_project_cases(
                 or not clean_value(case["submitter_id"]) or not clean_value(case["case_id"])):
             raise RuntimeError("GDC returned invalid case identity")
     return cases
+
+
+PRIMARY_SITE_REVIEW = Path(__file__).resolve().parents[1] / "references/cda-december-2026-primary-sites.json"
+
+
+def apply_reviewed_primary_sites(conn: sqlite3.Connection, fingerprint: str) -> dict | None:
+    """Separate observed anatomy only for reviewed subjects with matching raw evidence."""
+    raw = PRIMARY_SITE_REVIEW.read_bytes()
+    review = json.loads(raw)
+    if fingerprint != review["cda_release_fingerprint"]:
+        return None
+    digest = sha256_bytes(raw)
+    groups = {}
+    seen = set()
+    moves = []
+    for case in review["cases"]:
+        title, subject = case["dataset"], case["subject_id"]
+        key = f"{normalize_name(title)}:{normalize_subject(subject)}"
+        if key in seen:
+            raise ValueError(f"Duplicate primary site decision for {key}")
+        seen.add(key)
+        rows = conn.execute(
+            """SELECT f.*, r.row_json, r.has_imaging FROM clinical_facts f
+               JOIN clinical_rows r USING (source_row_id)
+               WHERE f.subject_key=? AND f.short_title=? AND f.source_kind='cda'
+                 AND f.original_column='observed_anatomic_site'
+                 AND f.concept IN ('primary_site','observed_anatomic_site')""",
+            (key, title),
+        ).fetchall()
+        # Ignore ordinals and ordering but preserve repeated observations and event context.
+        hashes = sorted(sha256_bytes(r["row_json"].encode()) for r in rows)
+        if not hashes or sha256_bytes("\n".join(hashes).encode()) != case["observation_digest"]:
+            raise ValueError(f"Changed primary site observation evidence for {key}")
+        if conn.execute(
+            """SELECT 1 FROM clinical_facts WHERE subject_key=? AND concept='primary_site'
+               AND qc_excluded=0 AND is_inferred=0
+               AND source_kind NOT IN ('ctdc_primary_site','pdc_primary_site')
+               AND NOT (source_kind='cda' AND original_column='observed_anatomic_site')""",
+            (key,),
+        ).fetchone():
+            raise ValueError(f"Additional primary site evidence requires review for {key}")
+        column = "primary_disease_site" if title.startswith("CMB-") else "primary_site"
+        site = clean_value(case[column])
+        if not site or case.get("gdc_primary_site", site) != site:
+            raise ValueError(f"Missing or conflicting primary site for {key}")
+        groups.setdefault(title, []).append((case, column, max(r["has_imaging"] for r in rows)))
+        moves.extend(r for r in rows if r["concept"] == "primary_site")
+
+    for row in moves:
+        new_id = stable_id(row["source_row_id"], "observed_anatomic_site",
+                           row["value_normalized"], row["original_column"])
+        conn.execute("UPDATE clinical_facts SET fact_id=?, concept='observed_anatomic_site' WHERE fact_id=?",
+                     (new_id, row["fact_id"]))
+    for title, cases in groups.items():
+        if title.startswith("CMB-"):
+            kind, table, url = "ctdc_primary_site", "ctdc.diagnosis", "https://clinical.datacommons.cancer.gov/"
+        else:
+            kind, table, url = "pdc_primary_site", "pdc.case", "https://pdc.cancer.gov/graphql"
+        source_id = f"{kind}:{normalize_name(title)}"
+        data = json_dumps([case for case, _, _ in cases]).encode()
+        signature = sha256_bytes(data)
+        insert_source(conn, source_id=source_id, source_kind=kind, short_title=title,
+                      source_url=url, source_signature_value=signature,
+                      artifact_sha256=signature, artifact_bytes=len(data),
+                      provenance={"review_manifest_sha256": digest, "cda_release_fingerprint": fingerprint})
+        for index, (case, column, imaging) in enumerate(cases, 1):
+            insert_row_and_facts(
+                conn, source_id=source_id, source_kind=kind, short_title=title,
+                subject_id=case["subject_id"], table_name=table, row_number=index,
+                row=case, row_identity=stable_id(json_dumps(case)), has_imaging=bool(imaging),
+                facts=[("primary_site", case[column], column, None)],
+                fact_provenance={"review_manifest_sha256": digest, "source_field": column},
+            )
+    return {"subjects": len(seen), "observed_facts_separated": len(moves),
+            "review_manifest_sha256": digest}
 
 
 def apply_cptac_gdc_primary_sites(
@@ -9196,9 +9288,14 @@ def harmonize_wordpress_display_spellings(conn: sqlite3.Connection) -> dict[str,
     for fact in conn.execute(
         """SELECT * FROM clinical_facts
            WHERE qc_excluded = 0
-             AND concept IN ('primary_diagnosis', 'primary_site')"""
+             AND (concept IN ('primary_diagnosis', 'primary_site')
+                  OR (concept='observed_anatomic_site' AND source_kind='cda'
+                      AND subject_key IN (SELECT subject_key FROM clinical_facts
+                          WHERE source_kind IN ('ctdc_primary_site','pdc_primary_site'))))"""
     ).fetchall():
-        display = preferred.get((fact["concept"], fact["value_normalized"]))
+        # A separated site keeps its original display spelling, not its role.
+        label = "primary_site" if fact["concept"] == "observed_anatomic_site" else fact["concept"]
+        display = preferred.get((label, fact["value_normalized"]))
         if not display or clean_value(fact["value_resolved"]) == display:
             continue
         try:
@@ -10016,6 +10113,9 @@ def build(args: argparse.Namespace) -> None:
         "low_risk_clinical_harmonization",
         low_risk_harmonization_result,
     )
+    site_review = apply_reviewed_primary_sites(conn, cda_result.get("release_fingerprint", ""))
+    if site_review is not None:
+        insert_meta(conn, "reviewed_primary_sites", site_review)
     inference_result = apply_wordpress_dataset_inferences(conn, snapshot_db)
     ucsd_age_hold = carry_forward_ucsd_scan_ages(conn, previous_db)
     if ucsd_age_hold:

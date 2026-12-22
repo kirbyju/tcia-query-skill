@@ -1,0 +1,2807 @@
+{
+  "cda_release_fingerprint": "54a51a4706756a32c0f7d69e445d7abb87a7018cc8a8163771dc7648919ccc75",
+  "cases": [
+    {
+      "dataset": "CMB-AML",
+      "subject_id": "MSB-03755",
+      "observation_digest": "29aca10a91c29b60c6ac0996fbfbfab402786e9dcb3818775929cd9eb9890765",
+      "diagnosis_record_id": "diagnosis.MSB-03755",
+      "primary_disease_site": "BONE MARROW"
+    },
+    {
+      "dataset": "CMB-AML",
+      "subject_id": "MSB-05167",
+      "observation_digest": "bacc60a6653c83818e6e1a44b29c38f33f294f43278398451b7f5c34f9a86031",
+      "diagnosis_record_id": "diagnosis.MSB-05167",
+      "primary_disease_site": "BONE MARROW"
+    },
+    {
+      "dataset": "CMB-AML",
+      "subject_id": "MSB-05251",
+      "observation_digest": "aee68558ee64870c4cd6d8af2cbdd7a1e2fa3919c8e9a2929054d44e5fd4bb29",
+      "diagnosis_record_id": "diagnosis.MSB-05251",
+      "primary_disease_site": "BONE MARROW"
+    },
+    {
+      "dataset": "CMB-AML",
+      "subject_id": "MSB-07195",
+      "observation_digest": "7dc68d6e64c0a0ba3920787c59c1845ef2cda4f5ec9488f2e58bc7f0a10681d2",
+      "diagnosis_record_id": "diagnosis.MSB-07195",
+      "primary_disease_site": "BONE MARROW"
+    },
+    {
+      "dataset": "CMB-BRCA",
+      "subject_id": "MSB-00710",
+      "observation_digest": "32b984ed0bf5276641d488b4886ce4b926d15a7c4cc47c629f8e822830ded04f",
+      "diagnosis_record_id": "diagnosis.MSB-00710",
+      "primary_disease_site": "BREAST"
+    },
+    {
+      "dataset": "CMB-BRCA",
+      "subject_id": "MSB-00737",
+      "observation_digest": "fc8ce2ce105c57be4ec2ba0525bf203ddb401d76a08ebfc39bf686dbac67a9fb",
+      "diagnosis_record_id": "diagnosis.MSB-00737",
+      "primary_disease_site": "BREAST"
+    },
+    {
+      "dataset": "CMB-BRCA",
+      "subject_id": "MSB-01188",
+      "observation_digest": "a6bfc1b6a0069ae4e42174e150c4671328ba5ba847d3701754c2c3184398cb97",
+      "diagnosis_record_id": "diagnosis.MSB-01188",
+      "primary_disease_site": "BREAST"
+    },
+    {
+      "dataset": "CMB-BRCA",
+      "subject_id": "MSB-01225",
+      "observation_digest": "c089bb7c6daa02ac82aab71e19bdbaeb31089992a565907a09e19b3e44420358",
+      "diagnosis_record_id": "diagnosis.MSB-01225",
+      "primary_disease_site": "BREAST"
+    },
+    {
+      "dataset": "CMB-BRCA",
+      "subject_id": "MSB-01798",
+      "observation_digest": "b80ba7e3fcbdf5d15beb8b323049806c224cbc667392d2fe6bc27935663382ac",
+      "diagnosis_record_id": "diagnosis.MSB-01798",
+      "primary_disease_site": "BREAST"
+    },
+    {
+      "dataset": "CMB-BRCA",
+      "subject_id": "MSB-01799",
+      "observation_digest": "0a7e717bd7d3e52073a912f05bb50d44279b1a8db16c628b223d636394baf980",
+      "diagnosis_record_id": "diagnosis.MSB-01799",
+      "primary_disease_site": "BREAST"
+    },
+    {
+      "dataset": "CMB-BRCA",
+      "subject_id": "MSB-02101",
+      "observation_digest": "39e71359f68fdab9b7c8c6577877cdebb906036f28248af799c33eb301fc6aab",
+      "diagnosis_record_id": "diagnosis.MSB-02101",
+      "primary_disease_site": "BREAST"
+    },
+    {
+      "dataset": "CMB-BRCA",
+      "subject_id": "MSB-02664",
+      "observation_digest": "d46ecc381b242c962927b1d86469d70f60f0486f1799189006b39b6c14986e55",
+      "diagnosis_record_id": "diagnosis.MSB-02664",
+      "primary_disease_site": "BREAST"
+    },
+    {
+      "dataset": "CMB-BRCA",
+      "subject_id": "MSB-03204",
+      "observation_digest": "3b8e85f50517ac0a491b782085ef4b28dd79015bfd9e10a62d31f22d5217d3fe",
+      "diagnosis_record_id": "diagnosis.MSB-03204",
+      "primary_disease_site": "BREAST"
+    },
+    {
+      "dataset": "CMB-BRCA",
+      "subject_id": "MSB-04296",
+      "observation_digest": "4edb29f3e748c365afdb3c317564c5b413e5128b663998f5056fab1d8fef36d4",
+      "diagnosis_record_id": "diagnosis.MSB-04296",
+      "primary_disease_site": "BREAST"
+    },
+    {
+      "dataset": "CMB-BRCA",
+      "subject_id": "MSB-04442",
+      "observation_digest": "ba00f8413c944da1fd8f57049c5e5ebe069c618f02b6d4d186b934c4a59bfc1a",
+      "diagnosis_record_id": "diagnosis.MSB-04442",
+      "primary_disease_site": "BREAST"
+    },
+    {
+      "dataset": "CMB-BRCA",
+      "subject_id": "MSB-04588",
+      "observation_digest": "9a4579ccd32513c8910a3c57b553b801b145755c7038a98ffdc063e856e17a95",
+      "diagnosis_record_id": "diagnosis.MSB-04588",
+      "primary_disease_site": "BREAST"
+    },
+    {
+      "dataset": "CMB-BRCA",
+      "subject_id": "MSB-04774",
+      "observation_digest": "5dfa2b824d6190d183afdac5e30d153bf3b03c6fa95f7d050400ab5dc913146b",
+      "diagnosis_record_id": "diagnosis.MSB-04774",
+      "primary_disease_site": "BREAST"
+    },
+    {
+      "dataset": "CMB-BRCA",
+      "subject_id": "MSB-05352",
+      "observation_digest": "f0291c06ac383967c51375ddf01be0cb9c3562e589a43e76bac017b827ab2b64",
+      "diagnosis_record_id": "diagnosis.MSB-05352",
+      "primary_disease_site": "BREAST"
+    },
+    {
+      "dataset": "CMB-BRCA",
+      "subject_id": "MSB-05430",
+      "observation_digest": "1cfa3a4a951bb01d9fd153994ea8ba9f606437e9816c26eba6f97028bd2405e9",
+      "diagnosis_record_id": "diagnosis.MSB-05430",
+      "primary_disease_site": "BREAST"
+    },
+    {
+      "dataset": "CMB-BRCA",
+      "subject_id": "MSB-05650",
+      "observation_digest": "cf0a6be7e96880ad4fa9784920179d26e860864de879b6f9fcbdd2992cbdb844",
+      "diagnosis_record_id": "diagnosis.MSB-05650",
+      "primary_disease_site": "BREAST"
+    },
+    {
+      "dataset": "CMB-BRCA",
+      "subject_id": "MSB-05858",
+      "observation_digest": "fdca774b2bd0d1c81c8e862a3bf535f15dab8a0057e08634b3958a4ad5b20fb1",
+      "diagnosis_record_id": "diagnosis.MSB-05858",
+      "primary_disease_site": "BREAST"
+    },
+    {
+      "dataset": "CMB-BRCA",
+      "subject_id": "MSB-06045",
+      "observation_digest": "5cd1c396b32f0aee7ed13c08c2f0b6c95c49d0cc9caf9793f937d2b5649dbfad",
+      "diagnosis_record_id": "diagnosis.MSB-06045",
+      "primary_disease_site": "BREAST"
+    },
+    {
+      "dataset": "CMB-BRCA",
+      "subject_id": "MSB-06107",
+      "observation_digest": "f833a7b1f8ebbe7c9d6106687f31d70809b6e4c65850c82c912c2eace90d447d",
+      "diagnosis_record_id": "diagnosis.MSB-06107",
+      "primary_disease_site": "BREAST"
+    },
+    {
+      "dataset": "CMB-BRCA",
+      "subject_id": "MSB-06586",
+      "observation_digest": "75905988ef0e6b92925334aa7cf7b2343505b25f8fd13dfa424b0f4e4b2fc085",
+      "diagnosis_record_id": "diagnosis.MSB-06586",
+      "primary_disease_site": "BREAST"
+    },
+    {
+      "dataset": "CMB-BRCA",
+      "subject_id": "MSB-06598",
+      "observation_digest": "44d18f712925e781260aacef79e818cd09207f347b7d73a569a3f7720cc20b70",
+      "diagnosis_record_id": "diagnosis.MSB-06598",
+      "primary_disease_site": "BREAST"
+    },
+    {
+      "dataset": "CMB-BRCA",
+      "subject_id": "MSB-07132",
+      "observation_digest": "a3077b9cfabb3135309d129f8b9e96c879bfd13710d28ed5e0d8edf49d9c2799",
+      "diagnosis_record_id": "diagnosis.MSB-07132",
+      "primary_disease_site": "BREAST"
+    },
+    {
+      "dataset": "CMB-BRCA",
+      "subject_id": "MSB-07571",
+      "observation_digest": "3705a73b0a6b274d3d24ac79fdc65ddf55b3dbe525fb0f08443615d500f39edf",
+      "diagnosis_record_id": "diagnosis.MSB-07571",
+      "primary_disease_site": "BREAST"
+    },
+    {
+      "dataset": "CMB-BRCA",
+      "subject_id": "MSB-07740",
+      "observation_digest": "339290ef43ceaf91e6ee4b7553779db39173df0c3841e915947a2a381089c9b1",
+      "diagnosis_record_id": "diagnosis.MSB-07740",
+      "primary_disease_site": "BREAST"
+    },
+    {
+      "dataset": "CMB-BRCA",
+      "subject_id": "MSB-07842",
+      "observation_digest": "deffe26b65e47a5b971ce954a8f0a97459da61955e4c60e90fcfa2904156b6e4",
+      "diagnosis_record_id": "diagnosis.MSB-07842",
+      "primary_disease_site": "BREAST"
+    },
+    {
+      "dataset": "CMB-BRCA",
+      "subject_id": "MSB-07863",
+      "observation_digest": "a70fc25beb8d0d620e7d32a38768f0bdd5550d7b922f5edcf2238398119252ee",
+      "diagnosis_record_id": "diagnosis.MSB-07863",
+      "primary_disease_site": "BREAST"
+    },
+    {
+      "dataset": "CMB-BRCA",
+      "subject_id": "MSB-08162",
+      "observation_digest": "0b095534395c2355279518e21f3d1b5c4c16638ab6eea286cd6ccf74e370a734",
+      "diagnosis_record_id": "diagnosis.MSB-08162",
+      "primary_disease_site": "BREAST"
+    },
+    {
+      "dataset": "CMB-BRCA",
+      "subject_id": "MSB-08212",
+      "observation_digest": "4be31e638ab5b4175bca7974a041ec055fff05329fe36629d3f794633a8e166b",
+      "diagnosis_record_id": "diagnosis.MSB-08212",
+      "primary_disease_site": "BREAST"
+    },
+    {
+      "dataset": "CMB-BRCA",
+      "subject_id": "MSB-08214",
+      "observation_digest": "424a00430c1d3d1f0fc2cd2e3b07ad18334f3a37050fbe5199949b7acad92a09",
+      "diagnosis_record_id": "diagnosis.MSB-08214",
+      "primary_disease_site": "BREAST"
+    },
+    {
+      "dataset": "CMB-BRCA",
+      "subject_id": "MSB-08217",
+      "observation_digest": "23a1fa3bb2f5d93529ca763d88981f9b08388c2a027e69282b2782797eb27093",
+      "diagnosis_record_id": "diagnosis.MSB-08217",
+      "primary_disease_site": "BREAST"
+    },
+    {
+      "dataset": "CMB-BRCA",
+      "subject_id": "MSB-08375",
+      "observation_digest": "c7829841317cec3d47dcf49bf7c273ad9f1a4349f116ef57356d20075e11d736",
+      "diagnosis_record_id": "diagnosis.MSB-08375",
+      "primary_disease_site": "BREAST"
+    },
+    {
+      "dataset": "CMB-BRCA",
+      "subject_id": "MSB-08635",
+      "observation_digest": "5c04baf453ad2f9e057aca7225c8095eea2a18465b7086b77dfc5198ed879c99",
+      "diagnosis_record_id": "diagnosis.MSB-08635",
+      "primary_disease_site": "BREAST"
+    },
+    {
+      "dataset": "CMB-BRCA",
+      "subject_id": "MSB-08850",
+      "observation_digest": "e8e98415e4189221a572364cceb54b456a3d0539074dd7690bab386f4568cbf9",
+      "diagnosis_record_id": "diagnosis.MSB-08850",
+      "primary_disease_site": "BREAST"
+    },
+    {
+      "dataset": "CMB-BRCA",
+      "subject_id": "MSB-08956",
+      "observation_digest": "f8fb371264562df135520504a0b2a750c35073d226efc3d83bb38dbea7e7b1be",
+      "diagnosis_record_id": "diagnosis.MSB-08956",
+      "primary_disease_site": "BREAST"
+    },
+    {
+      "dataset": "CMB-BRCA",
+      "subject_id": "MSB-09566",
+      "observation_digest": "f5250bde7ae2bd375a946db2e6abcc8a8bc8b53952da4c10ec1e0ad2dddc9a11",
+      "diagnosis_record_id": "diagnosis.MSB-09566",
+      "primary_disease_site": "BREAST"
+    },
+    {
+      "dataset": "CMB-BRCA",
+      "subject_id": "MSB-09712",
+      "observation_digest": "d1f3a7f858ac76a43379f2b8ee502280d9e223aa7c87a7d9df10b1d62fbf642c",
+      "diagnosis_record_id": "diagnosis.MSB-09712",
+      "primary_disease_site": "BREAST"
+    },
+    {
+      "dataset": "CMB-CRC",
+      "subject_id": "MSB-00352",
+      "observation_digest": "7f58d5414d12e6679207d5d788e99340b417ea0b7b192dc7f3b1cbdc85585619",
+      "diagnosis_record_id": "diagnosis.MSB-00352",
+      "primary_disease_site": "COLON, RECTOSIGMOID"
+    },
+    {
+      "dataset": "CMB-CRC",
+      "subject_id": "MSB-00567",
+      "observation_digest": "9b85ac4254ece3ec8f3883e2a123e044ea199417a654370c69b063c665d60575",
+      "diagnosis_record_id": "diagnosis.MSB-00567",
+      "primary_disease_site": "COLON"
+    },
+    {
+      "dataset": "CMB-CRC",
+      "subject_id": "MSB-00803",
+      "observation_digest": "43689d31c8a783430e12fc0524f5665ab29f64d83d36e8cbe9780bf11e7f38a6",
+      "diagnosis_record_id": "diagnosis.MSB-00803",
+      "primary_disease_site": "COLON"
+    },
+    {
+      "dataset": "CMB-CRC",
+      "subject_id": "MSB-01031",
+      "observation_digest": "f3dded753b1816702e2fb39bd32e06d4c22bbf37b0668082d49883644a3512ad",
+      "diagnosis_record_id": "diagnosis.MSB-01031",
+      "primary_disease_site": "COLON"
+    },
+    {
+      "dataset": "CMB-CRC",
+      "subject_id": "MSB-01154",
+      "observation_digest": "27a8f24757ee5ed1441d276aa544d9cf2b1e7b0598e7140f4b3c1042944da2e3",
+      "diagnosis_record_id": "diagnosis.MSB-01154",
+      "primary_disease_site": "COLON, SIGMOID"
+    },
+    {
+      "dataset": "CMB-CRC",
+      "subject_id": "MSB-01409",
+      "observation_digest": "4242c3f929f2ce06c3da6e0f0e5c2e7ed83f8ecec7e6d463c6fc3cd4d8c7cbbb",
+      "diagnosis_record_id": "diagnosis.MSB-01409",
+      "primary_disease_site": "CECUM"
+    },
+    {
+      "dataset": "CMB-CRC",
+      "subject_id": "MSB-01771",
+      "observation_digest": "91ad7e968526030831d738a37a6bdc0780984252ec7e5e59e260e1412ea9f027",
+      "diagnosis_record_id": "diagnosis.MSB-01771",
+      "primary_disease_site": "COLON, SIGMOID"
+    },
+    {
+      "dataset": "CMB-CRC",
+      "subject_id": "MSB-02585",
+      "observation_digest": "06ead3ad446645a644653b806d82342c3229ae9eb7ea05312c01fd4044b941e1",
+      "diagnosis_record_id": "diagnosis.MSB-02585",
+      "primary_disease_site": "COLON"
+    },
+    {
+      "dataset": "CMB-CRC",
+      "subject_id": "MSB-02888",
+      "observation_digest": "523193f2faef7fe3ad37c0810c158e14c5357acda1bb6045d38348cfc291cceb",
+      "diagnosis_record_id": "diagnosis.MSB-02888",
+      "primary_disease_site": "COLON, DESCENDING"
+    },
+    {
+      "dataset": "CMB-CRC",
+      "subject_id": "MSB-03127",
+      "observation_digest": "33ae818d06b06abd02cdd118a77cf80e1957ffd940710955b6cb0a2ef764326b",
+      "diagnosis_record_id": "diagnosis.MSB-03127",
+      "primary_disease_site": "COLON, RIGHT"
+    },
+    {
+      "dataset": "CMB-CRC",
+      "subject_id": "MSB-03203",
+      "observation_digest": "b304cd5e765bcbf51ef4872e0f4111d25754cb4ade70787b79e4c163e0c5af61",
+      "diagnosis_record_id": "diagnosis.MSB-03203",
+      "primary_disease_site": "COLON, ASCENDING"
+    },
+    {
+      "dataset": "CMB-CRC",
+      "subject_id": "MSB-03339",
+      "observation_digest": "40b1d46dfd30aa84c12d633b28ff93af90fbb6c8fcea5d685674628462b409b4",
+      "diagnosis_record_id": "diagnosis.MSB-03339",
+      "primary_disease_site": "COLON"
+    },
+    {
+      "dataset": "CMB-CRC",
+      "subject_id": "MSB-03567",
+      "observation_digest": "e9a70adddc774733e121840a6edd6ea5f80d350af59579cf5b3e9c994d76795d",
+      "diagnosis_record_id": "diagnosis.MSB-03567",
+      "primary_disease_site": "COLON"
+    },
+    {
+      "dataset": "CMB-CRC",
+      "subject_id": "MSB-03725",
+      "observation_digest": "94dd12a49bba98cc518e64a79d52b095a2df49c80a05aa6444fd02a2c8785cc9",
+      "diagnosis_record_id": "diagnosis.MSB-03725",
+      "primary_disease_site": "COLON, SIGMOID"
+    },
+    {
+      "dataset": "CMB-CRC",
+      "subject_id": "MSB-04099",
+      "observation_digest": "f6cf2002f767e49d9ee7a56c1d7d4b11553ce818d4fc16b97c73d428f30d36fe",
+      "diagnosis_record_id": "diagnosis.MSB-04099",
+      "primary_disease_site": "CECUM"
+    },
+    {
+      "dataset": "CMB-CRC",
+      "subject_id": "MSB-05074",
+      "observation_digest": "a7f82863d5f22fe7681bd962d925f615ad06173799e8d5aeb2b4be8cd7745fea",
+      "diagnosis_record_id": "diagnosis.MSB-05074",
+      "primary_disease_site": "COLON"
+    },
+    {
+      "dataset": "CMB-CRC",
+      "subject_id": "MSB-05299",
+      "observation_digest": "cf74e9469837442c36f951e14123b3b5164f6696aa7cd34802a8912c6f5064ac",
+      "diagnosis_record_id": "diagnosis.MSB-05299",
+      "primary_disease_site": "COLON, TRANSVERSE"
+    },
+    {
+      "dataset": "CMB-CRC",
+      "subject_id": "MSB-06581",
+      "observation_digest": "8783c87e7fe9f76d1c5dd08636425986a17065df95453da9a46efc4a37fa6474",
+      "diagnosis_record_id": "diagnosis.MSB-06581",
+      "primary_disease_site": "COLON"
+    },
+    {
+      "dataset": "CMB-CRC",
+      "subject_id": "MSB-06634",
+      "observation_digest": "22935dbbc5fca937596a4dd91d2b6e942366565dde392d7b08bb1e8370070382",
+      "diagnosis_record_id": "diagnosis.MSB-06634",
+      "primary_disease_site": "COLON, DESCENDING"
+    },
+    {
+      "dataset": "CMB-CRC",
+      "subject_id": "MSB-07784",
+      "observation_digest": "00aabc2f6f9e9e22022313afb14d9e99be8df5bbf4e6d2043753db9aadde63e9",
+      "diagnosis_record_id": "diagnosis.MSB-07784",
+      "primary_disease_site": "COLON"
+    },
+    {
+      "dataset": "CMB-CRC",
+      "subject_id": "MSB-07802",
+      "observation_digest": "876581de131c7fbbd6f3b3dc811ade9722be1f6f0023fe085bf6260b7428c418",
+      "diagnosis_record_id": "diagnosis.MSB-07802",
+      "primary_disease_site": "COLON"
+    },
+    {
+      "dataset": "CMB-CRC",
+      "subject_id": "MSB-07998",
+      "observation_digest": "83889d30df0727179b4a96bc7cb0b95c2f11be7fcf9a55d7aec7239994b88121",
+      "diagnosis_record_id": "diagnosis.MSB-07998",
+      "primary_disease_site": "RECTOSIGMOID JUNCTION"
+    },
+    {
+      "dataset": "CMB-CRC",
+      "subject_id": "MSB-08631",
+      "observation_digest": "838fd7b161252aff4df78466b4a4f390521f3d8bda541c8a5bd9d246427b8aa4",
+      "diagnosis_record_id": "diagnosis.MSB-08631",
+      "primary_disease_site": "RECTUM"
+    },
+    {
+      "dataset": "CMB-CRC",
+      "subject_id": "MSB-08642",
+      "observation_digest": "4d5b66aea00b333ba8915204c96933589254925a8859603f324104a17250324e",
+      "diagnosis_record_id": "diagnosis.MSB-08642",
+      "primary_disease_site": "COLON"
+    },
+    {
+      "dataset": "CMB-CRC",
+      "subject_id": "MSB-08880",
+      "observation_digest": "2b2b56b3628041e619044c374bfb5025628cf9bb6ddc31f9af05859ada9b20a5",
+      "diagnosis_record_id": "diagnosis.MSB-08880",
+      "primary_disease_site": "COLON"
+    },
+    {
+      "dataset": "CMB-CRC",
+      "subject_id": "MSB-09249",
+      "observation_digest": "40058839d24b22124233ffefd869ca4e66eb1af6d52a82a797f142100fa15b5e",
+      "diagnosis_record_id": "diagnosis.MSB-09249",
+      "primary_disease_site": "RECTUM"
+    },
+    {
+      "dataset": "CMB-CRC",
+      "subject_id": "MSB-09378",
+      "observation_digest": "7b15ab49838e5ef813e8cec8521c170d20b604aa5894ef2e8b6f80672f746bca",
+      "diagnosis_record_id": "diagnosis.MSB-09378",
+      "primary_disease_site": "COLON"
+    },
+    {
+      "dataset": "CMB-CRC",
+      "subject_id": "MSB-09587",
+      "observation_digest": "7c8b0f3db5864c260ae05970ef485a79805185a5b1aec2393a8e9a1db7270853",
+      "diagnosis_record_id": "diagnosis.MSB-09587",
+      "primary_disease_site": "COLON, SIGMOID"
+    },
+    {
+      "dataset": "CMB-CRC",
+      "subject_id": "MSB-09765",
+      "observation_digest": "15f379d34c4cc10511adac8599711324dde4121282a42fb376c34447bb908808",
+      "diagnosis_record_id": "diagnosis.MSB-09765",
+      "primary_disease_site": "COLON"
+    },
+    {
+      "dataset": "CMB-GEC",
+      "subject_id": "MSB-00142",
+      "observation_digest": "94b70b6672c98a4609bbf6de5f4d218bff53decba4b22af3d529b18af076d12f",
+      "diagnosis_record_id": "diagnosis.MSB-00142",
+      "primary_disease_site": "GASTRIC CARDIA"
+    },
+    {
+      "dataset": "CMB-GEC",
+      "subject_id": "MSB-00364",
+      "observation_digest": "aaf642ec7786f7fe552ae075c62e02d81c4516c1ee82aa2116978d80477b9939",
+      "diagnosis_record_id": "diagnosis.MSB-00364",
+      "primary_disease_site": "ESOPHAGUS"
+    },
+    {
+      "dataset": "CMB-GEC",
+      "subject_id": "MSB-01493",
+      "observation_digest": "63f9fc78812cf821e67a9de199dd306dcf2b316523f2879894e95b500ada2c9b",
+      "diagnosis_record_id": "diagnosis.MSB-01493",
+      "primary_disease_site": "STOMACH"
+    },
+    {
+      "dataset": "CMB-GEC",
+      "subject_id": "MSB-01823",
+      "observation_digest": "be5dcef6ce3fa8d3c4015d8c0a9cece8420481b390ffeb0241eb5fa64eaedae3",
+      "diagnosis_record_id": "diagnosis.MSB-01823",
+      "primary_disease_site": "ESOPHAGUS"
+    },
+    {
+      "dataset": "CMB-GEC",
+      "subject_id": "MSB-03527",
+      "observation_digest": "74c2ac3df1c18f17f8f782db11dca0182f32907ba1e08526f3c152c672e7e03e",
+      "diagnosis_record_id": "diagnosis.MSB-03527",
+      "primary_disease_site": "ESOPHAGUS"
+    },
+    {
+      "dataset": "CMB-GEC",
+      "subject_id": "MSB-06077",
+      "observation_digest": "ff6fcc33415fb972578ddb5312175d9291c67381534eafe0a9043d5b2c073c3b",
+      "diagnosis_record_id": "diagnosis.MSB-06077",
+      "primary_disease_site": "GASTROESOPHAGEAL JUNCTION"
+    },
+    {
+      "dataset": "CMB-GEC",
+      "subject_id": "MSB-09006",
+      "observation_digest": "8e337ac93b6d2eba51429367112a5e2b2a22520f48a264f834b72e9cfef1ab90",
+      "diagnosis_record_id": "diagnosis.MSB-09006",
+      "primary_disease_site": "ESOPHAGUS, LOWER THIRD"
+    },
+    {
+      "dataset": "CMB-LCA",
+      "subject_id": "MSB-00179",
+      "observation_digest": "67bf73de5fedfc7a46d820612062ac4eda8771ab1f21fa2b2bdb6b617648e464",
+      "diagnosis_record_id": "diagnosis.MSB-00179",
+      "primary_disease_site": "LUNG, LEFT"
+    },
+    {
+      "dataset": "CMB-LCA",
+      "subject_id": "MSB-00556",
+      "observation_digest": "0eb003601240588556090ee6e45642e0d8182f03b21065b07ac3419b2cd8cadb",
+      "diagnosis_record_id": "diagnosis.MSB-00556",
+      "primary_disease_site": "LUNG, RIGHT"
+    },
+    {
+      "dataset": "CMB-LCA",
+      "subject_id": "MSB-00602",
+      "observation_digest": "03af5a3858311f9611d555fc3c9bcfa6224444379fb21993adb8e3a470b61495",
+      "diagnosis_record_id": "diagnosis.MSB-00602",
+      "primary_disease_site": "LUNG"
+    },
+    {
+      "dataset": "CMB-LCA",
+      "subject_id": "MSB-00773",
+      "observation_digest": "e8186611dbea3cdd8329f538f906dd2fe3eeed6c6c0610fd4a53cc5381cb1ff5",
+      "diagnosis_record_id": "diagnosis.MSB-00773",
+      "primary_disease_site": "LUNG, LEFT"
+    },
+    {
+      "dataset": "CMB-LCA",
+      "subject_id": "MSB-00799",
+      "observation_digest": "d9d9348e52ac0af39918bc83fc6cc31cdec8188148ec68a9ecadbf0e463b91ac",
+      "diagnosis_record_id": "diagnosis.MSB-00799",
+      "primary_disease_site": "LUNG"
+    },
+    {
+      "dataset": "CMB-LCA",
+      "subject_id": "MSB-00939",
+      "observation_digest": "d9d8e87800f022a5328d0d5b8f2ac0d6cec234aa0dd97a04df7187fd32435b82",
+      "diagnosis_record_id": "diagnosis.MSB-00939",
+      "primary_disease_site": "LUNG, LEFT"
+    },
+    {
+      "dataset": "CMB-LCA",
+      "subject_id": "MSB-00956",
+      "observation_digest": "a394e7f1402f815ed2c6fb60bf5a4089b06f89524d168fbe3709d23a0d78ac96",
+      "diagnosis_record_id": "diagnosis.MSB-00956",
+      "primary_disease_site": "LUNG"
+    },
+    {
+      "dataset": "CMB-LCA",
+      "subject_id": "MSB-01110",
+      "observation_digest": "8af047333676a2cc21cd8a2719d26f86fd9dc79b0db3ecdab80b82d94eb462df",
+      "diagnosis_record_id": "diagnosis.MSB-01110",
+      "primary_disease_site": "Lung"
+    },
+    {
+      "dataset": "CMB-LCA",
+      "subject_id": "MSB-01307",
+      "observation_digest": "b82183e71a5c5d85cf61a3e546674ad5d9368f3157faf3b69c2f3505017a8787",
+      "diagnosis_record_id": "diagnosis.MSB-01307",
+      "primary_disease_site": "LUNG"
+    },
+    {
+      "dataset": "CMB-LCA",
+      "subject_id": "MSB-01413",
+      "observation_digest": "e673965ced366cc88a3fba2591a714823fb2e08c8f9284c4bbe15033882acbeb",
+      "diagnosis_record_id": "diagnosis.MSB-01413",
+      "primary_disease_site": "LUNG, RIGHT UPPER LOBE"
+    },
+    {
+      "dataset": "CMB-LCA",
+      "subject_id": "MSB-01433",
+      "observation_digest": "d8126f0992486a795fbe10c833f3c2871a1fc2d114caa43c9726a8c6a90bddbc",
+      "diagnosis_record_id": "diagnosis.MSB-01433",
+      "primary_disease_site": "LUNG"
+    },
+    {
+      "dataset": "CMB-LCA",
+      "subject_id": "MSB-01434",
+      "observation_digest": "01db897df29bab99882a3d76e21399cdecc80577e8e2186bc770dc954fb95b26",
+      "diagnosis_record_id": "diagnosis.MSB-01434",
+      "primary_disease_site": "LUNG, LEFT UPPER LOBE"
+    },
+    {
+      "dataset": "CMB-LCA",
+      "subject_id": "MSB-01437",
+      "observation_digest": "0cd37717c3d7825dae0ee52b2a4a046460511e6c09c2ed73c8615f5c762d250b",
+      "diagnosis_record_id": "diagnosis.MSB-01437",
+      "primary_disease_site": "LUNG, RIGHT"
+    },
+    {
+      "dataset": "CMB-LCA",
+      "subject_id": "MSB-01459",
+      "observation_digest": "e0a5444091380c828a4fc2f2c3ee336a3cf77dc0c5b3d5645f26ff6194e3fbac",
+      "diagnosis_record_id": "diagnosis.MSB-01459",
+      "primary_disease_site": "LUNG, RIGHT LOWER LOBE"
+    },
+    {
+      "dataset": "CMB-LCA",
+      "subject_id": "MSB-01491",
+      "observation_digest": "3c4385284685f15f3b17009ad8f00afa13ba54956a68bfa87a26e3625f5fbe68",
+      "diagnosis_record_id": "diagnosis.MSB-01491",
+      "primary_disease_site": "LUNG"
+    },
+    {
+      "dataset": "CMB-LCA",
+      "subject_id": "MSB-01597",
+      "observation_digest": "0b83024f55e583ecb74fbcdc8213b2ac3695ca9177826ae3e4594ebccce8981c",
+      "diagnosis_record_id": "diagnosis.MSB-01597",
+      "primary_disease_site": "LUNG"
+    },
+    {
+      "dataset": "CMB-LCA",
+      "subject_id": "MSB-01617",
+      "observation_digest": "1d26df6c49cd87c30dde71b9d8a12ea1589ce72b4f5b28b7eb879746f5293a04",
+      "diagnosis_record_id": "diagnosis.MSB-01617",
+      "primary_disease_site": "LUNG, RIGHT UPPER LOBE"
+    },
+    {
+      "dataset": "CMB-LCA",
+      "subject_id": "MSB-01649",
+      "observation_digest": "ce9f441fdf0d64b605ad5574938abe83b972e8f786d1aaa017877daedf1da78b",
+      "diagnosis_record_id": "diagnosis.MSB-01649",
+      "primary_disease_site": "LUNG, RIGHT UPPER LOBE"
+    },
+    {
+      "dataset": "CMB-LCA",
+      "subject_id": "MSB-01762",
+      "observation_digest": "9e6ca1cea8998c9ca468e2a7ecef9b133ab26ca10cdf8e0244f470c1eb38ed33",
+      "diagnosis_record_id": "diagnosis.MSB-01762",
+      "primary_disease_site": "LUNG"
+    },
+    {
+      "dataset": "CMB-LCA",
+      "subject_id": "MSB-01973",
+      "observation_digest": "76d1f1a1a69d195cb1ca438d776e1bd7ecabaaa8d8dd503b6b106ac69b8b68c3",
+      "diagnosis_record_id": "diagnosis.MSB-01973",
+      "primary_disease_site": "LUNG, RIGHT"
+    },
+    {
+      "dataset": "CMB-LCA",
+      "subject_id": "MSB-02118",
+      "observation_digest": "35a709a58d11e86eb49e626ba7b93d50bbed3b1de5c1a08d4de9335ec27f707a",
+      "diagnosis_record_id": "diagnosis.MSB-02118",
+      "primary_disease_site": "LUNG"
+    },
+    {
+      "dataset": "CMB-LCA",
+      "subject_id": "MSB-02120",
+      "observation_digest": "b84c778110ca17ea2deb19cfbe5ed434635172b5f179a361ad3697376ff71796",
+      "diagnosis_record_id": "diagnosis.MSB-02120",
+      "primary_disease_site": "LUNG, RIGHT"
+    },
+    {
+      "dataset": "CMB-LCA",
+      "subject_id": "MSB-02291",
+      "observation_digest": "7f6fff4ca550e5a12b91b2f09ad662bc34abce906bf9e234782e0aa810f2e924",
+      "diagnosis_record_id": "diagnosis.MSB-02291",
+      "primary_disease_site": "LUNG, RIGHT LOWER LOBE"
+    },
+    {
+      "dataset": "CMB-LCA",
+      "subject_id": "MSB-02367",
+      "observation_digest": "29a573eebbd458c4d32d7a44a0c204b21b5195ce17838d8d67cde92ec03af3cd",
+      "diagnosis_record_id": "diagnosis.MSB-02367",
+      "primary_disease_site": "LUNG, LEFT LOWER LOBE"
+    },
+    {
+      "dataset": "CMB-LCA",
+      "subject_id": "MSB-02370",
+      "observation_digest": "0c7bbbdb6497cc9f6cb332f3ad4d9817c8a54b26ba27065e9daeeb3e4bab95a2",
+      "diagnosis_record_id": "diagnosis.MSB-02370",
+      "primary_disease_site": "LUNG, RIGHT"
+    },
+    {
+      "dataset": "CMB-LCA",
+      "subject_id": "MSB-02457",
+      "observation_digest": "2570b37da458063ed7346e5b5ce49f341f801ab8dee34e202ba278c2f1ac574b",
+      "diagnosis_record_id": "diagnosis.MSB-02457",
+      "primary_disease_site": "LUNG, RIGHT LOWER LOBE"
+    },
+    {
+      "dataset": "CMB-LCA",
+      "subject_id": "MSB-02478",
+      "observation_digest": "27b0f6f85cbbd3f07b1452a2d6769456f53b5bb8266cb8df3b89ad1b1acadb0d",
+      "diagnosis_record_id": "diagnosis.MSB-02478",
+      "primary_disease_site": "LUNG, RIGHT"
+    },
+    {
+      "dataset": "CMB-LCA",
+      "subject_id": "MSB-02506",
+      "observation_digest": "9691a9a8f0de6955c1c8d9fa18f7fba7ee7d670b909f88b131dc2c608b030590",
+      "diagnosis_record_id": "diagnosis.MSB-02506",
+      "primary_disease_site": "LUNG"
+    },
+    {
+      "dataset": "CMB-LCA",
+      "subject_id": "MSB-02861",
+      "observation_digest": "6bf9c7716b9ebe2e87bd11c5c18350f75158644139d68e5156e72f93481e84e6",
+      "diagnosis_record_id": "diagnosis.MSB-02861",
+      "primary_disease_site": "LUNG, LEFT UPPER LOBE"
+    },
+    {
+      "dataset": "CMB-LCA",
+      "subject_id": "MSB-02936",
+      "observation_digest": "87c9e0899c6a374c39d25cdaf6bdbe066e59d46e10ac50bb7a9f09ed16a8bd3e",
+      "diagnosis_record_id": "diagnosis.MSB-02936",
+      "primary_disease_site": "LUNG"
+    },
+    {
+      "dataset": "CMB-LCA",
+      "subject_id": "MSB-03108",
+      "observation_digest": "02ef4fe509331029e8610823accc7ac0fdc9e716b9af0ca77cedd467fcf7a099",
+      "diagnosis_record_id": "diagnosis.MSB-03108",
+      "primary_disease_site": "LUNG, LEFT LOWER LOBE"
+    },
+    {
+      "dataset": "CMB-LCA",
+      "subject_id": "MSB-03275",
+      "observation_digest": "24e0468bf1d837b82c6ac890c5520394d6a8791a73eb89dfda1b215c4bed215f",
+      "diagnosis_record_id": "diagnosis.MSB-03275",
+      "primary_disease_site": "LUNG"
+    },
+    {
+      "dataset": "CMB-LCA",
+      "subject_id": "MSB-03308",
+      "observation_digest": "19b21552b6053184bda8a8723e06b99e01a09f19c311ddd37eaa9f86f7bb85f2",
+      "diagnosis_record_id": "diagnosis.MSB-03308",
+      "primary_disease_site": "LUNG, RIGHT"
+    },
+    {
+      "dataset": "CMB-LCA",
+      "subject_id": "MSB-03330",
+      "observation_digest": "482770534d029a83de27ef7346d891ddae8272181bd5807015f4d3c7ad45009c",
+      "diagnosis_record_id": "diagnosis.MSB-03330",
+      "primary_disease_site": "LUNG, RIGHT LOWER LOBE"
+    },
+    {
+      "dataset": "CMB-LCA",
+      "subject_id": "MSB-03410",
+      "observation_digest": "1e09c334a033c4dae8549fbbebf750b3f58404e8203b533a7d3e1d040a844e3a",
+      "diagnosis_record_id": "diagnosis.MSB-03410",
+      "primary_disease_site": "LUNG, RIGHT"
+    },
+    {
+      "dataset": "CMB-LCA",
+      "subject_id": "MSB-03418",
+      "observation_digest": "44a552a2170138a124524316524a2911a6fb455e0adc3a42a3f2cdcb54fc666d",
+      "diagnosis_record_id": "diagnosis.MSB-03418",
+      "primary_disease_site": "LUNG"
+    },
+    {
+      "dataset": "CMB-LCA",
+      "subject_id": "MSB-03587",
+      "observation_digest": "26c1c3518bee72129f1993f70bdd70fabc6fe0917489725c3c94b679c0df0379",
+      "diagnosis_record_id": "diagnosis.MSB-03587",
+      "primary_disease_site": "LUNG, RIGHT"
+    },
+    {
+      "dataset": "CMB-LCA",
+      "subject_id": "MSB-03592",
+      "observation_digest": "cf301bb5162bc8a0ccda54060995a2d267bb4e7d38095f75769bcf806f803f3e",
+      "diagnosis_record_id": "diagnosis.MSB-03592",
+      "primary_disease_site": "LUNG, RIGHT"
+    },
+    {
+      "dataset": "CMB-LCA",
+      "subject_id": "MSB-03700",
+      "observation_digest": "a56f3ce2ce42e2e2ea85ca806ed674bcabd5098e96fb0e2df3b8604770bbf6e1",
+      "diagnosis_record_id": "diagnosis.MSB-03700",
+      "primary_disease_site": "LUNG"
+    },
+    {
+      "dataset": "CMB-LCA",
+      "subject_id": "MSB-04096",
+      "observation_digest": "aee65c8e783c8c043511ae33c83d7749b888b4a1599d30d5380ea6444857001b",
+      "diagnosis_record_id": "diagnosis.MSB-04096",
+      "primary_disease_site": "LUNG"
+    },
+    {
+      "dataset": "CMB-LCA",
+      "subject_id": "MSB-04248",
+      "observation_digest": "41c51a14d25f7336bf118058545aa16490530ffd1b464323e8609cf7a3467d34",
+      "diagnosis_record_id": "diagnosis.MSB-04248",
+      "primary_disease_site": "LUNG, LEFT UPPER LOBE"
+    },
+    {
+      "dataset": "CMB-LCA",
+      "subject_id": "MSB-04319",
+      "observation_digest": "c28e13493bf9176c010436ecf28a04cfb32128e89e6a518a70ed7874ef305b60",
+      "diagnosis_record_id": "diagnosis.MSB-04319",
+      "primary_disease_site": "LUNG, LEFT UPPER LOBE"
+    },
+    {
+      "dataset": "CMB-LCA",
+      "subject_id": "MSB-04323",
+      "observation_digest": "7ceb892b79bc67364b30ebd13809f5769d84689bc6bd8f61714d38f72397ba8a",
+      "diagnosis_record_id": "diagnosis.MSB-04323",
+      "primary_disease_site": "LUNG, LEFT"
+    },
+    {
+      "dataset": "CMB-LCA",
+      "subject_id": "MSB-04332",
+      "observation_digest": "275119e8aa9e1f9f262a09396f4d82d6065e061ede7bfb23be6d8dc779be4c6b",
+      "diagnosis_record_id": "diagnosis.MSB-04332",
+      "primary_disease_site": "LUNG, LEFT LOWER LOBE"
+    },
+    {
+      "dataset": "CMB-LCA",
+      "subject_id": "MSB-04347",
+      "observation_digest": "ef196aade7660d7ef028f326f1c5f7de048a4c4dbd799b6a36ec8bbbf2903ea7",
+      "diagnosis_record_id": "diagnosis.MSB-04347",
+      "primary_disease_site": "LUNG, LEFT UPPER LOBE"
+    },
+    {
+      "dataset": "CMB-LCA",
+      "subject_id": "MSB-04388",
+      "observation_digest": "8a746f1df840f686d78ec9dba97f4d17a5fc501d6dcad558ee91ea47e6fd58a7",
+      "diagnosis_record_id": "diagnosis.MSB-04388",
+      "primary_disease_site": "LUNG"
+    },
+    {
+      "dataset": "CMB-LCA",
+      "subject_id": "MSB-04500",
+      "observation_digest": "f8a43eff8704ce1eb08f86c49dfe55d919d1455f45af5ffa198d2ff7402820c7",
+      "diagnosis_record_id": "diagnosis.MSB-04500",
+      "primary_disease_site": "LUNG"
+    },
+    {
+      "dataset": "CMB-LCA",
+      "subject_id": "MSB-04567",
+      "observation_digest": "9230467fcd35d03dcea26ed457bf71549e00f25fb1b1b0e86fc09dfa77863772",
+      "diagnosis_record_id": "diagnosis.MSB-04567",
+      "primary_disease_site": "LUNG, LEFT"
+    },
+    {
+      "dataset": "CMB-LCA",
+      "subject_id": "MSB-04569",
+      "observation_digest": "680dd264d76c9f28e8878841dc75f6dbb0c872833a972a7b8be7316095a1e26a",
+      "diagnosis_record_id": "diagnosis.MSB-04569",
+      "primary_disease_site": "LUNG, LEFT"
+    },
+    {
+      "dataset": "CMB-LCA",
+      "subject_id": "MSB-04620",
+      "observation_digest": "02e9236d86e8edeb1da7670cbf22f52f40a53b33d002bfa0299c432285b62d1f",
+      "diagnosis_record_id": "diagnosis.MSB-04620",
+      "primary_disease_site": "LUNG, LEFT UPPER LOBE"
+    },
+    {
+      "dataset": "CMB-LCA",
+      "subject_id": "MSB-04797",
+      "observation_digest": "06f277577a6ceca6d1e7adf7bbe62121f03c1e8941606bab10706fddacead209",
+      "diagnosis_record_id": "diagnosis.MSB-04797",
+      "primary_disease_site": "LUNG, RIGHT"
+    },
+    {
+      "dataset": "CMB-LCA",
+      "subject_id": "MSB-04805",
+      "observation_digest": "d39bd60374846f28c2804c8c539e00fdc120753c36b6d51641d8a4f80382b87b",
+      "diagnosis_record_id": "diagnosis.MSB-04805",
+      "primary_disease_site": "LUNG, LEFT UPPER LOBE"
+    },
+    {
+      "dataset": "CMB-LCA",
+      "subject_id": "MSB-04849",
+      "observation_digest": "f59d3f0d8595eb4bbec2f4a9ff59e59203ae23263bf20b10b34ec8a5db487ee8",
+      "diagnosis_record_id": "diagnosis.MSB-04849",
+      "primary_disease_site": "LUNG, RIGHT LOWER LOBE"
+    },
+    {
+      "dataset": "CMB-LCA",
+      "subject_id": "MSB-04962",
+      "observation_digest": "5b7ffa4a23517961b738f944f16e53f16c0aff8300b9f7319a132e7d4924aa8c",
+      "diagnosis_record_id": "diagnosis.MSB-04962",
+      "primary_disease_site": "LUNG"
+    },
+    {
+      "dataset": "CMB-LCA",
+      "subject_id": "MSB-05281",
+      "observation_digest": "1f204fc9bf61a3af77d4160c5e8fd6c579f0d8b8f6125fee731f21d4392e4b13",
+      "diagnosis_record_id": "diagnosis.MSB-05281",
+      "primary_disease_site": "LUNG"
+    },
+    {
+      "dataset": "CMB-LCA",
+      "subject_id": "MSB-05326",
+      "observation_digest": "fb2e834e8d4dd03762d54b69345b3a6e255a7e290d42f7d4166d9466ae979201",
+      "diagnosis_record_id": "diagnosis.MSB-05326",
+      "primary_disease_site": "LUNG"
+    },
+    {
+      "dataset": "CMB-LCA",
+      "subject_id": "MSB-05332",
+      "observation_digest": "bbf70479ff3e519e64796ba2f561c78363bf78a6fe279ad419e8921d5c9cb3b6",
+      "diagnosis_record_id": "diagnosis.MSB-05332",
+      "primary_disease_site": "LUNG, LEFT LOWER LOBE"
+    },
+    {
+      "dataset": "CMB-LCA",
+      "subject_id": "MSB-05365",
+      "observation_digest": "2e2419fe606587ccbee04c4e0156da98bf09acbcef2e2f7e4bb61b84121642cd",
+      "diagnosis_record_id": "diagnosis.MSB-05365",
+      "primary_disease_site": "LUNG, RIGHT LOWER LOBE"
+    },
+    {
+      "dataset": "CMB-LCA",
+      "subject_id": "MSB-05450",
+      "observation_digest": "04afeb24cf1b65686ce2244546a097de110eca633ad8836f31d7443ef92fbaeb",
+      "diagnosis_record_id": "diagnosis.MSB-05450",
+      "primary_disease_site": "LUNG, RIGHT UPPER LOBE"
+    },
+    {
+      "dataset": "CMB-LCA",
+      "subject_id": "MSB-05460",
+      "observation_digest": "0d4a563304780407c2af4bcac3cdab81dd0ec1f137414afa7186e101c80c4183",
+      "diagnosis_record_id": "diagnosis.MSB-05460",
+      "primary_disease_site": "LUNG, RIGHT UPPER LOBE"
+    },
+    {
+      "dataset": "CMB-LCA",
+      "subject_id": "MSB-05740",
+      "observation_digest": "1b61b8a8fddeb33a700a89e91aadeaa6a0965059b7eeeabb84b3c6d1fb988cb5",
+      "diagnosis_record_id": "diagnosis.MSB-05740",
+      "primary_disease_site": "LUNG, RIGHT LOWER LOBE"
+    },
+    {
+      "dataset": "CMB-LCA",
+      "subject_id": "MSB-05756",
+      "observation_digest": "4e5aae333974ca07e9ac117b82173a7d95ff85e6ef69aa8259f9b0d94b5a9540",
+      "diagnosis_record_id": "diagnosis.MSB-05756",
+      "primary_disease_site": "LUNG"
+    },
+    {
+      "dataset": "CMB-LCA",
+      "subject_id": "MSB-05767",
+      "observation_digest": "605517e9bd95936dd625d09b16e77bb79203117cbfc47e87a39b1130bdf9c1ac",
+      "diagnosis_record_id": "diagnosis.MSB-05767",
+      "primary_disease_site": "LUNG"
+    },
+    {
+      "dataset": "CMB-LCA",
+      "subject_id": "MSB-05837",
+      "observation_digest": "22c459cda698b907d64b7e75aac28bdbff8411146484a5a87856ba958954974a",
+      "diagnosis_record_id": "diagnosis.MSB-05837",
+      "primary_disease_site": "LUNG"
+    },
+    {
+      "dataset": "CMB-LCA",
+      "subject_id": "MSB-06059",
+      "observation_digest": "483da177860cf0741537c970b6575d4a9d6805af81a2ca43d4e6affec16eb5fb",
+      "diagnosis_record_id": "diagnosis.MSB-06059",
+      "primary_disease_site": "LUNG"
+    },
+    {
+      "dataset": "CMB-LCA",
+      "subject_id": "MSB-06150",
+      "observation_digest": "fb375d1185c0559d620c92064100c282486e9e2a63386db1d26afb00d35132a6",
+      "diagnosis_record_id": "diagnosis.MSB-06150",
+      "primary_disease_site": "LUNG"
+    },
+    {
+      "dataset": "CMB-LCA",
+      "subject_id": "MSB-06160",
+      "observation_digest": "bba2bbf35300b9352d58634004f8a0711f4b7a858c586b1e6053b07beac617a8",
+      "diagnosis_record_id": "diagnosis.MSB-06160",
+      "primary_disease_site": "LUNG, RIGHT"
+    },
+    {
+      "dataset": "CMB-LCA",
+      "subject_id": "MSB-06249",
+      "observation_digest": "b79d5cb6e09d8b61a61bc4f89eac468e6f19a0752d264617f289263161a4e5ec",
+      "diagnosis_record_id": "diagnosis.MSB-06249",
+      "primary_disease_site": "LUNG"
+    },
+    {
+      "dataset": "CMB-LCA",
+      "subject_id": "MSB-06510",
+      "observation_digest": "c7aa3b8f550e0b81ea1aa02b4882cd312022dc793334bee11fa98da8bc5d4b23",
+      "diagnosis_record_id": "diagnosis.MSB-06510",
+      "primary_disease_site": "LUNG, RIGHT UPPER LOBE"
+    },
+    {
+      "dataset": "CMB-LCA",
+      "subject_id": "MSB-06720",
+      "observation_digest": "a5ce185a134623477dbcfbfd7d113fd377dbcac645b7c5a282f723e04cef3cef",
+      "diagnosis_record_id": "diagnosis.MSB-06720",
+      "primary_disease_site": "LUNG, LEFT UPPER LOBE"
+    },
+    {
+      "dataset": "CMB-LCA",
+      "subject_id": "MSB-06810",
+      "observation_digest": "79c00df0b5a6cf4a02ffc3bd3cd329c8944f94b01e6ddad553c84d77def0d11d",
+      "diagnosis_record_id": "diagnosis.MSB-06810",
+      "primary_disease_site": "LUNG"
+    },
+    {
+      "dataset": "CMB-LCA",
+      "subject_id": "MSB-06824",
+      "observation_digest": "6917cfb612cd10ba6a953167941407c076f0d6c4fb05d4ea3f1ce34c61e797bd",
+      "diagnosis_record_id": "diagnosis.MSB-06824",
+      "primary_disease_site": "LUNG, LEFT"
+    },
+    {
+      "dataset": "CMB-LCA",
+      "subject_id": "MSB-06864",
+      "observation_digest": "72a1c0f555edbda04653857338a70db00d4f8f31d4bf4b78a13cbda428525cb9",
+      "diagnosis_record_id": "diagnosis.MSB-06864",
+      "primary_disease_site": "LUNG"
+    },
+    {
+      "dataset": "CMB-LCA",
+      "subject_id": "MSB-06876",
+      "observation_digest": "47dd11cf28a80b8355e2317c6f13868bdad9f7f5c2c397940b27cb74239a6fc2",
+      "diagnosis_record_id": "diagnosis.MSB-06876",
+      "primary_disease_site": "LUNG"
+    },
+    {
+      "dataset": "CMB-LCA",
+      "subject_id": "MSB-06926",
+      "observation_digest": "cf2e564a5f68cbd372f8c4ee4154e5cb054dd8a979a89625d6dc91943561b393",
+      "diagnosis_record_id": "diagnosis.MSB-06926",
+      "primary_disease_site": "LUNG"
+    },
+    {
+      "dataset": "CMB-LCA",
+      "subject_id": "MSB-06965",
+      "observation_digest": "c98f2a5e569c7fdca4895572e783c7d1526aa38fbc4f114d938ef1bf7847d53b",
+      "diagnosis_record_id": "diagnosis.MSB-06965",
+      "primary_disease_site": "LUNG"
+    },
+    {
+      "dataset": "CMB-LCA",
+      "subject_id": "MSB-07202",
+      "observation_digest": "3f265c6534055d1c3f94449450421906886f209c3082c5863f1dee8a936e0795",
+      "diagnosis_record_id": "diagnosis.MSB-07202",
+      "primary_disease_site": "LUNG, RIGHT UPPER LOBE"
+    },
+    {
+      "dataset": "CMB-LCA",
+      "subject_id": "MSB-07278",
+      "observation_digest": "3ff8d40b585013b5d56b053223ebce81084e7ee09e4f6cbd9f655aa561fdb9da",
+      "diagnosis_record_id": "diagnosis.MSB-07278",
+      "primary_disease_site": "LUNG"
+    },
+    {
+      "dataset": "CMB-LCA",
+      "subject_id": "MSB-07494",
+      "observation_digest": "8b5132c1784440209176fcf39161559186e71b7ad0094990e0377455cbbd6191",
+      "diagnosis_record_id": "diagnosis.MSB-07494",
+      "primary_disease_site": "LUNG, LEFT UPPER LOBE"
+    },
+    {
+      "dataset": "CMB-LCA",
+      "subject_id": "MSB-07520",
+      "observation_digest": "132c83b87ce89013ed5213afe9156334fe465cfaf8678e7caea3b46d30b2e641",
+      "diagnosis_record_id": "diagnosis.MSB-07520",
+      "primary_disease_site": "LUNG, RIGHT"
+    },
+    {
+      "dataset": "CMB-LCA",
+      "subject_id": "MSB-07572",
+      "observation_digest": "d8064b7624646f196cf9783ca86662d83cd3d2f387f46a02766adc1eb585af00",
+      "diagnosis_record_id": "diagnosis.MSB-07572",
+      "primary_disease_site": "LUNG"
+    },
+    {
+      "dataset": "CMB-LCA",
+      "subject_id": "MSB-07631",
+      "observation_digest": "54e36d5e46382eb9fea67fd414aa56bd913256da4748c959f8a6a53748ccbf16",
+      "diagnosis_record_id": "diagnosis.MSB-07631",
+      "primary_disease_site": "LUNG, RIGHT LOWER LOBE"
+    },
+    {
+      "dataset": "CMB-LCA",
+      "subject_id": "MSB-07636",
+      "observation_digest": "a245b467e5d1158d0489e9d8c901615aaf05d360a6ff53af51fe36412244c038",
+      "diagnosis_record_id": "diagnosis.MSB-07636",
+      "primary_disease_site": "LUNG"
+    },
+    {
+      "dataset": "CMB-LCA",
+      "subject_id": "MSB-07686",
+      "observation_digest": "2f3aa9923e17da5e67d12a3d8904c33029a18900d714c75fcdd374da55a36390",
+      "diagnosis_record_id": "diagnosis.MSB-07686",
+      "primary_disease_site": "LUNG"
+    },
+    {
+      "dataset": "CMB-LCA",
+      "subject_id": "MSB-07727",
+      "observation_digest": "5bdede5d7cd656fe7b6b656551ecd36273bee8464bc96e9ae9d6d2465089da30",
+      "diagnosis_record_id": "diagnosis.MSB-07727",
+      "primary_disease_site": "LUNG, RIGHT"
+    },
+    {
+      "dataset": "CMB-LCA",
+      "subject_id": "MSB-07864",
+      "observation_digest": "7567b37e305e3d54f8bd3c92016b1c411e459f7a15ef8fe0b341cb5226821968",
+      "diagnosis_record_id": "diagnosis.MSB-07864",
+      "primary_disease_site": "LUNG"
+    },
+    {
+      "dataset": "CMB-LCA",
+      "subject_id": "MSB-07873",
+      "observation_digest": "8b9ac4c49a1a46bf9788c95d5d03cd0bad2621e09bfc203a5bfada125e933a66",
+      "diagnosis_record_id": "diagnosis.MSB-07873",
+      "primary_disease_site": "LUNG, LEFT"
+    },
+    {
+      "dataset": "CMB-LCA",
+      "subject_id": "MSB-08249",
+      "observation_digest": "eec095867fe9a060be240524d38efc14debe256806ae7ef43176260a9750a85c",
+      "diagnosis_record_id": "diagnosis.MSB-08249",
+      "primary_disease_site": "LUNG, RIGHT UPPER LOBE"
+    },
+    {
+      "dataset": "CMB-LCA",
+      "subject_id": "MSB-08454",
+      "observation_digest": "fdd7d2b38012352395b4469992db9714b4901167b0ea79106578ef6515a22eee",
+      "diagnosis_record_id": "diagnosis.MSB-08454",
+      "primary_disease_site": "LUNG, RIGHT UPPER LOBE"
+    },
+    {
+      "dataset": "CMB-LCA",
+      "subject_id": "MSB-08476",
+      "observation_digest": "a77593427cc5d9aea7b11a68acbd7648b325dce7ffbcfcbb9a382564945bd336",
+      "diagnosis_record_id": "diagnosis.MSB-08476",
+      "primary_disease_site": "LUNG"
+    },
+    {
+      "dataset": "CMB-LCA",
+      "subject_id": "MSB-08583",
+      "observation_digest": "6051c1f99355d9fa8fc7f2f4d5f6b6a85aea095dfe0448f858a444d052610079",
+      "diagnosis_record_id": "diagnosis.MSB-08583",
+      "primary_disease_site": "LUNG, LEFT UPPER LOBE"
+    },
+    {
+      "dataset": "CMB-LCA",
+      "subject_id": "MSB-08789",
+      "observation_digest": "c163a6b5ae9703e806a8a83aaa56c421eefe243199a8b0443f0ac51fbda39fb0",
+      "diagnosis_record_id": "diagnosis.MSB-08789",
+      "primary_disease_site": "LUNG, LEFT LOWER LOBE"
+    },
+    {
+      "dataset": "CMB-LCA",
+      "subject_id": "MSB-08841",
+      "observation_digest": "3ca5284b591655726023091638a69e62f2620d13c35697fbe941ea914afc4c20",
+      "diagnosis_record_id": "diagnosis.MSB-08841",
+      "primary_disease_site": "LUNG, RIGHT"
+    },
+    {
+      "dataset": "CMB-LCA",
+      "subject_id": "MSB-08928",
+      "observation_digest": "4f898181853ae31ebcde009f38f845e220c7f3ccd7aafb6ee9e6bf3eb3b41a5f",
+      "diagnosis_record_id": "diagnosis.MSB-08928",
+      "primary_disease_site": "LUNG, RIGHT LOWER LOBE"
+    },
+    {
+      "dataset": "CMB-LCA",
+      "subject_id": "MSB-08954",
+      "observation_digest": "dd7c87406d1bb32387b0be2eb985adcba4c03d96647b93faed7ec512116d63d2",
+      "diagnosis_record_id": "diagnosis.MSB-08954",
+      "primary_disease_site": "LUNG, RIGHT LOWER LOBE"
+    },
+    {
+      "dataset": "CMB-LCA",
+      "subject_id": "MSB-09027",
+      "observation_digest": "875ac94bbf29ed6ea48bc1755b725ceece747f79f6db590015747d4a7b6ce4c9",
+      "diagnosis_record_id": "diagnosis.MSB-09027",
+      "primary_disease_site": "LUNG, LEFT"
+    },
+    {
+      "dataset": "CMB-LCA",
+      "subject_id": "MSB-09117",
+      "observation_digest": "cb187c80b490e8be28fe38c123d1be1002a61c9267d42c29de602e26710d9718",
+      "diagnosis_record_id": "diagnosis.MSB-09117",
+      "primary_disease_site": "LUNG"
+    },
+    {
+      "dataset": "CMB-LCA",
+      "subject_id": "MSB-09382",
+      "observation_digest": "9488be1b7866b4f4dfc748c8b48c0835ee8fd54fca3b081c542d9089f2c1dec0",
+      "diagnosis_record_id": "diagnosis.MSB-09382",
+      "primary_disease_site": "LUNG, LEFT"
+    },
+    {
+      "dataset": "CMB-LCA",
+      "subject_id": "MSB-09426",
+      "observation_digest": "40eee85d2c055503022efb7a7f0eb61098430cf86e58023176e0588794308942",
+      "diagnosis_record_id": "diagnosis.MSB-09426",
+      "primary_disease_site": "LUNG, RIGHT"
+    },
+    {
+      "dataset": "CMB-LCA",
+      "subject_id": "MSB-09466",
+      "observation_digest": "b1d0695dff0c5ea0c049f5b87c3afbd94af7b9486afa8a8507a5fd5377cf821e",
+      "diagnosis_record_id": "diagnosis.MSB-09466",
+      "primary_disease_site": "LUNG"
+    },
+    {
+      "dataset": "CMB-LCA",
+      "subject_id": "MSB-09505",
+      "observation_digest": "c0ce33534e9148932716e91b9772c501928115a13490f00903ec591a12200e34",
+      "diagnosis_record_id": "diagnosis.MSB-09505",
+      "primary_disease_site": "LUNG, RIGHT UPPER LOBE"
+    },
+    {
+      "dataset": "CMB-LCA",
+      "subject_id": "MSB-09518",
+      "observation_digest": "9347eb73397d0543dd503a2e031c496db5b8fab645aa3610837293cb0e24f218",
+      "diagnosis_record_id": "diagnosis.MSB-09518",
+      "primary_disease_site": "LUNG, RIGHT UPPER LOBE"
+    },
+    {
+      "dataset": "CMB-LCA",
+      "subject_id": "MSB-09560",
+      "observation_digest": "39ef8c6e01c1136f9522598a52b06907be611ed0ede05a6169a255aaf103166e",
+      "diagnosis_record_id": "diagnosis.MSB-09560",
+      "primary_disease_site": "LUNG"
+    },
+    {
+      "dataset": "CMB-LCA",
+      "subject_id": "MSB-09692",
+      "observation_digest": "44c0af803e68e1f8a37326c24e37ffb25c75b8b0101c0113c5648765fc382139",
+      "diagnosis_record_id": "diagnosis.MSB-09692",
+      "primary_disease_site": "LUNG"
+    },
+    {
+      "dataset": "CMB-LCA",
+      "subject_id": "MSB-09794",
+      "observation_digest": "f07ab0df0e551400a6624a16d6c8acb1842b94ecb27d27a6c3d64a95a6199d65",
+      "diagnosis_record_id": "diagnosis.MSB-09794",
+      "primary_disease_site": "LUNG, LEFT"
+    },
+    {
+      "dataset": "CMB-LCA",
+      "subject_id": "MSB-09880",
+      "observation_digest": "0db2f140999647f7f0cdf4a453cd5be0d09f31a0510b869096c63ce8730c6485",
+      "diagnosis_record_id": "diagnosis.MSB-09880",
+      "primary_disease_site": "LUNG, LEFT LOWER LOBE"
+    },
+    {
+      "dataset": "CMB-LCA",
+      "subject_id": "MSB-09917",
+      "observation_digest": "8caf36049e61a5fdb6f42d5015408e072b1a14baf47a6c38cd2d3eb84256fd32",
+      "diagnosis_record_id": "diagnosis.MSB-09917",
+      "primary_disease_site": "LUNG"
+    },
+    {
+      "dataset": "CMB-LCA",
+      "subject_id": "MSB-09960",
+      "observation_digest": "a019818964ff4327f2da4d71554890077d62f8b0d9b290044020a1433ef6a976",
+      "diagnosis_record_id": "diagnosis.MSB-09960",
+      "primary_disease_site": "LUNG"
+    },
+    {
+      "dataset": "CMB-LCA",
+      "subject_id": "MSB-09977",
+      "observation_digest": "4d2e6bdfc95342e05d2e0203b50c9fb55a4cb430579553606ffb8dc51407637e",
+      "diagnosis_record_id": "diagnosis.MSB-09977",
+      "primary_disease_site": "LUNG"
+    },
+    {
+      "dataset": "CMB-MEL",
+      "subject_id": "MSB-00045",
+      "observation_digest": "b9b5176dd60b7a116e66635bc3b7e41eafb3c4c1d461c74d39601ba96e2a073a",
+      "diagnosis_record_id": "diagnosis.MSB-00045",
+      "primary_disease_site": "SKIN"
+    },
+    {
+      "dataset": "CMB-MEL",
+      "subject_id": "MSB-00263",
+      "observation_digest": "ffa04784396c888a36626899ae322296211074e96bfdf723be670c91731f46a6",
+      "diagnosis_record_id": "diagnosis.MSB-00263",
+      "primary_disease_site": "SKIN"
+    },
+    {
+      "dataset": "CMB-MEL",
+      "subject_id": "MSB-01849",
+      "observation_digest": "899899c7d93d1940631c6a6d64966f5890ca5186a6355df1bdbec7f1b61489ec",
+      "diagnosis_record_id": "diagnosis.MSB-01849",
+      "primary_disease_site": "SKIN OF THE FOOT"
+    },
+    {
+      "dataset": "CMB-MEL",
+      "subject_id": "MSB-02271",
+      "observation_digest": "1f329a7feedb6ccb579c75cd4d9ffdaf0919c2f939f52329e9f1c717fa56b8f5",
+      "diagnosis_record_id": "diagnosis.MSB-02271",
+      "primary_disease_site": "skin"
+    },
+    {
+      "dataset": "CMB-MEL",
+      "subject_id": "MSB-02829",
+      "observation_digest": "df3ad2f9e57767f0eb68cb8e1f2d26d8c801418a0f83fe057e370fddf843ada2",
+      "diagnosis_record_id": "diagnosis.MSB-02829",
+      "primary_disease_site": "HAND DIGIT 1"
+    },
+    {
+      "dataset": "CMB-MEL",
+      "subject_id": "MSB-02990",
+      "observation_digest": "5c22e7b9aa229f709af30de4948008ec2d6145168be77ddc6497bad35275f29a",
+      "diagnosis_record_id": "diagnosis.MSB-02990",
+      "primary_disease_site": "SKIN"
+    },
+    {
+      "dataset": "CMB-MEL",
+      "subject_id": "MSB-04433",
+      "observation_digest": "7f0cb314b9926ee647403356fd8b6e7ebc03debb1e0fcad5d9d69f986e9f9f6e",
+      "diagnosis_record_id": "diagnosis.MSB-04433",
+      "primary_disease_site": "CHEST WALL"
+    },
+    {
+      "dataset": "CMB-MEL",
+      "subject_id": "MSB-04831",
+      "observation_digest": "82b0085e79290164fcff8c1fe1d25d7c6c9e5d24536029bd12ec9fab47cf69d3",
+      "diagnosis_record_id": "diagnosis.MSB-04831",
+      "primary_disease_site": "BACK"
+    },
+    {
+      "dataset": "CMB-MEL",
+      "subject_id": "MSB-05040",
+      "observation_digest": "1f4e8bfc90b75c440f24392901b3cd38f2d9e481ef87e23b55ec48222f8987ee",
+      "diagnosis_record_id": "diagnosis.MSB-05040",
+      "primary_disease_site": "Skin"
+    },
+    {
+      "dataset": "CMB-MEL",
+      "subject_id": "MSB-05412",
+      "observation_digest": "038f32e73beef7e4bada6ed6d9530845413ea15c70a6c76cd1dc11e516ac1e47",
+      "diagnosis_record_id": "diagnosis.MSB-05412",
+      "primary_disease_site": "ABDOMINAL WALL"
+    },
+    {
+      "dataset": "CMB-MEL",
+      "subject_id": "MSB-05614",
+      "observation_digest": "52bb99208c059a1133cb7c460380de5f52a590995a05bd2d91c061664b1e4880",
+      "diagnosis_record_id": "diagnosis.MSB-05614",
+      "primary_disease_site": "skin"
+    },
+    {
+      "dataset": "CMB-MEL",
+      "subject_id": "MSB-05856",
+      "observation_digest": "600bb2aa6be847fc18228df50c8ad51a190808075133c4b7528b1707be39ff82",
+      "diagnosis_record_id": "diagnosis.MSB-05856",
+      "primary_disease_site": "SCALP"
+    },
+    {
+      "dataset": "CMB-MEL",
+      "subject_id": "MSB-05870",
+      "observation_digest": "9235b2d17892ec4f72c22d73a8c7f718888f62f9ef4c2136da07a36fa0849f4f",
+      "diagnosis_record_id": "diagnosis.MSB-05870",
+      "primary_disease_site": "FOOT"
+    },
+    {
+      "dataset": "CMB-MEL",
+      "subject_id": "MSB-05975",
+      "observation_digest": "a42a2fedefca45d7d0591c493095a9d9227531cfdc618ee5e41472943c4e9167",
+      "diagnosis_record_id": "diagnosis.MSB-05975",
+      "primary_disease_site": "SKIN"
+    },
+    {
+      "dataset": "CMB-MEL",
+      "subject_id": "MSB-06084",
+      "observation_digest": "5265e7716ec0540f5e73cad8281639bb12c499d62a2347a832a14053b041cc91",
+      "diagnosis_record_id": "diagnosis.MSB-06084",
+      "primary_disease_site": "SKIN"
+    },
+    {
+      "dataset": "CMB-MEL",
+      "subject_id": "MSB-06226",
+      "observation_digest": "df791cb93b63c7acb91f4120df8b3583a73c44fe5500da89bcdbeb2c7db75c1f",
+      "diagnosis_record_id": "diagnosis.MSB-06226",
+      "primary_disease_site": "SKIN"
+    },
+    {
+      "dataset": "CMB-MEL",
+      "subject_id": "MSB-06256",
+      "observation_digest": "9e3e91bef690baa96c9992b80ec2f5742f0c845ca83affe7e033952a71978048",
+      "diagnosis_record_id": "diagnosis.MSB-06256",
+      "primary_disease_site": "BACK"
+    },
+    {
+      "dataset": "CMB-MEL",
+      "subject_id": "MSB-06403",
+      "observation_digest": "a69ee3ffda6432eca9f6259f980b2a4b673b4209d9ba443c5ff9b6e82f056317",
+      "diagnosis_record_id": "diagnosis.MSB-06403",
+      "primary_disease_site": "FLANK"
+    },
+    {
+      "dataset": "CMB-MEL",
+      "subject_id": "MSB-07270",
+      "observation_digest": "75eda1bc4678a9fe34fabba91faa8698a26a97b2cfc8fa410cd67fc69e6d586d",
+      "diagnosis_record_id": "diagnosis.MSB-07270",
+      "primary_disease_site": "skin"
+    },
+    {
+      "dataset": "CMB-MEL",
+      "subject_id": "MSB-07426",
+      "observation_digest": "2a44e15f9257347cc18f7b13a881f0c81b0d465baf930d2b0a314aa35f239eaa",
+      "diagnosis_record_id": "diagnosis.MSB-07426",
+      "primary_disease_site": "Skin (neck lesion)"
+    },
+    {
+      "dataset": "CMB-MEL",
+      "subject_id": "MSB-08104",
+      "observation_digest": "85bca9c3c66c29b8a98542d79e4c80878eae489266abfdc8f06710ec107534ab",
+      "diagnosis_record_id": "diagnosis.MSB-08104",
+      "primary_disease_site": "EAR, OUTER"
+    },
+    {
+      "dataset": "CMB-MEL",
+      "subject_id": "MSB-08886",
+      "observation_digest": "3fbe893472e7eafb8e969eb2d0d884a6b0860c0f05ca7b26ac8a8f66633b922f",
+      "diagnosis_record_id": "diagnosis.MSB-08886",
+      "primary_disease_site": "HEAD AND NECK"
+    },
+    {
+      "dataset": "CMB-MEL",
+      "subject_id": "MSB-08922",
+      "observation_digest": "6113ffe7c708455759787f1cfcc080a8377b60c5afc7c4549355972597ded4a2",
+      "diagnosis_record_id": "diagnosis.MSB-08922",
+      "primary_disease_site": "SKIN"
+    },
+    {
+      "dataset": "CMB-MEL",
+      "subject_id": "MSB-08967",
+      "observation_digest": "8c4184169a069e239d444c694380885b6250998a481a625592321817f75b8f6a",
+      "diagnosis_record_id": "diagnosis.MSB-08967",
+      "primary_disease_site": "NAIL"
+    },
+    {
+      "dataset": "CMB-MEL",
+      "subject_id": "MSB-09119",
+      "observation_digest": "f68edd00c6fe0bcf8135bbfce805df0ec04cfc842ae37bdfea9cdd0a76a0e552",
+      "diagnosis_record_id": "diagnosis.MSB-09119",
+      "primary_disease_site": "CHEST WALL"
+    },
+    {
+      "dataset": "CMB-MEL",
+      "subject_id": "MSB-09774",
+      "observation_digest": "25399f304d7654b0fe1ba89d4d47835c4964b97bb8cb5128a78fef983acab000",
+      "diagnosis_record_id": "diagnosis.MSB-09774",
+      "primary_disease_site": "BONE"
+    },
+    {
+      "dataset": "CMB-MML",
+      "subject_id": "MSB-00304",
+      "observation_digest": "1ce21bcce92c534af3bc277657147ca95fdeafa31c97234516e35d7285af8a36",
+      "diagnosis_record_id": "diagnosis.MSB-00304",
+      "primary_disease_site": "BONE MARROW"
+    },
+    {
+      "dataset": "CMB-MML",
+      "subject_id": "MSB-00392",
+      "observation_digest": "63e4364154ebf50b1efc0578902bf595c5bca8a556ea858fba96e087163f2c71",
+      "diagnosis_record_id": "diagnosis.MSB-00392",
+      "primary_disease_site": "BONE MARROW"
+    },
+    {
+      "dataset": "CMB-MML",
+      "subject_id": "MSB-00440",
+      "observation_digest": "a430c78423e42021a025f5c9c42fcaa8364a7c6756679c8fe042a5902bc870fa",
+      "diagnosis_record_id": "diagnosis.MSB-00440",
+      "primary_disease_site": "BONE MARROW"
+    },
+    {
+      "dataset": "CMB-MML",
+      "subject_id": "MSB-00445",
+      "observation_digest": "d0e3365d83259fadd0b7ce194fadc78a6bc2a32756b7476894a612e9be48e980",
+      "diagnosis_record_id": "diagnosis.MSB-00445",
+      "primary_disease_site": "BONE MARROW"
+    },
+    {
+      "dataset": "CMB-MML",
+      "subject_id": "MSB-00498",
+      "observation_digest": "49321e883cd5a8674a7dab1a5a25c4ebc76754bc778b1d3bd55dd10b1cdf3bb2",
+      "diagnosis_record_id": "diagnosis.MSB-00498",
+      "primary_disease_site": "BONE MARROW"
+    },
+    {
+      "dataset": "CMB-MML",
+      "subject_id": "MSB-00620",
+      "observation_digest": "8ba747b9f08f0315afc0441281bf886606bc145a36aecc2b88e1ad951c310688",
+      "diagnosis_record_id": "diagnosis.MSB-00620",
+      "primary_disease_site": "BONE MARROW"
+    },
+    {
+      "dataset": "CMB-MML",
+      "subject_id": "MSB-00667",
+      "observation_digest": "f43ac1432f79b1141f08159dbbcc4f8478acd4e89daad1b0c9dc82d57d04e0c2",
+      "diagnosis_record_id": "diagnosis.MSB-00667",
+      "primary_disease_site": "BONE MARROW"
+    },
+    {
+      "dataset": "CMB-MML",
+      "subject_id": "MSB-00676",
+      "observation_digest": "66c0328e2b7d1c0e88f2e1e21b0ea42b15da7f7e31a0ac05e42e4fe03b4595e2",
+      "diagnosis_record_id": "diagnosis.MSB-00676",
+      "primary_disease_site": "BONE MARROW"
+    },
+    {
+      "dataset": "CMB-MML",
+      "subject_id": "MSB-00700",
+      "observation_digest": "186403527c615651733ff9723875e3b1d78a07411ffc3e30da4084ed7bc32c40",
+      "diagnosis_record_id": "diagnosis.MSB-00700",
+      "primary_disease_site": "BONE MARROW"
+    },
+    {
+      "dataset": "CMB-MML",
+      "subject_id": "MSB-01151",
+      "observation_digest": "974e01765468d9b4bdeaa31910b63cdaf2ae9a0672308ac83540862963e98276",
+      "diagnosis_record_id": "diagnosis.MSB-01151",
+      "primary_disease_site": "BONE MARROW"
+    },
+    {
+      "dataset": "CMB-MML",
+      "subject_id": "MSB-01208",
+      "observation_digest": "df400fdc1e0aa077e6d28b4c59410020c3abb5e495c35adb76704836d05bbdc1",
+      "diagnosis_record_id": "diagnosis.MSB-01208",
+      "primary_disease_site": "BONE MARROW"
+    },
+    {
+      "dataset": "CMB-MML",
+      "subject_id": "MSB-01232",
+      "observation_digest": "026a8f9ce9fd32ef2a9674c0c2ee9446bc220ea28a97516a7e8e0d5541e30a0d",
+      "diagnosis_record_id": "diagnosis.MSB-01232",
+      "primary_disease_site": "BONE MARROW"
+    },
+    {
+      "dataset": "CMB-MML",
+      "subject_id": "MSB-01390",
+      "observation_digest": "04b4a91a891248cb9ee594e38b991f96905c0f3420c3d41fe4d3af54fc2cb8c9",
+      "diagnosis_record_id": "diagnosis.MSB-01390",
+      "primary_disease_site": "BONE MARROW"
+    },
+    {
+      "dataset": "CMB-MML",
+      "subject_id": "MSB-01426",
+      "observation_digest": "516080098718a3d6ee849e710ad9ea4e761bd36865d7a82253d131e2fbcca29f",
+      "diagnosis_record_id": "diagnosis.MSB-01426",
+      "primary_disease_site": "BONE MARROW"
+    },
+    {
+      "dataset": "CMB-MML",
+      "subject_id": "MSB-01516",
+      "observation_digest": "e1c50a28d509502eb12d03314bd6bc7618818114076a628cc239055ff7890ad9",
+      "diagnosis_record_id": "diagnosis.MSB-01516",
+      "primary_disease_site": "BONE MARROW"
+    },
+    {
+      "dataset": "CMB-MML",
+      "subject_id": "MSB-01556",
+      "observation_digest": "bb1a14ecf342ab03a3bd3bde612d9fe802d40d8c2a54d56243152e1935b76df1",
+      "diagnosis_record_id": "diagnosis.MSB-01556",
+      "primary_disease_site": "BONE MARROW"
+    },
+    {
+      "dataset": "CMB-MML",
+      "subject_id": "MSB-01561",
+      "observation_digest": "5ac478be228619aa73dfb2c4b00bdcdf2fadb82eb54866a10e54cb0b01c14943",
+      "diagnosis_record_id": "diagnosis.MSB-01561",
+      "primary_disease_site": "BONE MARROW"
+    },
+    {
+      "dataset": "CMB-MML",
+      "subject_id": "MSB-01650",
+      "observation_digest": "19f671ca49c5ee17e65d595e897f2ec02e5990a744e863ce767241f5c9b880bd",
+      "diagnosis_record_id": "diagnosis.MSB-01650",
+      "primary_disease_site": "BONE MARROW"
+    },
+    {
+      "dataset": "CMB-MML",
+      "subject_id": "MSB-01757",
+      "observation_digest": "7b50deec609f6fca94ec96b907b15fe981d8212c2ad003516721de53497ae1ab",
+      "diagnosis_record_id": "diagnosis.MSB-01757",
+      "primary_disease_site": "BONE MARROW"
+    },
+    {
+      "dataset": "CMB-MML",
+      "subject_id": "MSB-01865",
+      "observation_digest": "8b6b4a32c752ecfcf32507591a802ffe56244539e5fc793ea95b70bc6f8ed723",
+      "diagnosis_record_id": "diagnosis.MSB-01865",
+      "primary_disease_site": "BONE MARROW"
+    },
+    {
+      "dataset": "CMB-MML",
+      "subject_id": "MSB-01884",
+      "observation_digest": "91a03c44b880d98a8a35b142bdb632a9e06d85060ddf580a5201c45b7140eeb4",
+      "diagnosis_record_id": "diagnosis.MSB-01884",
+      "primary_disease_site": "BONE MARROW"
+    },
+    {
+      "dataset": "CMB-MML",
+      "subject_id": "MSB-01900",
+      "observation_digest": "107ab2b6044d4bc071ee7de1612a2beee1675958c1c25569f0103a3956cfd5bc",
+      "diagnosis_record_id": "diagnosis.MSB-01900",
+      "primary_disease_site": "BONE MARROW"
+    },
+    {
+      "dataset": "CMB-MML",
+      "subject_id": "MSB-01906",
+      "observation_digest": "cbbecceb5664747819e27d4aaf92360d21da39cd6e5e687c9764010ec657dbe3",
+      "diagnosis_record_id": "diagnosis.MSB-01906",
+      "primary_disease_site": "HUMERUS"
+    },
+    {
+      "dataset": "CMB-MML",
+      "subject_id": "MSB-02092",
+      "observation_digest": "022fb875a901fe802086b2d3967a2c5e8091b17882c774edeb2d3d61a4d600e1",
+      "diagnosis_record_id": "diagnosis.MSB-02092",
+      "primary_disease_site": "BONE MARROW"
+    },
+    {
+      "dataset": "CMB-MML",
+      "subject_id": "MSB-02139",
+      "observation_digest": "e6bb77f52acf808aa7df51b821d9ce445fa4ad36c8204e4ae3561d130fd4bd8a",
+      "diagnosis_record_id": "diagnosis.MSB-02139",
+      "primary_disease_site": "BONE MARROW"
+    },
+    {
+      "dataset": "CMB-MML",
+      "subject_id": "MSB-02405",
+      "observation_digest": "88b92b6263f93cd9238aaf45bb6151444d1e752e4920287c97041296f0e9bf97",
+      "diagnosis_record_id": "diagnosis.MSB-02405",
+      "primary_disease_site": "BONE MARROW"
+    },
+    {
+      "dataset": "CMB-MML",
+      "subject_id": "MSB-02655",
+      "observation_digest": "e2ead131605519258d11e24ba9226100290c6171197a8537e64b76759dc5a69c",
+      "diagnosis_record_id": "diagnosis.MSB-02655",
+      "primary_disease_site": "BONE MARROW"
+    },
+    {
+      "dataset": "CMB-MML",
+      "subject_id": "MSB-02901",
+      "observation_digest": "3fed1e82f201e9b3f0d82233e7e623355dd39f1a3f92d4d13efc06237b348ebd",
+      "diagnosis_record_id": "diagnosis.MSB-02901",
+      "primary_disease_site": "BONE MARROW"
+    },
+    {
+      "dataset": "CMB-MML",
+      "subject_id": "MSB-02902",
+      "observation_digest": "57ca41f499b2e6897a83ddb53f38d6508d5e2beae2a1199031b00332f9117c3d",
+      "diagnosis_record_id": "diagnosis.MSB-02902",
+      "primary_disease_site": "BONE MARROW"
+    },
+    {
+      "dataset": "CMB-MML",
+      "subject_id": "MSB-02929",
+      "observation_digest": "cc0c2f3356fab9b37da63ab0e6f5b20fff290980eb3abecb62b69081992e509a",
+      "diagnosis_record_id": "diagnosis.MSB-02929",
+      "primary_disease_site": "BONE MARROW"
+    },
+    {
+      "dataset": "CMB-MML",
+      "subject_id": "MSB-03358",
+      "observation_digest": "ddc5c711769fa2234966b6ae3869ee70267258ac83dacf888cef857ad4492e73",
+      "diagnosis_record_id": "diagnosis.MSB-03358",
+      "primary_disease_site": "BONE MARROW"
+    },
+    {
+      "dataset": "CMB-MML",
+      "subject_id": "MSB-03406",
+      "observation_digest": "1e57e30026337d742e84da321a4621d183c912692f92d62a7beee59375a9fd97",
+      "diagnosis_record_id": "diagnosis.MSB-03406",
+      "primary_disease_site": "BONE MARROW"
+    },
+    {
+      "dataset": "CMB-MML",
+      "subject_id": "MSB-03414",
+      "observation_digest": "daa341f57f757b2f97b6cf33cf2cd402e9712c7366a62b811a23abe73e01744a",
+      "diagnosis_record_id": "diagnosis.MSB-03414",
+      "primary_disease_site": "bone marrow"
+    },
+    {
+      "dataset": "CMB-MML",
+      "subject_id": "MSB-03541",
+      "observation_digest": "c5c299ad1939baa2efa4163d5b63d0e81a103a6bbd5a9124f6b7ceb9ff97b90e",
+      "diagnosis_record_id": "diagnosis.MSB-03541",
+      "primary_disease_site": "BONE MARROW"
+    },
+    {
+      "dataset": "CMB-MML",
+      "subject_id": "MSB-03558",
+      "observation_digest": "49f74c6a919791b311240162c683fa89e44ec386b9ff1cb226cd85a43bc0252c",
+      "diagnosis_record_id": "diagnosis.MSB-03558",
+      "primary_disease_site": "BONE MARROW"
+    },
+    {
+      "dataset": "CMB-MML",
+      "subject_id": "MSB-03804",
+      "observation_digest": "d041d93cd9cdb3bda25501a329f47fe9b96935382579c9e18936474b12491c6a",
+      "diagnosis_record_id": "diagnosis.MSB-03804",
+      "primary_disease_site": "BONE MARROW"
+    },
+    {
+      "dataset": "CMB-MML",
+      "subject_id": "MSB-03816",
+      "observation_digest": "55d2c95540728d4e76d134465a58a89c3caf52c1a254015fb6b38cd00f525137",
+      "diagnosis_record_id": "diagnosis.MSB-03816",
+      "primary_disease_site": "BONE MARROW"
+    },
+    {
+      "dataset": "CMB-MML",
+      "subject_id": "MSB-03839",
+      "observation_digest": "6bbdb316a58b3d248bbf9b67ab26bb2c1eb832e6756ccd77e6577debf4f7a833",
+      "diagnosis_record_id": "diagnosis.MSB-03839",
+      "primary_disease_site": "BONE MARROW"
+    },
+    {
+      "dataset": "CMB-MML",
+      "subject_id": "MSB-03854",
+      "observation_digest": "9531d7734b6caf12f699678c17faf23722140d421a54b3711c8bb880724f8f57",
+      "diagnosis_record_id": "diagnosis.MSB-03854",
+      "primary_disease_site": "BONE MARROW"
+    },
+    {
+      "dataset": "CMB-MML",
+      "subject_id": "MSB-03891",
+      "observation_digest": "fccb114451b12fe9bab74ba7745863547ca9e18b300f054375374ee8624f7607",
+      "diagnosis_record_id": "diagnosis.MSB-03891",
+      "primary_disease_site": "BONE MARROW"
+    },
+    {
+      "dataset": "CMB-MML",
+      "subject_id": "MSB-04307",
+      "observation_digest": "a2426cc9b92f2de7199f0714310cb7c2bb1d9b0b3c3f4582bee9cd0bdeaaf8e4",
+      "diagnosis_record_id": "diagnosis.MSB-04307",
+      "primary_disease_site": "BONE MARROW"
+    },
+    {
+      "dataset": "CMB-MML",
+      "subject_id": "MSB-04450",
+      "observation_digest": "479b6959b696ad40bcb28dfd8b52c919aeb4e380112fb9ef9e199836228158dc",
+      "diagnosis_record_id": "diagnosis.MSB-04450",
+      "primary_disease_site": "BONE MARROW"
+    },
+    {
+      "dataset": "CMB-MML",
+      "subject_id": "MSB-04475",
+      "observation_digest": "1518c3d848f1d087d3d0e1e44da321d0f1e5e0ead5801ddc690fa8a621748d50",
+      "diagnosis_record_id": "diagnosis.MSB-04475",
+      "primary_disease_site": "BONE MARROW"
+    },
+    {
+      "dataset": "CMB-MML",
+      "subject_id": "MSB-04493",
+      "observation_digest": "7139ad9ebed03f830a946058b6285bd20e10224924a08eb26738ba09ff690a17",
+      "diagnosis_record_id": "diagnosis.MSB-04493",
+      "primary_disease_site": "BONE MARROW"
+    },
+    {
+      "dataset": "CMB-MML",
+      "subject_id": "MSB-04873",
+      "observation_digest": "340513f7ea2e7cd655cd7cf93c5e34405da0ae972fe403cf1ed28a196e250551",
+      "diagnosis_record_id": "diagnosis.MSB-04873",
+      "primary_disease_site": "BONE MARROW"
+    },
+    {
+      "dataset": "CMB-MML",
+      "subject_id": "MSB-04985",
+      "observation_digest": "3f41b4371aa89dbbf519db876f8f7283e1590e38cb9b5a63f343049e0e05f2ed",
+      "diagnosis_record_id": "diagnosis.MSB-04985",
+      "primary_disease_site": "BONE MARROW"
+    },
+    {
+      "dataset": "CMB-MML",
+      "subject_id": "MSB-05032",
+      "observation_digest": "b01189c2d15197f7ccc414cac1ac3de48a3fb4b0f18d6ec7d8dfac96b5c3c39e",
+      "diagnosis_record_id": "diagnosis.MSB-05032",
+      "primary_disease_site": "BONE MARROW"
+    },
+    {
+      "dataset": "CMB-MML",
+      "subject_id": "MSB-05105",
+      "observation_digest": "e5ad98dec9cb2c29dddb89bbe3cb8ed50353f95758ac4869455aa6d80c93f455",
+      "diagnosis_record_id": "diagnosis.MSB-05105",
+      "primary_disease_site": "BONE MARROW"
+    },
+    {
+      "dataset": "CMB-MML",
+      "subject_id": "MSB-05151",
+      "observation_digest": "3fb16e92f72dbd4b69164f4ef35cb6d4bd354a0832d77e0cf8189f30a6eae593",
+      "diagnosis_record_id": "diagnosis.MSB-05151",
+      "primary_disease_site": "BONE MARROW"
+    },
+    {
+      "dataset": "CMB-MML",
+      "subject_id": "MSB-05206",
+      "observation_digest": "f66417f1fce631b532d9591472252e845f17b23f046e6c8fac8e0d721b59f26c",
+      "diagnosis_record_id": "diagnosis.MSB-05206",
+      "primary_disease_site": "BONE MARROW"
+    },
+    {
+      "dataset": "CMB-MML",
+      "subject_id": "MSB-05266",
+      "observation_digest": "6a8d2d9183f4b383eb3dbca738db544ab84b71d0d29fbf7611c91aa9f6222340",
+      "diagnosis_record_id": "diagnosis.MSB-05266",
+      "primary_disease_site": "ILIAC CREST"
+    },
+    {
+      "dataset": "CMB-MML",
+      "subject_id": "MSB-05307",
+      "observation_digest": "d7fc74d59c1e91f9fca42a234d8ba59c60fb9f80ecc61de0644d2bd12a654ef7",
+      "diagnosis_record_id": "diagnosis.MSB-05307",
+      "primary_disease_site": "BONE MARROW"
+    },
+    {
+      "dataset": "CMB-MML",
+      "subject_id": "MSB-05487",
+      "observation_digest": "87f36a177527d6f6e75c842a9956d7db297f027914b3a10c4d352ce43a6ce6f7",
+      "diagnosis_record_id": "diagnosis.MSB-05487",
+      "primary_disease_site": "BONE"
+    },
+    {
+      "dataset": "CMB-MML",
+      "subject_id": "MSB-05528",
+      "observation_digest": "aec04801998ebbd0001e0eb111f13670e5771f1010f795676055af5ab5850530",
+      "diagnosis_record_id": "diagnosis.MSB-05528",
+      "primary_disease_site": "BONE MARROW"
+    },
+    {
+      "dataset": "CMB-MML",
+      "subject_id": "MSB-05562",
+      "observation_digest": "851c3f554e4b34bd3520934dcc8169b0be65a375e2e50ad1770f30dbf333ff85",
+      "diagnosis_record_id": "diagnosis.MSB-05562",
+      "primary_disease_site": "BONE MARROW"
+    },
+    {
+      "dataset": "CMB-MML",
+      "subject_id": "MSB-05649",
+      "observation_digest": "5f87f3f2cf1660168fea521aad642684edbf6bfd7fcfac7bc0dcd6be6a98b2cb",
+      "diagnosis_record_id": "diagnosis.MSB-05649",
+      "primary_disease_site": "BONE MARROW"
+    },
+    {
+      "dataset": "CMB-MML",
+      "subject_id": "MSB-05676",
+      "observation_digest": "eca357f8bf330730d81eceee43e3fa97278c45d7bc2ebab9d3f02ec963faad2f",
+      "diagnosis_record_id": "diagnosis.MSB-05676",
+      "primary_disease_site": "BONE MARROW"
+    },
+    {
+      "dataset": "CMB-MML",
+      "subject_id": "MSB-05686",
+      "observation_digest": "4dc29348fce9830edbd106dd2a0b58892894de56b82724a02b5a59dfaba0c99c",
+      "diagnosis_record_id": "diagnosis.MSB-05686",
+      "primary_disease_site": "BONE MARROW"
+    },
+    {
+      "dataset": "CMB-MML",
+      "subject_id": "MSB-05718",
+      "observation_digest": "c65b1b3a54799fb45cb14697b0f65aa0074a46b7319dc9b4d632ad0fa316568f",
+      "diagnosis_record_id": "diagnosis.MSB-05718",
+      "primary_disease_site": "BONE MARROW"
+    },
+    {
+      "dataset": "CMB-MML",
+      "subject_id": "MSB-05737",
+      "observation_digest": "3590a279bf52d1e6cec1d13203d44debe7292e8f77a87eea77b55213909f9ee7",
+      "diagnosis_record_id": "diagnosis.MSB-05737",
+      "primary_disease_site": "HUMERUS"
+    },
+    {
+      "dataset": "CMB-MML",
+      "subject_id": "MSB-05742",
+      "observation_digest": "6e4aff0799078e7eb37b7d3f3ad4a4b032643681457e3b5ea0748c580ec637a7",
+      "diagnosis_record_id": "diagnosis.MSB-05742",
+      "primary_disease_site": "BONE MARROW"
+    },
+    {
+      "dataset": "CMB-MML",
+      "subject_id": "MSB-05863",
+      "observation_digest": "ceee1b9801fcfcf50b459ce698804a2ac0d088f88f9fce02b303598272981329",
+      "diagnosis_record_id": "diagnosis.MSB-05863",
+      "primary_disease_site": "BONE MARROW"
+    },
+    {
+      "dataset": "CMB-MML",
+      "subject_id": "MSB-05956",
+      "observation_digest": "31ef41c987b8956e63d60f15187f0f528625495eb7938e15afadce230aa26820",
+      "diagnosis_record_id": "diagnosis.MSB-05956",
+      "primary_disease_site": "BLOOD"
+    },
+    {
+      "dataset": "CMB-MML",
+      "subject_id": "MSB-06114",
+      "observation_digest": "0c8bc760e1ebba2361c6f9acc36d1533f8c6e7da792560b054e4eed77f559b39",
+      "diagnosis_record_id": "diagnosis.MSB-06114",
+      "primary_disease_site": "BONE MARROW"
+    },
+    {
+      "dataset": "CMB-MML",
+      "subject_id": "MSB-06296",
+      "observation_digest": "77aa60d2845fdc6feb64812bca3a1724d0d565e1f7d2f7110a597a3d14ee07cc",
+      "diagnosis_record_id": "diagnosis.MSB-06296",
+      "primary_disease_site": "ILIAC CREST"
+    },
+    {
+      "dataset": "CMB-MML",
+      "subject_id": "MSB-06445",
+      "observation_digest": "5aceb380c72f775828909737d64d8d0976aec8aa7b879ceb9bc79120cd2ffbde",
+      "diagnosis_record_id": "diagnosis.MSB-06445",
+      "primary_disease_site": "BONE MARROW"
+    },
+    {
+      "dataset": "CMB-MML",
+      "subject_id": "MSB-06546",
+      "observation_digest": "9ae836ceb4d7363f7a60321491a9edbacd00b6316394ca16d07f243dcf1b8147",
+      "diagnosis_record_id": "diagnosis.MSB-06546",
+      "primary_disease_site": "BONE MARROW"
+    },
+    {
+      "dataset": "CMB-MML",
+      "subject_id": "MSB-06606",
+      "observation_digest": "1c241aa82822611a62a0ae158e9a7a1b4cb66f165b76ed0960d95a45b70e60ad",
+      "diagnosis_record_id": "diagnosis.MSB-06606",
+      "primary_disease_site": "BONE MARROW"
+    },
+    {
+      "dataset": "CMB-MML",
+      "subject_id": "MSB-06663",
+      "observation_digest": "e0de65ffac65bb917ee9b74b45bb2022591892df1189709b32281ef5693649f2",
+      "diagnosis_record_id": "diagnosis.MSB-06663",
+      "primary_disease_site": "BONE MARROW"
+    },
+    {
+      "dataset": "CMB-MML",
+      "subject_id": "MSB-06699",
+      "observation_digest": "e67cd8a22344b14f388f654efdbb2bd8e587a7e343aba9ab239f9bba49da272e",
+      "diagnosis_record_id": "diagnosis.MSB-06699",
+      "primary_disease_site": "BONE MARROW"
+    },
+    {
+      "dataset": "CMB-MML",
+      "subject_id": "MSB-06833",
+      "observation_digest": "086815d9e842de135141edd9f80a2a4a162dafc0ad528df8e086166a1d4898fd",
+      "diagnosis_record_id": "diagnosis.MSB-06833",
+      "primary_disease_site": "BONE MARROW"
+    },
+    {
+      "dataset": "CMB-MML",
+      "subject_id": "MSB-06999",
+      "observation_digest": "4553f73b8f1f001077443642116115aae5495d570bb7703717d4044ecfa29794",
+      "diagnosis_record_id": "diagnosis.MSB-06999",
+      "primary_disease_site": "BONE MARROW"
+    },
+    {
+      "dataset": "CMB-MML",
+      "subject_id": "MSB-07116",
+      "observation_digest": "40bd01f9d24e1a32d01fbe8becc732541da091dec20db40c20123d95af03fb6c",
+      "diagnosis_record_id": "diagnosis.MSB-07116",
+      "primary_disease_site": "BONE MARROW"
+    },
+    {
+      "dataset": "CMB-MML",
+      "subject_id": "MSB-07258",
+      "observation_digest": "8b71e7ac53f462eb219f1a159bcd9027eb7fcc678245f7b64a716a9b5695c233",
+      "diagnosis_record_id": "diagnosis.MSB-07258",
+      "primary_disease_site": "BONE MARROW"
+    },
+    {
+      "dataset": "CMB-MML",
+      "subject_id": "MSB-07403",
+      "observation_digest": "9ee4adf1570cb4db88744755d2cbeca1c143d7c9c3c90cf3c0a063b8673d526e",
+      "diagnosis_record_id": "diagnosis.MSB-07403",
+      "primary_disease_site": "BONE"
+    },
+    {
+      "dataset": "CMB-MML",
+      "subject_id": "MSB-07586",
+      "observation_digest": "bc43ece637f524961d0c8724017a4182a9d960b102142ebb289d010cb847583f",
+      "diagnosis_record_id": "diagnosis.MSB-07586",
+      "primary_disease_site": "BONE MARROW"
+    },
+    {
+      "dataset": "CMB-MML",
+      "subject_id": "MSB-07692",
+      "observation_digest": "d7465e95d505982fab70faeca1da45604d8a5a23a195af2ebef69058d13874e0",
+      "diagnosis_record_id": "diagnosis.MSB-07692",
+      "primary_disease_site": "BONE MARROW"
+    },
+    {
+      "dataset": "CMB-MML",
+      "subject_id": "MSB-07703",
+      "observation_digest": "d283d0db8c47d45afaefc1f1ebca71222f83171f4fc7eafc632cbe3298eddf79",
+      "diagnosis_record_id": "diagnosis.MSB-07703",
+      "primary_disease_site": "BONE MARROW"
+    },
+    {
+      "dataset": "CMB-MML",
+      "subject_id": "MSB-07834",
+      "observation_digest": "f181a40cd7fc20944aa9398d7d5fd708c1c911f9300bf02137a67ae9ad33413b",
+      "diagnosis_record_id": "diagnosis.MSB-07834",
+      "primary_disease_site": "BONE MARROW"
+    },
+    {
+      "dataset": "CMB-MML",
+      "subject_id": "MSB-07840",
+      "observation_digest": "b61e666736bbec2c00d55a54878f3bc72cecad1e4ef8adb0a2a1c2095c7452c4",
+      "diagnosis_record_id": "diagnosis.MSB-07840",
+      "primary_disease_site": "BONE MARROW"
+    },
+    {
+      "dataset": "CMB-MML",
+      "subject_id": "MSB-07851",
+      "observation_digest": "5f801a72760458242dfa5efe93ab4f026b8bd78a88de2d6dbe594478c3b77856",
+      "diagnosis_record_id": "diagnosis.MSB-07851",
+      "primary_disease_site": "BONE MARROW"
+    },
+    {
+      "dataset": "CMB-MML",
+      "subject_id": "MSB-07859",
+      "observation_digest": "0496bf1a87e05d912dbe8801c999d994e991a476b802f26ddf8a82175062a3f0",
+      "diagnosis_record_id": "diagnosis.MSB-07859",
+      "primary_disease_site": "BONE MARROW"
+    },
+    {
+      "dataset": "CMB-MML",
+      "subject_id": "MSB-07898",
+      "observation_digest": "25e1d2c2d62a2b8a0102bc84ffb9782fe2bdaa61cce514319a69022ca3dd9283",
+      "diagnosis_record_id": "diagnosis.MSB-07898",
+      "primary_disease_site": "BONE MARROW"
+    },
+    {
+      "dataset": "CMB-MML",
+      "subject_id": "MSB-07917",
+      "observation_digest": "bcc4447773c83ffc5082d67414e3193a4fd14da1af4149904436fa13f8b651eb",
+      "diagnosis_record_id": "diagnosis.MSB-07917",
+      "primary_disease_site": "BONE MARROW"
+    },
+    {
+      "dataset": "CMB-MML",
+      "subject_id": "MSB-08049",
+      "observation_digest": "24ee0934138d7f9c6762c0b80338d49ede7c4b52dc6121d35e9bb0c7881006a7",
+      "diagnosis_record_id": "diagnosis.MSB-08049",
+      "primary_disease_site": "BONE MARROW"
+    },
+    {
+      "dataset": "CMB-MML",
+      "subject_id": "MSB-08050",
+      "observation_digest": "5305a334d86ee1f26c372f71cb0883555f2c7359fa7f77a98f5b97f04b75fcc1",
+      "diagnosis_record_id": "diagnosis.MSB-08050",
+      "primary_disease_site": "BLOOD"
+    },
+    {
+      "dataset": "CMB-MML",
+      "subject_id": "MSB-08414",
+      "observation_digest": "47079d5e3cb168b2b9bb5e13db28f1537572140c38e8f585610f6a9b202f6e19",
+      "diagnosis_record_id": "diagnosis.MSB-08414",
+      "primary_disease_site": "BONE MARROW"
+    },
+    {
+      "dataset": "CMB-MML",
+      "subject_id": "MSB-09247",
+      "observation_digest": "eeb47343195acec4dfbcff1538c2d19db1bc2f9ec336339119d51e7fe590022f",
+      "diagnosis_record_id": "diagnosis.MSB-09247",
+      "primary_disease_site": "BONE MARROW"
+    },
+    {
+      "dataset": "CMB-MML",
+      "subject_id": "MSB-09306",
+      "observation_digest": "7e0417f204a906f3197534cb1dac224f308dc7bb999c049acad89d4af042c292",
+      "diagnosis_record_id": "diagnosis.MSB-09306",
+      "primary_disease_site": "BONE MARROW"
+    },
+    {
+      "dataset": "CMB-MML",
+      "subject_id": "MSB-09403",
+      "observation_digest": "459307a241d610baa6b032d87616de66a861eece492d689a6144b2c4299a3632",
+      "diagnosis_record_id": "diagnosis.MSB-09403",
+      "primary_disease_site": "BONE MARROW"
+    },
+    {
+      "dataset": "CMB-MML",
+      "subject_id": "MSB-09520",
+      "observation_digest": "409d0eca60b5264d9152057aa692c8062590dff16bc0efe01b493b7b802ed6bf",
+      "diagnosis_record_id": "diagnosis.MSB-09520",
+      "primary_disease_site": "BONE MARROW"
+    },
+    {
+      "dataset": "CMB-MML",
+      "subject_id": "MSB-09564",
+      "observation_digest": "0fa1959b5f161ec51d7a764cb4475fb2d7ce2a6232e4912161c2c38a7cedfa30",
+      "diagnosis_record_id": "diagnosis.MSB-09564",
+      "primary_disease_site": "BLOOD"
+    },
+    {
+      "dataset": "CMB-MML",
+      "subject_id": "MSB-09660",
+      "observation_digest": "dfac2fb1a402d3f38bbed02c0097038a3717a5a90544c0739f95ab4d08cad379",
+      "diagnosis_record_id": "diagnosis.MSB-09660",
+      "primary_disease_site": "BONE MARROW"
+    },
+    {
+      "dataset": "CMB-MML",
+      "subject_id": "MSB-09714",
+      "observation_digest": "b0eb54405f371922ced2e0a4bd8d5e21b77338f4e4ec8f43358be6c1e1761561",
+      "diagnosis_record_id": "diagnosis.MSB-09714",
+      "primary_disease_site": "BONE MARROW"
+    },
+    {
+      "dataset": "CMB-MML",
+      "subject_id": "MSB-09719",
+      "observation_digest": "9dc23bdf3d712beb47492c0a3c28c4099db509fdaac1585ad76782ccf24490ae",
+      "diagnosis_record_id": "diagnosis.MSB-09719",
+      "primary_disease_site": "BONE MARROW"
+    },
+    {
+      "dataset": "CMB-MML",
+      "subject_id": "MSB-09858",
+      "observation_digest": "e0d187fd3e8acbe157114ca6c9d0e108f5db3ca8ad45738d5c98f86a248aa062",
+      "diagnosis_record_id": "diagnosis.MSB-09858",
+      "primary_disease_site": "BONE MARROW"
+    },
+    {
+      "dataset": "CMB-MML",
+      "subject_id": "MSB-09896",
+      "observation_digest": "5ead565764f3a0dfc1d25471fc21f0f5c5dd5e82d42f4c838b07125329aa85c9",
+      "diagnosis_record_id": "diagnosis.MSB-09896",
+      "primary_disease_site": "BONE MARROW"
+    },
+    {
+      "dataset": "CMB-MML",
+      "subject_id": "MSB-09994",
+      "observation_digest": "ebb6aec01b93989f11cc2a46ed230d41d2a82f2c13de1c6ccf25a03c7f7c78e6",
+      "diagnosis_record_id": "diagnosis.MSB-09994",
+      "primary_disease_site": "BONE MARROW"
+    },
+    {
+      "dataset": "CMB-OV",
+      "subject_id": "MSB-00464",
+      "observation_digest": "08d09e78ca5e35ed0cc6f6006f51a4a83012005e93407c1d76f16fef5f2e50f6",
+      "diagnosis_record_id": "diagnosis.MSB-00464",
+      "primary_disease_site": "OVARY"
+    },
+    {
+      "dataset": "CMB-OV",
+      "subject_id": "MSB-01069",
+      "observation_digest": "f36523345ae7f51c3d538b4cbebd41b5598e9952b6dec795ca849c637c5f83ab",
+      "diagnosis_record_id": "diagnosis.MSB-01069",
+      "primary_disease_site": "ENDOMETRIUM"
+    },
+    {
+      "dataset": "CMB-OV",
+      "subject_id": "MSB-03344",
+      "observation_digest": "b75ab6ed6c36f6f807f4a5f6478ea3d90b158868d30d01019f8a14292d936bc2",
+      "diagnosis_record_id": "diagnosis.MSB-03344",
+      "primary_disease_site": "OVARY"
+    },
+    {
+      "dataset": "CMB-OV",
+      "subject_id": "MSB-05246",
+      "observation_digest": "10a8bbb10b4747682cf3fc08cc8c75e7d07de67b089acda03c13c51ac7bde6d7",
+      "diagnosis_record_id": "diagnosis.MSB-05246",
+      "primary_disease_site": "OVARY"
+    },
+    {
+      "dataset": "CMB-OV",
+      "subject_id": "MSB-05468",
+      "observation_digest": "9805965c4b946b92cb7eb2eea0852f727dcd4752ac62643f51b521e1b65f56d4",
+      "diagnosis_record_id": "diagnosis.MSB-05468",
+      "primary_disease_site": "OVARY"
+    },
+    {
+      "dataset": "CMB-OV",
+      "subject_id": "MSB-05502",
+      "observation_digest": "9fb121c67841651eb0a1f5fb51a72ba8b5e807ed2b4533950e29f1c841284516",
+      "diagnosis_record_id": "diagnosis.MSB-05502",
+      "primary_disease_site": "FALLOPIAN TUBE"
+    },
+    {
+      "dataset": "CMB-OV",
+      "subject_id": "MSB-06071",
+      "observation_digest": "fe7dcfa55ff50949ef20168dbbd95f104633e279f9397478d710b35dfbcb21aa",
+      "diagnosis_record_id": "diagnosis.MSB-06071",
+      "primary_disease_site": "OVARY"
+    },
+    {
+      "dataset": "CMB-OV",
+      "subject_id": "MSB-07585",
+      "observation_digest": "eb855a16f454e710717203825fa9ee25bbd7b3979e2f7f3a5c2cea6c7af3b7f7",
+      "diagnosis_record_id": "diagnosis.MSB-07585",
+      "primary_disease_site": "OVARY"
+    },
+    {
+      "dataset": "CMB-OV",
+      "subject_id": "MSB-08778",
+      "observation_digest": "13f3f1590b2f8e176e387750cff038d2e9fbe162380824ca95e6a8c81b5d8688",
+      "diagnosis_record_id": "diagnosis.MSB-08778",
+      "primary_disease_site": "OVARY"
+    },
+    {
+      "dataset": "CMB-OV",
+      "subject_id": "MSB-09176",
+      "observation_digest": "29a8e2915ff0c130f08d1b18702f716a63cbd29402e3b444669832bcea77a373",
+      "diagnosis_record_id": "diagnosis.MSB-09176",
+      "primary_disease_site": "OVARY"
+    },
+    {
+      "dataset": "CMB-OV",
+      "subject_id": "MSB-09351",
+      "observation_digest": "d6704d4645cdb412821477f63dd429531751c51bdc593621227f907a5a8efe6e",
+      "diagnosis_record_id": "diagnosis.MSB-09351",
+      "primary_disease_site": "OVARY"
+    },
+    {
+      "dataset": "CMB-OV",
+      "subject_id": "MSB-09431",
+      "observation_digest": "1de27909d2ad2574d60e92cb944961362fcf84e931850e56a93ac538d440c7f7",
+      "diagnosis_record_id": "diagnosis.MSB-09431",
+      "primary_disease_site": "FALLOPIAN TUBE"
+    },
+    {
+      "dataset": "CMB-OV",
+      "subject_id": "MSB-09513",
+      "observation_digest": "ab05b81836a518a60a931f71275084b0635efa62a6faff891f5810f7998d308d",
+      "diagnosis_record_id": "diagnosis.MSB-09513",
+      "primary_disease_site": "OVARY"
+    },
+    {
+      "dataset": "CMB-OV",
+      "subject_id": "MSB-09899",
+      "observation_digest": "44fdf7c9a0fd13318c42e5f6fa86e34ab09dde325cda517de28f8efd76e3312d",
+      "diagnosis_record_id": "diagnosis.MSB-09899",
+      "primary_disease_site": "PELVIS"
+    },
+    {
+      "dataset": "CMB-PCA",
+      "subject_id": "MSB-00030",
+      "observation_digest": "98a4d6a9ec73d301b7a4c9e1aa230d9cc7f5c4d6a2d2eda931fcfba928971ae9",
+      "diagnosis_record_id": "diagnosis.MSB-00030",
+      "primary_disease_site": "PROSTATE BED"
+    },
+    {
+      "dataset": "CMB-PCA",
+      "subject_id": "MSB-00046",
+      "observation_digest": "20f884fc8760af7d0854a960bd1cde13867dd5d2123c0cf0d2eb6b9beea20689",
+      "diagnosis_record_id": "diagnosis.MSB-00046",
+      "primary_disease_site": "PROSTATE GLAND"
+    },
+    {
+      "dataset": "CMB-PCA",
+      "subject_id": "MSB-00063",
+      "observation_digest": "02c06a95fcf2dd1704942d1db6531c3823b3d587f7a6ca0390c7655d11ac2250",
+      "diagnosis_record_id": "diagnosis.MSB-00063",
+      "primary_disease_site": "PROSTATE GLAND"
+    },
+    {
+      "dataset": "CMB-PCA",
+      "subject_id": "MSB-00442",
+      "observation_digest": "99c779dd0eeed1573d771d1201c77bbcc3cb41534c8795a9dbfb7018585feb66",
+      "diagnosis_record_id": "diagnosis.MSB-00442",
+      "primary_disease_site": "PROSTATE GLAND"
+    },
+    {
+      "dataset": "CMB-PCA",
+      "subject_id": "MSB-00558",
+      "observation_digest": "ba5717a6a47c546c0d9e42dac0c4d6d6692c6e5371084f454efe6355471cd2ac",
+      "diagnosis_record_id": "diagnosis.MSB-00558",
+      "primary_disease_site": "PROSTATE GLAND"
+    },
+    {
+      "dataset": "CMB-PCA",
+      "subject_id": "MSB-01118",
+      "observation_digest": "71fd0d5036716eaa52f7b9ceed8194a3419911483953742f22bf85cf7cd6ddde",
+      "diagnosis_record_id": "diagnosis.MSB-01118",
+      "primary_disease_site": "PROSTATE GLAND"
+    },
+    {
+      "dataset": "CMB-PCA",
+      "subject_id": "MSB-01956",
+      "observation_digest": "fa557f1f68f0df26a46d4aa396eebdc3c42d21aefe703abc352354e26f67fabc",
+      "diagnosis_record_id": "diagnosis.MSB-01956",
+      "primary_disease_site": "PROSTATE GLAND"
+    },
+    {
+      "dataset": "CMB-PCA",
+      "subject_id": "MSB-02427",
+      "observation_digest": "e6cc4ac09e6a6ba22acc10872f524b1ca1e5ea46ecd3009175859eaaaa25ea15",
+      "diagnosis_record_id": "diagnosis.MSB-02427",
+      "primary_disease_site": "PROSTATE BED"
+    },
+    {
+      "dataset": "CMB-PCA",
+      "subject_id": "MSB-02858",
+      "observation_digest": "7c4c2c548552bc0f62fbbcdcf32b808f5c34bafef3f001b63ead10552fd68428",
+      "diagnosis_record_id": "diagnosis.MSB-02858",
+      "primary_disease_site": "PROSTATE GLAND"
+    },
+    {
+      "dataset": "CMB-PCA",
+      "subject_id": "MSB-04127",
+      "observation_digest": "7e06b93b1853c360c62a2261ff47025898c05e2ba3068c3e6cd4f340b14f9670",
+      "diagnosis_record_id": "diagnosis.MSB-04127",
+      "primary_disease_site": "PROSTATE GLAND"
+    },
+    {
+      "dataset": "CMB-PCA",
+      "subject_id": "MSB-04610",
+      "observation_digest": "6f3a9aae0260aed740a5610cab5ca25018a05323a1d6e584ca3045402346f000",
+      "diagnosis_record_id": "diagnosis.MSB-04610",
+      "primary_disease_site": "PROSTATE GLAND"
+    },
+    {
+      "dataset": "CMB-PCA",
+      "subject_id": "MSB-04780",
+      "observation_digest": "d758dd0f1d2fd0f13ff35fe2045572007dd0d2d1b65ddc0dce6f03ccac8bedea",
+      "diagnosis_record_id": "diagnosis.MSB-04780",
+      "primary_disease_site": "PROSTATE GLAND"
+    },
+    {
+      "dataset": "CMB-PCA",
+      "subject_id": "MSB-05517",
+      "observation_digest": "89be4e08ccf82df4716bde9fc9356e981887eecacdf54d1aaf1bfdb25d6c8fd3",
+      "diagnosis_record_id": "diagnosis.MSB-05517",
+      "primary_disease_site": "PROSTATE GLAND"
+    },
+    {
+      "dataset": "CMB-PCA",
+      "subject_id": "MSB-06094",
+      "observation_digest": "d49095fa2e91cef2ef319609945c7017ee5cd46496ba3df8940a80b7bde4567b",
+      "diagnosis_record_id": "diagnosis.MSB-06094",
+      "primary_disease_site": "PROSTATE GLAND"
+    },
+    {
+      "dataset": "CMB-PCA",
+      "subject_id": "MSB-06894",
+      "observation_digest": "9cdaf0f27724745b92cef4f6425115457232c9d0830a35596bab5ec139812a4b",
+      "diagnosis_record_id": "diagnosis.MSB-06894",
+      "primary_disease_site": "PROSTATE GLAND"
+    },
+    {
+      "dataset": "CMB-PCA",
+      "subject_id": "MSB-08309",
+      "observation_digest": "bd4a6783641f277be71aa196d888f0c64d1c4b404fda36bce44ea9f6b090fe3c",
+      "diagnosis_record_id": "diagnosis.MSB-08309",
+      "primary_disease_site": "PROSTATE GLAND"
+    },
+    {
+      "dataset": "CMB-PCA",
+      "subject_id": "MSB-08396",
+      "observation_digest": "6dac56b832537a2e5abfc49b18cf2bbda10fb42c50b02819bba01c9f9c245624",
+      "diagnosis_record_id": "diagnosis.MSB-08396",
+      "primary_disease_site": "PROSTATE GLAND"
+    },
+    {
+      "dataset": "CMB-PCA",
+      "subject_id": "MSB-09138",
+      "observation_digest": "97a7f1a4102f9843e72605a4bf0d6c06f97c05be11aac0842585cc01152c668f",
+      "diagnosis_record_id": "diagnosis.MSB-09138",
+      "primary_disease_site": "PROSTATE GLAND"
+    },
+    {
+      "dataset": "CPTAC-AML",
+      "subject_id": "C3L-05678",
+      "observation_digest": "fcd4b62d35d905d925c255621e5589e87e737616881f04ad5e43410e4ef5ebba",
+      "case_id": "bb25266c-642a-4ded-9126-41391bebad3f",
+      "project": "CPTAC3 Discovery and Confirmatory",
+      "primary_site": "Hematopoietic and reticuloendothelial systems",
+      "diagnosis_id": "cc2e814a-b36a-41d4-90ab-c67559d62b79",
+      "tissue_or_organ_of_origin": "Hematopoietic system, NOS",
+      "gdc_case_id": "85b7fdcb-2454-42ff-880a-38fff9269eb5",
+      "gdc_project": "CPTAC-3",
+      "gdc_primary_site": "Hematopoietic and reticuloendothelial systems"
+    },
+    {
+      "dataset": "CPTAC-AML",
+      "subject_id": "C3L-05811",
+      "observation_digest": "0105d89d5a05b95f3cf0c4bc4fe1f375c2378702dd4c26e66a39655c37599c12",
+      "case_id": "9570640b-c957-4463-b626-5c00aea3fb1b",
+      "project": "CPTAC3 Discovery and Confirmatory",
+      "primary_site": "Hematopoietic and reticuloendothelial systems",
+      "diagnosis_id": "12db21f9-278d-4031-9255-af30933ed342",
+      "tissue_or_organ_of_origin": "Hematopoietic system, NOS",
+      "gdc_case_id": "d012ecb9-911b-4701-a9ed-c0a971f602f0",
+      "gdc_project": "CPTAC-3",
+      "gdc_primary_site": "Hematopoietic and reticuloendothelial systems"
+    },
+    {
+      "dataset": "CPTAC-CM",
+      "subject_id": "C3N-04293",
+      "observation_digest": "308c3f7d0ea1e8c9bc9f240dca38e76189bb98aca99f1c8daf7987c0d12ba8d8",
+      "case_id": "35bfd968-0adb-4693-8ee1-610e3f754482",
+      "project": "CPTAC3 Discovery and Confirmatory",
+      "primary_site": "Skin",
+      "diagnosis_id": "bb7d8338-1f56-4afa-bf7a-eae823bc14fb",
+      "tissue_or_organ_of_origin": "Skin, NOS",
+      "gdc_case_id": "c7b9cd75-21c0-4c73-b81c-addbf9692409",
+      "gdc_project": "CPTAC-3",
+      "gdc_primary_site": "Skin"
+    },
+    {
+      "dataset": "CPTAC-SAR",
+      "subject_id": "C3L-00029",
+      "observation_digest": "fb019e364eca1c48eb46d7f5d1daaf154b1f8dfce25ecfb6a31faa2928ea33a3",
+      "case_id": "9a75b8eb-514b-42da-b786-a8878888d52a",
+      "project": "CPTAC3 Discovery and Confirmatory",
+      "primary_site": "Connective, subcutaneous and other soft tissues",
+      "diagnosis_id": "9d48c744-4bd5-4252-a067-93c13d72ea08",
+      "tissue_or_organ_of_origin": "Connective, subcutaneous and other soft tissues, NOS"
+    },
+    {
+      "dataset": "CPTAC-SAR",
+      "subject_id": "C3L-00035",
+      "observation_digest": "fef23f4991dbbf2c3ab6f191b329345e6e535bb86e27bfe724d1171f782f84d8",
+      "case_id": "dce6233c-d102-48b2-830c-e9398cd47a6b",
+      "project": "CPTAC3 Discovery and Confirmatory",
+      "primary_site": "Connective, subcutaneous and other soft tissues",
+      "diagnosis_id": "8fb6e53f-f92c-4329-a287-f17f8d9f0f07",
+      "tissue_or_organ_of_origin": "Connective, subcutaneous and other soft tissues, NOS"
+    },
+    {
+      "dataset": "CPTAC-SAR",
+      "subject_id": "C3L-00564",
+      "observation_digest": "a2353a72a4c52a34ba34ce98d3b947ede6b41773072599c33c58920459481a92",
+      "case_id": "4cc37d7d-a01d-46ce-b18f-9633c3ee6432",
+      "project": "CPTAC3 Discovery and Confirmatory",
+      "primary_site": "Connective, subcutaneous and other soft tissues",
+      "diagnosis_id": "20cb39e4-69f3-476d-92c6-5c45a45f9b10",
+      "tissue_or_organ_of_origin": "Connective, subcutaneous and other soft tissues, NOS"
+    },
+    {
+      "dataset": "CPTAC-SAR",
+      "subject_id": "C3L-00567",
+      "observation_digest": "c415de3c2c29d6ca373ac1e461eacc45cd22995c1f086ee4f65df37c2b519727",
+      "case_id": "455e3045-dfeb-4429-a9a4-c4aa75be7a42",
+      "project": "CPTAC3 Discovery and Confirmatory",
+      "primary_site": "Connective, subcutaneous and other soft tissues",
+      "diagnosis_id": "edc59616-1503-4627-bd67-1ddc01462cb2",
+      "tissue_or_organ_of_origin": "Connective, subcutaneous and other soft tissues, NOS"
+    },
+    {
+      "dataset": "CPTAC-SAR",
+      "subject_id": "C3L-01056",
+      "observation_digest": "139ca609c9c0a6ff7ea495b4c359409795bcb8d7f4ebbe5e29b0fc4ca41802cc",
+      "case_id": "30cf1109-414a-4fda-9102-08d404e08cf8",
+      "project": "CPTAC3 Discovery and Confirmatory",
+      "primary_site": "Connective, subcutaneous and other soft tissues",
+      "diagnosis_id": "228ec07b-15e2-49a0-b10d-06b593f620c3",
+      "tissue_or_organ_of_origin": "Connective, subcutaneous and other soft tissues, NOS"
+    },
+    {
+      "dataset": "CPTAC-SAR",
+      "subject_id": "C3L-01059",
+      "observation_digest": "50016a019ac020ff4d4623dec4e6435f771f5361e0ef7da6ecd9ce085c6d72b7",
+      "case_id": "38d20738-e77f-4544-8cd1-c6c4fd04fe52",
+      "project": "CPTAC3 Discovery and Confirmatory",
+      "primary_site": "Connective, subcutaneous and other soft tissues",
+      "diagnosis_id": "a5b2cd16-818b-4077-ba1c-b4315b644ed4",
+      "tissue_or_organ_of_origin": "Connective, subcutaneous and other soft tissues, NOS"
+    },
+    {
+      "dataset": "CPTAC-SAR",
+      "subject_id": "C3L-01551",
+      "observation_digest": "42607af0bfe0b15fafdae3e716e65d85d04b26030817d19edbc2d60742eef33f",
+      "case_id": "9403d2c1-c063-481e-ba2d-26e4a3527ba2",
+      "project": "CPTAC3 Discovery and Confirmatory",
+      "primary_site": "Connective, subcutaneous and other soft tissues",
+      "diagnosis_id": "9b2ad11c-9fd9-4684-a77f-bdcfb4b10e30",
+      "tissue_or_organ_of_origin": "Connective, subcutaneous and other soft tissues, NOS"
+    },
+    {
+      "dataset": "CPTAC-SAR",
+      "subject_id": "C3L-01601",
+      "observation_digest": "f2b108929a8115fadd1e24ae3a1f25973cd472c72556835d89f2ca7b72853a83",
+      "case_id": "a88b212d-6142-4c35-9707-ff5d42351982",
+      "project": "CPTAC3 Discovery and Confirmatory",
+      "primary_site": "Connective, subcutaneous and other soft tissues",
+      "diagnosis_id": "34bb6941-bbd2-43b4-a922-cce417b3869c",
+      "tissue_or_organ_of_origin": "Connective, subcutaneous and other soft tissues, NOS"
+    },
+    {
+      "dataset": "CPTAC-SAR",
+      "subject_id": "C3L-01706",
+      "observation_digest": "26afcf49fce1c4a401eeaea7fba6a17d9a4d8adddc8798fc11eb97f06db13e9b",
+      "case_id": "d9253054-c2ca-47bb-820a-47ddf9eee7b4",
+      "project": "CPTAC3 Discovery and Confirmatory",
+      "primary_site": "Connective, subcutaneous and other soft tissues",
+      "diagnosis_id": "2c12af36-505e-49ef-bad2-a9a63d01594f",
+      "tissue_or_organ_of_origin": "Connective, subcutaneous and other soft tissues, NOS"
+    },
+    {
+      "dataset": "CPTAC-SAR",
+      "subject_id": "C3L-02533",
+      "observation_digest": "7a2f7c92eb6097e951871885c1ba45f2ad4cad87c98cfe073b3bf0b110204a39",
+      "case_id": "322019e6-a197-49db-8200-a617c920f8a4",
+      "project": "CPTAC3 Discovery and Confirmatory",
+      "primary_site": "Connective, subcutaneous and other soft tissues",
+      "diagnosis_id": "fc7f4579-c3b9-4eb9-8c2d-71143f341885",
+      "tissue_or_organ_of_origin": "Connective, subcutaneous and other soft tissues, NOS"
+    },
+    {
+      "dataset": "CPTAC-SAR",
+      "subject_id": "C3L-02846",
+      "observation_digest": "880706b4f90b0012bb3461fcc788b24a48ef5b4399e9a9710d3b7835c68242f6",
+      "case_id": "459352e6-174e-42e0-8a21-901bc12300a6",
+      "project": "CPTAC3 Discovery and Confirmatory",
+      "primary_site": "Connective, subcutaneous and other soft tissues",
+      "diagnosis_id": "f8dfcb01-decf-46a5-8bd8-027c983a84e6",
+      "tissue_or_organ_of_origin": "Connective, subcutaneous and other soft tissues, NOS"
+    },
+    {
+      "dataset": "CPTAC-SAR",
+      "subject_id": "C3L-02854",
+      "observation_digest": "e9201b69af29a36bf28f7e44a99a91233706520620e3239d6ea7f18ea96f5b0c",
+      "case_id": "387bc06c-1271-46a6-ac29-1913ad2ee7ef",
+      "project": "CPTAC3 Discovery and Confirmatory",
+      "primary_site": "Connective, subcutaneous and other soft tissues",
+      "diagnosis_id": "01e0f27f-efb7-4ccd-9a92-c17f9f48d98c",
+      "tissue_or_organ_of_origin": "Connective, subcutaneous and other soft tissues, NOS"
+    },
+    {
+      "dataset": "CPTAC-SAR",
+      "subject_id": "C3L-03166",
+      "observation_digest": "ccf33cfcc57dbb128d40f84cc09be01f015e1b866fb50916d5b6ec1c07b92535",
+      "case_id": "77975e03-6891-410d-8a22-da8fff787780",
+      "project": "CPTAC3 Discovery and Confirmatory",
+      "primary_site": "Connective, subcutaneous and other soft tissues",
+      "diagnosis_id": "951d5767-b9ce-4ab5-9c81-427df77eba91",
+      "tissue_or_organ_of_origin": "Connective, subcutaneous and other soft tissues, NOS"
+    },
+    {
+      "dataset": "CPTAC-SAR",
+      "subject_id": "C3L-03200",
+      "observation_digest": "9c35c7c8b94cc2d927ce8864447cf80b44e58b4d3bb414236e478dc23c3f83f0",
+      "case_id": "e6c0dbc6-0297-437b-9ffb-b36aad069bd8",
+      "project": "CPTAC3 Discovery and Confirmatory",
+      "primary_site": "Connective, subcutaneous and other soft tissues",
+      "diagnosis_id": "d6aa5cf2-9b84-494b-b590-aa2fe6c4ba68",
+      "tissue_or_organ_of_origin": "Connective, subcutaneous and other soft tissues, NOS"
+    },
+    {
+      "dataset": "CPTAC-SAR",
+      "subject_id": "C3L-03366",
+      "observation_digest": "5272528cda3d7ade207c5d91400f6f83f43b0d15a01bd9ae74645b316619e341",
+      "case_id": "e2897b20-8675-4932-8a0a-dc7aecba7808",
+      "project": "CPTAC3 Discovery and Confirmatory",
+      "primary_site": "Connective, subcutaneous and other soft tissues",
+      "diagnosis_id": "d50b1246-4711-43fe-a18d-139681617953",
+      "tissue_or_organ_of_origin": "Connective, subcutaneous and other soft tissues, NOS"
+    },
+    {
+      "dataset": "CPTAC-SAR",
+      "subject_id": "C3L-03403",
+      "observation_digest": "a5c7a680618ddfa972f92c9e0d048af2c0dbcd68048ed1fdd240454570538c13",
+      "case_id": "99112c0d-33c4-467c-9a96-1e853321f875",
+      "project": "CPTAC3 Discovery and Confirmatory",
+      "primary_site": "Connective, subcutaneous and other soft tissues",
+      "diagnosis_id": "32053cdd-29ee-4828-a7ce-0fb504b487cf",
+      "tissue_or_organ_of_origin": "Connective, subcutaneous and other soft tissues, NOS"
+    },
+    {
+      "dataset": "CPTAC-SAR",
+      "subject_id": "C3L-03953",
+      "observation_digest": "0a778359a4c0e927b77264b2e3e8b3b7fde56c36dd6278775d8bb1749868f1f4",
+      "case_id": "31072e64-cb28-424a-b536-45e8553503f2",
+      "project": "CPTAC3 Discovery and Confirmatory",
+      "primary_site": "Connective, subcutaneous and other soft tissues",
+      "diagnosis_id": "20a2f497-1f42-4ff1-b390-2e8c6c743ee1",
+      "tissue_or_organ_of_origin": "Connective, subcutaneous and other soft tissues, NOS"
+    },
+    {
+      "dataset": "CPTAC-SAR",
+      "subject_id": "C3L-04203",
+      "observation_digest": "a24b8b03a4bdcd16b5d97418b634a492c2cc412b69a75f2f3409d2308bef14c3",
+      "case_id": "31a2a36c-9df5-4d1d-bbde-458da1c14fee",
+      "project": "CPTAC3 Discovery and Confirmatory",
+      "primary_site": "Connective, subcutaneous and other soft tissues",
+      "diagnosis_id": "e395e7ef-d38b-435b-80fc-ebe6c5b3f71c",
+      "tissue_or_organ_of_origin": "Connective, subcutaneous and other soft tissues, NOS"
+    },
+    {
+      "dataset": "CPTAC-SAR",
+      "subject_id": "C3L-04204",
+      "observation_digest": "330a2116060d4e92e7ab57d465bf6311aab68df2ac29b2868f4608fc9006f657",
+      "case_id": "f4eeafa6-1c80-41ed-bbd0-1a8487a671b1",
+      "project": "CPTAC3 Discovery and Confirmatory",
+      "primary_site": "Connective, subcutaneous and other soft tissues",
+      "diagnosis_id": "1801d444-ee20-48f3-80c9-fdad59508d52",
+      "tissue_or_organ_of_origin": "Connective, subcutaneous and other soft tissues, NOS"
+    },
+    {
+      "dataset": "CPTAC-SAR",
+      "subject_id": "C3L-04725",
+      "observation_digest": "01298168941eb11f896a3d1dc166b6d5131f6d84b1170a0afc7917ae93097f31",
+      "case_id": "1ffbf0cc-0778-40f5-95ea-66552b9b6885",
+      "project": "CPTAC3 Discovery and Confirmatory",
+      "primary_site": "Connective, subcutaneous and other soft tissues",
+      "diagnosis_id": "c0358036-11ed-49fd-af20-f1165642c533",
+      "tissue_or_organ_of_origin": "Connective, subcutaneous and other soft tissues, NOS"
+    },
+    {
+      "dataset": "CPTAC-SAR",
+      "subject_id": "C3L-05023",
+      "observation_digest": "acf34d9b70a6072782293f2f41ce5c98cf5bb24c405c173a42e79d7bca794a53",
+      "case_id": "ab9ccf61-7a8e-4036-ac46-a5d8db486b52",
+      "project": "CPTAC3 Discovery and Confirmatory",
+      "primary_site": "Connective, subcutaneous and other soft tissues",
+      "diagnosis_id": "ebbbd30b-cc3d-4f00-b4a5-b879c32cbeb6",
+      "tissue_or_organ_of_origin": "Connective, subcutaneous and other soft tissues, NOS"
+    },
+    {
+      "dataset": "CPTAC-SAR",
+      "subject_id": "C3L-05041",
+      "observation_digest": "c3d8a6f9090e38bbe7b8375d816ab78df46e9d4fbf472be6c9ce86cf7941c7e0",
+      "case_id": "f765a3c2-a7c4-47f2-ac37-6433bb275c56",
+      "project": "CPTAC3 Discovery and Confirmatory",
+      "primary_site": "Connective, subcutaneous and other soft tissues",
+      "diagnosis_id": "8852b77c-0f12-4ff2-b02b-6c5f8dfdc519",
+      "tissue_or_organ_of_origin": "Connective, subcutaneous and other soft tissues, NOS"
+    },
+    {
+      "dataset": "CPTAC-SAR",
+      "subject_id": "C3L-05505",
+      "observation_digest": "0e120ed0276765a960a6dea84978a91dd39f205aaa22c73b1a17f7d25da431e8",
+      "case_id": "ced0717e-0e56-4cad-8bf9-258222f2188b",
+      "project": "CPTAC3 Discovery and Confirmatory",
+      "primary_site": "Connective, subcutaneous and other soft tissues",
+      "diagnosis_id": "62906d2e-3180-4bda-a792-d0013fdb1c4a",
+      "tissue_or_organ_of_origin": "Connective, subcutaneous and other soft tissues, NOS"
+    },
+    {
+      "dataset": "CPTAC-SAR",
+      "subject_id": "C3L-05507",
+      "observation_digest": "bd1d55df9673d3ec42e9e0698ddc03250f5f82dcc0dfa24c49d0c354d001fec1",
+      "case_id": "6b21ec2b-febe-4ab5-8947-bc99d2508cad",
+      "project": "CPTAC3 Discovery and Confirmatory",
+      "primary_site": "Connective, subcutaneous and other soft tissues",
+      "diagnosis_id": "378217a7-a76e-4c37-99af-55693367f294",
+      "tissue_or_organ_of_origin": "Connective, subcutaneous and other soft tissues, NOS"
+    },
+    {
+      "dataset": "CPTAC-SAR",
+      "subject_id": "C3L-05852",
+      "observation_digest": "fb4aa5f8c5ac89f704681524bd8736703d242c54b38b079e1993a5b0b579e414",
+      "case_id": "2f9a39e0-7b46-4a7d-8d5f-9badcb651b09",
+      "project": "CPTAC3 Discovery and Confirmatory",
+      "primary_site": "Connective, subcutaneous and other soft tissues",
+      "diagnosis_id": "80153f07-fc13-4d8c-92a2-2e9b0531b61d",
+      "tissue_or_organ_of_origin": "Connective, subcutaneous and other soft tissues, NOS"
+    },
+    {
+      "dataset": "CPTAC-SAR",
+      "subject_id": "C3L-06162",
+      "observation_digest": "f83a68407881ecd831d06686a899a79761d2b80e86f43190b5b1482205a82f18",
+      "case_id": "81d2c99d-d28d-4f20-ad0b-759a968cd80a",
+      "project": "CPTAC3 Discovery and Confirmatory",
+      "primary_site": "Connective, subcutaneous and other soft tissues",
+      "diagnosis_id": "86f39a16-f7bd-4868-ac0d-77ea16023397",
+      "tissue_or_organ_of_origin": "Connective, subcutaneous and other soft tissues, NOS"
+    },
+    {
+      "dataset": "CPTAC-SAR",
+      "subject_id": "C3N-01532",
+      "observation_digest": "0c103d107340f6391f275f1512e26207c58c985ea813e1d17d05c1598a37c9dd",
+      "case_id": "73ab40cd-4d80-419a-8c25-7df78730dd03",
+      "project": "CPTAC3 Discovery and Confirmatory",
+      "primary_site": "Connective, subcutaneous and other soft tissues",
+      "diagnosis_id": "15b86c24-304e-4a0f-8645-808415506029",
+      "tissue_or_organ_of_origin": "Connective, subcutaneous and other soft tissues, NOS"
+    },
+    {
+      "dataset": "CPTAC-SAR",
+      "subject_id": "C3N-01535",
+      "observation_digest": "5c103da1a7885287e801788486765a1e39f8e384f337756448e175a43550d7aa",
+      "case_id": "05cdd316-ba2f-4b18-8b09-1d29c8e587ad",
+      "project": "CPTAC3 Discovery and Confirmatory",
+      "primary_site": "Connective, subcutaneous and other soft tissues",
+      "diagnosis_id": "01133117-d45e-47fb-a35d-3303b6bdc645",
+      "tissue_or_organ_of_origin": "Connective, subcutaneous and other soft tissues, NOS"
+    },
+    {
+      "dataset": "CPTAC-SAR",
+      "subject_id": "C3N-02064",
+      "observation_digest": "a24e3548293501a43a732d786f47349eba5f27620c3680e6406fce42eeb21610",
+      "case_id": "7e587792-a13c-4b43-abb3-79dd7fc04a59",
+      "project": "CPTAC3 Discovery and Confirmatory",
+      "primary_site": "Connective, subcutaneous and other soft tissues",
+      "diagnosis_id": "1d5088cd-c770-4543-aaba-6590d82fc9a8",
+      "tissue_or_organ_of_origin": "Connective, subcutaneous and other soft tissues, NOS"
+    },
+    {
+      "dataset": "CPTAC-SAR",
+      "subject_id": "C3N-02340",
+      "observation_digest": "f2173a470441b421c9633bcb2428d965ed71a02499b633782307a2469f48e1a3",
+      "case_id": "61e21ec0-c23b-496a-af27-e02d346cef90",
+      "project": "CPTAC3 Discovery and Confirmatory",
+      "primary_site": "Connective, subcutaneous and other soft tissues",
+      "diagnosis_id": "f48c74e2-66b4-4b0a-bc8e-b3ae2e92879a",
+      "tissue_or_organ_of_origin": "Connective, subcutaneous and other soft tissues, NOS"
+    },
+    {
+      "dataset": "CPTAC-SAR",
+      "subject_id": "C3N-03096",
+      "observation_digest": "3dfae1fe9c2d262a19e5b9ed8adde27c8f6d19e9e57986433539ffc637760305",
+      "case_id": "d6f65f10-2577-4b11-bee5-7ff74c2f64d5",
+      "project": "CPTAC3 Discovery and Confirmatory",
+      "primary_site": "Connective, subcutaneous and other soft tissues",
+      "diagnosis_id": "3c512180-3036-4b25-9cf1-d0c4d7ec0dcd",
+      "tissue_or_organ_of_origin": "Connective, subcutaneous and other soft tissues, NOS"
+    },
+    {
+      "dataset": "CPTAC-SAR",
+      "subject_id": "C3N-03221",
+      "observation_digest": "5e7f65771aab03e14d4d679158dae033377e98ab91efc68d5ed7121c1bbb572b",
+      "case_id": "37cf56b8-134c-45e3-a126-4351d5dc27ca",
+      "project": "CPTAC3 Discovery and Confirmatory",
+      "primary_site": "Connective, subcutaneous and other soft tissues",
+      "diagnosis_id": "b017a9c5-4d0c-4bb4-a0de-4492ddd7baec",
+      "tissue_or_organ_of_origin": "Connective, subcutaneous and other soft tissues, NOS"
+    },
+    {
+      "dataset": "CPTAC-SAR",
+      "subject_id": "C3N-03227",
+      "observation_digest": "a955a2ad160c57096d964d231f7af85ea2801a2b4a13049e7efc8641b99fec27",
+      "case_id": "6aebcc38-67e8-4d41-8b5a-edcafdc6300e",
+      "project": "CPTAC3 Discovery and Confirmatory",
+      "primary_site": "Connective, subcutaneous and other soft tissues",
+      "diagnosis_id": "05551cb6-155b-4e70-ba3f-693fd2c77dd6",
+      "tissue_or_organ_of_origin": "Connective, subcutaneous and other soft tissues, NOS"
+    },
+    {
+      "dataset": "CPTAC-SAR",
+      "subject_id": "C3N-03489",
+      "observation_digest": "9989a0581a0960342331a0cf16dd6b12e9529f56ba68dfe78d9acc610f351a5d",
+      "case_id": "cd0f90ac-c9e4-4cab-9dca-e6c082e60085",
+      "project": "CPTAC3 Discovery and Confirmatory",
+      "primary_site": "Connective, subcutaneous and other soft tissues",
+      "diagnosis_id": "8e8ece1d-e6b0-4860-bb95-efac2d5dca46",
+      "tissue_or_organ_of_origin": "Connective, subcutaneous and other soft tissues, NOS"
+    },
+    {
+      "dataset": "CPTAC-SAR",
+      "subject_id": "C3N-03914",
+      "observation_digest": "0bfefd9ec0bcb7f1f0da8961a44e24c28d3744e308bbd894a181c8e82ab04682",
+      "case_id": "e59362e8-0ad7-41dc-98e2-3afe21aef761",
+      "project": "CPTAC3 Discovery and Confirmatory",
+      "primary_site": "Connective, subcutaneous and other soft tissues",
+      "diagnosis_id": "39b1e122-98b4-44ff-b282-c66ba685db51",
+      "tissue_or_organ_of_origin": "Connective, subcutaneous and other soft tissues, NOS"
+    },
+    {
+      "dataset": "TCGA-SARC",
+      "subject_id": "TCGA-DX-A6BA",
+      "observation_digest": "ad0624834b3dbdc804a14b23338f7311d5048bc9977cd40bc733f52e146abedc",
+      "case_id": "8f831363-b1c3-48fe-a403-d493c8e0acb3",
+      "project": "CPTAC3 Discovery and Confirmatory",
+      "primary_site": "Retroperitoneum and peritoneum",
+      "diagnosis_id": "9347e841-dd5b-4b0b-b3ce-d30a140ad75d",
+      "tissue_or_organ_of_origin": "Retroperitoneum",
+      "gdc_case_id": "4dc28966-d2c4-4661-b71f-d7f85e536cb6",
+      "gdc_project": "TCGA-SARC",
+      "gdc_primary_site": "Retroperitoneum and peritoneum"
+    },
+    {
+      "dataset": "TCGA-SARC",
+      "subject_id": "TCGA-DX-A8BV",
+      "observation_digest": "3c842b7d5f8bc6a8d924fdaf85a8e54ae06233e8cd44170760aeb0186433d008",
+      "case_id": "8abfdabd-cc5e-43d9-961c-ae25949db1a0",
+      "project": "CPTAC3 Discovery and Confirmatory",
+      "primary_site": "Retroperitoneum and peritoneum",
+      "diagnosis_id": "1ed80bb8-8c43-4837-ade4-5ca029db86a8",
+      "tissue_or_organ_of_origin": "Retroperitoneum",
+      "gdc_case_id": "07a6bbce-012b-48fe-8c62-e79a1b200eb6",
+      "gdc_project": "TCGA-SARC",
+      "gdc_primary_site": "Retroperitoneum and peritoneum"
+    }
+  ]
+}
