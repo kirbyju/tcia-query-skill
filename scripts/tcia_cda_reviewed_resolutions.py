@@ -185,6 +185,74 @@ def _retain_treatment_history(conn, previous, events, stable_id):
     return len(seen)
 
 
+EVENT_FIELDS = {"age_at_observation", "year_of_observation", "therapeutic_agent",
+                "treatment_type", "treatment_anatomic_site"}
+
+
+def _replacement_evidence(conn, subject, concept):
+    """Bind the linked records, ignoring SQL order and generated fact IDs."""
+    rows = conn.execute(
+        """SELECT f.fact_id, f.value_normalized, f.unit, f.source_kind,
+                  r.row_json, r.table_name FROM clinical_facts f JOIN clinical_rows r USING(source_row_id)
+           WHERE f.subject_key=? AND f.concept=? AND f.qc_excluded=0
+             AND f.source_kind!=? ORDER BY f.fact_id""", (subject, concept, HISTORY_KIND),
+    )
+    evidence = []
+    choices = {}
+    for row in rows:
+        if row["source_kind"] != "cda":
+            raise ValueError(f"Changed source for {subject}/{concept}")
+        record = json.loads(row["row_json"])
+        if row["table_name"] == "cda.subject":
+            # The embedded observation and treatment tables contain display indices.
+            record = {k: record.get(k) for k in ("subject_id", concept)}
+        linked = [row["table_name"], row["value_normalized"], row["unit"], record]
+        evidence.append(json.dumps(linked, sort_keys=True, separators=(",", ":")))
+        choices.setdefault(row["value_normalized"], row["fact_id"])
+    digest = hashlib.sha256("\n".join(sorted(evidence)).encode()).hexdigest()
+    return digest, choices
+
+
+def _review_replacements(conn, previous, decisions, resolutions, stable_id):
+    accepted = events = 0
+    history = set()
+    for item in decisions:
+        subject, concept = key = item["subject"], item["concept"]
+        digest, choices = _replacement_evidence(conn, *key)
+        if (key in resolutions or digest != item["evidence_sha256"]
+                or item["candidate_value"].casefold() not in choices):
+            raise ValueError(f"Changed replacement evidence for {subject}/{concept}")
+        action = item["disposition"]
+        if action == "event_only":
+            if concept not in EVENT_FIELDS or len(choices) < 2:
+                raise ValueError(f"Invalid event-only decision for {subject}/{concept}")
+            resolutions[key] = None
+            events += 1
+        elif action == "approve":
+            value = item["candidate_value"]
+            if len(choices) != 1:
+                raise ValueError(f"Ambiguous replacement for {subject}/{concept}")
+            resolutions[key] = choices[value.casefold()], value
+            accepted += 1
+        elif action == "hold" and concept == "morphology":
+            value = item["previous_value"]
+            winner = choices.get(value.casefold())
+            if winner is None:
+                if item["retained_evidence"]["value_normalized"] != value.casefold():
+                    raise ValueError(f"Changed retained morphology for {subject}")
+                winner = _recover_observation(conn, previous, item, stable_id)
+                history.add(winner)
+            resolutions[key] = winner, value
+        else:
+            raise ValueError(f"Invalid replacement decision for {subject}/{concept}")
+        for evidence in item.get("event_history", []):
+            if action != "event_only":
+                raise ValueError(f"Unexpected event history for {subject}/{concept}")
+            decision = dict(item, retained_evidence=evidence)
+            history.add(_recover_observation(conn, previous, decision, stable_id))
+    return accepted, events, len(history)
+
+
 def reviewed_resolutions(conn, previous_db, release_fingerprint, *, stable_id):
     raw = REFERENCE.read_bytes()
     review = json.loads(raw)
@@ -226,12 +294,18 @@ def reviewed_resolutions(conn, previous_db, release_fingerprint, *, stable_id):
                 resolutions[key] = (retained_id, decision["previous_value"])
             else:
                 raise ValueError(f"Unknown December CDA disposition for {subject}/{concept}")
+        accepted, events, recovered = _review_replacements(
+            conn, previous, review.get("replacements", []), resolutions, stable_id
+        )
+        approved += accepted
+        historical += recovered
     finally:
         if previous is not None:
             previous.close()
     return resolutions, {
         "approved": approved,
-        "held": len(resolutions) - approved,
+        "held": len(resolutions) - approved - events,
+        "event_only": events,
         "historical_observations": historical,
         "historical_treatment_rows": treatment_rows,
         "review_manifest_sha256": hashlib.sha256(raw).hexdigest(),

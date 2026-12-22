@@ -210,3 +210,64 @@ class SarOutcomeTest(unittest.TestCase):
         row = self.db.execute("SELECT * FROM clinical_subjects").fetchone()
         self.assertEqual(row["vital_status"], "Alive")
         self.assertIsNone(row["days_to_death"])
+
+
+class ReplacementReviewTest(unittest.TestCase):
+    def setUp(self):
+        self.db = c.init_db(Path(":memory:"), replace=False)
+        self.addCleanup(self.db.close)
+        c.insert_source(self.db, source_id="cda:test", source_kind="cda", short_title="Test",
+                        source_signature_value="fixture")
+        self.add("age_at_observation", "60", 1)
+        self.add("age_at_observation", "62", 2)
+        self.add("morphology", "Carcinoma", 3)
+        self.add("morphology", "Adenocarcinoma", 4)
+        self.add("treatment_type", "Radiation", 5)
+
+    def add(self, field, value, number):
+        c.insert_row_and_facts(
+            self.db, source_id="cda:test", source_kind="cda", short_title="Test",
+            subject_id="A", table_name="cda.observation", row_number=number,
+            row={field: value, "data_source": "CTDC", "observed_anatomic_site": "lung"},
+            facts=[(field, value, field, None)],
+        )
+
+    def decision(self, field, action, before, after):
+        digest, _ = review._replacement_evidence(self.db, "test:a", field)
+        return dict(subject="test:a", concept=field, disposition=action, previous_value=before,
+                    candidate_value=after, evidence_sha256=digest)
+
+    def apply(self, decisions):
+        resolved = {}
+        review._review_replacements(self.db, None, decisions, resolved, c.stable_id)
+        c.materialize_subjects(self.db, resolved)
+        return self.db.execute("SELECT * FROM clinical_subjects").fetchone()
+
+    def test_decisions_ignore_order_and_keep_all_event_evidence(self):
+        decisions = [self.decision("age_at_observation", "event_only", "60", "62"),
+                     self.decision("morphology", "hold", "Carcinoma", "Adenocarcinoma"),
+                     self.decision("treatment_type", "approve", "Other", "Radiation")]
+        self.db.execute("UPDATE clinical_rows SET row_number=100-row_number")
+        self.db.execute("UPDATE clinical_facts SET fact_id='new-'||fact_id")
+        row = self.apply(decisions)
+        values = json.loads(row["resolved_values_json"])
+        self.assertNotIn("age_at_observation", values)
+        self.assertNotIn("age_at_observation", json.loads(row["resolved_sources_json"]))
+        self.assertEqual(values["morphology"], "Carcinoma")
+        self.assertEqual(values["treatment_type"], "Radiation")
+        self.assertEqual(len(json.loads(row["conflicts_json"])["age_at_observation"]), 2)
+        self.assertEqual(self.db.execute("SELECT count(*) FROM clinical_facts").fetchone()[0], 5)
+
+    def test_relinked_observation_requires_review(self):
+        decision = self.decision("age_at_observation", "event_only", "60", "62")
+        self.db.execute("UPDATE clinical_rows SET row_json=replace(row_json,'lung','brain')")
+        with self.assertRaisesRegex(ValueError, "Changed replacement evidence"):
+            self.apply([decision])
+
+    def test_competing_values_cannot_be_approved_as_singleton(self):
+        with self.assertRaisesRegex(ValueError, "Ambiguous replacement"):
+            self.apply([self.decision("age_at_observation", "approve", "60", "62")])
+
+    def test_singleton_cannot_be_suppressed_as_competing_events(self):
+        with self.assertRaisesRegex(ValueError, "Invalid event-only"):
+            self.apply([self.decision("treatment_type", "event_only", "Other", "Radiation")])

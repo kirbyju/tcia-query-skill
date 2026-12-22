@@ -994,3 +994,18 @@ relative to Diagnosis. Follow-up is a consistency check only. A missing or
 conflicting outcome, a changed PDC case link or a follow-up beyond death
 blocks the reviewed selection. These decisions apply only to the reviewed CDA
 release. The PDC evidence is pinned to the reviewed extract.
+
+### December CDA replacements
+
+The December resolution manifest records 35 accepted changes, nine retained
+morphologies and 334 fields kept only on their individual events. A reviewed
+field mapped to `None` has no summary winner. Its source rows and facts remain
+available. Earlier links absent from the current event data are retained as
+dated review history. The two reviewed race replacements retain the original
+CTDC categories in the manifest.
+
+The replacement evidence check compares the linked content as an unordered
+collection, including duplicate counts and units. It ignores row numbers,
+generated fact IDs and unrelated embedded tables on subject rows. A change
+in value or event linkage requires another review. The decisions are scoped
+to the reviewed CDA fingerprint, collection, participant and field.

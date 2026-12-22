@@ -9266,7 +9266,7 @@ def materialize_clinical_qc(conn: sqlite3.Connection) -> dict[str, int]:
 
 def materialize_subjects(
     conn: sqlite3.Connection,
-    reviewed: dict[tuple[str, str], tuple[str, str]] | None = None,
+    reviewed: dict[tuple[str, str], tuple[str, str] | None] | None = None,
 ) -> None:
     reviewed = reviewed or {}
     pending = set(reviewed)
@@ -9333,6 +9333,10 @@ def materialize_subjects(
                 and json.loads(fact["provenance_json"] or "{}").get("days_to_death_disposition") == "held"
                 for fact in grouped.get("vital_status", ())
             ):
+                continue
+            # A reviewed event-only field has evidence but no participant-level winner.
+            if (subject_key, concept) in pending and reviewed[subject_key, concept] is None:
+                pending.remove((subject_key, concept))
                 continue
             reviewed_value = reviewed.get((subject_key, concept))
             if reviewed_value is not None:
