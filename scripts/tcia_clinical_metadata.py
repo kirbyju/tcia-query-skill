@@ -95,6 +95,7 @@ SOURCE_PRIORITIES = {
     "gdc_cptac_primary_site": 325,
     "gdc_tcga_primary_stage": 325,
     "gdc_tcga_vital_status": 325,
+    "gdc_cptac_vital_status": 325,
     "gdc_tcga_kirc_sex_at_birth": 325,
     "idc_clinical": 300,
     "cda": 200,
@@ -3124,7 +3125,7 @@ def copy_nonofficial_previous(
                       'ctdc_primary_site', 'pdc_primary_site',
                       'gdc_primary_site', 'gdc_cptac_primary_site',
                       'gdc_tcga_primary_stage',
-                      'gdc_tcga_vital_status',
+                      'gdc_tcga_vital_status', 'gdc_cptac_vital_status',
                       'gdc_tcga_kirc_sex_at_birth',
                       'cda_review_history',
                       'tcia_collection_subject_inheritance',
@@ -4741,6 +4742,78 @@ def apply_tcga_primary_diagnosis_stages(
                     },
                 )
     return counts
+
+
+CPTAC_VITAL_STATUS = Path(__file__).resolve().parents[1] / "references/cptac-vital-status.csv"
+
+
+def cptac_status_evidence() -> dict[str, dict[str, str]]:
+    evidence = {}
+    with CPTAC_VITAL_STATUS.open(encoding="utf-8", newline="") as stream:
+        for item in csv.DictReader(stream):
+            key = f"{normalize_name(item['dataset'])}:{normalize_subject(item['subject'])}"
+            if (key in evidence or not item["dataset"].startswith("CPTAC-")
+                    or item["baseline"] not in {"Alive", "Dead"}
+                    or item["action"] not in {"use_demographic", "retain_pending_review"}):
+                raise ValueError(f"Invalid or duplicate vital status decision for {key}")
+            if item["action"] == "use_demographic" and not (
+                item["gdc"] == item["pdc"] and item["gdc"] in {"Alive", "Dead"}
+                and item["gdc_case"] and item["demographic"] and item["pdc_cases"]
+                and item["project"] in {"CPTAC-2", "CPTAC-3"}
+            ):
+                raise ValueError(f"Missing or conflicting demographic evidence for {key}")
+            evidence[key] = item
+    return evidence
+
+
+def apply_cptac_vital_status(conn: sqlite3.Connection, cases: list[dict] | None) -> dict[str, int]:
+    """Check current identity and status independently of timing and observation order."""
+    by_id = {}
+    for case in cases or ():
+        identity = (case["project"]["project_id"], normalize_subject(case["submitter_id"]))
+        by_id.setdefault(identity, []).append(case)
+    groups = {}
+    for key, item in cptac_status_evidence().items():
+        if item["action"] != "use_demographic":
+            continue
+        rows = conn.execute(
+            """SELECT subject_id, has_imaging FROM clinical_rows
+               WHERE subject_key=? AND short_title=? AND table_name='cda.subject'""",
+            (key, item["dataset"]),
+        ).fetchall()
+        if not rows:
+            continue
+        if len(rows) != 1 or rows[0][0].casefold() != item["subject"].casefold():
+            raise ValueError(f"Ambiguous CPTAC identity for {key}")
+        if cases is not None:
+            hits = by_id.get((item["project"], normalize_subject(item["subject"])), [])
+            demo = (hits[0].get("demographic") or {}) if len(hits) == 1 else {}
+            if (len(hits) != 1 or hits[0]["case_id"] != item["gdc_case"]
+                    or demo.get("demographic_id") != item["demographic"]
+                    or clean_value(demo.get("vital_status")).casefold() != item["gdc"].casefold()):
+                raise ValueError(f"Changed or ambiguous GDC demographic for {key}")
+        record = {"case_id": item["gdc_case"], "demographic_id": item["demographic"],
+                  "project_id": item["project"], "submitter_id": item["subject"],
+                  "vital_status": item["gdc"], "pdc_case_ids": item["pdc_cases"],
+                  "pdc_vital_status": item["pdc"]}
+        groups.setdefault(item["dataset"], []).append((record, rows[0]))
+    for title, matches in groups.items():
+        source = f"gdc-cptac-vital-status:{normalize_name(title)}"
+        payload = json_dumps(sorted((r for r, _ in matches), key=json_dumps)).encode()
+        digest = sha256_bytes(payload)
+        insert_source(conn, source_id=source, source_kind="gdc_cptac_vital_status",
+                      short_title=title, source_signature_value=digest, source_url=GDC_CASES_URL,
+                      artifact_sha256=digest, artifact_bytes=len(payload),
+                      provenance={"field": "demographic.vital_status", "corroboration": "PDC"})
+        for number, (record, (subject, imaging)) in enumerate(matches, 1):
+            insert_row_and_facts(
+                conn, source_id=source, source_kind="gdc_cptac_vital_status", short_title=title,
+                subject_id=subject, table_name="gdc.demographic", row_number=number,
+                row=record, row_identity=record["demographic_id"], has_imaging=bool(imaging),
+                facts=[("vital_status", record["vital_status"], "vital_status", None)],
+                fact_provenance={"gdc_case_id": record["case_id"], "pdc_case_ids": record["pdc_case_ids"]},
+            )
+    return {"matched": sum(map(len, groups.values())), "live_check": int(cases is not None)}
 
 
 def apply_tcga_vital_status(
@@ -8913,6 +8986,7 @@ def materialize_subjects(
     reviewed = reviewed or {}
     pending = set(reviewed)
     site_decisions = json.loads(SITE_DECISIONS.read_text())
+    status_evidence = cptac_status_evidence()
     conn.execute("DELETE FROM clinical_subjects")
     display_values = canonical_display_map(conn)
     cursor = conn.execute(
@@ -8980,6 +9054,19 @@ def materialize_subjects(
                 if winner is None:
                     raise ValueError(f"Missing eligible reviewed CDA fact for {subject_key}/{concept}")
                 pending.remove((subject_key, concept))
+            elif (concept == "vital_status" and concept_facts[0]["source_kind"] == "cda"
+                  and len(distinct) > 1):
+                # Never resolve a clinical disagreement by hash order. For pending cases
+                # keep the previous label only while it is still present in CDA.
+                item = status_evidence.get(subject_key)
+                if item is None:
+                    continue
+                if item["action"] != "retain_pending_review":
+                    raise ValueError(f"Missing approved CPTAC demographic for {subject_key}")
+                winner = next((f for f in concept_facts if f["source_kind"] == "cda"
+                               and f["value_normalized"] == item["baseline"].casefold()), None)
+                if winner is None:
+                    continue
             elif site_decision:
                 winner = reviewed_site_winner(conn, concept_facts, site_decision)
             elif concept in TYPED_STAGE_CONCEPTS:
@@ -10227,6 +10314,7 @@ def build(args: argparse.Namespace) -> None:
         "cda_release_summary",
         cda_result.get("release_summary", []),
     )
+    cptac_cases = None
     if not args.no_fetch_official:
         active_cptac = {
             (title, subject.casefold()) for title, subject in conn.execute(
@@ -10235,11 +10323,11 @@ def build(args: argparse.Namespace) -> None:
             )
         }
         if active_cptac:
-            insert_meta(conn, "gdc_cptac_sites_checked", verify_cptac_site_reference(
-                fetch_gdc_project_cases(("CPTAC-2", "CPTAC-3"), "primary_site",
-                                        timeout=args.timeout, max_bytes=args.max_artifact_bytes),
-                active_cptac,
-            ))
+            cptac_cases = fetch_gdc_project_cases(
+                ("CPTAC-2", "CPTAC-3"), "primary_site,demographic.demographic_id,demographic.vital_status",
+                timeout=args.timeout, max_bytes=args.max_artifact_bytes,
+            )
+            insert_meta(conn, "gdc_cptac_sites_checked", verify_cptac_site_reference(cptac_cases, active_cptac))
         insert_meta(conn, "gdc_tcga_primary_stage_result", apply_tcga_primary_diagnosis_stages(
             conn, timeout=args.timeout, max_bytes=args.max_artifact_bytes,
         ))
@@ -10304,6 +10392,7 @@ def build(args: argparse.Namespace) -> None:
         "low_risk_clinical_harmonization",
         low_risk_harmonization_result,
     )
+    insert_meta(conn, "cptac_vital_status", apply_cptac_vital_status(conn, cptac_cases))
     site_review = apply_reviewed_primary_sites(conn, cda_result.get("release_fingerprint", ""))
     if site_review is not None:
         insert_meta(conn, "reviewed_primary_sites", site_review)
@@ -10367,6 +10456,7 @@ def build(args: argparse.Namespace) -> None:
             "tcia_clinical_download",
             "tcia_linked_external_clinical",
             "gdc_primary_site", "pdc_primary_site", "ctdc_primary_site",
+            "gdc_cptac_vital_status", "gdc_tcga_vital_status",
             "idc_clinical",
             "cda",
             "dicom",
@@ -10403,6 +10493,7 @@ def build(args: argparse.Namespace) -> None:
                     } if manifest_scope is not None else None),
                     file_sha256(PRIMARY_SITE_EVIDENCE),
                     file_sha256(SITE_DECISIONS),
+                    file_sha256(CPTAC_VITAL_STATUS),
                     *([reviewed_cda_result] if reviewed_cda_result is not None else []),
                 ]
             )

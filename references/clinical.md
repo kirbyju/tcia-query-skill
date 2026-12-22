@@ -914,3 +914,20 @@ three TCGA-OV cases and the May 2024 TCIA workbook for HNSCC-01-0193. The
 builder checks both source rows and their field values before selecting the
 approved source. Row numbers and retrieval order do not affect the decision.
 Both assertions remain available in the clinical conflict details.
+
+### Vital status and death intervals
+
+The [CPTAC review table](cptac-vital-status.csv) separates approved demographic
+decisions from unresolved observation conflicts. The December 22 comparison
+uses GDC and PDC demographics, matched by project, participant and case IDs.
+The six approved records use the explicit GDC demographic, corroborated by
+the recorded PDC status. The online build checks the current GDC demographic
+identifier and status. Offline builds use the reviewed evidence. Changed,
+missing or duplicate live records stop reuse of the decision.
+
+When competing CDA observations would decide the summary, retain a pending
+baseline only if that value is still present. Without a baseline or a stronger
+source, leave the conflict unresolved. Diagnosis text and evidence order do
+not decide the outcome. Retain the source observations and their provenance.
+The approved status decisions do not populate days to death. A follow-up
+interval must never be substituted for a death interval.
