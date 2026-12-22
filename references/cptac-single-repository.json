@@ -1,0 +1,261 @@
+[
+  {
+    "dataset": "CPTAC-PDA",
+    "subject": "C3N-02591",
+    "repository": "GDC",
+    "vital_status": "Dead",
+    "days_to_death": 525,
+    "decision": "use",
+    "records": [
+      {
+        "case_id": "efba758c-7832-4fff-b564-708d4cfaef82",
+        "demographic_id": "4e74dc48-42f8-4470-b8c5-cd353666e699",
+        "project": "CPTAC-3",
+        "index_date": "Diagnosis"
+      }
+    ]
+  },
+  {
+    "dataset": "CPTAC-PDA",
+    "subject": "C3N-02997",
+    "repository": "GDC",
+    "vital_status": "Dead",
+    "days_to_death": 672,
+    "decision": "use",
+    "records": [
+      {
+        "case_id": "df2476c9-ebc4-42b8-b314-bd77cc22d7d8",
+        "demographic_id": "75787290-382f-4391-9ccb-7324b3f6edd7",
+        "project": "CPTAC-3",
+        "index_date": "Diagnosis"
+      }
+    ]
+  },
+  {
+    "dataset": "CPTAC-LUAD",
+    "subject": "C3N-03052",
+    "repository": "GDC",
+    "vital_status": "Dead",
+    "days_to_death": 791,
+    "decision": "use",
+    "records": [
+      {
+        "case_id": "570d34b4-1b20-4124-9086-5e4f678ad64d",
+        "demographic_id": "f3e04ac7-33c0-40b6-b647-1eb0052b9a81",
+        "project": "CPTAC-3",
+        "index_date": "Diagnosis"
+      }
+    ]
+  },
+  {
+    "dataset": "CPTAC-LUAD",
+    "subject": "C3N-03063",
+    "repository": "GDC",
+    "vital_status": "Dead",
+    "days_to_death": 783,
+    "decision": "use",
+    "records": [
+      {
+        "case_id": "f1cb89b0-b67b-47c2-89d5-58aecc44c679",
+        "demographic_id": "e46f8876-1df1-49aa-9464-e2f116d36d2b",
+        "project": "CPTAC-3",
+        "index_date": "Diagnosis"
+      }
+    ]
+  },
+  {
+    "dataset": "CPTAC-PDA",
+    "subject": "C3L-00395",
+    "repository": "PDC",
+    "vital_status": "Dead",
+    "days_to_death": 1099,
+    "decision": "use",
+    "records": [
+      {
+        "case_id": "3c5685fb-b96f-4cf2-adb6-9e31e86c1b6e",
+        "demographic_id": "64f244cb-2b80-11ec-b712-0a4e2186f121",
+        "project": "CPTAC3 Discovery and Confirmatory",
+        "index_date": "Diagnosis"
+      },
+      {
+        "case_id": "750df106-05aa-4d39-91c1-c27982f6fd38",
+        "demographic_id": "7c20717c-fc5b-4381-a1b9-1c722f6e1c14",
+        "project": "CPTAC3-Other",
+        "index_date": null
+      }
+    ]
+  },
+  {
+    "dataset": "CPTAC-LSCC",
+    "subject": "C3L-02624",
+    "repository": "PDC",
+    "vital_status": "Dead",
+    "days_to_death": 832,
+    "decision": "use",
+    "records": [
+      {
+        "case_id": "1c63ed9b-d028-11ea-b1fd-0aad30af8a83",
+        "demographic_id": "b0508616-2b73-11ec-b712-0a4e2186f121",
+        "project": "CPTAC3 Discovery and Confirmatory",
+        "index_date": "Diagnosis"
+      }
+    ]
+  },
+  {
+    "dataset": "CPTAC-PDA",
+    "subject": "C3N-02069",
+    "repository": "PDC",
+    "vital_status": "Dead",
+    "days_to_death": 788,
+    "decision": "use",
+    "records": [
+      {
+        "case_id": "db60fa6c-6138-442b-9760-90386debca6b",
+        "demographic_id": "69376659-2b80-11ec-b712-0a4e2186f121",
+        "project": "CPTAC3 Discovery and Confirmatory",
+        "index_date": "Diagnosis"
+      }
+    ]
+  },
+  {
+    "dataset": "CPTAC-PDA",
+    "subject": "C3N-03778",
+    "repository": "PDC",
+    "vital_status": "Dead",
+    "days_to_death": 977,
+    "decision": "use",
+    "records": [
+      {
+        "case_id": "89d63ffe-490c-47b0-8b66-b752f510033b",
+        "demographic_id": "6a923119-2b80-11ec-b712-0a4e2186f121",
+        "project": "CPTAC3 Discovery and Confirmatory",
+        "index_date": "Diagnosis"
+      }
+    ]
+  },
+  {
+    "dataset": "CPTAC-PDA",
+    "subject": "C3L-01702",
+    "repository": "PDC",
+    "vital_status": "Dead",
+    "days_to_death": 344,
+    "decision": "hold",
+    "records": [
+      {
+        "case_id": "140cf489-7e50-441e-aaab-d2025bd115bf",
+        "demographic_id": "d2062764-84ad-441d-a40e-fc47b3ac407a",
+        "project": "CPTAC3-Other",
+        "index_date": null
+      }
+    ],
+    "review_note": "PDC reports a death interval without a confirmed diagnosis index."
+  },
+  {
+    "dataset": "CPTAC-PDA",
+    "subject": "C3L-03126",
+    "repository": "PDC",
+    "vital_status": "Dead",
+    "days_to_death": 1463,
+    "decision": "hold",
+    "records": [
+      {
+        "case_id": "ff931ae4-0d62-4a34-851a-aa09bc1cf5f8",
+        "demographic_id": "3ca792c9-7465-4d31-8c23-ae854bac2e1c",
+        "project": "CPTAC3-Other",
+        "index_date": null
+      }
+    ],
+    "review_note": "PDC reports a death interval without a confirmed diagnosis index."
+  },
+  {
+    "dataset": "CPTAC-PDA",
+    "subject": "C3L-03350",
+    "repository": "PDC",
+    "vital_status": "Dead",
+    "days_to_death": 613,
+    "decision": "hold",
+    "records": [
+      {
+        "case_id": "8fad979e-80d8-49fb-bdbf-fa317d92591f",
+        "demographic_id": "22b4617e-84e9-4bce-bc59-0eece7b97b64",
+        "project": "CPTAC3-Other",
+        "index_date": null
+      },
+      {
+        "case_id": "9955c013-c8fd-4315-8946-f0c41edb024d",
+        "demographic_id": "66c95eb8-2b80-11ec-b712-0a4e2186f121",
+        "project": "CPTAC3 Discovery and Confirmatory",
+        "index_date": null
+      }
+    ],
+    "review_note": "PDC reports a death interval without a confirmed diagnosis index."
+  },
+  {
+    "dataset": "CPTAC-PDA",
+    "subject": "C3L-03371",
+    "repository": "PDC",
+    "vital_status": "Dead",
+    "days_to_death": 560,
+    "decision": "hold",
+    "records": [
+      {
+        "case_id": "45e072c0-3603-46f9-a86b-3d8492532eef",
+        "demographic_id": "66e7e054-2b80-11ec-b712-0a4e2186f121",
+        "project": "CPTAC3 Discovery and Confirmatory",
+        "index_date": null
+      }
+    ],
+    "review_note": "PDC reports a death interval without a confirmed diagnosis index."
+  },
+  {
+    "dataset": "CPTAC-PDA",
+    "subject": "C3N-01379",
+    "repository": "PDC",
+    "vital_status": "Dead",
+    "days_to_death": 971,
+    "decision": "hold",
+    "records": [
+      {
+        "case_id": "e75de5e1-5746-404a-adfe-52d1402f0e08",
+        "demographic_id": "68ceedf5-2b80-11ec-b712-0a4e2186f121",
+        "project": "CPTAC3 Discovery and Confirmatory",
+        "index_date": null
+      }
+    ],
+    "review_note": "PDC reports a death interval without a confirmed diagnosis index."
+  },
+  {
+    "dataset": "CPTAC-PDA",
+    "subject": "C3N-01900",
+    "repository": "PDC",
+    "vital_status": "Dead",
+    "days_to_death": 831,
+    "decision": "hold",
+    "records": [
+      {
+        "case_id": "10784784-5101-4f5e-aefa-1311e0000fdf",
+        "demographic_id": "69171815-2b80-11ec-b712-0a4e2186f121",
+        "project": "CPTAC3 Discovery and Confirmatory",
+        "index_date": null
+      }
+    ],
+    "review_note": "PDC reports a death interval without a confirmed diagnosis index."
+  },
+  {
+    "dataset": "CPTAC-PDA",
+    "subject": "C3N-01907",
+    "repository": "PDC",
+    "vital_status": "Dead",
+    "days_to_death": 440,
+    "decision": "hold",
+    "records": [
+      {
+        "case_id": "d7597e55-49af-4dc7-b471-3d08a801c331",
+        "demographic_id": "691db027-2b80-11ec-b712-0a4e2186f121",
+        "project": "CPTAC3 Discovery and Confirmatory",
+        "index_date": null
+      }
+    ],
+    "review_note": "PDC reports a death interval without a confirmed diagnosis index."
+  }
+]

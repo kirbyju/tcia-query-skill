@@ -55,8 +55,7 @@ class VitalStatusTest(unittest.TestCase):
 
     def test_pending_case_keeps_baseline_independent_of_fact_id(self):
         evidence = next(r for r in c.cptac_status_evidence().values()
-                        if r["action"] == "retain_pending_review" and r["baseline"] != r["gdc"]
-                        and r["gdc"] == "Dead")
+                        if r["action"] == "retain_pending_review" and r["baseline"] == "Alive")
         self.add_subject(evidence["subject"], evidence["dataset"])
         c.apply_cptac_vital_status(self.db, None)
         for status in ("Alive", "Dead"):
@@ -127,3 +126,38 @@ class VitalStatusTest(unittest.TestCase):
         held = self.db.execute("SELECT subject_id, original_value FROM clinical_qc_findings "
                                "WHERE rule_id='held_cptac_death_interval'")
         self.assertEqual(dict(held), {"C3N-03005": "0", "C3N-02723": "-6"})
+
+    def test_single_repository_uses_actual_demographic_and_holds_unknown_index(self):
+        for subject in ("C3L-00395", "C3L-03350", "C3N-02591"):
+            self.add_subject(subject, "CPTAC-PDA")
+        self.assertEqual(c.apply_cptac_vital_status(self.db, None)["matched"], 4)
+        self.assertEqual(c.apply_cptac_death_intervals(self.db, None), 3)
+        c.materialize_clinical_qc(self.db)
+        c.materialize_subjects(self.db)
+        rows = {r["subject_id"]: r for r in self.db.execute("SELECT * FROM clinical_subjects")}
+        for subject, days, repo in (("C3L-00395", "1099", "pdc"), ("C3L-03350", None, "pdc"),
+                                    ("C3N-02591", "525", "gdc")):
+            row = rows[subject]
+            self.assertEqual((row["vital_status"], row["days_to_death"]), ("Dead", days))
+            sources = json.loads(row["resolved_sources_json"])
+            self.assertEqual(sources["vital_status"]["source_kind"], repo + "_cptac_vital_status")
+            if days:
+                self.assertEqual(sources["days_to_death"], sources["vital_status"])
+        self.assertEqual(self.db.execute("SELECT original_value FROM clinical_qc_findings "
+                                         "WHERE rule_id='held_cptac_death_interval'").fetchone()[0], "613")
+
+    def test_new_gdc_match_for_pdc_only_case_requires_review(self):
+        self.add_subject("C3L-00395", "CPTAC-PDA")
+        with self.assertRaisesRegex(ValueError, "New GDC evidence"):
+            c.apply_cptac_vital_status(self.db, [self.case, dict(self.case, submitter_id="C3L-00395")])
+
+    def test_single_gdc_interval_change_requires_review(self):
+        self.add_subject("C3N-02591", "CPTAC-PDA")
+        item = c.single_repository_decisions()["cptacpda:c3n-02591"]
+        record = item["records"][0]
+        changed = dict(case_id=record["case_id"], project={"project_id": record["project"]},
+                       submitter_id=item["subject"], index_date="Diagnosis",
+                       demographic={"demographic_id": record["demographic_id"],
+                                    "vital_status": "Dead", "days_to_death": 526})
+        with self.assertRaisesRegex(ValueError, "Changed single-repository"):
+            c.apply_cptac_vital_status(self.db, [self.case, changed])

@@ -96,6 +96,7 @@ SOURCE_PRIORITIES = {
     "gdc_tcga_primary_stage": 325,
     "gdc_tcga_vital_status": 325,
     "gdc_cptac_vital_status": 325,
+    "pdc_cptac_vital_status": 325,
     "gdc_cptac_death_interval": 325,
     "gdc_tcga_kirc_sex_at_birth": 325,
     "idc_clinical": 300,
@@ -3126,7 +3127,8 @@ def copy_nonofficial_previous(
                       'ctdc_primary_site', 'pdc_primary_site',
                       'gdc_primary_site', 'gdc_cptac_primary_site',
                       'gdc_tcga_primary_stage',
-                      'gdc_tcga_vital_status', 'gdc_cptac_vital_status', 'gdc_cptac_death_interval',
+                      'gdc_tcga_vital_status', 'gdc_cptac_vital_status', 'pdc_cptac_vital_status',
+                      'gdc_cptac_death_interval',
                       'gdc_tcga_kirc_sex_at_birth',
                       'cda_review_history',
                       'tcia_collection_subject_inheritance',
@@ -4755,7 +4757,7 @@ def cptac_status_evidence() -> dict[str, dict[str, str]]:
             key = f"{normalize_name(item['dataset'])}:{normalize_subject(item['subject'])}"
             if (key in evidence or not item["dataset"].startswith("CPTAC-")
                     or item["baseline"] not in {"Alive", "Dead"}
-                    or item["action"] not in {"use_demographic", "retain_pending_review"}):
+                    or item["action"] not in {"use_demographic", "use_single", "retain_pending_review"}):
                 raise ValueError(f"Invalid or duplicate vital status decision for {key}")
             if item["action"] == "use_demographic" and not (
                 item["gdc"] == item["pdc"] and item["gdc"] in {"Alive", "Dead"}
@@ -4767,6 +4769,94 @@ def cptac_status_evidence() -> dict[str, dict[str, str]]:
     return evidence
 
 
+CPTAC_SINGLE = CPTAC_VITAL_STATUS.with_name("cptac-single-repository.json")
+
+
+def single_repository_decisions() -> dict[str, dict]:
+    decisions = {}
+    for item in json.loads(CPTAC_SINGLE.read_text()):
+        key = f"{normalize_name(item['dataset'])}:{normalize_subject(item['subject'])}"
+        records = item["records"]
+        days = item["days_to_death"]
+        indexes = {r["index_date"] for r in records}
+        if (key in decisions or not records or item["repository"] not in {"GDC", "PDC"}
+                or item["vital_status"] != "Dead" or type(days) is not int or days < 0
+                or not indexes <= {"Diagnosis", None}
+                or item["decision"] != ("use" if "Diagnosis" in indexes else "hold")
+                or len({r["case_id"] for r in records}) != len(records)
+                or any(not r["case_id"] or not r["demographic_id"] or not r["project"]
+                       for r in records)):
+            raise ValueError(f"Invalid single-repository decision for {key}")
+        decisions[key] = item
+    return decisions
+
+
+def apply_single_repository_decisions(conn, cases, statuses):
+    """Use only the exact reviewed case records, never a general single-source fallback."""
+    decisions = single_repository_decisions()
+    if set(decisions) != {k for k, v in statuses.items() if v["action"] == "use_single"}:
+        raise ValueError("Single-repository approvals do not match status decisions")
+    groups = {}
+    for key, item in decisions.items():
+        status = statuses[key]
+        repo = item["repository"]
+        records = item["records"]
+        first = records[0]
+        if repo == "GDC":
+            valid = (status["gdc"] == "Dead" and not status["pdc"] and not status["pdc_cases"]
+                     and len(records) == 1 and first["case_id"] == status["gdc_case"]
+                     and first["demographic_id"] == status["demographic"]
+                     and first["project"] == status["project"])
+        else:
+            valid = (status["pdc"] == "Dead" and not status["gdc"] and not status["gdc_case"]
+                     and {r["case_id"] for r in records} == set(status["pdc_cases"].split("|")))
+        if not valid or status["dataset"] != item["dataset"] or status["subject"] != item["subject"]:
+            raise ValueError(f"Conflicting single-repository evidence for {key}")
+        rows = conn.execute(
+            "SELECT subject_id, has_imaging FROM clinical_rows WHERE subject_key=? "
+            "AND short_title=? AND table_name='cda.subject'", (key, item["dataset"]),
+        ).fetchall()
+        if not rows:
+            continue
+        if len(rows) != 1 or rows[0][0].casefold() != item["subject"].casefold():
+            raise ValueError(f"Ambiguous CPTAC identity for {key}")
+        if cases is not None:
+            hits = [r for r in cases if normalize_subject(r["submitter_id"]) == normalize_subject(item["subject"])]
+            if repo == "PDC":
+                if hits:
+                    raise ValueError(f"New GDC evidence for PDC-only case {key}")
+            else:
+                demo = (hits[0].get("demographic") or {}) if len(hits) == 1 else {}
+                if (len(hits) != 1 or hits[0]["case_id"] != first["case_id"]
+                        or hits[0]["project"]["project_id"] != first["project"]
+                        or hits[0].get("index_date") != first["index_date"]
+                        or demo.get("demographic_id") != first["demographic_id"]
+                        or demo.get("vital_status") != item["vital_status"]
+                        or demo.get("days_to_death") != item["days_to_death"]):
+                    raise ValueError(f"Changed single-repository GDC evidence for {key}")
+        groups.setdefault((item["dataset"], repo.lower()), []).append((item, rows[0]))
+    for (title, repo), matches in groups.items():
+        source = f"{repo}-cptac-single:{normalize_name(title)}"
+        kind = f"{repo}_cptac_vital_status"
+        payload = json_dumps(sorted((item for item, _ in matches), key=json_dumps)).encode()
+        digest = sha256_bytes(payload)
+        insert_source(conn, source_id=source, source_kind=kind, short_title=title,
+                      source_signature_value=digest, artifact_sha256=digest, artifact_bytes=len(payload),
+                      source_url=GDC_CASES_URL if repo == "gdc" else "https://pdc.cancer.gov/graphql",
+                      provenance={"review": "single_repository", "repository": repo})
+        for number, (item, (subject, imaging)) in enumerate(matches, 1):
+            facts = [("vital_status", item["vital_status"], "vital_status", None)]
+            if item["decision"] == "use":
+                facts.append(("days_to_death", str(item["days_to_death"]), "days_to_death", "days"))
+            insert_row_and_facts(
+                conn, source_id=source, source_kind=kind, short_title=title, subject_id=subject,
+                table_name=f"{repo}.demographic", row_number=number, row=item,
+                row_identity=stable_id(*sorted(r["demographic_id"] for r in item["records"])),
+                has_imaging=bool(imaging), facts=facts, fact_provenance=item,
+            )
+    return sum(map(len, groups.values()))
+
+
 def apply_cptac_vital_status(conn: sqlite3.Connection, cases: list[dict] | None) -> dict[str, int]:
     """Check current identity and status independently of timing and observation order."""
     by_id = {}
@@ -4774,7 +4864,9 @@ def apply_cptac_vital_status(conn: sqlite3.Connection, cases: list[dict] | None)
         identity = (case["project"]["project_id"], normalize_subject(case["submitter_id"]))
         by_id.setdefault(identity, []).append(case)
     groups = {}
-    for key, item in cptac_status_evidence().items():
+    statuses = cptac_status_evidence()
+    single = apply_single_repository_decisions(conn, cases, statuses)
+    for key, item in statuses.items():
         if item["action"] != "use_demographic":
             continue
         rows = conn.execute(
@@ -4814,7 +4906,7 @@ def apply_cptac_vital_status(conn: sqlite3.Connection, cases: list[dict] | None)
                 facts=[("vital_status", record["vital_status"], "vital_status", None)],
                 fact_provenance={"gdc_case_id": record["case_id"], "pdc_case_ids": record["pdc_case_ids"]},
             )
-    return {"matched": sum(map(len, groups.values())), "live_check": int(cases is not None)}
+    return {"matched": single + sum(map(len, groups.values())), "live_check": int(cases is not None)}
 
 
 CPTAC_DEATH_INTERVALS = CPTAC_VITAL_STATUS.with_name("cptac-death-intervals.json")
@@ -4823,7 +4915,7 @@ CPTAC_DEATH_INTERVALS = CPTAC_VITAL_STATUS.with_name("cptac-death-intervals.json
 def held_cptac_intervals() -> dict[str, dict]:
     return {
         f"{normalize_name(item['dataset'])}:{normalize_subject(item['subject'])}": item
-        for item in json.loads(CPTAC_DEATH_INTERVALS.read_text())
+        for item in json.loads(CPTAC_DEATH_INTERVALS.read_text()) + list(single_repository_decisions().values())
         if item.get("decision") == "hold"
     }
 
@@ -4886,7 +4978,11 @@ def apply_cptac_death_intervals(conn: sqlite3.Connection, cases: list[dict] | No
                 facts=[("days_to_death", str(item["days_to_death"]), "days_to_death", "days")],
                 fact_provenance=item,
             )
-    return sum(map(len, selected.values()))
+    single_days = conn.execute(
+        "SELECT count(*) FROM clinical_facts WHERE concept='days_to_death' "
+        "AND source_kind IN ('gdc_cptac_vital_status','pdc_cptac_vital_status')"
+    ).fetchone()[0]
+    return single_days + sum(map(len, selected.values()))
 
 
 def apply_tcga_vital_status(
@@ -9046,7 +9142,8 @@ def materialize_clinical_qc(conn: sqlite3.Connection) -> dict[str, int]:
     for key, evidence in held_cptac_intervals().items():
         status = conn.execute(
             """SELECT * FROM clinical_facts WHERE subject_key=? AND concept='vital_status'
-               AND source_kind='gdc_cptac_vital_status' AND value_normalized='dead'
+               AND source_kind IN ('gdc_cptac_vital_status','pdc_cptac_vital_status')
+               AND value_normalized='dead'
                AND qc_excluded=0""", (key,),
         ).fetchone()
         if status:
@@ -10565,7 +10662,7 @@ def build(args: argparse.Namespace) -> None:
             "tcia_clinical_download",
             "tcia_linked_external_clinical",
             "gdc_primary_site", "pdc_primary_site", "ctdc_primary_site",
-            "gdc_cptac_vital_status", "gdc_tcga_vital_status", "gdc_cptac_death_interval",
+            "gdc_cptac_vital_status", "pdc_cptac_vital_status", "gdc_tcga_vital_status", "gdc_cptac_death_interval",
             "idc_clinical",
             "cda",
             "dicom",
@@ -10604,6 +10701,7 @@ def build(args: argparse.Namespace) -> None:
                     file_sha256(SITE_DECISIONS),
                     file_sha256(CPTAC_VITAL_STATUS),
                     file_sha256(CPTAC_DEATH_INTERVALS),
+                    file_sha256(CPTAC_SINGLE),
                     *([reviewed_cda_result] if reviewed_cda_result is not None else []),
                 ]
             )

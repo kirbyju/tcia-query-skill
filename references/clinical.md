@@ -953,3 +953,12 @@ participant's Dead status, suppresses fallback death intervals in the collection
 summary and records an accepted QC finding under `held_cptac_death_interval`.
 Negative values are allowed only as held evidence. A reviewed zero is a valid
 day and must remain distinct from a missing value.
+
+Single-repository exceptions use `use_single` and the exact evidence in
+`cptac-single-repository.json`. Keep repository, case, project, demographic
+and index date together. A duplicate PDC project with no index does not
+override an explicit Diagnosis index for the same reviewed interval.
+With no confirmed index, keep the number in the QC evidence only. Live GDC
+checks reject a changed GDC demographic or a new match for a PDC-only case.
+PDC evidence is pinned and requires a separate source refresh. No general
+single-repository precedence rule applies to unreviewed cases.
