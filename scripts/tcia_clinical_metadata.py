@@ -98,6 +98,7 @@ SOURCE_PRIORITIES = {
     "gdc_cptac_vital_status": 325,
     "pdc_cptac_vital_status": 325,
     "gdc_cptac_death_interval": 325,
+    "pdc_cptac_death_interval": 325,
     "gdc_tcga_kirc_sex_at_birth": 325,
     "idc_clinical": 300,
     "cda": 200,
@@ -3128,7 +3129,7 @@ def copy_nonofficial_previous(
                       'gdc_primary_site', 'gdc_cptac_primary_site',
                       'gdc_tcga_primary_stage',
                       'gdc_tcga_vital_status', 'gdc_cptac_vital_status', 'pdc_cptac_vital_status',
-                      'gdc_cptac_death_interval',
+                      'gdc_cptac_death_interval', 'pdc_cptac_death_interval',
                       'gdc_tcga_kirc_sex_at_birth',
                       'cda_review_history',
                       'tcia_collection_subject_inheritance',
@@ -4918,6 +4919,88 @@ def held_cptac_intervals() -> dict[str, dict]:
         for item in json.loads(CPTAC_DEATH_INTERVALS.read_text()) + list(single_repository_decisions().values())
         if item.get("decision") == "hold"
     }
+
+
+def apply_reviewed_sar_outcomes(conn, fingerprint, reviewed):
+    """Match December outcomes by participant and field, independent of row order."""
+    from tcia_cda_reviewed_resolutions import REFERENCE
+
+    manifest = json.loads(REFERENCE.read_text())
+    if manifest["cda_release_fingerprint"] != fingerprint:
+        return 0
+    selections = {}
+    intervals = []
+    seen = set()
+    for record in manifest.get("sar_outcomes", []):
+        subject = record["participant"]
+        key = f"cptacsar:{normalize_subject(subject)}"
+        status, days = record["vital_status"], record["days_to_death"]
+        cause = {"Cancer Related": "Cancer-Related Death", "Infection": "Infection",
+                 "Not Reported": None}[record["cause_of_death"]]
+        if (key in seen or status not in {"Alive", "Dead"} or not record["demographic_id"]
+                or not record["case_id"] or record["index_date"] != "Diagnosis"
+                or (status == "Dead") != bool(cause) or (days is not None) != bool(cause)
+                or (days is not None and (type(days) is not int or days < 0
+                                          or days < record["last_follow_up"]))):
+            raise ValueError(f"Invalid reviewed PDC outcome for {key}")
+        seen.add(key)
+        cases = conn.execute(
+            """SELECT DISTINCT r.row_json FROM clinical_facts f JOIN clinical_rows r USING(source_row_id)
+               WHERE f.subject_key=? AND f.source_kind='pdc_primary_site' AND r.table_name='pdc.case'""",
+            (key,),
+        )
+        ids = set()
+        for row in cases:
+            case = json.loads(row[0])
+            ids.update((case.get("case_id") or case["pdc_case_ids"]).split("|"))
+        if ids != {record["case_id"]}:
+            raise ValueError(f"Changed PDC case for {key}")
+        expected = {"vital_status": status}
+        if cause:
+            expected["cause_of_death"] = cause
+        facts = conn.execute(
+            """SELECT f.*, r.has_imaging FROM clinical_facts f JOIN clinical_rows r USING(source_row_id)
+               WHERE f.subject_key=? AND f.qc_excluded=0 AND f.concept IN
+               ('vital_status','cause_of_death','days_to_death') ORDER BY f.fact_id""", (key,),
+        )
+        matched = {}
+        for fact in facts:
+            field = fact["concept"]
+            provenance = json.loads(fact["provenance_json"])
+            if (field not in expected or fact["source_kind"] != "cda"
+                    or fact["value_normalized"] != expected[field].casefold()
+                    or provenance.get("cda_subject_id") != record["project"] + "." + subject
+                    or (field == "vital_status" and provenance.get("cda_data_source") != "PDC")):
+                raise ValueError(f"Changed CDA outcome for {key}/{field}")
+            matched.setdefault(field, fact)
+        if matched.keys() != expected.keys():
+            raise ValueError(f"Missing CDA outcome for {key}")
+        for field, value in expected.items():
+            if (key, field) in reviewed:
+                raise ValueError(f"Duplicate outcome review for {key}/{field}")
+            selections[key, field] = matched[field]["fact_id"], value
+        if cause:
+            intervals.append((record, matched["vital_status"]["has_imaging"]))
+    reviewed.update(selections)
+    if not intervals:
+        return 0
+    kind = "pdc_cptac_death_interval"
+    source = "pdc-cptac-death-interval:cptacsar"
+    payload = json_dumps(sorted((r for r, _ in intervals), key=json_dumps)).encode()
+    digest = sha256_bytes(payload)
+    insert_source(conn, source_id=source, source_kind=kind, short_title="CPTAC-SAR",
+                  source_signature_value=digest, source_url="https://pdc.cancer.gov/graphql",
+                  artifact_sha256=digest, artifact_bytes=len(payload),
+                  provenance={"field": "demographic.days_to_death", "cda_release_fingerprint": fingerprint})
+    for number, (record, imaging) in enumerate(intervals, 1):
+        insert_row_and_facts(
+            conn, source_id=source, source_kind=kind, short_title="CPTAC-SAR",
+            subject_id=record["participant"], table_name="pdc.demographic", row_number=number,
+            row=record, row_identity=record["demographic_id"], has_imaging=bool(imaging),
+            facts=[("days_to_death", str(record["days_to_death"]), "days_to_death", "days")],
+            fact_provenance=record,
+        )
+    return len(intervals)
 
 
 def apply_cptac_death_intervals(conn: sqlite3.Connection, cases: list[dict] | None) -> int:
@@ -10599,7 +10682,7 @@ def build(args: argparse.Namespace) -> None:
         low_risk_harmonization_result,
     )
     insert_meta(conn, "cptac_vital_status", apply_cptac_vital_status(conn, cptac_cases))
-    insert_meta(conn, "cptac_death_intervals", apply_cptac_death_intervals(conn, cptac_cases))
+    cptac_days = apply_cptac_death_intervals(conn, cptac_cases)
     site_review = apply_reviewed_primary_sites(conn, cda_result.get("release_fingerprint", ""))
     if site_review is not None:
         insert_meta(conn, "reviewed_primary_sites", site_review)
@@ -10617,7 +10700,13 @@ def build(args: argparse.Namespace) -> None:
         conn, previous_db, cda_result.get("release_fingerprint", ""), stable_id=stable_id
     )
     if reviewed_cda_result is not None:
+        previous_count = len(reviewed_cda)
+        cptac_days += apply_reviewed_sar_outcomes(
+            conn, cda_result.get("release_fingerprint", ""), reviewed_cda
+        )
+        reviewed_cda_result["approved"] += len(reviewed_cda) - previous_count
         insert_meta(conn, "cda_reviewed_resolutions", reviewed_cda_result)
+    insert_meta(conn, "cptac_death_intervals", cptac_days)
     materialize_subjects(conn, reviewed_cda)
     inheritance_result = inherit_analysis_result_clinical_facts(
         conn, snapshot_db, manifest_scope=manifest_scope
@@ -10664,6 +10753,7 @@ def build(args: argparse.Namespace) -> None:
             "tcia_linked_external_clinical",
             "gdc_primary_site", "pdc_primary_site", "ctdc_primary_site",
             "gdc_cptac_vital_status", "pdc_cptac_vital_status", "gdc_tcga_vital_status", "gdc_cptac_death_interval",
+            "pdc_cptac_death_interval",
             "idc_clinical",
             "cda",
             "dicom",

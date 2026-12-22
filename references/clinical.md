@@ -983,3 +983,14 @@ the same source hash. Keep the original row links when reading the history.
 Historical treatment facts do not supply a participant-level treatment type,
 agent or anatomical site. A returning treatment fact, changed CTDC identity
 or missing historical field requires another review.
+
+### Reviewed CPTAC-SAR outcomes
+
+The December manifest pins PDC case and demographic identifiers for 36
+participants. Match CDA vital status and, for the six deaths, cause of death
+by collection, participant, project and value. Row order does not select the
+outcome. The six death intervals come from PDC demographic days to death
+relative to Diagnosis. Follow-up is a consistency check only. A missing or
+conflicting outcome, a changed PDC case link or a follow-up beyond death
+blocks the reviewed selection. These decisions apply only to the reviewed CDA
+release. The PDC evidence is pinned to the reviewed extract.

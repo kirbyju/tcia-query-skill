@@ -140,3 +140,73 @@ class MissingStatusTest(unittest.TestCase):
         self.add_observation(self.db, "treatment_type", "RT + Chemo")
         with self.assertRaisesRegex(ValueError, "Changed December CTDC treatment"):
             self.resolve()
+
+
+class SarOutcomeTest(unittest.TestCase):
+    def setUp(self):
+        self.db = c.init_db(Path(":memory:"), replace=False)
+        self.addCleanup(self.db.close)
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.ref = Path(tmp.name) / "manifest.json"
+        reference = patch.object(review, "REFERENCE", self.ref)
+        reference.start()
+        self.addCleanup(reference.stop)
+        self.record = dict(participant="C3L-TEST", project="CPTAC3", case_id="case",
+                           demographic_id="demo", index_date="Diagnosis", vital_status="Dead",
+                           days_to_death=726, last_follow_up=704, cause_of_death="Cancer Related")
+        for kind in ("cda", "pdc_primary_site"):
+            c.insert_source(self.db, source_id=kind, source_kind=kind, short_title="CPTAC-SAR",
+                            source_signature_value="fixture")
+        self.add("primary_site", "Soft tissues", "pdc_primary_site")
+        self.add("vital_status", "Dead")
+
+    def add(self, concept, value, kind="cda"):
+        c.insert_row_and_facts(
+            self.db, source_id=kind, source_kind=kind, short_title="CPTAC-SAR",
+            subject_id="C3L-TEST", table_name="pdc.case" if kind != "cda" else "cda.observation",
+            row_number=1, row={"case_id": "case", concept: value},
+            facts=[(concept, value, concept, None)],
+            fact_provenance={"cda_subject_id": "CPTAC3.C3L-TEST", "cda_data_source": "PDC"},
+        )
+
+    def apply(self, reviewed, fingerprint="dec"):
+        self.ref.write_text(json.dumps(dict(cda_release_fingerprint="dec", sar_outcomes=[self.record])))
+        return c.apply_reviewed_sar_outcomes(self.db, fingerprint, reviewed)
+
+    def test_approved_fields_and_explicit_interval(self):
+        self.add("cause_of_death", "Cancer-Related Death")
+        reviewed = {}
+        self.assertEqual(self.apply(reviewed, "other"), 0)
+        self.assertFalse(reviewed)
+        self.db.execute("UPDATE clinical_rows SET row_number=99")
+        self.assertEqual(self.apply(reviewed), 1)
+        self.assertEqual(len(reviewed), 2)
+        c.materialize_subjects(self.db, reviewed)
+        row = self.db.execute("SELECT * FROM clinical_subjects").fetchone()
+        self.assertEqual((row["vital_status"], row["days_to_death"]), ("Dead", "726"))
+        self.assertEqual(json.loads(row["resolved_values_json"])["cause_of_death"], "Cancer-Related Death")
+
+    def test_missing_or_changed_cause_blocks_review(self):
+        with self.assertRaisesRegex(ValueError, "Missing CDA outcome"):
+            self.apply({})
+        self.add("cause_of_death", "Infection")
+        with self.assertRaisesRegex(ValueError, "Changed CDA outcome"):
+            self.apply({})
+
+    def test_invalid_timing_or_case_link_blocks_review(self):
+        for field, value in (("index_date", None), ("last_follow_up", 800), ("case_id", "other")):
+            with patch.dict(self.record, {field: value}), self.assertRaises(ValueError):
+                self.apply({})
+
+    def test_alive_has_no_cause_or_interval(self):
+        self.db.execute("DELETE FROM clinical_facts WHERE concept='vital_status'")
+        self.add("vital_status", "Alive")
+        self.record.update(vital_status="Alive", cause_of_death="Not Reported", days_to_death=None)
+        reviewed = {}
+        self.assertEqual(self.apply(reviewed), 0)
+        self.assertEqual(len(reviewed), 1)
+        c.materialize_subjects(self.db, reviewed)
+        row = self.db.execute("SELECT * FROM clinical_subjects").fetchone()
+        self.assertEqual(row["vital_status"], "Alive")
+        self.assertIsNone(row["days_to_death"])
