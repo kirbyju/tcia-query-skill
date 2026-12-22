@@ -90,6 +90,8 @@ SOURCE_PRIORITIES = {
     "tcia_clinical_download": 400,
     "tcia_linked_external_clinical": 350,
     "ctdc_primary_site": 325,
+    "ctdc_enrollment": 325,
+    "ctdc_procedure": 0,
     "pdc_primary_site": 325,
     "gdc_primary_site": 325,
     "gdc_cptac_primary_site": 325,
@@ -3125,7 +3127,7 @@ def copy_nonofficial_previous(
                WHERE source_kind NOT IN
                      ('tcia_clinical_download',
                       'tcia_linked_external_clinical', 'idc_clinical',
-                      'ctdc_primary_site', 'pdc_primary_site',
+                      'ctdc_primary_site', 'pdc_primary_site', 'ctdc_enrollment', 'ctdc_procedure',
                       'gdc_primary_site', 'gdc_cptac_primary_site',
                       'gdc_tcga_primary_stage',
                       'gdc_tcga_vital_status', 'gdc_cptac_vital_status', 'pdc_cptac_vital_status',
@@ -4919,6 +4921,89 @@ def held_cptac_intervals() -> dict[str, dict]:
         for item in json.loads(CPTAC_DEATH_INTERVALS.read_text()) + list(single_repository_decisions().values())
         if item.get("decision") == "hold"
     }
+
+
+def apply_reviewed_ctdc_events(conn, fingerprint, reviewed):
+    """Import explicit enrollment ages and preserve original procedure wording."""
+    from tcia_cda_reviewed_resolutions import REFERENCE
+
+    manifest = json.loads(REFERENCE.read_text())
+    if fingerprint != manifest["cda_release_fingerprint"]:
+        return {}
+    groups = {}
+    seen = set()
+    for item in manifest.get("competing_additions", []):
+        key, field = item["subject"], item["concept"]
+        if field not in {"age_at_observation", "treatment_anatomic_site"}:
+            continue
+        if (key, field) not in reviewed or reviewed[key, field] is not None:
+            raise ValueError(f"Missing CTDC event decision for {key}/{field}")
+        rows = conn.execute(
+            """SELECT f.short_title, f.subject_id, r.has_imaging, r.row_json FROM clinical_facts f
+               JOIN clinical_rows r USING(source_row_id)
+               WHERE f.subject_key=? AND f.concept=? AND f.source_kind='cda' AND f.qc_excluded=0""",
+            (key, field),
+        ).fetchall()
+        identities = {(r["short_title"], r["subject_id"]) for r in rows}
+        if len(identities) != 1 or not key.startswith("cmb"):
+            raise ValueError(f"Ambiguous CTDC identity for {key}")
+        title, participant = identities.pop()
+        evidence = [json.loads(r["row_json"]) for r in rows]
+        if any(x["data_source"] != "CTDC" or x["subject_id"].split(".")[-1] != participant
+               for x in evidence):
+            raise ValueError(f"Changed CTDC participant for {key}")
+        imaging = any(r["has_imaging"] for r in rows)
+        common = dict(study_id="NCT04314401", participant_id=participant)
+        if field == "age_at_observation":
+            age = item["age_at_enrollment"]
+            if (type(age) is not int or not 0 <= age <= 120
+                    or {x[field] for x in evidence if x.get("sex")} != {str(age)}
+                    or conn.execute("SELECT 1 FROM clinical_facts WHERE subject_key=? "
+                                    "AND concept='age_at_enrollment_years'", (key,)).fetchone()):
+                raise ValueError(f"Changed CTDC enrollment evidence for {key}")
+            groups.setdefault((title, "ctdc_enrollment"), []).append(
+                (dict(common, age_at_enrollment=age), imaging)
+            )
+        else:
+            # Several procedures may share a label. Preserve all source IDs, never
+            # assign a normalized CDA site to an individual CTDC record by position.
+            def normalized(label):
+                return " ".join(label.casefold().split())
+
+            procedures = item["ctdc_procedures"]
+            if {normalized(p["procedure"]) for p in procedures} != {
+                normalized(x["treatment_type"]) for x in evidence
+            }:
+                raise ValueError(f"Changed CTDC procedures for {key}")
+            for p in procedures:
+                identity = (key, p["kind"], p["record_id"])
+                if (identity in seen or not p["record_id"] or not p["site"]
+                        or p["kind"] not in {"surgery", "radiotherapy"}):
+                    raise ValueError(f"Invalid CTDC procedure for {key}")
+                seen.add(identity)
+                groups.setdefault((title, "ctdc_procedure"), []).append((dict(common, **p), imaging))
+    counts = {}
+    for (title, kind), records in groups.items():
+        source = f"{kind}:{normalize_name(title)}"
+        payload = json_dumps(sorted((r for r, _ in records), key=json_dumps)).encode()
+        digest = sha256_bytes(payload)
+        insert_source(conn, source_id=source, source_kind=kind, short_title=title,
+                      source_signature_value=digest, artifact_sha256=digest, artifact_bytes=len(payload),
+                      source_url="https://clinical.datacommons.cancer.gov/",
+                      provenance={"study_id": "NCT04314401", "cda_release_fingerprint": fingerprint})
+        for index, (record, imaging) in enumerate(records, 1):
+            enrollment = kind == "ctdc_enrollment"
+            facts = [("age_at_enrollment_years", str(record["age_at_enrollment"]),
+                      "age_at_enrollment", "years")] if enrollment else []
+            insert_row_and_facts(
+                conn, source_id=source, source_kind=kind, short_title=title,
+                subject_id=record["participant_id"], row_number=index, row=record,
+                table_name="ctdc.participantOverview" if enrollment else "ctdc." + record["kind"],
+                row_identity=record["participant_id"] if enrollment else stable_id(record["kind"], record["record_id"]),
+                has_imaging=imaging, facts=facts, fact_provenance=record,
+            )
+        counts[kind] = counts.get(kind, 0) + len(records)
+    return counts
 
 
 def apply_reviewed_sar_outcomes(conn, fingerprint, reviewed):
@@ -10704,6 +10789,9 @@ def build(args: argparse.Namespace) -> None:
         conn, previous_db, cda_result.get("release_fingerprint", ""), stable_id=stable_id
     )
     if reviewed_cda_result is not None:
+        reviewed_cda_result["ctdc_events"] = apply_reviewed_ctdc_events(
+            conn, cda_result.get("release_fingerprint", ""), reviewed_cda
+        )
         previous_count = len(reviewed_cda)
         cptac_days += apply_reviewed_sar_outcomes(
             conn, cda_result.get("release_fingerprint", ""), reviewed_cda
@@ -10755,7 +10843,7 @@ def build(args: argparse.Namespace) -> None:
         [
             "tcia_clinical_download",
             "tcia_linked_external_clinical",
-            "gdc_primary_site", "pdc_primary_site", "ctdc_primary_site",
+            "gdc_primary_site", "pdc_primary_site", "ctdc_primary_site", "ctdc_enrollment",
             "gdc_cptac_vital_status", "pdc_cptac_vital_status", "gdc_tcga_vital_status", "gdc_cptac_death_interval",
             "pdc_cptac_death_interval",
             "idc_clinical",

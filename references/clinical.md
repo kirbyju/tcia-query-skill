@@ -1009,3 +1009,17 @@ collection, including duplicate counts and units. It ignores row numbers,
 generated fact IDs and unrelated embedded tables on subject rows. A change
 in value or event linkage requires another review. The decisions are scoped
 to the reviewed CDA fingerprint, collection, participant and field.
+
+### December CDA competing additions
+
+The same evidence check keeps another 984 previously blank fields on their
+events only. These cover therapeutic agents, treatment types and sites, ages
+at observation and observation years for 407 CMB participants.
+
+For study NCT04314401, the review manifest separately records 329 explicit
+CTDC participantOverview enrollment ages in years. These populate only
+`age_at_enrollment_years` and require corroborating CDA participant evidence.
+The 139 CTDC surgery and radiotherapy records preserve original site wording
+in `clinical_rows` under `ctdc_procedure`. Match by participant and procedure
+name for comparison. Repeated procedures may have different sites, so record
+IDs stay separate and no additional treatment facts are generated.

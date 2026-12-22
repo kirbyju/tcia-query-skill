@@ -297,6 +297,14 @@ def reviewed_resolutions(conn, previous_db, release_fingerprint, *, stable_id):
         accepted, events, recovered = _review_replacements(
             conn, previous, review.get("replacements", []), resolutions, stable_id
         )
+        for item in review.get("competing_additions", []):
+            key = item["subject"], item["concept"]
+            digest, choices = _replacement_evidence(conn, *key)
+            if (key in resolutions or key[1] not in EVENT_FIELDS or len(choices) < 2
+                    or digest != item["evidence_sha256"]):
+                raise ValueError(f"Changed competing CDA observations for {key}")
+            resolutions[key] = None
+            events += 1
         approved += accepted
         historical += recovered
     finally:

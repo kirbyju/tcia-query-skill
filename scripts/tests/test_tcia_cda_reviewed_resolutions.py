@@ -271,3 +271,69 @@ class ReplacementReviewTest(unittest.TestCase):
     def test_singleton_cannot_be_suppressed_as_competing_events(self):
         with self.assertRaisesRegex(ValueError, "Invalid event-only"):
             self.apply([self.decision("treatment_type", "event_only", "Other", "Radiation")])
+
+
+class CompetingAdditionTest(unittest.TestCase):
+    def setUp(self):
+        self.db = c.init_db(Path(":memory:"), replace=False)
+        self.addCleanup(self.db.close)
+        c.insert_source(self.db, source_id="cda:cmba", source_kind="cda", short_title="CMB-A",
+                        source_signature_value="fixture")
+        self.items = []
+        for field, pair in [("age_at_observation", ["61", "63"]),
+                            ("treatment_anatomic_site", ["Arm", "Leg"])]:
+            for number, value in enumerate(pair, 1):
+                row = dict(data_source="CTDC", subject_id="cmb_a.A", **{field: value})
+                if field == "age_at_observation":
+                    row["sex"] = "Female" if number == 2 else ""
+                    table = "cda.observation"
+                else:
+                    row["treatment_type"] = "Biopsy"
+                    table = "cda.treatment"
+                c.insert_row_and_facts(
+                    self.db, source_id="cda:cmba", source_kind="cda", short_title="CMB-A",
+                    subject_id="A", table_name=table, row_number=number, row=row,
+                    facts=[(field, value, field, None)],
+                )
+            digest, _ = review._replacement_evidence(self.db, "cmba:a", field)
+            self.items.append(dict(subject="cmba:a", concept=field, evidence_sha256=digest))
+        self.items[0]["age_at_enrollment"] = 63
+        self.items[1]["ctdc_procedures"] = [
+            dict(kind="surgery", procedure="Biopsy", record_id=str(i), site=site)
+            for i, site in enumerate(["Upper arm", "Upper arm", "Leg"])
+        ]
+
+    def apply(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "review.json"
+            path.write_text(json.dumps(dict(cda_release_fingerprint="fp", decisions=[],
+                                            reviewed_source_report_digest="fixture",
+                                            competing_additions=self.items)))
+            with patch.object(review, "REFERENCE", path):
+                resolved, meta = review.reviewed_resolutions(self.db, None, "fp", stable_id=c.stable_id)
+                self.assertEqual(meta["event_only"], 2)
+                counts = c.apply_reviewed_ctdc_events(self.db, "fp", resolved)
+                c.materialize_subjects(self.db, resolved)
+                return counts
+
+    def test_enrollment_and_original_procedures_preserved(self):
+        self.db.execute("UPDATE clinical_rows SET row_number=10-row_number")
+        self.assertEqual(self.apply(), {"ctdc_enrollment": 1, "ctdc_procedure": 3})
+        values = self.db.execute("SELECT resolved_values_json FROM clinical_subjects").fetchone()[0]
+        self.assertEqual(json.loads(values), {"age_at_enrollment_years": "63"})
+        self.assertEqual(self.db.execute("SELECT COUNT(*) FROM clinical_facts").fetchone()[0], 5)
+
+    def test_changed_event_blocks_replay(self):
+        self.db.execute("UPDATE clinical_rows SET row_json=replace(row_json,'Arm','Hand')")
+        with self.assertRaisesRegex(ValueError, "Changed competing"):
+            self.apply()
+
+    def test_wrong_observation_age_blocked(self):
+        self.items[0]["age_at_enrollment"] = 61
+        with self.assertRaisesRegex(ValueError, "Changed CTDC enrollment"):
+            self.apply()
+
+    def test_duplicate_procedure_blocked(self):
+        self.items[1]["ctdc_procedures"][1]["record_id"] = "0"
+        with self.assertRaisesRegex(ValueError, "Invalid CTDC procedure"):
+            self.apply()
