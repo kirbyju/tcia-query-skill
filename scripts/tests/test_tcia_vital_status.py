@@ -67,3 +67,25 @@ class VitalStatusTest(unittest.TestCase):
                                      "WHERE short_title=? AND subject_id=?",
                                      (evidence["dataset"], evidence["subject"])).fetchone()
             self.assertEqual(result[0], "Alive")
+
+    def test_reviewed_death_interval_preserves_later_follow_up_warning(self):
+        self.case.update(index_date="Diagnosis", follow_ups=[{"days_to_follow_up": 584}])
+        c.apply_cptac_vital_status(self.db, [self.case])
+        self.assertEqual(c.apply_cptac_death_intervals(self.db, [self.case]), 1)
+        c.materialize_clinical_qc(self.db)
+        c.materialize_subjects(self.db)
+        row = self.db.execute("SELECT * FROM clinical_subjects").fetchone()
+        self.assertEqual((row["vital_status"], row["days_to_death"]), ("Dead", "563"))
+        warning = self.db.execute("SELECT original_value, resolved_value FROM clinical_qc_findings "
+                                  "WHERE rule_id='reviewed_cptac_death_interval'").fetchone()
+        self.assertEqual(tuple(warning), ("days_to_follow_up=584", "563"))
+
+    def test_interval_requires_approved_owner_and_matching_live_evidence(self):
+        self.assertEqual(c.apply_cptac_death_intervals(self.db, None), 0)
+        c.apply_cptac_vital_status(self.db, None)
+        for cases in ([], [dict(self.case, index_date="Enrollment")],
+                      [dict(self.case, index_date="Diagnosis",
+                            demographic=dict(self.case["demographic"], days_to_death=584))]):
+            with self.assertRaisesRegex(ValueError, "Changed GDC death interval"):
+                c.apply_cptac_death_intervals(self.db, cases)
+        self.assertEqual(c.apply_cptac_death_intervals(self.db, None), 1)

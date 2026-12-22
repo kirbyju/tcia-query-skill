@@ -931,3 +931,11 @@ source, leave the conflict unresolved. Diagnosis text and evidence order do
 not decide the outcome. Retain the source observations and their provenance.
 The approved status decisions do not populate days to death. A follow-up
 interval must never be substituted for a death interval.
+
+Reviewed CPTAC death intervals are separate approvals in
+`cptac-death-intervals.json`. Require the approved Dead demographic for the
+same collection and participant, a diagnosis index date and a matching
+explicit GDC interval corroborated by the recorded PDC evidence. A changed
+live demographic, index date or interval requires review. Offline builds use
+the pinned evidence. Keep earlier values and follow-up discrepancies visible
+in clinical QC under `reviewed_cptac_death_interval`.

@@ -44,7 +44,7 @@
     "references/cda-december-2026-resolutions.json": "cdaa4bcb5b1c462b82b5dbeb34c8f4638c8a94366e3406484b0bf20e2d433dc0",
     "references/cda.md": "d25037e88f7c1dab966252c056885f29559b9e4382c22d2dafe369aebb077742",
     "references/clinical-only-inventory-review-2026-10-22.md": "c503034effafbe893fe296088aeab2add9839ca43abb7beb2b62f9d149667483",
-    "references/clinical.md": "7a4d3feed298b1fd0cbccd8d3ecfd4b8ef5caaf3268a4ea088ffb38d97285e9b",
+    "references/clinical.md": "9abf9c16ad1542941b1e450b047e1e4269e934df5dd83df04b976fd0b1786079",
     "references/clinical_only_identity_repairs_v1.json": "9fd36d23e0c6e86b91576726b5fe9a757aade0660dce0e80faaea97f0e8139c3",
     "references/clinical_only_manual_qc_v1.json": "bc92098d826952ed298e76ec5e5db79161ad9a48c1a195421e06694925c681a1",
     "references/controlled-access.md": "86f3128e6d10814c73b76bc04cbd4b05c716a5c3f050cbfb4662928656e655ae",
@@ -52,6 +52,7 @@
     "references/correction-lifecycle.md": "acbb74f68822f3ece08d701a0759a967b325787f694cf5a32df41812f6a64264",
     "references/correction-registry-v1.schema.json": "c9c3b967a3c90a99f7aaf828590a87678744a110aef95b762ef72464b59f91af",
     "references/correction-semantic-explanations-v1.json": "24e06608ef9a11dda50d8fb3ec72cedd0dd0dd004a99d01c017b90cb3aace862",
+    "references/cptac-death-intervals.json": "512c927d58ff3d41aa1ede2603a6631d81c532b7af3bce0e7101bf061e820f97",
     "references/cptac-vital-status.csv": "50d93c070cf29cfd97fa2349bcedf04e8a6f561faa0157243beb6d99f93a1139",
     "references/cptac_gbm_codex_inventory_v1.csv": "650f0c09da49a17ba58f10d861a0b80519e5aeeeaf745186f542e80ea19ada4d",
     "references/cptac_gbm_codex_inventory_v1.json": "6515bf199d8e84e28d48e6bf7b2ee0bceeeee66d41e719bf31d02c6befe94c00",
@@ -127,7 +128,7 @@
     "scripts/tcia_artifact_model.py": "cb4eea89af7b679558aa13e93fbafafec4b615f28d85cc261f76a792ae294553",
     "scripts/tcia_aspera_gap_inventory.py": "534d0bceb774ecfe586c6ad0bcfdb83bd19e8fc574663febb1ef9c44cff3317c",
     "scripts/tcia_cda_reviewed_resolutions.py": "2e1619dcf053ff7dc2d21d1aa6db9749a62d705f2849feeb230d8f0de689e60b",
-    "scripts/tcia_clinical_metadata.py": "6e3814ff3a0974db8860b817385813f3909fbebad7a00da958a3514e24ffb264",
+    "scripts/tcia_clinical_metadata.py": "eb8de75227d563452b770f09bfa6167b04c086d9e99d311eece5c9865eeeecb2",
     "scripts/tcia_clinical_only_repairs.py": "de41d31357a8e3a7975379dd51af45ba224664a6a5357dda7595309e73deac98",
     "scripts/tcia_compact_research.py": "0cf46be9dabaac286a626c8cccd32af16400cf97f98d5835b63ac51237b69833",
     "scripts/tcia_controlled_access_metadata.py": "19e303b0fdba436596f9e12c007f03364691e3013290e635921007e8e3ae506e",
@@ -207,9 +208,9 @@
     "scripts/tests/test_tcia_v2_checkpoint.py": "4553d2bb4688966bdc8af5cc05aac654a4687a79d8e1f2c1a9e5c64748fc7d28",
     "scripts/tests/test_tcia_v2_parity.py": "27f51ddd8bbc200eb85327cd716db37f2f7d12393bb25445ba4f5d6b6f8301ae",
     "scripts/tests/test_tcia_v2_staging.py": "e4c33f3dfd9b6d3ced7deecf8dc3fa6aa487737d42f90fe4522e39b40889bdf4",
-    "scripts/tests/test_tcia_vital_status.py": "4ebf3bdd39206fc21024e61c885e47a340a6c360a5958c7423e88d10ec6f7a4e"
+    "scripts/tests/test_tcia_vital_status.py": "864dde9bbe724d2630b30f287e8acad5d152caa5a120b25556088d53e0275b42"
   },
   "schema_version": 1,
-  "skill_version": "2026.12.22.4",
-  "updated_at_utc": "2026-12-22T18:26:54.089057+00:00"
+  "skill_version": "2026.12.22.5",
+  "updated_at_utc": "2026-12-22T18:41:05.883768+00:00"
 }

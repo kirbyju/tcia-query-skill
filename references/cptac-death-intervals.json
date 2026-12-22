@@ -1,0 +1,30 @@
+[
+  {
+    "dataset": "CPTAC-HNSCC",
+    "subject": "C3N-00307",
+    "case_id": "84241945-5bfc-4b3a-ba89-ed0e1d184b97",
+    "demographic_id": "f42ec0b4-fd75-4142-8438-b02ad3303b37",
+    "pdc_case_id": "df4eb3f1-8f98-11ea-b1fd-0aad30af8a83",
+    "index_date": "Diagnosis",
+    "days_to_death": 270,
+    "pdc_days_to_death": 270,
+    "prior_field": "days_to_death",
+    "prior_days": 199,
+    "prior_record_id": "f42ec0b4-fd75-4142-8438-b02ad3303b37",
+    "review_note": "Current demographic supersedes the earlier death interval."
+  },
+  {
+    "dataset": "CPTAC-HNSCC",
+    "subject": "C3N-01645",
+    "case_id": "8bbfa9fc-6d12-4376-8c42-5cd436ee260b",
+    "demographic_id": "0976863e-765d-4486-8747-08c80565a9fb",
+    "pdc_case_id": "df4eca22-8f98-11ea-b1fd-0aad30af8a83",
+    "index_date": "Diagnosis",
+    "days_to_death": 563,
+    "pdc_days_to_death": 563,
+    "prior_field": "days_to_follow_up",
+    "prior_days": 584,
+    "prior_record_id": "d99f6c9e-9e37-4c7a-9a6a-915fc486ec02",
+    "review_note": "Historical follow-up exceeds the approved death interval. Retain separately."
+  }
+]

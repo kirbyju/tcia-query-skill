@@ -96,6 +96,7 @@ SOURCE_PRIORITIES = {
     "gdc_tcga_primary_stage": 325,
     "gdc_tcga_vital_status": 325,
     "gdc_cptac_vital_status": 325,
+    "gdc_cptac_death_interval": 325,
     "gdc_tcga_kirc_sex_at_birth": 325,
     "idc_clinical": 300,
     "cda": 200,
@@ -3125,7 +3126,7 @@ def copy_nonofficial_previous(
                       'ctdc_primary_site', 'pdc_primary_site',
                       'gdc_primary_site', 'gdc_cptac_primary_site',
                       'gdc_tcga_primary_stage',
-                      'gdc_tcga_vital_status', 'gdc_cptac_vital_status',
+                      'gdc_tcga_vital_status', 'gdc_cptac_vital_status', 'gdc_cptac_death_interval',
                       'gdc_tcga_kirc_sex_at_birth',
                       'cda_review_history',
                       'tcia_collection_subject_inheritance',
@@ -4814,6 +4815,66 @@ def apply_cptac_vital_status(conn: sqlite3.Connection, cases: list[dict] | None)
                 fact_provenance={"gdc_case_id": record["case_id"], "pdc_case_ids": record["pdc_case_ids"]},
             )
     return {"matched": sum(map(len, groups.values())), "live_check": int(cases is not None)}
+
+
+CPTAC_DEATH_INTERVALS = CPTAC_VITAL_STATUS.with_name("cptac-death-intervals.json")
+
+
+def apply_cptac_death_intervals(conn: sqlite3.Connection, cases: list[dict] | None) -> int:
+    """Promote only reviewed demographic days to death, never a follow-up interval."""
+    decisions = json.loads(CPTAC_DEATH_INTERVALS.read_text())
+    statuses = cptac_status_evidence()
+    selected = {}
+    seen = set()
+    for item in decisions:
+        key = f"{normalize_name(item['dataset'])}:{normalize_subject(item['subject'])}"
+        status = statuses.get(key)
+        days = item["days_to_death"]
+        if (key in seen or status is None or status["action"] != "use_demographic"
+                or status["gdc"] != "Dead" or type(days) is not int or days < 0
+                or item["index_date"] != "Diagnosis" or item["pdc_days_to_death"] != days
+                or item["demographic_id"] != status["demographic"]
+                or item["case_id"] != status["gdc_case"]
+                or item["pdc_case_id"] not in status["pdc_cases"].split("|")):
+            raise ValueError(f"Invalid CPTAC interval approval for {key}")
+        seen.add(key)
+        owner = conn.execute(
+            """SELECT f.subject_id, r.has_imaging FROM clinical_facts f
+               JOIN clinical_rows r USING (source_row_id)
+               WHERE f.subject_key=? AND f.source_kind='gdc_cptac_vital_status'
+                 AND f.concept='vital_status' AND f.value_normalized='dead' AND f.qc_excluded=0""",
+            (key,),
+        ).fetchall()
+        if not owner:
+            continue
+        if len(owner) != 1:
+            raise ValueError(f"Ambiguous CPTAC interval owner for {key}")
+        if cases is not None:
+            hits = [r for r in cases if r["case_id"] == item["case_id"]]
+            demo = (hits[0].get("demographic") or {}) if len(hits) == 1 else {}
+            if (len(hits) != 1 or hits[0].get("index_date") != item["index_date"]
+                    or demo.get("demographic_id") != item["demographic_id"]
+                    or demo.get("days_to_death") != days):
+                raise ValueError(f"Changed GDC death interval for {key}")
+        selected.setdefault(item["dataset"], []).append((item, owner[0]))
+    for title, records in selected.items():
+        source = f"gdc-cptac-death-interval:{normalize_name(title)}"
+        payload = json_dumps(sorted((r for r, _ in records), key=json_dumps)).encode()
+        digest = sha256_bytes(payload)
+        insert_source(conn, source_id=source, source_kind="gdc_cptac_death_interval",
+                      short_title=title, source_signature_value=digest, source_url=GDC_CASES_URL,
+                      artifact_sha256=digest, artifact_bytes=len(payload),
+                      provenance={"field": "demographic.days_to_death", "corroboration": "PDC"})
+        for index, (item, (subject, imaging)) in enumerate(records, 1):
+            insert_row_and_facts(
+                conn, source_id=source, source_kind="gdc_cptac_death_interval",
+                short_title=title, subject_id=subject, table_name="gdc.demographic",
+                row_number=index, row=item, row_identity=item["demographic_id"],
+                has_imaging=bool(imaging),
+                facts=[("days_to_death", str(item["days_to_death"]), "days_to_death", "days")],
+                fact_provenance=item,
+            )
+    return sum(map(len, selected.values()))
 
 
 def apply_tcga_vital_status(
@@ -8970,6 +9031,20 @@ def materialize_clinical_qc(conn: sqlite3.Connection) -> dict[str, int]:
             },
         )
 
+    for fact in conn.execute(
+        "SELECT * FROM clinical_facts WHERE source_kind='gdc_cptac_death_interval'"
+    ):
+        evidence = json.loads(fact["provenance_json"])
+        insert_qc_finding(
+            conn, rule_id="reviewed_cptac_death_interval", severity="warning",
+            disposition="accepted_skip", short_title=fact["short_title"],
+            subject_id=fact["subject_id"], subject_key=fact["subject_key"],
+            source_id=fact["source_id"], source_row_id=fact["source_row_id"],
+            fact_id=fact["fact_id"], concept="days_to_death", unit="days",
+            original_value=f"{evidence['prior_field']}={evidence['prior_days']}",
+            resolved_value=fact["value_text"], message=evidence["review_note"], provenance=evidence,
+        )
+
     return {
         row["disposition"]: row["count"]
         for row in conn.execute(
@@ -10324,7 +10399,7 @@ def build(args: argparse.Namespace) -> None:
         }
         if active_cptac:
             cptac_cases = fetch_gdc_project_cases(
-                ("CPTAC-2", "CPTAC-3"), "primary_site,demographic.demographic_id,demographic.vital_status",
+                ("CPTAC-2", "CPTAC-3"), "primary_site,index_date,demographic.demographic_id,demographic.vital_status,demographic.days_to_death",
                 timeout=args.timeout, max_bytes=args.max_artifact_bytes,
             )
             insert_meta(conn, "gdc_cptac_sites_checked", verify_cptac_site_reference(cptac_cases, active_cptac))
@@ -10393,6 +10468,7 @@ def build(args: argparse.Namespace) -> None:
         low_risk_harmonization_result,
     )
     insert_meta(conn, "cptac_vital_status", apply_cptac_vital_status(conn, cptac_cases))
+    insert_meta(conn, "cptac_death_intervals", apply_cptac_death_intervals(conn, cptac_cases))
     site_review = apply_reviewed_primary_sites(conn, cda_result.get("release_fingerprint", ""))
     if site_review is not None:
         insert_meta(conn, "reviewed_primary_sites", site_review)
@@ -10456,7 +10532,7 @@ def build(args: argparse.Namespace) -> None:
             "tcia_clinical_download",
             "tcia_linked_external_clinical",
             "gdc_primary_site", "pdc_primary_site", "ctdc_primary_site",
-            "gdc_cptac_vital_status", "gdc_tcga_vital_status",
+            "gdc_cptac_vital_status", "gdc_tcga_vital_status", "gdc_cptac_death_interval",
             "idc_clinical",
             "cda",
             "dicom",
@@ -10494,6 +10570,7 @@ def build(args: argparse.Namespace) -> None:
                     file_sha256(PRIMARY_SITE_EVIDENCE),
                     file_sha256(SITE_DECISIONS),
                     file_sha256(CPTAC_VITAL_STATUS),
+                    file_sha256(CPTAC_DEATH_INTERVALS),
                     *([reviewed_cda_result] if reviewed_cda_result is not None else []),
                 ]
             )
