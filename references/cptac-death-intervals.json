@@ -2197,5 +2197,813 @@
     "index_date": "Diagnosis",
     "days_to_death": 1002,
     "pdc_days_to_death": 1002
+  },
+  {
+    "dataset": "CPTAC-CCRCC",
+    "subject": "C3N-00310",
+    "case_id": "2f344e9f-478a-40a2-99c9-3435fd0b9bbe",
+    "demographic_id": "a352ecfa-5662-4c7b-9ebe-551296c57028",
+    "pdc_case_ids": [
+      "73b649eb-1fb9-11e9-b7f8-0a80fada099c"
+    ],
+    "index_date": "Diagnosis",
+    "days_to_death": 1623,
+    "pdc_days_to_death": 1623,
+    "decision": "use",
+    "review_note": "Newer demographic supersedes the earlier IDC death interval.",
+    "diagnosis_last_follow_up": 1623,
+    "idc_days_to_death": 1622,
+    "idc_updated": "2021-09-22",
+    "matching_follow_up_ids": [
+      "b9129283-db70-4f78-aa10-b3db643aae8a"
+    ],
+    "prior_field": "days_to_death",
+    "prior_days": 1622,
+    "prior_record_id": "a352ecfa-5662-4c7b-9ebe-551296c57028"
+  },
+  {
+    "dataset": "CPTAC-GBM",
+    "subject": "C3N-02256",
+    "case_id": "d8319145-589b-4ec3-9618-7c17f3081457",
+    "demographic_id": "066daf07-c7d5-4c29-81a2-c8a3c457a2a9",
+    "pdc_case_ids": [
+      "104c7150-2139-11ea-aee1-0e1aae319e49"
+    ],
+    "index_date": "Diagnosis",
+    "days_to_death": 263,
+    "pdc_days_to_death": 263,
+    "decision": "use",
+    "review_note": "Newer demographic supersedes the earlier IDC death interval.",
+    "diagnosis_last_follow_up": 188,
+    "idc_days_to_death": 294,
+    "idc_updated": "2021-09-22",
+    "prior_field": "days_to_death",
+    "prior_days": 294,
+    "prior_record_id": "066daf07-c7d5-4c29-81a2-c8a3c457a2a9"
+  },
+  {
+    "dataset": "CPTAC-HNSCC",
+    "subject": "C3N-00299",
+    "case_id": "0b5c15c0-6481-4906-b586-8ffb394befd1",
+    "demographic_id": "0240627e-d2ad-4153-90d3-10ffd67c8994",
+    "pdc_case_ids": [
+      "df4eb20d-8f98-11ea-b1fd-0aad30af8a83"
+    ],
+    "index_date": "Diagnosis",
+    "days_to_death": 231,
+    "pdc_days_to_death": 231,
+    "decision": "use",
+    "review_note": "Newer demographic supersedes the earlier IDC death interval.",
+    "diagnosis_last_follow_up": -20,
+    "idc_days_to_death": 294,
+    "idc_updated": "2021-09-22",
+    "prior_field": "days_to_death",
+    "prior_days": 294,
+    "prior_record_id": "0240627e-d2ad-4153-90d3-10ffd67c8994"
+  },
+  {
+    "dataset": "CPTAC-HNSCC",
+    "subject": "C3N-00871",
+    "case_id": "14a063c2-41c6-4fc0-b334-22b4a0c4c1d5",
+    "demographic_id": "babfe5d6-4e8e-4fec-889f-718b774a7d6b",
+    "pdc_case_ids": [
+      "df4ebfa3-8f98-11ea-b1fd-0aad30af8a83"
+    ],
+    "index_date": "Diagnosis",
+    "days_to_death": 400,
+    "pdc_days_to_death": 400,
+    "decision": "use",
+    "review_note": "Newer demographic supersedes the earlier IDC death interval.",
+    "diagnosis_last_follow_up": 344,
+    "idc_days_to_death": 415,
+    "idc_updated": "2021-09-22",
+    "prior_field": "days_to_death",
+    "prior_days": 415,
+    "prior_record_id": "babfe5d6-4e8e-4fec-889f-718b774a7d6b"
+  },
+  {
+    "dataset": "CPTAC-HNSCC",
+    "subject": "C3N-03783",
+    "case_id": "615a0ca9-8c35-4bbd-bdda-dce68e805839",
+    "demographic_id": "2de19ca8-d046-46af-b0e8-a6d138b28ed2",
+    "pdc_case_ids": [
+      "df4f0e55-8f98-11ea-b1fd-0aad30af8a83"
+    ],
+    "index_date": "Diagnosis",
+    "days_to_death": 952,
+    "pdc_days_to_death": 952,
+    "decision": "use",
+    "review_note": "Newer demographic supersedes the earlier IDC death interval.",
+    "diagnosis_last_follow_up": 952,
+    "idc_days_to_death": 917,
+    "idc_updated": "2021-09-22",
+    "matching_follow_up_ids": [
+      "560b2c84-0284-489c-ba64-8bbb0add8110"
+    ],
+    "prior_field": "days_to_death",
+    "prior_days": 917,
+    "prior_record_id": "2de19ca8-d046-46af-b0e8-a6d138b28ed2"
+  },
+  {
+    "dataset": "CPTAC-PDA",
+    "subject": "C3N-00514",
+    "case_id": "ec1b3344-5165-4303-baf7-7b06019738a5",
+    "demographic_id": "d96c136c-4c66-46a0-b07e-d7d955d50102",
+    "pdc_case_ids": [
+      "65786c81-1ca9-4836-89a4-d80d7dbf773c"
+    ],
+    "index_date": "Diagnosis",
+    "days_to_death": 1874,
+    "pdc_days_to_death": 1874,
+    "decision": "use",
+    "review_note": "Newer demographic supersedes the earlier IDC death interval.",
+    "diagnosis_last_follow_up": 1874,
+    "idc_days_to_death": 795,
+    "idc_updated": "2021-09-22",
+    "matching_follow_up_ids": [
+      "494ac3ec-4ed6-4c18-ba70-7cfcf02f9717"
+    ],
+    "prior_field": "days_to_death",
+    "prior_days": 795,
+    "prior_record_id": "d96c136c-4c66-46a0-b07e-d7d955d50102"
+  },
+  {
+    "dataset": "CPTAC-PDA",
+    "subject": "C3N-00517",
+    "case_id": "217a5718-a04e-4225-b362-98d2825b1617",
+    "demographic_id": "d74d70f2-6be0-4fcb-9d0a-62000db73842",
+    "pdc_case_ids": [
+      "07e96995-726b-4b35-8fde-49fa5d6a1758"
+    ],
+    "index_date": "Diagnosis",
+    "days_to_death": 1142,
+    "pdc_days_to_death": 1142,
+    "decision": "use",
+    "review_note": "Newer demographic supersedes the earlier IDC death interval.",
+    "diagnosis_last_follow_up": 1142,
+    "idc_days_to_death": 902,
+    "idc_updated": "2021-09-22",
+    "matching_follow_up_ids": [
+      "6898891f-11e6-4f46-a460-6ed37c045c6b"
+    ],
+    "prior_field": "days_to_death",
+    "prior_days": 902,
+    "prior_record_id": "d74d70f2-6be0-4fcb-9d0a-62000db73842"
+  },
+  {
+    "dataset": "CPTAC-PDA",
+    "subject": "C3N-01382",
+    "case_id": "1e0b4933-9668-4002-bb85-8e68b794de56",
+    "demographic_id": "0fc281ed-c03d-4332-a18b-8c3151f18f96",
+    "pdc_case_ids": [
+      "68141a72-2915-4223-a078-df4c0b3d3711"
+    ],
+    "index_date": "Diagnosis",
+    "days_to_death": 764,
+    "pdc_days_to_death": 764,
+    "decision": "use",
+    "review_note": "Newer demographic supersedes the earlier IDC death interval.",
+    "diagnosis_last_follow_up": 764,
+    "idc_days_to_death": 734,
+    "idc_updated": "2021-09-22",
+    "matching_follow_up_ids": [
+      "3fe8e3ac-70a0-4028-ad77-a30185df2fc1"
+    ],
+    "prior_field": "days_to_death",
+    "prior_days": 734,
+    "prior_record_id": "0fc281ed-c03d-4332-a18b-8c3151f18f96"
+  },
+  {
+    "dataset": "CPTAC-PDA",
+    "subject": "C3N-02998",
+    "case_id": "e82a496d-03a9-4a40-aa04-dc4a2a77bbcd",
+    "demographic_id": "c1990727-b7d4-4b1b-b5f4-7948d948a467",
+    "pdc_case_ids": [
+      "df77dbcd-94d7-4a66-b15c-9564f86ee42e"
+    ],
+    "index_date": "Diagnosis",
+    "days_to_death": 650,
+    "pdc_days_to_death": 650,
+    "decision": "use",
+    "review_note": "Newer demographic supersedes the earlier IDC death interval.",
+    "diagnosis_last_follow_up": 650,
+    "idc_days_to_death": 122,
+    "idc_updated": "2021-09-22",
+    "matching_follow_up_ids": [
+      "212d3c70-774d-4bcf-9c9b-a384ed5b8c7c"
+    ],
+    "prior_field": "days_to_death",
+    "prior_days": 122,
+    "prior_record_id": "c1990727-b7d4-4b1b-b5f4-7948d948a467"
+  },
+  {
+    "dataset": "CPTAC-PDA",
+    "subject": "C3N-03000",
+    "case_id": "1478d7af-6fbe-4c4f-b5b7-997b7d9cec75",
+    "demographic_id": "5fc4fb42-cdfe-42a3-b982-1d2253b1e157",
+    "pdc_case_ids": [
+      "23434bf3-f0eb-4070-964e-0c9a3ba61140"
+    ],
+    "index_date": "Diagnosis",
+    "days_to_death": 487,
+    "pdc_days_to_death": 487,
+    "decision": "use",
+    "review_note": "Newer demographic supersedes the earlier IDC death interval.",
+    "diagnosis_last_follow_up": 487,
+    "idc_days_to_death": 122,
+    "idc_updated": "2021-09-22",
+    "matching_follow_up_ids": [
+      "20930b23-5976-47a5-8b11-b675e8cc3707"
+    ],
+    "prior_field": "days_to_death",
+    "prior_days": 122,
+    "prior_record_id": "5fc4fb42-cdfe-42a3-b982-1d2253b1e157"
+  },
+  {
+    "dataset": "CPTAC-HNSCC",
+    "subject": "C3N-01944",
+    "case_id": "e3d48564-efdf-4cea-89b0-c14154b4e1fc",
+    "demographic_id": "e7aa9a9d-5089-4c77-9368-d08d8d7f3076",
+    "pdc_case_ids": [
+      "df4ed5d3-8f98-11ea-b1fd-0aad30af8a83"
+    ],
+    "index_date": "Diagnosis",
+    "days_to_death": 438,
+    "pdc_days_to_death": 438,
+    "decision": "use",
+    "review_note": "Newer follow-up and diagnosis summaries match the death day. Preserve the older later follow-up.",
+    "diagnosis_last_follow_up": 438,
+    "later_follow_up_ids": [
+      "f2800bee-3bec-4082-9c53-3e304392616e"
+    ],
+    "later_follow_up_days": [
+      610
+    ],
+    "matching_follow_up_ids": [
+      "5bab24ad-89fc-491b-b37c-d77364f0f607"
+    ],
+    "prior_field": "days_to_follow_up",
+    "prior_days": 610,
+    "prior_record_id": "f2800bee-3bec-4082-9c53-3e304392616e"
+  },
+  {
+    "dataset": "CPTAC-HNSCC",
+    "subject": "C3N-03027",
+    "case_id": "39f5218a-5a5c-452a-916a-d840fa9757d8",
+    "demographic_id": "731c8d5e-34d9-421e-b7c7-651ffc315372",
+    "pdc_case_ids": [
+      "df4ef6b1-8f98-11ea-b1fd-0aad30af8a83"
+    ],
+    "index_date": "Diagnosis",
+    "days_to_death": 211,
+    "pdc_days_to_death": 211,
+    "decision": "use",
+    "review_note": "Newer follow-up and diagnosis summaries match the death day. Preserve the older later follow-up. Earlier IDC death day was 266.",
+    "diagnosis_last_follow_up": 211,
+    "idc_days_to_death": 266,
+    "idc_updated": "2021-09-22",
+    "later_follow_up_ids": [
+      "4d800365-85c9-47dd-95b5-f613ad0cd952"
+    ],
+    "later_follow_up_days": [
+      310
+    ],
+    "matching_follow_up_ids": [
+      "1702ce39-be56-4172-acb0-e6b2e98a61d2"
+    ],
+    "prior_field": "days_to_follow_up",
+    "prior_days": 310,
+    "prior_record_id": "4d800365-85c9-47dd-95b5-f613ad0cd952"
+  },
+  {
+    "dataset": "CPTAC-HNSCC",
+    "subject": "C3N-04278",
+    "case_id": "d890c1b1-c228-42ac-94e8-00cf5a7d7776",
+    "demographic_id": "b40cd9b3-e8e7-495b-b742-12ecc6a289c1",
+    "pdc_case_ids": [
+      "df4f20dd-8f98-11ea-b1fd-0aad30af8a83"
+    ],
+    "index_date": "Diagnosis",
+    "days_to_death": 576,
+    "pdc_days_to_death": 576,
+    "decision": "use",
+    "review_note": "Newer follow-up and diagnosis summaries match the death day. Preserve the older later follow-up.",
+    "diagnosis_last_follow_up": 576,
+    "later_follow_up_ids": [
+      "c625feef-d17d-47b6-bdb0-99124afba3fb"
+    ],
+    "later_follow_up_days": [
+      742
+    ],
+    "matching_follow_up_ids": [
+      "3ca87769-03d8-44b6-a590-078be31ad12e"
+    ],
+    "prior_field": "days_to_follow_up",
+    "prior_days": 742,
+    "prior_record_id": "c625feef-d17d-47b6-bdb0-99124afba3fb"
+  },
+  {
+    "dataset": "CPTAC-PDA",
+    "subject": "C3N-01897",
+    "case_id": "87a4026f-90af-4dcb-96be-1be1f3b8797f",
+    "demographic_id": "d5b6806b-d187-49d5-8d2b-7b8a28acf6bb",
+    "pdc_case_ids": [
+      "047d297b-d99f-4f49-9744-11364d047dcf"
+    ],
+    "index_date": "Diagnosis",
+    "days_to_death": 494,
+    "pdc_days_to_death": 494,
+    "decision": "use",
+    "review_note": "Newer follow-up and diagnosis summaries match the death day. Preserve the older later follow-up.",
+    "diagnosis_last_follow_up": 494,
+    "later_follow_up_ids": [
+      "33e662d3-1fe0-42c2-bb50-5aa837133be0"
+    ],
+    "later_follow_up_days": [
+      575
+    ],
+    "matching_follow_up_ids": [
+      "9903896d-ad45-4da9-8d10-bf38f94fcece"
+    ],
+    "prior_field": "days_to_follow_up",
+    "prior_days": 575,
+    "prior_record_id": "33e662d3-1fe0-42c2-bb50-5aa837133be0"
+  },
+  {
+    "dataset": "CPTAC-PDA",
+    "subject": "C3N-02589",
+    "case_id": "12126fde-c904-4b3b-81b4-083824d7a0d4",
+    "demographic_id": "9e84f1a1-e158-4997-922b-39473eacd962",
+    "pdc_case_ids": [
+      "0d000f9c-f76f-42a0-b88b-9a9054919adb"
+    ],
+    "index_date": "Diagnosis",
+    "days_to_death": 398,
+    "pdc_days_to_death": 398,
+    "decision": "use",
+    "review_note": "Newer follow-up and diagnosis summaries match the death day. Preserve the older later follow-up. Earlier IDC death day was 458.",
+    "diagnosis_last_follow_up": 398,
+    "idc_days_to_death": 458,
+    "idc_updated": "2021-09-22",
+    "later_follow_up_ids": [
+      "db6ce247-fa10-4f58-8354-d618d9f303d2"
+    ],
+    "later_follow_up_days": [
+      458
+    ],
+    "matching_follow_up_ids": [
+      "b75b17d2-403a-43a2-a153-5c3e9a324b8c"
+    ],
+    "prior_field": "days_to_follow_up",
+    "prior_days": 458,
+    "prior_record_id": "db6ce247-fa10-4f58-8354-d618d9f303d2"
+  },
+  {
+    "dataset": "CPTAC-PDA",
+    "subject": "C3N-02590",
+    "case_id": "e93c0cc7-f8ab-4fd2-9ed8-59592022626d",
+    "demographic_id": "df713dd0-9da0-45b7-b275-5cb5366f7d74",
+    "pdc_case_ids": [
+      "3c96e1aa-43e1-47e2-84bb-0ea3a8624a71"
+    ],
+    "index_date": "Diagnosis",
+    "days_to_death": 145,
+    "pdc_days_to_death": 145,
+    "decision": "use",
+    "review_note": "Newer follow-up and diagnosis summaries match the death day. Preserve the older later follow-up.",
+    "diagnosis_last_follow_up": 145,
+    "later_follow_up_ids": [
+      "b05c5957-cfcb-4931-b0cd-571d81c79ef6"
+    ],
+    "later_follow_up_days": [
+      267
+    ],
+    "matching_follow_up_ids": [
+      "1bcca012-b763-463a-a579-8766e860e2e4"
+    ],
+    "prior_field": "days_to_follow_up",
+    "prior_days": 267,
+    "prior_record_id": "b05c5957-cfcb-4931-b0cd-571d81c79ef6"
+  },
+  {
+    "dataset": "CPTAC-CM",
+    "subject": "C3L-04787",
+    "case_id": "e3729fcb-42c2-4399-af32-43aff52d228a",
+    "demographic_id": "66060656-22fd-4e29-84e7-bfa3bd949abf",
+    "pdc_case_ids": [
+      "515b4053-6057-4986-8d1e-74832a9d9291"
+    ],
+    "index_date": "Diagnosis",
+    "days_to_death": 0,
+    "pdc_days_to_death": 0,
+    "decision": "use",
+    "review_note": "Day zero is corroborated by both diagnosis summaries.",
+    "diagnosis_last_follow_up": 0,
+    "matching_follow_up_ids": [
+      "4335ed6b-1c60-4c20-9969-7e23b1489536",
+      "98a302ba-736c-45e9-bb51-35951ccf89ad"
+    ]
+  },
+  {
+    "dataset": "CPTAC-GBM",
+    "subject": "C3N-01517",
+    "case_id": "a9b6aaac-fd52-4bb4-a2fd-384ff34d276d",
+    "demographic_id": "341d0655-dca1-4d73-9db7-dd91fc802628",
+    "pdc_case_ids": [
+      "104c5875-2139-11ea-aee1-0e1aae319e49"
+    ],
+    "index_date": "Diagnosis",
+    "days_to_death": 1105,
+    "pdc_days_to_death": 1105,
+    "decision": "hold",
+    "review_note": "Both diagnosis summaries have follow-up after death.",
+    "diagnosis_last_follow_up": 1144,
+    "later_follow_up_ids": [
+      "35aaf5ea-b5db-4908-a35d-292fb1a2f8e0"
+    ],
+    "later_follow_up_days": [
+      1144
+    ]
+  },
+  {
+    "dataset": "CPTAC-GBM",
+    "subject": "C3N-03939",
+    "case_id": "2ce53fd9-c1a9-4a43-9c66-ee4364450cdc",
+    "demographic_id": "57e269cd-789b-4364-bc11-0b052d378024",
+    "pdc_case_ids": [
+      "ec25b336-4e20-46dc-9ffe-52d2e4f83656"
+    ],
+    "index_date": "Diagnosis",
+    "days_to_death": 770,
+    "pdc_days_to_death": 770,
+    "decision": "hold",
+    "review_note": "Both diagnosis summaries have follow-up after death.",
+    "diagnosis_last_follow_up": 1051,
+    "later_follow_up_ids": [
+      "b8ba95db-cb64-4096-b3ea-f1f2608fb3f0"
+    ],
+    "later_follow_up_days": [
+      1051
+    ]
+  },
+  {
+    "dataset": "CPTAC-LSCC",
+    "subject": "C3L-02625",
+    "case_id": "1c5f10ce-d248-404e-be55-bf8e37db0240",
+    "demographic_id": "11571c30-790c-44df-a668-4f304152cd7e",
+    "pdc_case_ids": [
+      "1c63ee84-d028-11ea-b1fd-0aad30af8a83"
+    ],
+    "index_date": "Diagnosis",
+    "days_to_death": 489,
+    "pdc_days_to_death": 489,
+    "decision": "hold",
+    "review_note": "Both diagnosis summaries have follow-up after death.",
+    "diagnosis_last_follow_up": 503,
+    "idc_days_to_death": 489,
+    "idc_updated": "2021-09-22",
+    "later_follow_up_ids": [
+      "7942a34a-ae50-4548-85d4-a3660d641180",
+      "fd262d04-c2c8-4163-9f88-fc73da1fde31"
+    ],
+    "later_follow_up_days": [
+      503
+    ]
+  },
+  {
+    "dataset": "CPTAC-LUAD",
+    "subject": "C3N-02929",
+    "case_id": "14cc3881-5460-4483-85c4-62b716895bfe",
+    "demographic_id": "81b73f50-6df2-409f-91aa-00a6d21bfb00",
+    "pdc_case_ids": [
+      "2ae226b9-f2d0-4df0-a382-bad92ec04a0a"
+    ],
+    "index_date": "Diagnosis",
+    "days_to_death": 1076,
+    "pdc_days_to_death": 1076,
+    "decision": "hold",
+    "review_note": "Both diagnosis summaries have follow-up after death.",
+    "diagnosis_last_follow_up": 1302,
+    "later_follow_up_ids": [
+      "243415ca-e22b-4db7-906f-3596d23cdf9f"
+    ],
+    "later_follow_up_days": [
+      1302
+    ],
+    "matching_follow_up_ids": [
+      "ab027571-6958-400e-b4a9-d199328798a2",
+      "d31b6550-2b96-4565-8180-a7fe1ab9883e"
+    ]
+  },
+  {
+    "dataset": "CPTAC-PDA",
+    "subject": "C3L-00277",
+    "case_id": "45669b98-2d82-41e1-9c1d-0de3f98cebe1",
+    "demographic_id": "eeb82163-42ad-4f4d-a25c-6cbecf577798",
+    "pdc_case_ids": [
+      "61fe740d-ae0d-4541-8fae-ab0c33b0f708"
+    ],
+    "index_date": "Diagnosis",
+    "days_to_death": 610,
+    "pdc_days_to_death": 610,
+    "decision": "hold",
+    "review_note": "Both diagnosis summaries have follow-up after death.",
+    "diagnosis_last_follow_up": 730,
+    "idc_days_to_death": 610,
+    "idc_updated": "2021-09-22",
+    "later_follow_up_ids": [
+      "798965c0-3097-487e-9284-dd0df791a43f",
+      "9ee08a91-7853-4048-a1e3-37c5b2584b89"
+    ],
+    "later_follow_up_days": [
+      730
+    ]
+  },
+  {
+    "dataset": "CPTAC-PDA",
+    "subject": "C3L-01036",
+    "case_id": "55b590d7-fecf-422a-bc3f-51e118daf7a9",
+    "demographic_id": "158dbf88-5b00-4034-997d-90f523b60303",
+    "pdc_case_ids": [
+      "f9149c15-2d78-4d42-815b-53fdbef4ed6b"
+    ],
+    "index_date": "Diagnosis",
+    "days_to_death": 881,
+    "pdc_days_to_death": 881,
+    "decision": "hold",
+    "review_note": "Both diagnosis summaries have follow-up after death.",
+    "diagnosis_last_follow_up": 1247,
+    "idc_days_to_death": 881,
+    "idc_updated": "2021-09-22",
+    "later_follow_up_ids": [
+      "26b28c39-8984-45a7-b9ba-3d2b95e7228f",
+      "70872696-3286-4fc1-ab1b-a93df8a03220"
+    ],
+    "later_follow_up_days": [
+      1247
+    ]
+  },
+  {
+    "dataset": "CPTAC-PDA",
+    "subject": "C3L-02701",
+    "case_id": "4cd359fb-e797-43da-a606-49a6a9dceaf5",
+    "demographic_id": "37251ee3-ad92-4027-a28c-df0f9c212497",
+    "pdc_case_ids": [
+      "d26a6b06-5d02-4220-9ec3-5788c0b643ec"
+    ],
+    "index_date": "Diagnosis",
+    "days_to_death": 243,
+    "pdc_days_to_death": 243,
+    "decision": "hold",
+    "review_note": "Both diagnosis summaries have follow-up after death.",
+    "diagnosis_last_follow_up": 304,
+    "idc_days_to_death": 243,
+    "idc_updated": "2021-09-22",
+    "later_follow_up_ids": [
+      "2a8c9663-e7b7-4f78-9ad0-6e359ed4c22d",
+      "9b88e146-846c-4a1a-bf3c-01be5dfee22d"
+    ],
+    "later_follow_up_days": [
+      304
+    ]
+  },
+  {
+    "dataset": "CPTAC-PDA",
+    "subject": "C3N-01714",
+    "case_id": "fa3bda9a-329f-4422-9c13-10c38f546862",
+    "demographic_id": "e0c45674-fb08-4c5b-b706-0bdfb3eb4947",
+    "pdc_case_ids": [
+      "7e9a404c-2b80-4ea6-aa7c-7ebc02493cdc"
+    ],
+    "index_date": "Diagnosis",
+    "days_to_death": 435,
+    "pdc_days_to_death": 435,
+    "decision": "hold",
+    "review_note": "Both diagnosis summaries have follow-up after death.",
+    "diagnosis_last_follow_up": 448,
+    "idc_days_to_death": 435,
+    "idc_updated": "2021-09-22",
+    "later_follow_up_ids": [
+      "52c7df49-c850-4153-8596-e4846fb0be74",
+      "8de47775-a2f3-4b10-9a93-dab3b481f716"
+    ],
+    "later_follow_up_days": [
+      448
+    ]
+  },
+  {
+    "dataset": "CPTAC-PDA",
+    "subject": "C3N-01716",
+    "case_id": "15c75ba8-a995-46e3-a7d8-a54fbf310bc0",
+    "demographic_id": "1e0a04d1-87f7-4b19-9e0d-13e543677967",
+    "pdc_case_ids": [
+      "92543483-685d-4fa4-ac04-870bf7161ec9"
+    ],
+    "index_date": "Diagnosis",
+    "days_to_death": 335,
+    "pdc_days_to_death": 335,
+    "decision": "hold",
+    "review_note": "Both diagnosis summaries have follow-up after death.",
+    "diagnosis_last_follow_up": 384,
+    "idc_days_to_death": 335,
+    "idc_updated": "2021-09-22",
+    "later_follow_up_ids": [
+      "bbe4c925-b8da-4df0-b5d9-43ed9080bfd4",
+      "bff3b7e1-0eb9-47d7-a033-558f90f3448d"
+    ],
+    "later_follow_up_days": [
+      384
+    ]
+  },
+  {
+    "dataset": "CPTAC-PDA",
+    "subject": "C3N-02295",
+    "case_id": "a51b3b43-833f-429b-b376-2f5f27f5da23",
+    "demographic_id": "dd9ab84c-58fc-40fa-b24c-d6c7d0464834",
+    "pdc_case_ids": [
+      "43cb11a0-b404-4a33-88be-0fa826110ab6"
+    ],
+    "index_date": "Diagnosis",
+    "days_to_death": 371,
+    "pdc_days_to_death": 371,
+    "decision": "hold",
+    "review_note": "Both diagnosis summaries have follow-up after death.",
+    "diagnosis_last_follow_up": 383,
+    "idc_days_to_death": 371,
+    "idc_updated": "2021-09-22",
+    "later_follow_up_ids": [
+      "218c0d6a-b73c-419c-9c13-c5b0552fb7cd",
+      "767beb69-7925-4b06-a149-7398bc045a24"
+    ],
+    "later_follow_up_days": [
+      383
+    ]
+  },
+  {
+    "dataset": "CPTAC-UCEC",
+    "subject": "C3N-02639",
+    "case_id": "0ebda7ad-5604-43c2-8719-230c92bbfd88",
+    "demographic_id": "d426e557-c492-454d-a56c-91d2c1cfef10",
+    "pdc_case_ids": [
+      "5c441a41-89ca-4727-b00b-3fff3ecbcfd8"
+    ],
+    "index_date": "Diagnosis",
+    "days_to_death": 526,
+    "pdc_days_to_death": 526,
+    "decision": "hold",
+    "review_note": "Both diagnosis summaries have follow-up after death.",
+    "diagnosis_last_follow_up": 703,
+    "later_follow_up_ids": [
+      "194b0cbe-83d3-4acd-a97c-83608f166e4b",
+      "6dcf6ba9-d776-4701-bba3-6e6aeda3f170"
+    ],
+    "later_follow_up_days": [
+      703
+    ]
+  },
+  {
+    "dataset": "CPTAC-GBM",
+    "subject": "C3N-02183",
+    "case_id": "4c055580-81e1-48e6-bb81-f607b393b053",
+    "demographic_id": "04e50929-049a-481c-a05a-081b3318101e",
+    "pdc_case_ids": [
+      "104c679a-2139-11ea-aee1-0e1aae319e49"
+    ],
+    "index_date": "Diagnosis",
+    "days_to_death": 340,
+    "pdc_days_to_death": 340,
+    "decision": "hold",
+    "review_note": "Individual follow-up after death remains unresolved.",
+    "diagnosis_last_follow_up": 340,
+    "idc_days_to_death": 340,
+    "idc_updated": "2021-09-22",
+    "later_follow_up_ids": [
+      "16411689-afea-44ec-9ffd-2d3b6a84293b"
+    ],
+    "later_follow_up_days": [
+      401
+    ],
+    "matching_follow_up_ids": [
+      "1e5f5037-f61e-4ae4-b38e-5bb8edef0366",
+      "5c7581d4-e284-4dae-896d-1b8815129e74"
+    ]
+  },
+  {
+    "dataset": "CPTAC-HNSCC",
+    "subject": "C3N-00519",
+    "case_id": "eae77c25-2317-4ec4-8f21-3975ac9ab827",
+    "demographic_id": "e311ef20-d673-4fb1-9b95-fe59b5cfe3a5",
+    "pdc_case_ids": [
+      "df4eb697-8f98-11ea-b1fd-0aad30af8a83"
+    ],
+    "index_date": "Diagnosis",
+    "days_to_death": 258,
+    "pdc_days_to_death": 258,
+    "decision": "hold",
+    "review_note": "Individual follow-up after death remains unresolved.",
+    "diagnosis_last_follow_up": 258,
+    "later_follow_up_ids": [
+      "07ca1ba5-4241-4ad7-a827-bf455243125b",
+      "b5c1d48b-959e-4429-a88a-11bd5302fba2"
+    ],
+    "later_follow_up_days": [
+      638
+    ],
+    "matching_follow_up_ids": [
+      "38b69a47-e591-4fe8-a4df-1c655630b908"
+    ]
+  },
+  {
+    "dataset": "CPTAC-PDA",
+    "subject": "C3N-03061",
+    "case_id": "2afd7fdf-b52a-4945-8688-07ed694d630a",
+    "demographic_id": "2a04da16-7d30-41a4-ae66-3ddab3b8531a",
+    "pdc_case_ids": [
+      "edde06b2-4a6b-4e5b-9be1-33d6efe922bc"
+    ],
+    "index_date": "Diagnosis",
+    "days_to_death": 139,
+    "pdc_days_to_death": 139,
+    "decision": "hold",
+    "review_note": "Individual follow-up after death remains unresolved.",
+    "diagnosis_last_follow_up": 120,
+    "idc_days_to_death": 139,
+    "idc_updated": "2021-09-22",
+    "later_follow_up_ids": [
+      "3aba1ad8-db43-43d8-b6e1-9d3acc25b742"
+    ],
+    "later_follow_up_days": [
+      243
+    ]
+  },
+  {
+    "dataset": "CPTAC-UCEC",
+    "subject": "C3N-02972",
+    "case_id": "c9db5547-a37a-4556-92a6-fcc6a8837377",
+    "demographic_id": "38e2caba-2bb9-4ee7-8fab-1a644e06dac8",
+    "pdc_case_ids": [
+      "0670e9b8-07ff-4b46-b4ac-98b622cc6e87"
+    ],
+    "index_date": "Diagnosis",
+    "days_to_death": 905,
+    "pdc_days_to_death": 905,
+    "decision": "hold",
+    "review_note": "Individual follow-up after death remains unresolved.",
+    "diagnosis_last_follow_up": 905,
+    "later_follow_up_ids": [
+      "1bc7a2e3-0026-4b15-8fcd-fde187072d01",
+      "1f965f9b-6764-45b7-9554-d6497a22aa16"
+    ],
+    "later_follow_up_days": [
+      1202
+    ],
+    "matching_follow_up_ids": [
+      "1f7d39cd-9906-4217-8d39-53d5b4d5d252"
+    ]
+  },
+  {
+    "dataset": "CPTAC-UCEC",
+    "subject": "C3N-03005",
+    "case_id": "4aea8456-3e8b-496d-a766-66b49be7cb15",
+    "demographic_id": "54634dac-19c2-4d78-b25a-43f7f05c67e8",
+    "pdc_case_ids": [
+      "70eaedcb-0537-4122-b8f5-2d91d3fce5b2"
+    ],
+    "index_date": "Diagnosis",
+    "days_to_death": 0,
+    "pdc_days_to_death": 0,
+    "decision": "hold",
+    "review_note": "Day-zero death conflicts with follow-up on day 857.",
+    "diagnosis_last_follow_up": 0,
+    "later_follow_up_ids": [
+      "22a8c5e9-20c2-484e-81c6-553773f1a1b4"
+    ],
+    "later_follow_up_days": [
+      857
+    ],
+    "matching_follow_up_ids": [
+      "81519920-7885-4267-88d4-07857b8efecb",
+      "bba7371f-e4ce-4f7d-adcd-1462a0278f42",
+      "fd8c2711-bf54-4aea-9768-24351d2d60e1"
+    ]
+  },
+  {
+    "dataset": "CPTAC-CCRCC",
+    "subject": "C3N-02723",
+    "case_id": "a3cdc93f-ec3a-44a5-8e99-d7fc6c8cdc60",
+    "demographic_id": "a75e96d6-ace6-4e9a-b914-3f37ad139071",
+    "pdc_case_ids": [
+      "b9a07a90-78e8-439e-96fb-8c1201042e6f"
+    ],
+    "index_date": "Diagnosis",
+    "days_to_death": -6,
+    "pdc_days_to_death": -6,
+    "decision": "hold",
+    "review_note": "Death precedes the diagnosis index.",
+    "diagnosis_last_follow_up": -6,
+    "matching_follow_up_ids": [
+      "67bdbd78-9e87-4d61-90a8-6db2686abeff",
+      "d7032212-ca6c-4ab8-bf7b-b032be85c451"
+    ]
   }
 ]

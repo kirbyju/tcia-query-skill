@@ -4820,6 +4820,14 @@ def apply_cptac_vital_status(conn: sqlite3.Connection, cases: list[dict] | None)
 CPTAC_DEATH_INTERVALS = CPTAC_VITAL_STATUS.with_name("cptac-death-intervals.json")
 
 
+def held_cptac_intervals() -> dict[str, dict]:
+    return {
+        f"{normalize_name(item['dataset'])}:{normalize_subject(item['subject'])}": item
+        for item in json.loads(CPTAC_DEATH_INTERVALS.read_text())
+        if item.get("decision") == "hold"
+    }
+
+
 def apply_cptac_death_intervals(conn: sqlite3.Connection, cases: list[dict] | None) -> int:
     """Promote only reviewed demographic days to death, never a follow-up interval."""
     decisions = json.loads(CPTAC_DEATH_INTERVALS.read_text())
@@ -4829,9 +4837,12 @@ def apply_cptac_death_intervals(conn: sqlite3.Connection, cases: list[dict] | No
     for item in decisions:
         key = f"{normalize_name(item['dataset'])}:{normalize_subject(item['subject'])}"
         status = statuses.get(key)
+        decision = item.get("decision", "use")
         days = item["days_to_death"]
         if (key in seen or status is None or status["action"] != "use_demographic"
-                or status["gdc"] != "Dead" or type(days) is not int or days < 0
+                or status["gdc"] != "Dead" or type(days) is not int
+                or decision not in {"use", "hold"} or (decision == "use" and days < 0)
+                or (decision == "hold" and not item.get("review_note"))
                 or item["index_date"] != "Diagnosis" or item["pdc_days_to_death"] != days
                 or item["demographic_id"] != status["demographic"]
                 or item["case_id"] != status["gdc_case"]
@@ -4856,7 +4867,8 @@ def apply_cptac_death_intervals(conn: sqlite3.Connection, cases: list[dict] | No
                     or demo.get("demographic_id") != item["demographic_id"]
                     or demo.get("days_to_death") != days):
                 raise ValueError(f"Changed GDC death interval for {key}")
-        selected.setdefault(item["dataset"], []).append((item, owner[0]))
+        if decision == "use":
+            selected.setdefault(item["dataset"], []).append((item, owner[0]))
     for title, records in selected.items():
         source = f"gdc-cptac-death-interval:{normalize_name(title)}"
         payload = json_dumps(sorted((r for r, _ in records), key=json_dumps)).encode()
@@ -9031,6 +9043,22 @@ def materialize_clinical_qc(conn: sqlite3.Connection) -> dict[str, int]:
             },
         )
 
+    for key, evidence in held_cptac_intervals().items():
+        status = conn.execute(
+            """SELECT * FROM clinical_facts WHERE subject_key=? AND concept='vital_status'
+               AND source_kind='gdc_cptac_vital_status' AND value_normalized='dead'
+               AND qc_excluded=0""", (key,),
+        ).fetchone()
+        if status:
+            insert_qc_finding(
+                conn, rule_id="held_cptac_death_interval", severity="warning",
+                disposition="accepted_skip", short_title=status["short_title"],
+                subject_id=status["subject_id"], subject_key=key, source_id=status["source_id"],
+                source_row_id=status["source_row_id"], concept="days_to_death", unit="days",
+                original_value=str(evidence["days_to_death"]), message=evidence["review_note"],
+                provenance=evidence,
+            )
+
     for fact in conn.execute(
         "SELECT * FROM clinical_facts WHERE source_kind='gdc_cptac_death_interval'"
     ):
@@ -9064,6 +9092,7 @@ def materialize_subjects(
     pending = set(reviewed)
     site_decisions = json.loads(SITE_DECISIONS.read_text())
     status_evidence = cptac_status_evidence()
+    held_intervals = held_cptac_intervals()
     conn.execute("DELETE FROM clinical_subjects")
     display_values = canonical_display_map(conn)
     cursor = conn.execute(
@@ -9115,6 +9144,8 @@ def materialize_subjects(
             if not site_decision and concept == "primary_site" and primary_site_on_hold(concept_facts):
                 continue
             if concept in NON_SUBJECT_SUMMARY_CONCEPTS:
+                continue
+            if concept == "days_to_death" and subject_key in held_intervals:
                 continue
             if concept == "days_to_death" and any(
                 fact["source_kind"] == "gdc_tcga_vital_status"

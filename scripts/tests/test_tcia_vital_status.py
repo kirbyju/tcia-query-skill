@@ -92,7 +92,7 @@ class VitalStatusTest(unittest.TestCase):
 
     def test_batch_approval_separates_status_from_interval_and_warning(self):
         self.add_subject("C3L-00455", "CPTAC-AML")
-        self.add_subject("C3N-00310", "CPTAC-CCRCC")
+        self.add_subject("C3N-01517", "CPTAC-GBM")
         self.assertEqual(c.apply_cptac_vital_status(self.db, None)["matched"], 3)
         self.assertEqual(c.apply_cptac_death_intervals(self.db, None), 2)
         c.materialize_clinical_qc(self.db)
@@ -100,7 +100,30 @@ class VitalStatusTest(unittest.TestCase):
         results = {r["subject_id"]: (r["vital_status"], r["days_to_death"])
                    for r in self.db.execute("SELECT * FROM clinical_subjects")}
         self.assertEqual(results["C3L-00455"], ("Dead", "521"))
-        self.assertEqual(results["C3N-00310"], ("Dead", None))
+        self.assertEqual(results["C3N-01517"], ("Dead", None))
         warnings = self.db.execute("SELECT subject_id FROM clinical_qc_findings "
                                    "WHERE rule_id='reviewed_cptac_death_interval'")
         self.assertEqual([r[0] for r in warnings], ["C3N-01645"])
+
+    def test_held_days_never_fall_back_and_approved_zero_is_preserved(self):
+        self.add_subject("C3L-04787", "CPTAC-CM")
+        self.add_subject("C3N-03005", "CPTAC-UCEC")
+        self.add_subject("C3N-02723", "CPTAC-CCRCC")
+        c.insert_row_and_facts(
+            self.db, source_id="cda:CPTAC-UCEC", source_kind="cda",
+            short_title="CPTAC-UCEC", subject_id="C3N-03005",
+            table_name="cda.observation", row_number=4, row={"days_to_death": 0},
+            facts=[("days_to_death", "0", "days_to_death", "days")],
+        )
+        c.apply_cptac_vital_status(self.db, None)
+        self.assertEqual(c.apply_cptac_death_intervals(self.db, None), 2)
+        c.materialize_clinical_qc(self.db)
+        c.materialize_subjects(self.db)
+        results = {r["subject_id"]: (r["vital_status"], r["days_to_death"])
+                   for r in self.db.execute("SELECT * FROM clinical_subjects")}
+        self.assertEqual(results["C3L-04787"], ("Dead", "0"))
+        self.assertEqual(results["C3N-03005"], ("Dead", None))
+        self.assertEqual(results["C3N-02723"], ("Dead", None))
+        held = self.db.execute("SELECT subject_id, original_value FROM clinical_qc_findings "
+                               "WHERE rule_id='held_cptac_death_interval'")
+        self.assertEqual(dict(held), {"C3N-03005": "0", "C3N-02723": "-6"})

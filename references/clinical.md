@@ -946,3 +946,10 @@ and death intervals independently. Leave unapproved intervals out of the
 demographic import. Only decisions with earlier conflicting evidence generate
 a historical discrepancy warning. Analysis results inherit the approved values
 through the existing collection and participant crosswalk.
+
+In the interval reference, an omitted decision means `use` for earlier approvals.
+A `hold` records the reported day and reason for exclusion. It keeps the
+participant's Dead status, suppresses fallback death intervals in the collection
+summary and records an accepted QC finding under `held_cptac_death_interval`.
+Negative values are allowed only as held evidence. A reviewed zero is a valid
+day and must remain distinct from a missing value.
