@@ -1023,3 +1023,14 @@ The 139 CTDC surgery and radiotherapy records preserve original site wording
 in `clinical_rows` under `ctdc_procedure`. Match by participant and procedure
 name for comparison. Repeated procedures may have different sites, so record
 IDs stay separate and no additional treatment facts are generated.
+
+### December stage additions
+
+The release-specific review keeps 489 CMB solid tumor stages as reported
+by CTDC without inferring a system, type, edition or assessment date.
+For 35 CPTAC-SAR participants, PDC identifies the stage as AJCC pathologic.
+The generic stage summary retains the reported label. Its resolved source
+and the underlying fact include a `stage_review` object with the upstream
+field, study or case, diagnosis identifier and disposition. Twelve CMB-MML
+observations remain available only as facts pending staging system
+clarification. These decisions are separate from earlier stage holds.

@@ -337,3 +337,56 @@ class CompetingAdditionTest(unittest.TestCase):
         self.items[1]["ctdc_procedures"][1]["record_id"] = "0"
         with self.assertRaisesRegex(ValueError, "Invalid CTDC procedure"):
             self.apply()
+
+
+class StageAdditionTest(unittest.TestCase):
+    def setUp(self):
+        self.db = c.init_db(Path(":memory:"), replace=False)
+        self.addCleanup(self.db.close)
+
+    def stage(self, title, source, field, disposition):
+        subject = c.normalize_name(title) + ":a"
+        sid = "cda:" + subject
+        c.insert_source(self.db, source_id=sid, source_kind="cda", short_title=title,
+                        source_signature_value="fixture")
+        c.insert_row_and_facts(
+            self.db, source_id=sid, source_kind="cda", short_title=title,
+            subject_id="A", table_name="cda.observation", row_number=1,
+            row=dict(data_source=source, diagnosis="Example", stage="Stage III"),
+            facts=[("stage", "Stage III", "stage", None)],
+        )
+        digest, _ = review._replacement_evidence(self.db, subject, "stage")
+        return dict(subject=subject, source=source, field=field, value="Stage III",
+                    study_or_case="case", diagnosis_id="dx", disposition=disposition,
+                    evidence_sha256=digest)
+
+    def test_stage_attribution_and_myeloma_hold(self):
+        items = [self.stage("CPTAC-SAR", "PDC", "ajcc_pathologic_stage", "approve"),
+                 self.stage("CMB-LCA", "CTDC", "stage_of_disease", "approve"),
+                 self.stage("CMB-MML", "CTDC", "stage_of_disease", "hold")]
+        self.db.execute("UPDATE clinical_rows SET row_number=42")
+        resolved = {}
+        self.assertEqual(review._review_stage_additions(self.db, items, resolved), 2)
+        c.materialize_subjects(self.db, resolved)
+        for item in items:
+            row = self.db.execute("SELECT * FROM clinical_subjects WHERE subject_key=?",
+                                  (item["subject"],)).fetchone()
+            sources = json.loads(row["resolved_sources_json"])
+            if item["disposition"] == "hold":
+                self.assertIsNone(row["stage"])
+                self.assertNotIn("stage", sources)
+            else:
+                self.assertEqual(row["stage"], item["value"])
+                self.assertEqual(sources["stage"]["stage_review"]["field"], item["field"])
+        self.assertEqual(self.db.execute("SELECT COUNT(*) FROM clinical_facts").fetchone()[0], 3)
+
+    def test_changed_diagnosis_blocks_replay(self):
+        item = self.stage("CMB-LCA", "CTDC", "stage_of_disease", "approve")
+        self.db.execute("UPDATE clinical_rows SET row_json=replace(row_json,'Example','Other')")
+        with self.assertRaisesRegex(ValueError, "Changed stage evidence"):
+            review._review_stage_additions(self.db, [item], {})
+
+    def test_generic_stage_cannot_be_called_pathologic(self):
+        item = self.stage("CMB-LCA", "CTDC", "ajcc_pathologic_stage", "approve")
+        with self.assertRaisesRegex(ValueError, "Invalid stage attribution"):
+            review._review_stage_additions(self.db, [item], {})

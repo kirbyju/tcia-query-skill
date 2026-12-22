@@ -253,6 +253,39 @@ def _review_replacements(conn, previous, decisions, resolutions, stable_id):
     return accepted, events, len(history)
 
 
+def _review_stage_additions(conn, items, resolutions):
+    approved = 0
+    for item in items:
+        subject = item["subject"]
+        key = subject, "stage"
+        digest, choices = _replacement_evidence(conn, *key)
+        value = item["value"]
+        if (key in resolutions or digest != item["evidence_sha256"]
+                or set(choices) != {value.casefold()}):
+            raise ValueError(f"Changed stage evidence for {subject}")
+        fact_id = choices[value.casefold()]
+        row = conn.execute(
+            """SELECT f.provenance_json, r.row_json FROM clinical_facts f
+               JOIN clinical_rows r USING(source_row_id) WHERE f.fact_id=?""", (fact_id,)
+        ).fetchone()
+        record = json.loads(row["row_json"])
+        field = {"PDC": "ajcc_pathologic_stage", "CTDC": "stage_of_disease"}.get(record["data_source"])
+        hold = subject.startswith("cmbmml:")
+        if (not field or item["field"] != field or item["source"] != record["data_source"]
+                or record["stage"] != value or not record.get("diagnosis")
+                or not item["study_or_case"] or not item["diagnosis_id"]
+                or item["disposition"] != ("hold" if hold else "approve")):
+            raise ValueError(f"Invalid stage attribution for {subject}")
+        provenance = json.loads(row["provenance_json"])
+        provenance["stage_review"] = {k: item[k] for k in
+                                      ("source", "field", "study_or_case", "diagnosis_id", "disposition")}
+        conn.execute("UPDATE clinical_facts SET provenance_json=? WHERE fact_id=?",
+                     (json.dumps(provenance, sort_keys=True, separators=(",", ":")), fact_id))
+        resolutions[key] = None if hold else (fact_id, value)
+        approved += int(not hold)
+    return approved
+
+
 def reviewed_resolutions(conn, previous_db, release_fingerprint, *, stable_id):
     raw = REFERENCE.read_bytes()
     review = json.loads(raw)
@@ -305,6 +338,7 @@ def reviewed_resolutions(conn, previous_db, release_fingerprint, *, stable_id):
                 raise ValueError(f"Changed competing CDA observations for {key}")
             resolutions[key] = None
             events += 1
+        approved += _review_stage_additions(conn, review.get("stage_additions", []), resolutions)
         approved += accepted
         historical += recovered
     finally:

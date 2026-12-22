@@ -9484,6 +9484,10 @@ def materialize_subjects(
                 "evidence_scope": winner["evidence_scope"],
                 "is_inferred": bool(winner["is_inferred"]),
             }
+            if concept == "stage" and reviewed_value is not None:
+                attribution = json.loads(winner["provenance_json"]).get("stage_review")
+                if attribution:
+                    resolved_sources[concept]["stage_review"] = attribution
         source_kinds = sorted({fact["source_kind"] for fact in facts})
         source_lineages = {fact["source_lineage"] for fact in facts}
         has_imaging = max(fact["has_imaging"] for fact in facts)
