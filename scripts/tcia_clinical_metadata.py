@@ -4350,6 +4350,9 @@ def apply_reviewed_primary_sites(conn: sqlite3.Connection, fingerprint: str) -> 
 PRIMARY_SITE_EVIDENCE = Path(__file__).resolve().parents[1] / "references/primary-site-evidence.csv"
 
 
+SITE_DECISIONS = PRIMARY_SITE_EVIDENCE.with_name("reviewed-primary-site-conflicts.json")
+
+
 def separate_observed_sites(conn: sqlite3.Connection) -> int:
     """Migrate reused CDA observations and specimen sites without changing source rows."""
     rows = conn.execute(
@@ -4391,6 +4394,7 @@ def apply_archive_primary_sites(conn: sqlite3.Connection) -> dict[str, int]:
     groups = {}
     seen = set()
     holds = 0
+    decisions = json.loads(SITE_DECISIONS.read_text())
     with PRIMARY_SITE_EVIDENCE.open(encoding="utf-8", newline="") as stream:
         for record in csv.DictReader(stream):
             title, subject = record["dataset"], record["subject_id"]
@@ -4409,7 +4413,7 @@ def apply_archive_primary_sites(conn: sqlite3.Connection) -> dict[str, int]:
             if decision == "hold":
                 if not gdc or not pdc or gdc == pdc:
                     raise ValueError(f"Invalid site hold for {key}")
-                holds += 1
+                holds += int(key not in decisions)
                 choices = [("gdc", gdc), ("pdc", pdc)]
             elif decision == "concordant diagnosis origin":
                 if not record["gdc_origin"] or record["gdc_origin"] != record["pdc_origin"]:
@@ -4463,6 +4467,20 @@ def apply_archive_primary_sites(conn: sqlite3.Connection) -> dict[str, int]:
             )
     return {"separated": migrated, "explicit_facts": sum(map(len, groups.values())),
             "held": holds, "subjects_without_reference": len(subjects.keys() - seen)}
+
+
+def reviewed_site_winner(conn, facts, decision):
+    """Require the same competing assertions, independent of row order and fact IDs."""
+    evidence = []
+    for fact in facts:
+        raw = conn.execute("SELECT row_json FROM clinical_rows WHERE source_row_id=?",
+                           (fact["source_row_id"],)).fetchone()[0]
+        evidence.append(dict(source_id=fact["source_id"], column=fact["original_column"],
+                             value=fact["value_text"], row_sha256=sha256_bytes(raw.encode())))
+    winners = [f for f in facts if f["source_id"] == decision["selected_source"]]
+    if len(winners) != 1 or sorted(evidence, key=json_dumps) != sorted(decision["evidence"], key=json_dumps):
+        raise ValueError(f"Changed reviewed primary site evidence for {facts[0]['subject_key']}")
+    return winners[0]
 
 
 def primary_site_on_hold(facts: list[sqlite3.Row]) -> bool:
@@ -8894,6 +8912,7 @@ def materialize_subjects(
 ) -> None:
     reviewed = reviewed or {}
     pending = set(reviewed)
+    site_decisions = json.loads(SITE_DECISIONS.read_text())
     conn.execute("DELETE FROM clinical_subjects")
     display_values = canonical_display_map(conn)
     cursor = conn.execute(
@@ -8941,7 +8960,8 @@ def materialize_subjects(
                 and concept != "study_age_at_imaging_years"
             ):
                 conflicts[concept] = list(distinct.values())
-            if concept == "primary_site" and primary_site_on_hold(concept_facts):
+            site_decision = site_decisions.get(subject_key) if concept == "primary_site" else None
+            if not site_decision and concept == "primary_site" and primary_site_on_hold(concept_facts):
                 continue
             if concept in NON_SUBJECT_SUMMARY_CONCEPTS:
                 continue
@@ -8960,6 +8980,8 @@ def materialize_subjects(
                 if winner is None:
                     raise ValueError(f"Missing eligible reviewed CDA fact for {subject_key}/{concept}")
                 pending.remove((subject_key, concept))
+            elif site_decision:
+                winner = reviewed_site_winner(conn, concept_facts, site_decision)
             elif concept in TYPED_STAGE_CONCEPTS:
                 winner = next(
                     (fact for fact in concept_facts if fact["source_kind"] in
@@ -10380,6 +10402,7 @@ def build(args: argparse.Namespace) -> None:
                         "relationships": manifest_scope["relationships"],
                     } if manifest_scope is not None else None),
                     file_sha256(PRIMARY_SITE_EVIDENCE),
+                    file_sha256(SITE_DECISIONS),
                     *([reviewed_cda_result] if reviewed_cda_result is not None else []),
                 ]
             )

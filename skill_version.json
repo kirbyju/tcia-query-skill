@@ -44,7 +44,7 @@
     "references/cda-december-2026-resolutions.json": "cdaa4bcb5b1c462b82b5dbeb34c8f4638c8a94366e3406484b0bf20e2d433dc0",
     "references/cda.md": "d25037e88f7c1dab966252c056885f29559b9e4382c22d2dafe369aebb077742",
     "references/clinical-only-inventory-review-2026-10-22.md": "c503034effafbe893fe296088aeab2add9839ca43abb7beb2b62f9d149667483",
-    "references/clinical.md": "0908f2e896d713bc29f959d00dc48ea5026e8988800cbae729c844ed5d03df72",
+    "references/clinical.md": "08bc11510707c3f8ef5fbcfbb7b5ee8b60f6dee0ed7f8e227eed0de701d6e094",
     "references/clinical_only_identity_repairs_v1.json": "9fd36d23e0c6e86b91576726b5fe9a757aade0660dce0e80faaea97f0e8139c3",
     "references/clinical_only_manual_qc_v1.json": "bc92098d826952ed298e76ec5e5db79161ad9a48c1a195421e06694925c681a1",
     "references/controlled-access.md": "86f3128e6d10814c73b76bc04cbd4b05c716a5c3f050cbfb4662928656e655ae",
@@ -86,6 +86,7 @@
     "references/publications.md": "efab94043f8b8eeb04d9d5609676db290e454d9a5272ef44ddb4b4382757d584",
     "references/remind_nrrd_inventory_v1.json": "c353fa040002663cd3048c61227c63b4e6b67f3daa99a6eee9c60e9676c9f381",
     "references/reviewed-participant-issue-dispositions.json": "6021e79ed521e141dd686ade51fac7f27d5b4293ec827ce0f3892413ae4d26f9",
+    "references/reviewed-primary-site-conflicts.json": "cee35c6b14785d80d7615b3fe850eaa283d9bb1b9641a5e61be5ef6bf07b7320",
     "references/reviewed_analysis_result_participants_v1.csv": "ecf66b68076676f43b18552d319b7eba3c923674362a8367b8d08f48148e7c7c",
     "references/reviewed_analysis_result_participants_v1.json": "3da97a4e4893dfc7c3b250d5b87c1f296b92454b3d60b090f741f7e152d820ff",
     "references/reviewed_analysis_result_source_collections_v1.csv": "e5c0942778e5397163a334192010a2c63e756e7d98b09a62c19ae9e1e72fad32",
@@ -125,7 +126,7 @@
     "scripts/tcia_artifact_model.py": "cb4eea89af7b679558aa13e93fbafafec4b615f28d85cc261f76a792ae294553",
     "scripts/tcia_aspera_gap_inventory.py": "534d0bceb774ecfe586c6ad0bcfdb83bd19e8fc574663febb1ef9c44cff3317c",
     "scripts/tcia_cda_reviewed_resolutions.py": "2e1619dcf053ff7dc2d21d1aa6db9749a62d705f2849feeb230d8f0de689e60b",
-    "scripts/tcia_clinical_metadata.py": "765dd1b438b720b51858a2ed5ab7c34c7765649587ec5483798dc6e35a38c949",
+    "scripts/tcia_clinical_metadata.py": "390d737298acd5426b990f1b05d6a788ce73ea679e0a010a4e5f1c5efcfd6823",
     "scripts/tcia_clinical_only_repairs.py": "de41d31357a8e3a7975379dd51af45ba224664a6a5357dda7595309e73deac98",
     "scripts/tcia_compact_research.py": "0cf46be9dabaac286a626c8cccd32af16400cf97f98d5835b63ac51237b69833",
     "scripts/tcia_controlled_access_metadata.py": "19e303b0fdba436596f9e12c007f03364691e3013290e635921007e8e3ae506e",
@@ -196,7 +197,7 @@
     "scripts/tests/test_tcia_release_review_queue.py": "b1784c4c8f04e130736c9324c2dbc4d7f6c340be646d2d9ae7a63d6c2817e53b",
     "scripts/tests/test_tcia_release_workflow_contract.py": "8fb1474215b1209356eeb126aec2e70bdfe05c27481baef5d39a9b82ebbfb830",
     "scripts/tests/test_tcia_reviewed_identity.py": "0f8e0ae4285645b2d316e8cbeb822d94a4dcdbc06dd4932bed6f9365a8d78a07",
-    "scripts/tests/test_tcia_reviewed_primary_sites.py": "c66b7d5fa7c41b249fc3ae00dccf520a56a457f9e06ebc4e9c2e2b52565ea139",
+    "scripts/tests/test_tcia_reviewed_primary_sites.py": "d4f73b2f6d5548a1e3ae1fedceb15247d852ae592cd6b8d7be241081cb1983c2",
     "scripts/tests/test_tcia_selective_release.py": "fbd09b3b84b016bc540e3d18ae1b121f8708ec770fef45dddd7732b2689f7b53",
     "scripts/tests/test_tcia_skill_version.py": "4e3deee4d08f065f67805d5fe782b1ffce22d5688be269e8a0492c3a42bb6b7f",
     "scripts/tests/test_tcia_snapshot.py": "d2ae614f2938ba58295d56f2d6f05fd0acbd3ff9577ac7ad9fa93a1cf63ef1f9",
@@ -207,6 +208,6 @@
     "scripts/tests/test_tcia_v2_staging.py": "e4c33f3dfd9b6d3ced7deecf8dc3fa6aa487737d42f90fe4522e39b40889bdf4"
   },
   "schema_version": 1,
-  "skill_version": "2026.12.22.2",
-  "updated_at_utc": "2026-12-22T17:49:13.698860+00:00"
+  "skill_version": "2026.12.22.3",
+  "updated_at_utc": "2026-12-22T18:15:27.976699+00:00"
 }

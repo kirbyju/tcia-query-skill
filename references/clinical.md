@@ -907,3 +907,10 @@ without an explicit match receive no site from observed anatomy. A changed IDC
 assertion that disagrees with the reviewed comparison stops the build. A
 review hold retains both facts in the conflict details and omits the resolved
 primary site. Recheck both source records before lifting a hold.
+
+The [approved primary-site resolutions](reviewed-primary-site-conflicts.json)
+supersede the initial holds in the comparison evidence. They select GDC for
+three TCGA-OV cases and the May 2024 TCIA workbook for HNSCC-01-0193. The
+builder checks both source rows and their field values before selecting the
+approved source. Row numbers and retrieval order do not affect the decision.
+Both assertions remain available in the clinical conflict details.

@@ -1,0 +1,70 @@
+{
+  "tcgaov:tcga-24-2290": {
+    "selected_source": "archive-site:gdc:tcgaov",
+    "evidence": [
+      {
+        "source_id": "archive-site:gdc:tcgaov",
+        "column": "primary_site",
+        "value": "Retroperitoneum and peritoneum",
+        "row_sha256": "215b3ce2b886ed191bb296b14e36c3aba6b3e0cefffca906de8aaaa5242a4d01"
+      },
+      {
+        "source_id": "archive-site:pdc:tcgaov",
+        "column": "primary_site",
+        "value": "Ovary",
+        "row_sha256": "6acfb722484ba412d02ec937c9ce9b7b24914ce5bd5a0ef10a2a0b86e1f9537e"
+      }
+    ]
+  },
+  "tcgaov:tcga-29-1766": {
+    "selected_source": "archive-site:gdc:tcgaov",
+    "evidence": [
+      {
+        "source_id": "archive-site:gdc:tcgaov",
+        "column": "primary_site",
+        "value": "Retroperitoneum and peritoneum",
+        "row_sha256": "5d684c6e2b6cf42d23363ceef7477c3dee030e0b18fcf54ca5a7299ad5bbef76"
+      },
+      {
+        "source_id": "archive-site:pdc:tcgaov",
+        "column": "primary_site",
+        "value": "Ovary",
+        "row_sha256": "b131130d89523d8ed4eecd2cfc0eb3ff78c2db74ea8ab8db7944ac9263ef9df4"
+      }
+    ]
+  },
+  "tcgaov:tcga-36-2529": {
+    "selected_source": "archive-site:gdc:tcgaov",
+    "evidence": [
+      {
+        "source_id": "archive-site:gdc:tcgaov",
+        "column": "primary_site",
+        "value": "Retroperitoneum and peritoneum",
+        "row_sha256": "0361ccddcb03353d65ee4bc0b9c1fb67080f752d6e289f2021c68e1f09d9f7dc"
+      },
+      {
+        "source_id": "archive-site:pdc:tcgaov",
+        "column": "primary_site",
+        "value": "Ovary",
+        "row_sha256": "3574093c47fbf937bfdf471a26872a7cc7fa7ebfc4ff74e9b8d6aa50a46e99a6"
+      }
+    ]
+  },
+  "hnscc:hnscc-01-0193": {
+    "selected_source": "tcia-download:hnscc:45823",
+    "evidence": [
+      {
+        "source_id": "tcia-download:hnscc:45787",
+        "column": "Cancer subsite of origin",
+        "value": "Tonsil",
+        "row_sha256": "d286469abb5817d09947757dfec99f1140aedd5e293bce295d61264c4bacbf73"
+      },
+      {
+        "source_id": "tcia-download:hnscc:45823",
+        "column": "Site",
+        "value": "Oral cavity",
+        "row_sha256": "85bdee8519ffca4ff2a462cf409d3539856ae893c900504771d1e7be90f1eeb8"
+      }
+    ]
+  }
+}

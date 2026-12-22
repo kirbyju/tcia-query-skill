@@ -112,12 +112,12 @@ class ArchiveSites(unittest.TestCase):
         self.add("CPTAC-HNSCC", "C3L-00977", "idc_clinical", "idc",
                  "primary_site", "Other and ill-defined sites")
         result = clinical.apply_archive_primary_sites(self.db)
-        self.assertEqual(result["held"], 1)
+        self.assertEqual(result["held"], 0)
         self.assertEqual(result["separated"], 4)
         self.assertEqual(clinical.apply_archive_primary_sites(self.db)["explicit_facts"], 0)
         clinical.materialize_subjects(self.db)
         values = dict(self.db.execute("SELECT subject_key,primary_site FROM clinical_subjects"))
-        self.assertIsNone(values["tcgaov:tcga-24-2290"])
+        self.assertEqual(values["tcgaov:tcga-24-2290"], "Retroperitoneum and peritoneum")
         self.assertIsNone(values["tcgaov:unmatched"])
         self.assertIsNone(values["other:c3l-00977"])
         self.assertEqual(values["cptachnscc:c3l-00977"],
@@ -132,7 +132,11 @@ class ArchiveSites(unittest.TestCase):
             self.add("AURORA-Metastatic-Breast-Multiomics", "a", "tcia_clinical_download",
                      "official", "Anatomic Site", value, sample)
         self.assertEqual(clinical.separate_observed_sites(self.db), 2)
-        clinical.materialize_subjects(self.db)
+        with self.assertRaisesRegex(ValueError, "Changed reviewed primary site"):
+            clinical.materialize_subjects(self.db)
+        with patch.object(clinical, "SITE_DECISIONS") as decisions:
+            decisions.read_text.return_value = "{}"
+            clinical.materialize_subjects(self.db)
         values = dict(self.db.execute("SELECT short_title,primary_site FROM clinical_subjects"))
         self.assertEqual(values["AURORA-Metastatic-Breast-Multiomics"], "Breast")
         self.assertIsNone(values["HNSCC"])
@@ -155,3 +159,18 @@ class ArchiveSites(unittest.TestCase):
                 for data in ([], [row, row], [dict(row, primary_site="Ovary")]):
                     with self.assertRaisesRegex(ValueError, "Changed or ambiguous"):
                         clinical.verify_cptac_site_reference(data)
+
+    def test_approved_site_evidence_is_order_independent_and_required(self):
+        for subject in ("TCGA-24-2290", "TCGA-29-1766", "TCGA-36-2529"):
+            self.add("TCGA-OV", subject, "cda", "cda.subject", "subject_id", "")
+        clinical.apply_archive_primary_sites(self.db)
+        self.db.execute("UPDATE clinical_rows SET row_number=10000-row_number")
+        clinical.materialize_subjects(self.db)
+        rows = list(self.db.execute("SELECT primary_site,conflicts_json FROM clinical_subjects"))
+        self.assertEqual(len(rows), 3)
+        for value, conflicts in rows:
+            self.assertEqual(value, "Retroperitoneum and peritoneum")
+            self.assertEqual(len(json.loads(conflicts)["primary_site"]), 2)
+        self.db.execute("UPDATE clinical_rows SET row_json='{}' WHERE source_id LIKE 'archive-site:pdc:%'")
+        with self.assertRaisesRegex(ValueError, "Changed reviewed primary site"):
+            clinical.materialize_subjects(self.db)
