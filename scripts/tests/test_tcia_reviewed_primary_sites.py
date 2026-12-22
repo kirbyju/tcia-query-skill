@@ -86,3 +86,72 @@ class PrimarySites(unittest.TestCase):
         self.assertEqual(before["primary_site", "blood"], "Blood")
         self.assertEqual(after["primary_site", "blood"], "Blood")
         self.assertEqual(after["primary_site", "lung"], before["primary_site", "lung"])
+
+
+class ArchiveSites(unittest.TestCase):
+    def setUp(self):
+        self.db = clinical.init_db(Path(":memory:"), replace=False)
+        self.addCleanup(self.db.close)
+
+    def add(self, title, subject, kind, table, column, value, sample=""):
+        source = f"{title}:{subject}:{column}:{value}"
+        clinical.insert_source(self.db, source_id=source, source_kind=kind,
+                               short_title=title, source_signature_value="test")
+        clinical.insert_row_and_facts(
+            self.db, source_id=source, source_kind=kind, short_title=title,
+            subject_id=subject, table_name=table, row_number=1,
+            row={column: value, "Sample Type": sample},
+            facts=[("primary_site", value, column, None)] if value else [],
+        )
+
+    def test_new_and_reused_sites(self):
+        for title, subject in [("TCGA-OV", "TCGA-24-2290"), ("TCGA-OV", "unmatched"),
+                               ("CPTAC-HNSCC", "C3L-00977"), ("OTHER", "C3L-00977")]:
+            self.add(title, subject, "cda", "cda.subject", "subject_id", "")
+            self.add(title, subject, "cda", "cda.observation", "observed_anatomic_site", "Liver")
+        self.add("CPTAC-HNSCC", "C3L-00977", "idc_clinical", "idc",
+                 "primary_site", "Other and ill-defined sites")
+        result = clinical.apply_archive_primary_sites(self.db)
+        self.assertEqual(result["held"], 1)
+        self.assertEqual(result["separated"], 4)
+        self.assertEqual(clinical.apply_archive_primary_sites(self.db)["explicit_facts"], 0)
+        clinical.materialize_subjects(self.db)
+        values = dict(self.db.execute("SELECT subject_key,primary_site FROM clinical_subjects"))
+        self.assertIsNone(values["tcgaov:tcga-24-2290"])
+        self.assertIsNone(values["tcgaov:unmatched"])
+        self.assertIsNone(values["other:c3l-00977"])
+        self.assertEqual(values["cptachnscc:c3l-00977"],
+                         "Other and ill-defined sites in lip, oral cavity and pharynx")
+        self.assertEqual(self.db.execute("SELECT count(*) FROM clinical_facts "
+                         "WHERE concept='observed_anatomic_site'").fetchone()[0], 4)
+
+    def test_tcia_conflict_and_specimen_roles(self):
+        for column, value in [("Site", "Oral cavity"), ("Cancer subsite of origin", "Tonsil")]:
+            self.add("HNSCC", "HNSCC-01-0193", "tcia_clinical_download", "official", column, value)
+        for sample, value in [("Primary", "Breast"), ("Metastasis", "Brain"), ("", "Liver")]:
+            self.add("AURORA-Metastatic-Breast-Multiomics", "a", "tcia_clinical_download",
+                     "official", "Anatomic Site", value, sample)
+        self.assertEqual(clinical.separate_observed_sites(self.db), 2)
+        clinical.materialize_subjects(self.db)
+        values = dict(self.db.execute("SELECT short_title,primary_site FROM clinical_subjects"))
+        self.assertEqual(values["AURORA-Metastatic-Breast-Multiomics"], "Breast")
+        self.assertIsNone(values["HNSCC"])
+
+    def test_unreviewed_disagreement_stops_build(self):
+        self.add("CPTAC-HNSCC", "C3L-00977", "cda", "cda.subject", "subject_id", "")
+        self.add("CPTAC-HNSCC", "C3L-00977", "idc_clinical", "idc", "primary_site", "Kidney")
+        with self.assertRaisesRegex(ValueError, "New explicit"):
+            clinical.apply_archive_primary_sites(self.db)
+
+    def test_live_cptac_comparison_rejects_changed_and_duplicate_records(self):
+        with tempfile.TemporaryDirectory() as root:
+            path = Path(root) / "test.csv"
+            path.write_text("dataset,subject_id,gdc_case_id,gdc_project,gdc_primary_site\n"
+                            "CPTAC-A,case-a,one,CPTAC-3,Breast\n")
+            row = dict(submitter_id="CASE-A", case_id="one", project={"project_id": "CPTAC-3"},
+                       primary_site=["BREAST"])
+            with patch.object(clinical, "PRIMARY_SITE_EVIDENCE", path):
+                self.assertEqual(clinical.verify_cptac_site_reference([row]), 1)
+                for data in ([], [row, row], [dict(row, primary_site="Ovary")]):
+                    with self.assertRaisesRegex(ValueError, "Changed or ambiguous"):
+                        clinical.verify_cptac_site_reference(data)

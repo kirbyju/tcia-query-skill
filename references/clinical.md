@@ -882,4 +882,28 @@ numbers. For these cases CTDC diagnosis `primary_disease_site` or PDC case
 `primary_site` supplies the summary. The original CDA `observed_anatomic_site`
 remains in clinical facts for observation-level queries. It may describe a
 sample, recurrence or metastasis. A changed observation or new competing
-direct source requires review. Unlisted cases retain the prior mapping.
+direct source requires review. The archive rules below cover the remaining cases.
+
+### Archive primary sites
+
+The clinical builder keeps CDA observed anatomy in searchable facts, separate
+from the primary site. It applies the same separation when reusing prior
+artifacts. AURORA sample locations contribute to primary site only when
+explicitly labeled Primary. Dataset labels remain marked as inferred wherever
+the existing fallback policy permits them.
+
+The [case evidence](primary-site-evidence.csv) records dataset-scoped matches
+to CTDC primary disease sites, GDC and PDC case primary sites, and IDC
+comparisons. The December 2026 comparison used CTDC diagnosis records from
+December 21 and GDC and PDC case lookups from December 22. Preserve the source
+IDs, raw labels and diagnosis origins when refreshing the evidence. Match the
+same project and submitter, compare all applicable providers, and retain
+multiple concordant PDC record IDs. A general region, episode-specific
+topography or observed anatomy does not by itself contradict a primary site.
+
+The build rechecks CPTAC GDC case identity and site online when official
+fetching is enabled. Other comparisons use the pinned evidence. New participants
+without an explicit match receive no site from observed anatomy. A changed IDC
+assertion that disagrees with the reviewed comparison stops the build. A
+review hold retains both facts in the conflict details and omits the resolved
+primary site. Recheck both source records before lifting a hold.

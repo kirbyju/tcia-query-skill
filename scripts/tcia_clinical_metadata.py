@@ -5,7 +5,7 @@ The database preserves source rows and resolves common patient-level concepts
 with this precedence:
 
     official TCIA clinical downloads > TCIA-linked external clinical sources
-    > GDC stage, site, vital status, or sex at birth for reviewed combinations
+    > reviewed GDC, PDC and CTDC clinical fields
     > IDC clinical tables > CDA > DICOM > single-label WordPress Collection
     inference
 
@@ -91,6 +91,7 @@ SOURCE_PRIORITIES = {
     "tcia_linked_external_clinical": 350,
     "ctdc_primary_site": 325,
     "pdc_primary_site": 325,
+    "gdc_primary_site": 325,
     "gdc_cptac_primary_site": 325,
     "gdc_tcga_primary_stage": 325,
     "gdc_tcga_vital_status": 325,
@@ -3121,7 +3122,7 @@ def copy_nonofficial_previous(
                      ('tcia_clinical_download',
                       'tcia_linked_external_clinical', 'idc_clinical',
                       'ctdc_primary_site', 'pdc_primary_site',
-                      'gdc_cptac_primary_site',
+                      'gdc_primary_site', 'gdc_cptac_primary_site',
                       'gdc_tcga_primary_stage',
                       'gdc_tcga_vital_status',
                       'gdc_tcga_kirc_sex_at_birth',
@@ -4344,6 +4345,163 @@ def apply_reviewed_primary_sites(conn: sqlite3.Connection, fingerprint: str) -> 
             )
     return {"subjects": len(seen), "observed_facts_separated": len(moves),
             "review_manifest_sha256": digest}
+
+
+PRIMARY_SITE_EVIDENCE = Path(__file__).resolve().parents[1] / "references/primary-site-evidence.csv"
+
+
+def separate_observed_sites(conn: sqlite3.Connection) -> int:
+    """Migrate reused CDA observations and specimen sites without changing source rows."""
+    rows = conn.execute(
+        """SELECT f.fact_id, f.source_row_id, f.value_normalized, f.original_column
+           FROM clinical_facts f JOIN clinical_rows r USING (source_row_id)
+           WHERE f.concept='primary_site' AND (
+              (f.source_kind='cda' AND f.original_column='observed_anatomic_site')
+              OR (f.source_kind='tcia_clinical_download'
+                  AND f.short_title='AURORA-Metastatic-Breast-Multiomics'
+                  AND f.original_column='Anatomic Site'
+                  AND lower(trim(coalesce(json_extract(r.row_json,'$."Sample Type"'),'')))!='primary')
+           )"""
+    ).fetchall()
+    conn.executemany(
+        "UPDATE clinical_facts SET concept='observed_anatomic_site',fact_id=? WHERE fact_id=?",
+        ((stable_id(row_id, "observed_anatomic_site", value, column), old)
+         for old, row_id, value, column in rows),
+    )
+    return len(rows)
+
+
+def apply_archive_primary_sites(conn: sqlite3.Connection) -> dict[str, int]:
+    """Use explicit case fields on exact dataset and participant matches only."""
+    migrated = separate_observed_sites(conn)
+    subjects = {
+        row["subject_key"]: row for row in conn.execute(
+            """SELECT subject_key,short_title,subject_id,max(has_imaging) AS has_imaging
+               FROM clinical_rows WHERE table_name='cda.subject'
+               GROUP BY subject_key,short_title,subject_id"""
+        )
+    }
+    existing = {}
+    for key, kind, value in conn.execute(
+        """SELECT subject_key,source_kind,value_text FROM clinical_facts
+           WHERE concept='primary_site' AND qc_excluded=0 AND is_inferred=0
+             AND source_kind!='tcia_collection_subject_inheritance'"""
+    ):
+        existing.setdefault(key, set()).add((kind, value.casefold()))
+    groups = {}
+    seen = set()
+    holds = 0
+    with PRIMARY_SITE_EVIDENCE.open(encoding="utf-8", newline="") as stream:
+        for record in csv.DictReader(stream):
+            title, subject = record["dataset"], record["subject_id"]
+            key = f"{normalize_name(title)}:{normalize_subject(subject)}"
+            if key in seen:
+                raise ValueError(f"Duplicate site evidence for {key}")
+            seen.add(key)
+            target = subjects.get(key)
+            if target is None:
+                continue
+            if target["short_title"] != title or target["subject_id"].casefold() != subject.casefold():
+                raise ValueError(f"Ambiguous site identity for {key}")
+            gdc, pdc, ctdc = (record[field] for field in
+                              ("gdc_primary_site", "pdc_primary_site", "primary_disease_site"))
+            decision = record["decision"]
+            if decision == "hold":
+                if not gdc or not pdc or gdc == pdc:
+                    raise ValueError(f"Invalid site hold for {key}")
+                holds += 1
+                choices = [("gdc", gdc), ("pdc", pdc)]
+            elif decision == "concordant diagnosis origin":
+                if not record["gdc_origin"] or record["gdc_origin"] != record["pdc_origin"]:
+                    raise ValueError(f"Unconfirmed diagnosis origin for {key}")
+                choices = [("gdc", gdc)]
+            elif decision == "specific GDC site within PDC region":
+                if title != "CPTAC-HNSCC" or pdc != "Head and Neck":
+                    raise ValueError(f"Unexpected site hierarchy for {key}")
+                choices = [("gdc", gdc)]
+            elif decision == "direct" and len({v.casefold() for v in (gdc, pdc, ctdc) if v}) == 1:
+                choices = [("ctdc", ctdc)] if ctdc else [("gdc", gdc)] if gdc else [("pdc", pdc)]
+            else:
+                raise ValueError(f"Unreviewed site disagreement for {key}")
+            for provider, site in choices:
+                if not site or site.casefold() in {"unknown", "not reported", "not applicable"}:
+                    raise ValueError(f"Missing explicit site for {key}")
+                prior = existing.get(key, set())
+                if any(v != site.casefold() and not (
+                        kind == "idc_clinical" and v == record["idc_primary_site"].casefold()
+                        and decision == "specific GDC site within PDC region"
+                ) and not (decision == "hold" and kind in ("gdc_primary_site", "pdc_primary_site")
+                           and v in {gdc.casefold(), pdc.casefold()}) for kind, v in prior):
+                    raise ValueError(f"New explicit primary site conflict for {key}")
+                if any(v == site.casefold() for _, v in prior):
+                    continue
+                groups.setdefault((title, provider), []).append((record, site, target))
+
+    providers = {
+        "gdc": ("gdc.cases", GDC_CASES_URL, "primary_site"),
+        "pdc": ("pdc.case", "https://pdc.cancer.gov/graphql", "primary_site"),
+        "ctdc": ("ctdc.diagnosis", "https://clinical.datacommons.cancer.gov/", "primary_disease_site"),
+    }
+    for (title, provider), cases in groups.items():
+        table, url, field = providers[provider]
+        kind = f"{provider}_primary_site"
+        source = f"archive-site:{provider}:{normalize_name(title)}"
+        evidence = json_dumps([row for row, _, _ in cases]).encode()
+        signature = sha256_bytes(evidence)
+        insert_source(conn, source_id=source, source_kind=kind, short_title=title,
+                      source_url=url, source_signature_value=signature,
+                      artifact_sha256=signature, artifact_bytes=len(evidence),
+                      provenance={"match": "dataset_and_submitter_id", "field": field})
+        for index, (row, site, target) in enumerate(cases, 1):
+            insert_row_and_facts(
+                conn, source_id=source, source_kind=kind, short_title=title,
+                subject_id=target["subject_id"], table_name=table, row_number=index,
+                row={**row, field: site}, row_identity=stable_id(json_dumps(row)),
+                has_imaging=bool(target["has_imaging"]),
+                facts=[("primary_site", site, field, None)],
+                fact_provenance={"site_decision": row["decision"], "source_field": field},
+            )
+    return {"separated": migrated, "explicit_facts": sum(map(len, groups.values())),
+            "held": holds, "subjects_without_reference": len(subjects.keys() - seen)}
+
+
+def primary_site_on_hold(facts: list[sqlite3.Row]) -> bool:
+    # Retain both assertions in the conflict list. Never break a clinical tie by row ID.
+    if any(f["source_kind"] in {"gdc_primary_site", "pdc_primary_site"}
+           and json.loads(f["provenance_json"] or "{}").get("site_decision") == "hold"
+           for f in facts):
+        return True
+    return facts[0]["subject_key"] == "hnscc:hnscc-01-0193" and {
+        ("Site", "oral cavity"), ("Cancer subsite of origin", "tonsil")
+    }.issubset({(f["original_column"], f["value_text"].casefold()) for f in facts})
+
+
+def verify_cptac_site_reference(
+    cases: list[dict[str, Any]], active: set[tuple[str, str]] | None = None,
+) -> int:
+    """Retain the live CPTAC check independently of which observation sorts first."""
+    by_id = {}
+    for case in cases:
+        labels = case.get("primary_site") or []
+        if isinstance(labels, str):
+            labels = [labels]
+        sites = {clean_value(site).casefold() for site in labels if clean_value(site)}
+        by_id.setdefault(case["submitter_id"].casefold(), []).append(
+            (case["case_id"], case["project"]["project_id"], sites)
+        )
+    checked = 0
+    with PRIMARY_SITE_EVIDENCE.open(encoding="utf-8", newline="") as stream:
+        for item in csv.DictReader(stream):
+            if not item["dataset"].startswith("CPTAC-") or not item["gdc_case_id"]:
+                continue
+            if active is not None and (item["dataset"], item["subject_id"].casefold()) not in active:
+                continue
+            hits = by_id.get(item["subject_id"].casefold(), [])
+            expected = (item["gdc_case_id"], item["gdc_project"], {item["gdc_primary_site"].casefold()})
+            if hits != [expected]:
+                raise ValueError(f"Changed or ambiguous GDC primary site for {item['subject_id']}")
+            checked += 1
+    return checked
 
 
 def apply_cptac_gdc_primary_sites(
@@ -7806,7 +7964,7 @@ def harvest_cda_clinical(
                         ("primary_diagnosis", observation.get("diagnosis"), "diagnosis", None),
                         ("grade", observation.get("grade"), "grade", None),
                         ("morphology", observation.get("morphology"), "morphology", None),
-                        ("primary_site", observation.get("observed_anatomic_site"), "observed_anatomic_site", None),
+                        ("observed_anatomic_site", observation.get("observed_anatomic_site"), "observed_anatomic_site", None),
                         ("resection_anatomic_site", observation.get("resection_anatomic_site"), "resection_anatomic_site", None),
                         ("sex_at_birth", observation.get("sex"), "sex", None),
                         ("stage", observation.get("stage"), "stage", None),
@@ -8783,6 +8941,8 @@ def materialize_subjects(
                 and concept != "study_age_at_imaging_years"
             ):
                 conflicts[concept] = list(distinct.values())
+            if concept == "primary_site" and primary_site_on_hold(concept_facts):
+                continue
             if concept in NON_SUBJECT_SUMMARY_CONCEPTS:
                 continue
             if concept == "days_to_death" and any(
@@ -10046,9 +10206,18 @@ def build(args: argparse.Namespace) -> None:
         cda_result.get("release_summary", []),
     )
     if not args.no_fetch_official:
-        insert_meta(conn, "gdc_cptac_primary_site_result", apply_cptac_gdc_primary_sites(
-            conn, timeout=args.timeout, max_bytes=args.max_artifact_bytes,
-        ))
+        active_cptac = {
+            (title, subject.casefold()) for title, subject in conn.execute(
+                """SELECT short_title, subject_id FROM clinical_rows
+                   WHERE table_name='cda.subject' AND short_title LIKE 'CPTAC-%'"""
+            )
+        }
+        if active_cptac:
+            insert_meta(conn, "gdc_cptac_sites_checked", verify_cptac_site_reference(
+                fetch_gdc_project_cases(("CPTAC-2", "CPTAC-3"), "primary_site",
+                                        timeout=args.timeout, max_bytes=args.max_artifact_bytes),
+                active_cptac,
+            ))
         insert_meta(conn, "gdc_tcga_primary_stage_result", apply_tcga_primary_diagnosis_stages(
             conn, timeout=args.timeout, max_bytes=args.max_artifact_bytes,
         ))
@@ -10116,6 +10285,7 @@ def build(args: argparse.Namespace) -> None:
     site_review = apply_reviewed_primary_sites(conn, cda_result.get("release_fingerprint", ""))
     if site_review is not None:
         insert_meta(conn, "reviewed_primary_sites", site_review)
+    insert_meta(conn, "archive_primary_sites", apply_archive_primary_sites(conn))
     inference_result = apply_wordpress_dataset_inferences(conn, snapshot_db)
     ucsd_age_hold = carry_forward_ucsd_scan_ages(conn, previous_db)
     if ucsd_age_hold:
@@ -10174,6 +10344,7 @@ def build(args: argparse.Namespace) -> None:
         [
             "tcia_clinical_download",
             "tcia_linked_external_clinical",
+            "gdc_primary_site", "pdc_primary_site", "ctdc_primary_site",
             "idc_clinical",
             "cda",
             "dicom",
@@ -10208,6 +10379,7 @@ def build(args: argparse.Namespace) -> None:
                         "idc_version": manifest_scope["idc_version"],
                         "relationships": manifest_scope["relationships"],
                     } if manifest_scope is not None else None),
+                    file_sha256(PRIMARY_SITE_EVIDENCE),
                     *([reviewed_cda_result] if reviewed_cda_result is not None else []),
                 ]
             )
