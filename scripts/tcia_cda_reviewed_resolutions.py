@@ -96,6 +96,46 @@ def _recover_observation(conn, previous, decision, stable_id):
     return history_id
 
 
+def _retain_missing_ctdc_status(conn, previous, decision, stable_id):
+    """Retain the reviewed September observation only while December omits status."""
+    subject = decision["subject"]
+    value = decision["previous_value"]
+    source = "cda:" + subject.split(":")[0]
+    if (decision["concept"] != "vital_status" or value not in {"Alive", "Dead"}
+            or decision["historical_source_id"] != source
+            or decision["retained_evidence"]["value_normalized"] != value.casefold()):
+        raise ValueError(f"Invalid CTDC status decision for {subject}")
+    active = conn.execute(
+        """SELECT 1 FROM clinical_facts f JOIN clinical_rows r USING (source_row_id)
+           WHERE f.subject_key=? AND f.source_id=? AND f.source_kind='cda'
+             AND r.table_name='cda.observation'
+             AND json_extract(r.row_json, '$.data_source')='CTDC'
+             AND json_extract(r.row_json, '$.subject_id')=? LIMIT 1""",
+        (subject, source, decision["ctdc_subject_id"]),
+    ).fetchone()
+    competing = conn.execute(
+        """SELECT 1 FROM clinical_facts WHERE subject_key=? AND concept='vital_status'
+           AND source_kind!=? LIMIT 1""", (subject, HISTORY_KIND),
+    ).fetchone()
+    if not active or competing:
+        raise ValueError(f"Changed December CTDC status evidence for {subject}")
+    fact_id = _recover_observation(conn, previous, decision, stable_id)
+    retained = conn.execute(
+        """SELECT 1 FROM clinical_facts f JOIN clinical_rows r USING (source_row_id)
+           JOIN clinical_sources s ON s.source_id=f.source_id
+           WHERE f.fact_id=? AND f.source_kind=? AND f.source_id=?
+             AND s.source_date='2026-09-24' AND r.table_name='cda.observation'
+             AND json_extract(r.row_json, '$.data_source')='CTDC'
+             AND json_extract(r.row_json, '$.subject_id')=?
+             AND lower(json_extract(r.row_json, '$.vital_status'))=?""",
+        (fact_id, HISTORY_KIND, f"{HISTORY_KIND}:{source}", decision["ctdc_subject_id"],
+         value.casefold()),
+    ).fetchone()
+    if not retained:
+        raise ValueError(f"Unexpected historical CTDC status for {subject}")
+    return fact_id
+
+
 def reviewed_resolutions(conn, previous_db, release_fingerprint, *, stable_id):
     raw = REFERENCE.read_bytes()
     review = json.loads(raw)
@@ -112,14 +152,19 @@ def reviewed_resolutions(conn, previous_db, release_fingerprint, *, stable_id):
         historical = 0
         for decision in review["decisions"]:
             subject, concept = key = decision["subject"], decision["concept"]
+            if key in resolutions:
+                raise ValueError(f"Duplicate December CDA decision for {subject}/{concept}")
+            if decision["disposition"] == "retain_missing_ctdc_status":
+                retained_id = _retain_missing_ctdc_status(conn, previous, decision, stable_id)
+                resolutions[key] = (retained_id, decision["previous_value"])
+                historical += 1
+                continue
             candidates = decision["candidate_evidence"]
             if not candidates or not all(
                 _fact_matches(conn, subject, concept, item["fact_id"], item)
                 for item in candidates
             ):
                 raise ValueError(f"Changed December CDA candidate evidence for {subject}/{concept}")
-            if key in resolutions:
-                raise ValueError(f"Duplicate December CDA decision for {subject}/{concept}")
             if decision["disposition"] == "approve":
                 approved += 1
                 resolutions[key] = (candidates[0]["fact_id"], decision["candidate_value"])

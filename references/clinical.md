@@ -962,3 +962,15 @@ With no confirmed index, keep the number in the QC evidence only. Live GDC
 checks reject a changed GDC demographic or a new match for a PDC-only case.
 PDC evidence is pinned and requires a separate source refresh. No general
 single-repository precedence rule applies to unreviewed cases.
+
+### Missing CMB vital statuses in December 2026
+
+The December [review manifest](cda-december-2026-resolutions.json) retains
+102 September 24 CTDC vital-status observations under `cda_review_history`.
+The date identifies the extraction, not a new follow-up. The retained status
+describes the earlier observation only. A December status from any source,
+a missing CTDC participant link or a mismatch in the historical evidence
+blocks the decision. Each retained value requires its exact historical fact
+and source row from the predecessor or a prior replay. These decisions are
+scoped to the reviewed December CDA fingerprint and do not apply automatically
+to future releases.
