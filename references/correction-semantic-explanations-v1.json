@@ -2708,17 +2708,17 @@
       "approved_at": "2026-12-23T00:22:20+00:00",
       "rationale": "Reviewed December CDA facts, source-specific sites and outcomes, enrollment ages and retained historical evidence. Includes the existing IDC v26 inheritance and verified position-only provenance changes.",
       "evidence_id": "december-cda-review:1b456678e0a74ef91b3a9eec644ae156f18125609c8183cd87047fe4ce560307",
-      "evidence": "December disposition manifest 1b456678e0a74ef91b3a9eec644ae156f18125609c8183cd87047fe4ce560307. Baseline dc78af2d1ab3676620babba8c3b37bc10dc848482eab56ecb0b6804f552969c0. Local comparison 68c5cced633812e4ed4935bec44faf228287ac4650708c6c7351dfb4723d10e8.",
+      "evidence": "December disposition manifest 1b456678e0a74ef91b3a9eec644ae156f18125609c8183cd87047fe4ce560307. Baseline dc78af2d1ab3676620babba8c3b37bc10dc848482eab56ecb0b6804f552969c0. Local comparison 68c5cced633812e4ed4935bec44faf228287ac4650708c6c7351dfb4723d10e8. Hosted run 51343737014, report 0ffe3b89506c858bff48564b1d66c1e4a7a0d0d8d959a336cf27ab78c95a6732. Only display metadata, row numbers, null screening metadata and integral day formatting differ from the local replay.",
       "baseline_release_fingerprint": "dc78af2d1ab3676620babba8c3b37bc10dc848482eab56ecb0b6804f552969c0",
       "artifact": "clinical",
       "entity_table": "clinical_facts",
-      "change_count": 137104,
+      "change_count": 134576,
       "change_kind_counts": {
         "removed": 44532,
         "added": 71158,
-        "modified": 21414
+        "modified": 18886
       },
-      "changes_sha256": "32727e6678c2a6b6f8853a05125858d24222bd02e3f673189878c4c2d73b656d",
+      "changes_sha256": "e06b91ba03070f46ad7863bc711caf3d8d475493962026c680bc4ccfa76b0204",
       "negative_scope": [
         "No change to any other table or release baseline",
         "No unmatched value, source, participant, count or row hash",
@@ -2731,16 +2731,16 @@
       "approved_at": "2026-12-23T00:22:20+00:00",
       "rationale": "Reviewed December summary decisions including archive-wide primary sites, outcome corrections, event-only fields, historical holds and enrollment ages.",
       "evidence_id": "december-cda-review:1b456678e0a74ef91b3a9eec644ae156f18125609c8183cd87047fe4ce560307",
-      "evidence": "December disposition manifest 1b456678e0a74ef91b3a9eec644ae156f18125609c8183cd87047fe4ce560307. Baseline dc78af2d1ab3676620babba8c3b37bc10dc848482eab56ecb0b6804f552969c0. Local comparison 68c5cced633812e4ed4935bec44faf228287ac4650708c6c7351dfb4723d10e8.",
+      "evidence": "December disposition manifest 1b456678e0a74ef91b3a9eec644ae156f18125609c8183cd87047fe4ce560307. Baseline dc78af2d1ab3676620babba8c3b37bc10dc848482eab56ecb0b6804f552969c0. Local comparison 68c5cced633812e4ed4935bec44faf228287ac4650708c6c7351dfb4723d10e8. Hosted run 51343737014, report 0ffe3b89506c858bff48564b1d66c1e4a7a0d0d8d959a336cf27ab78c95a6732. Only integral day formatting differs from the local replay.",
       "baseline_release_fingerprint": "dc78af2d1ab3676620babba8c3b37bc10dc848482eab56ecb0b6804f552969c0",
       "artifact": "clinical",
       "entity_table": "clinical_subjects",
-      "change_count": 13356,
+      "change_count": 13370,
       "change_kind_counts": {
-        "modified": 13353,
+        "modified": 13367,
         "added": 3
       },
-      "changes_sha256": "2073f356f0c77d978f16ed1bfbda5cfa36f5d41fc3c0623fe9c4cfa60daa0042",
+      "changes_sha256": "65a7b295b62236b735ed81662082ad5f9dc1a1890731ad715c112bb4330271b9",
       "negative_scope": [
         "No change to any other table or release baseline",
         "No unmatched value, source, participant, count or row hash",

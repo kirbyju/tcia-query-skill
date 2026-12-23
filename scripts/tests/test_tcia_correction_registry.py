@@ -388,19 +388,19 @@ class CorrectionIdentityTests(unittest.TestCase):
         batches = payload["aggregate_explanation_batches"]
         self.assertEqual(payload["schema_version"], 4)
         self.assertEqual(len(batches), 140)
-        self.assertEqual(sum(batch["change_count"] for batch in batches), 2828027)
+        self.assertEqual(sum(batch["change_count"] for batch in batches), 2825513)
         by_id = {batch["batch_id"]: batch for batch in batches}
         facts = by_id["december-cda-clinical_facts-2026-12-22"]
         subjects = by_id["december-cda-clinical_subjects-2026-12-22"]
-        self.assertEqual(facts["change_kind_counts"], {"added": 71158, "removed": 44532, "modified": 21414})
-        self.assertEqual(subjects["change_kind_counts"], {"added": 3, "modified": 13353})
+        self.assertEqual(facts["change_kind_counts"], {"added": 71158, "removed": 44532, "modified": 18886})
+        self.assertEqual(subjects["change_kind_counts"], {"added": 3, "modified": 13367})
         self.assertEqual(
             facts["changes_sha256"],
-            "32727e6678c2a6b6f8853a05125858d24222bd02e3f673189878c4c2d73b656d",
+            "e06b91ba03070f46ad7863bc711caf3d8d475493962026c680bc4ccfa76b0204",
         )
         self.assertEqual(
             subjects["changes_sha256"],
-            "2073f356f0c77d978f16ed1bfbda5cfa36f5d41fc3c0623fe9c4cfa60daa0042",
+            "65a7b295b62236b735ed81662082ad5f9dc1a1890731ad715c112bb4330271b9",
         )
         self.assertEqual(
             by_id["pathdb-wordpress-canonical-alias-assets-2026-11-23"]["change_kind_counts"],
