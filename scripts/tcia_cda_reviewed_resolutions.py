@@ -253,6 +253,85 @@ def _review_replacements(conn, previous, decisions, resolutions, stable_id):
     return accepted, events, len(history)
 
 
+def _regimen_components(value):
+    # Normalize delimiters inside one reported regimen, never across events.
+    return tuple(sorted(part.strip() for part in value.replace(" + ", ",").split(",")))
+
+
+def _review_evidence_only(conn, previous, review, resolutions, stable_id):
+    """Keep prior labels as dated evidence without contributing summary candidates."""
+    history = set()
+    seen = set()
+    for item in review.get("evidence_only", []):
+        subject, concept = key = item["subject"], item["concept"]
+        digest, choices = _replacement_evidence(conn, *key)
+        if key in seen or key in resolutions or digest != item["evidence_sha256"]:
+            raise ValueError(f"Changed December evidence for {key}")
+        seen.add(key)
+        if concept == "observed_anatomic_site":
+            if set(choices) != {"colon", "intestine"} or item["summary"]:
+                raise ValueError(f"Changed site evidence for {subject}")
+            continue
+        value = item["summary"]
+        if (concept not in {"primary_diagnosis", "therapeutic_agent", "treatment_type"}
+                or value.casefold() not in choices):
+            raise ValueError(f"Changed evidence-only summary for {key}")
+        resolutions[key] = choices[value.casefold()], value
+        if item["group"] == "regimen formatting":
+            current = {_regimen_components(label) for label in choices}
+            if (concept != "therapeutic_agent" or not item.get("format_only")
+                    or any(_regimen_components(label) not in current for label in item["format_only"])):
+                raise ValueError(f"Invalid regimen decision for {subject}")
+            continue
+        if not item.get("history"):
+            raise ValueError(f"Missing September evidence for {key}")
+        for evidence in item["history"]:
+            if evidence["value_normalized"] in choices:
+                raise ValueError(f"Retained label is current for {key}")
+            record = dict(item, retained_evidence=evidence)
+            fact_id = _recover_observation(conn, previous, record, stable_id)
+            row = conn.execute(
+                """SELECT f.provenance_json, s.source_date, f.source_kind
+                   FROM clinical_facts f JOIN clinical_sources s USING(source_id)
+                   WHERE f.fact_id=?""", (fact_id,)
+            ).fetchone()
+            if row["source_kind"] != HISTORY_KIND or row["source_date"] != "2026-09-24":
+                raise ValueError(f"Unexpected evidence history for {key}")
+            provenance = json.loads(row["provenance_json"])
+            provenance["evidence_only"] = item["group"]
+            conn.execute("UPDATE clinical_facts SET provenance_json=? WHERE fact_id=?",
+                         (json.dumps(provenance, sort_keys=True), fact_id))
+            history.add(fact_id)
+    return len(seen), len(history)
+
+
+def _hold_competing_stages(conn, items, resolutions):
+    for item in items:
+        key = item["subject"], "stage"
+        digest, _ = _replacement_evidence(conn, *key)
+        if key in resolutions or digest != item["evidence_sha256"]:
+            raise ValueError(f"Changed stage conflict for {key}")
+        rows = conn.execute(
+            """SELECT f.fact_id, f.value_resolved, r.row_json, f.provenance_json
+               FROM clinical_facts f JOIN clinical_rows r USING(source_row_id)
+               WHERE f.subject_key=? AND f.concept=? AND f.source_kind='cda' AND f.qc_excluded=0""",
+            key,
+        ).fetchall()
+        sources = {json.loads(r["row_json"])["data_source"]: r for r in rows}
+        if (len(rows) != 2 or set(sources) != {"GDC", "PDC"}
+                or item["GDC_pathologic_stage"] == item["PDC_pathologic_stage"]
+                or any(not item[s + "_case"] or sources[s]["value_resolved"] !=
+                       item[s + "_pathologic_stage"] for s in sources)):
+            raise ValueError(f"Invalid stage conflict for {key}")
+        for source, row in sources.items():
+            provenance = json.loads(row["provenance_json"])
+            provenance["stage_review"] = dict(item, source=source, disposition="hold",
+                                               field="ajcc_pathologic_stage")
+            conn.execute("UPDATE clinical_facts SET provenance_json=? WHERE fact_id=?",
+                         (json.dumps(provenance, sort_keys=True), row["fact_id"]))
+        resolutions[key] = sources["GDC"]["fact_id"], item["GDC_pathologic_stage"]
+
+
 def _review_single_additions(conn, items, resolutions):
     """Bind each decision to the complete unordered observation set."""
     allowed = {
@@ -407,13 +486,20 @@ def reviewed_resolutions(conn, previous_db, release_fingerprint, *, stable_id):
         )
         events += single_events
         approved += accepted + single_approved
-        historical += recovered
+        evidence_count, archived = _review_evidence_only(
+            conn, previous, review, resolutions, stable_id
+        )
+        _hold_competing_stages(conn, review.get("stage_conflict_holds", []), resolutions)
+        historical += recovered + archived
     finally:
         if previous is not None:
             previous.close()
     return resolutions, {
         "approved": approved,
-        "held": len(resolutions) - approved - events,
+        "held": len(resolutions) - approved - events - sum(
+            x["concept"] != "observed_anatomic_site" for x in review.get("evidence_only", [])
+        ),
+        "evidence_only": evidence_count,
         "event_only": events,
         "historical_observations": historical,
         "historical_treatment_rows": treatment_rows,

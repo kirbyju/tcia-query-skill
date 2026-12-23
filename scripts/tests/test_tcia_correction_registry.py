@@ -387,14 +387,20 @@ class CorrectionIdentityTests(unittest.TestCase):
         payload = json.loads(source.read_text())
         batches = payload["aggregate_explanation_batches"]
         self.assertEqual(payload["schema_version"], 4)
-        self.assertEqual(len(batches), 139)
-        self.assertEqual(sum(batch["change_count"] for batch in batches), 2694993)
+        self.assertEqual(len(batches), 140)
+        self.assertEqual(sum(batch["change_count"] for batch in batches), 2828027)
         by_id = {batch["batch_id"]: batch for batch in batches}
-        inheritance_batch = by_id["idc-v26-clinical-inheritance-provenance-2026-12-18"]
-        self.assertEqual(inheritance_batch["change_kind_counts"], {"modified": 17426})
+        facts = by_id["december-cda-clinical_facts-2026-12-22"]
+        subjects = by_id["december-cda-clinical_subjects-2026-12-22"]
+        self.assertEqual(facts["change_kind_counts"], {"added": 71158, "removed": 44532, "modified": 21414})
+        self.assertEqual(subjects["change_kind_counts"], {"added": 3, "modified": 13353})
         self.assertEqual(
-            inheritance_batch["changes_sha256"],
-            "5929875e10d1e4c7d01dcf20328070bd404503237260af306663ea722e7e0ead",
+            facts["changes_sha256"],
+            "32727e6678c2a6b6f8853a05125858d24222bd02e3f673189878c4c2d73b656d",
+        )
+        self.assertEqual(
+            subjects["changes_sha256"],
+            "2073f356f0c77d978f16ed1bfbda5cfa36f5d41fc3c0623fe9c4cfa60daa0042",
         )
         self.assertEqual(
             by_id["pathdb-wordpress-canonical-alias-assets-2026-11-23"]["change_kind_counts"],

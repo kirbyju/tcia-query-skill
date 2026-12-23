@@ -505,3 +505,66 @@ class SingleAdditionTest(unittest.TestCase):
     def test_gender_cannot_be_promoted(self):
         with self.assertRaisesRegex(ValueError, "Changed single"):
             review._review_single_additions(self.db, [self.add("sex_at_birth", "Male", "approve")], {})
+
+
+class EvidenceOnlyReviewTest(unittest.TestCase):
+    def setUp(self):
+        self.db = c.init_db(Path(":memory:"), replace=False)
+        self.addCleanup(self.db.close)
+        c.insert_source(self.db, source_id="cda:cm", source_kind="cda", short_title="CM",
+                        source_signature_value="fixture")
+
+    def add(self, source, field, value, number):
+        c.insert_row_and_facts(
+            self.db, source_id="cda:cm", source_kind="cda", short_title="CM",
+            subject_id="A", table_name="cda.observation", row_number=number,
+            row=dict(data_source=source, **{field: value}), facts=[(field, value, field, None)],
+        )
+        return review._replacement_evidence(self.db, "cm:a", field)[0]
+
+    def test_stage_hold_selects_source_and_keeps_both(self):
+        self.add("PDC", "stage", "Stage IIIB", 1)
+        digest = self.add("GDC", "stage", "Stage IB", 2)
+        hold = dict(subject="cm:a", evidence_sha256=digest, GDC_case="g", PDC_case="p",
+                    GDC_pathologic_stage="Stage IB", PDC_pathologic_stage="Stage IIIB")
+        self.db.execute("UPDATE clinical_rows SET row_number=10-row_number")
+        resolutions = {}
+        review._hold_competing_stages(self.db, [hold], resolutions)
+        c.materialize_subjects(self.db, resolutions)
+        row = self.db.execute("SELECT * FROM clinical_subjects").fetchone()
+        self.assertEqual(row["stage"], "Stage IB")
+        self.assertEqual(json.loads(row["resolved_sources_json"])["stage"]["stage_review"]["source"], "GDC")
+        self.assertEqual(len(json.loads(row["conflicts_json"])["stage"]), 2)
+        with self.assertRaisesRegex(ValueError, "Invalid stage conflict"):
+            review._hold_competing_stages(self.db, [dict(hold, GDC_pathologic_stage="Stage I")], {})
+
+    def test_false_site_loss_requires_both_labels(self):
+        field = "observed_anatomic_site"
+        self.add("GDC", field, "colon", 1)
+        digest = self.add("GC", field, "intestine", 2)
+        item = dict(subject="cm:a", concept=field, summary="", evidence_sha256=digest)
+        manifest = {"evidence_only": [item]}
+        resolved = {}
+        self.assertEqual(review._review_evidence_only(self.db, None, manifest, resolved, c.stable_id), (1, 0))
+        self.assertEqual(resolved, {})
+        self.db.execute("DELETE FROM clinical_facts WHERE value_text='colon'")
+        with self.assertRaisesRegex(ValueError, "Changed December evidence"):
+            review._review_evidence_only(self.db, None, manifest, {}, c.stable_id)
+
+    def test_current_value_cannot_be_archived(self):
+        digest = self.add("IDC", "primary_diagnosis", "AML", 1)
+        item = dict(subject="cm:a", concept="primary_diagnosis", summary="AML",
+                    evidence_sha256=digest, group="IDC diagnosis", history=[dict(value_normalized="aml")])
+        with self.assertRaisesRegex(ValueError, "Retained label is current"):
+            review._review_evidence_only(self.db, None, {"evidence_only": [item]}, {}, c.stable_id)
+
+    def test_formatting_exception_preserves_combination_membership(self):
+        digest = self.add("CTDC", "therapeutic_agent", "A, B", 1)
+        item = dict(subject="cm:a", concept="therapeutic_agent", summary="A, B",
+                    evidence_sha256=digest, group="regimen formatting", format_only=["b + a"])
+        manifest = {"evidence_only": [item]}
+        self.assertEqual(review._review_evidence_only(self.db, None, manifest, {}, c.stable_id), (1, 0))
+        for labels in (["a + c"], ["a", "b"], ["a + b + b"]):
+            item["format_only"] = labels
+            with self.assertRaisesRegex(ValueError, "Invalid regimen"):
+                review._review_evidence_only(self.db, None, manifest, {}, c.stable_id)

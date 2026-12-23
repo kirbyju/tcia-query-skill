@@ -1060,3 +1060,14 @@ source details. Accepted summaries also expose this object in resolved sources.
 It preserves grade codes and the individual race categories. For MSB-08642,
 use the CTDC procedure site Ileum. The original CDA ilium mapping is flagged
 as disputed in fact provenance and excluded from the participant summary.
+
+### December evidence-only review
+
+The reviewed snapshot retains 322 September facts as dated history for 179
+diagnoses and 72 treatment fields. These records carry an `evidence_only`
+provenance marker and cannot supply a participant summary or conflict.
+The four unchanged regimen component sets and four unchanged site sets
+require no duplicate facts. The review checks linked content independently
+of row position. Each of seven additional CPTAC-CM holds binds both primary
+AJCC pathologic stage observations and retains GDC in the summary, with
+the competing PDC stage and case identifiers in `stage_review`.
