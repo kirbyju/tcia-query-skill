@@ -1034,3 +1034,14 @@ and the underlying fact include a `stage_review` object with the upstream
 field, study or case, diagnosis identifier and disposition. Twelve CMB-MML
 observations remain available only as facts pending staging system
 clarification. These decisions are separate from earlier stage holds.
+
+### CMB observation years
+
+CMB radiology dates are relative to registration anchored on January 1,
+1960. The December manifest records IDC v26 study years by participant
+and imaging context. Keep a normalized radiology year or competing years
+on the observations only, without selecting a fallback year. The 325
+reviewed summaries include 31 new and 294 previous values. The 212 single
+slide-only summaries remain unchanged. This check uses reviewed modality
+evidence and the CDA release fingerprint, with no global year cutoff.
+See [TCIA date handling](https://www.cancerimagingarchive.net/collection/cmb-lca/).

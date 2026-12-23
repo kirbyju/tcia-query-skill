@@ -390,3 +390,55 @@ class StageAdditionTest(unittest.TestCase):
         item = self.stage("CMB-LCA", "CTDC", "ajcc_pathologic_stage", "approve")
         with self.assertRaisesRegex(ValueError, "Invalid stage attribution"):
             review._review_stage_additions(self.db, [item], {})
+
+
+class CmbObservationYearTest(unittest.TestCase):
+    def setUp(self):
+        self.db = c.init_db(Path(":memory:"), replace=False)
+        self.addCleanup(self.db.close)
+        c.insert_source(self.db, source_id="cda:cmblca", source_kind="cda", short_title="CMB-LCA",
+                        source_signature_value="fixture")
+
+    def decision(self, radiology, slides, source="IDC"):
+        field = "year_of_observation"
+        for number, year in enumerate(radiology + slides, 1):
+            c.insert_row_and_facts(
+                self.db, source_id="cda:cmblca", source_kind="cda", short_title="CMB-LCA",
+                subject_id="A", table_name="cda.observation", row_number=number,
+                row=dict(data_source=source, year_of_observation=year),
+                facts=[(field, year, field, "year")],
+            )
+        digest, _ = review._replacement_evidence(self.db, "cmblca:a", field)
+        return dict(subject="cmblca:a", evidence_sha256=digest,
+                    radiology_years=radiology, slide_years=slides)
+
+    def test_mixed_years_have_no_fallback(self):
+        item = self.decision(["1959"], ["2024"])
+        self.db.execute("UPDATE clinical_rows SET row_number=10-row_number")
+        resolved = {}
+        self.assertEqual(review._review_cmb_years(self.db, [item], resolved), 1)
+        c.materialize_subjects(self.db, resolved)
+        row = self.db.execute("SELECT * FROM clinical_subjects").fetchone()
+        for column in ["resolved_values_json", "resolved_sources_json"]:
+            self.assertNotIn("year_of_observation", json.loads(row[column]))
+        self.assertEqual(self.db.execute("SELECT count(*) FROM clinical_facts").fetchone()[0], 2)
+
+    def test_single_radiology_year(self):
+        resolved = {}
+        review._review_cmb_years(self.db, [self.decision(["1959"], [])], resolved)
+        self.assertEqual(resolved, {("cmblca:a", "year_of_observation"): None})
+
+    def test_slide_years_require_competition(self):
+        item = self.decision([], ["2023", "2025"])
+        self.assertEqual(review._review_cmb_years(self.db, [item], {}), 1)
+        item["slide_years"].pop()
+        with self.assertRaisesRegex(ValueError, "Changed CMB"):
+            review._review_cmb_years(self.db, [item], {})
+
+    def test_single_slide_year_is_protected(self):
+        with self.assertRaisesRegex(ValueError, "Changed CMB"):
+            review._review_cmb_years(self.db, [self.decision([], ["2024"])], {})
+
+    def test_non_idc_date_blocked(self):
+        with self.assertRaisesRegex(ValueError, "Invalid IDC"):
+            review._review_cmb_years(self.db, [self.decision(["1959"], [], "CTDC")], {})

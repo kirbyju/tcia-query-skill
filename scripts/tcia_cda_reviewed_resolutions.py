@@ -253,6 +253,31 @@ def _review_replacements(conn, previous, decisions, resolutions, stable_id):
     return accepted, events, len(history)
 
 
+def _review_cmb_years(conn, items, resolutions):
+    """Keep normalized radiology dates and competing years on their IDC observations."""
+    for item in items:
+        subject = item["subject"]
+        key = subject, "year_of_observation"
+        digest, choices = _replacement_evidence(conn, *key)
+        radiology = set(item["radiology_years"])
+        slides = set(item["slide_years"])
+        if (key in resolutions or not subject.startswith("cmb") or not choices
+                or digest != item["evidence_sha256"] or set(choices) != radiology | slides
+                or (not radiology and len(choices) < 2)):
+            raise ValueError(f"Changed CMB year evidence for {subject}")
+        for row in conn.execute(
+            """SELECT r.row_json, r.table_name, f.unit FROM clinical_facts f
+               JOIN clinical_rows r USING(source_row_id)
+               WHERE f.subject_key=? AND f.concept=? AND f.qc_excluded=0 AND f.source_kind='cda'""",
+            key,
+        ):
+            if (row["table_name"] != "cda.observation" or row["unit"] != "year"
+                    or json.loads(row["row_json"])["data_source"] != "IDC"):
+                raise ValueError(f"Invalid IDC year source for {subject}")
+        resolutions[key] = None
+    return len(items)
+
+
 def _review_stage_additions(conn, items, resolutions):
     approved = 0
     for item in items:
@@ -338,6 +363,7 @@ def reviewed_resolutions(conn, previous_db, release_fingerprint, *, stable_id):
                 raise ValueError(f"Changed competing CDA observations for {key}")
             resolutions[key] = None
             events += 1
+        events += _review_cmb_years(conn, review.get("cmb_observation_years", []), resolutions)
         approved += _review_stage_additions(conn, review.get("stage_additions", []), resolutions)
         approved += accepted
         historical += recovered
