@@ -253,6 +253,43 @@ def _review_replacements(conn, previous, decisions, resolutions, stable_id):
     return accepted, events, len(history)
 
 
+def _review_single_additions(conn, items, resolutions):
+    """Bind each decision to the complete unordered observation set."""
+    allowed = {
+        "approve": {"species", "race", "ethnicity", "grade", "morphology"},
+        "hold": {"morphology", "sex_at_birth"},
+        "enrollment": {"age_at_observation"},
+        "event_only": {"therapeutic_agent", "treatment_type", "treatment_anatomic_site",
+                       "resection_anatomic_site"},
+    }
+    accepted = events = 0
+    for item in items:
+        subject, concept = key = item["subject"], item["concept"]
+        digest, choices = _replacement_evidence(conn, *key)
+        action, value = item["disposition"], item["value"]
+        if (key in resolutions or concept not in allowed.get(action, ())
+                or digest != item["evidence_sha256"] or set(choices) != {value.casefold()}):
+            raise ValueError(f"Changed single addition for {subject}/{concept}")
+        attribution = {k: v for k, v in item.items() if k not in
+                       {"subject", "concept", "evidence_sha256", "ctdc_procedures"}}
+        # Record the review on each supporting fact. Keep original CDA rows intact.
+        for row in conn.execute(
+            """SELECT fact_id, provenance_json FROM clinical_facts WHERE subject_key=?
+               AND concept=? AND source_kind='cda' AND qc_excluded=0""", key
+        ).fetchall():
+            provenance = json.loads(row["provenance_json"])
+            provenance["addition_review"] = attribution
+            conn.execute("UPDATE clinical_facts SET provenance_json=? WHERE fact_id=?",
+                         (json.dumps(provenance, sort_keys=True, separators=(",", ":")), row["fact_id"]))
+        if action == "approve":
+            resolutions[key] = choices[value.casefold()], value
+            accepted += 1
+        else:
+            resolutions[key] = None
+            events += int(action != "hold")
+    return accepted, events
+
+
 def _review_cmb_years(conn, items, resolutions):
     """Keep normalized radiology dates and competing years on their IDC observations."""
     for item in items:
@@ -365,7 +402,11 @@ def reviewed_resolutions(conn, previous_db, release_fingerprint, *, stable_id):
             events += 1
         events += _review_cmb_years(conn, review.get("cmb_observation_years", []), resolutions)
         approved += _review_stage_additions(conn, review.get("stage_additions", []), resolutions)
-        approved += accepted
+        single_approved, single_events = _review_single_additions(
+            conn, review.get("single_additions", []), resolutions
+        )
+        events += single_events
+        approved += accepted + single_approved
         historical += recovered
     finally:
         if previous is not None:

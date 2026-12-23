@@ -442,3 +442,66 @@ class CmbObservationYearTest(unittest.TestCase):
     def test_non_idc_date_blocked(self):
         with self.assertRaisesRegex(ValueError, "Invalid IDC"):
             review._review_cmb_years(self.db, [self.decision(["1959"], [], "CTDC")], {})
+
+
+class SingleAdditionTest(unittest.TestCase):
+    def setUp(self):
+        self.db = c.init_db(Path(":memory:"), replace=False)
+        self.addCleanup(self.db.close)
+        c.insert_source(self.db, source_id="cda:cmba", source_kind="cda", short_title="CMB-A",
+                        source_signature_value="fixture")
+
+    def add(self, field, value, action, number=1, **extra):
+        c.insert_row_and_facts(
+            self.db, source_id="cda:cmba", source_kind="cda", short_title="CMB-A",
+            subject_id="A", table_name="cda.observation", row_number=number,
+            row=dict(subject_id="cmb_a.A", data_source="CTDC", sex="male", **{field: value}),
+            facts=[(field, value, field, None)],
+        )
+        digest, _ = review._replacement_evidence(self.db, "cmba:a", field)
+        return dict(subject="cmba:a", concept=field, value=value, disposition=action,
+                    evidence_sha256=digest, **extra)
+
+    def test_accept_hold_and_preserve_disputed_site(self):
+        categories = ["Black or African American", "American Indian or Alaska Native"]
+        items = [self.add("race", "More than one race", "approve", categories=categories),
+                 self.add("sex_at_birth", "Male", "hold", 2),
+                 self.add("treatment_anatomic_site", "ilium", "event_only", 3,
+                          preferred_site="Ileum", mapping_status="disputed")]
+        self.db.execute("UPDATE clinical_rows SET row_number=10-row_number")
+        resolved = {}
+        self.assertEqual(review._review_single_additions(self.db, items, resolved), (1, 1))
+        c.materialize_subjects(self.db, resolved)
+        row = self.db.execute("SELECT * FROM clinical_subjects").fetchone()
+        self.assertEqual(json.loads(row["resolved_values_json"]), {"race": "More than one race"})
+        src = json.loads(row["resolved_sources_json"])
+        self.assertEqual(src["race"]["addition_review"]["categories"], categories)
+        fact = self.db.execute("SELECT * FROM clinical_facts WHERE concept='treatment_anatomic_site'").fetchone()
+        self.assertEqual(fact["value_text"], "ilium")
+        self.assertEqual(json.loads(fact["provenance_json"])["addition_review"]["preferred_site"], "Ileum")
+
+    def test_same_age_on_multiple_events_imported_once(self):
+        self.add("age_at_observation", "49", "enrollment")
+        item = self.add("age_at_observation", "49", "enrollment", 2, age_at_enrollment=49)
+        resolved = {}
+        self.assertEqual(review._review_single_additions(self.db, [item], resolved), (0, 1))
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "review.json"
+            path.write_text(json.dumps(dict(cda_release_fingerprint="fp", single_additions=[item])))
+            with patch.object(review, "REFERENCE", path):
+                self.assertEqual(c.apply_reviewed_ctdc_events(self.db, "fp", resolved), {"ctdc_enrollment": 1})
+        c.materialize_subjects(self.db, resolved)
+        row = self.db.execute("SELECT * FROM clinical_subjects").fetchone()
+        self.assertEqual(json.loads(row["resolved_values_json"]), {"age_at_enrollment_years": "49"})
+
+    def test_changed_evidence_or_duplicate_rejected(self):
+        item = self.add("grade", "G2", "approve")
+        with self.assertRaisesRegex(ValueError, "Changed single"):
+            review._review_single_additions(self.db, [item, item], {})
+        self.add("grade", "G3", "approve", 2)
+        with self.assertRaisesRegex(ValueError, "Changed single"):
+            review._review_single_additions(self.db, [item], {})
+
+    def test_gender_cannot_be_promoted(self):
+        with self.assertRaisesRegex(ValueError, "Changed single"):
+            review._review_single_additions(self.db, [self.add("sex_at_birth", "Male", "approve")], {})

@@ -4932,7 +4932,7 @@ def apply_reviewed_ctdc_events(conn, fingerprint, reviewed):
         return {}
     groups = {}
     seen = set()
-    for item in manifest.get("competing_additions", []):
+    for item in manifest.get("competing_additions", []) + manifest.get("single_additions", []):
         key, field = item["subject"], item["concept"]
         if field not in {"age_at_observation", "treatment_anatomic_site"}:
             continue
@@ -9484,6 +9484,10 @@ def materialize_subjects(
                 "evidence_scope": winner["evidence_scope"],
                 "is_inferred": bool(winner["is_inferred"]),
             }
+            if reviewed_value is not None:
+                review = json.loads(winner["provenance_json"]).get("addition_review")
+                if review:
+                    resolved_sources[concept]["addition_review"] = review
             if concept == "stage" and reviewed_value is not None:
                 attribution = json.loads(winner["provenance_json"]).get("stage_review")
                 if attribution:

@@ -1045,3 +1045,18 @@ reviewed summaries include 31 new and 294 previous values. The 212 single
 slide-only summaries remain unchanged. This check uses reviewed modality
 evidence and the CDA release fingerprint, with no global year cutoff.
 See [TCIA date handling](https://www.cancerimagingarchive.net/collection/cmb-lca/).
+
+### December CDA single-value additions
+
+The reviewed manifest binds 2,475 decisions to their unordered source
+records. It accepts 1,842 values and keeps 365 treatment and procedure
+fields on events. It holds 116 morphologies and 63 sex-at-birth fields.
+Another 89 generic observation ages stay on events, with explicit CTDC
+enrollment ages in years imported separately. This brings reviewed CTDC
+enrollment ages to 418 and original procedure records to 275.
+
+Fact provenance includes `addition_review` with the disposition and supporting
+source details. Accepted summaries also expose this object in resolved sources.
+It preserves grade codes and the individual race categories. For MSB-08642,
+use the CTDC procedure site Ileum. The original CDA ilium mapping is flagged
+as disputed in fact provenance and excluded from the participant summary.
