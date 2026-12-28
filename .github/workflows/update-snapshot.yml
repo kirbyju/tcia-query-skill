@@ -111,7 +111,16 @@ jobs:
               previous/release_verified
           fi
 
+      - name: Probe public TCIA sources from the build runner
+        timeout-minutes: 6
+        run: |
+          python scripts/tcia_source_preflight.py \
+            --previous-snapshot previous/tcia_snapshot.sqlite \
+            --out dist/tcia_source_preflight.json
+
       - name: Build snapshot
+        env:
+          TCIA_SNAPSHOT_EXTENDED_RETRIES: "1"
         run: |
           mkdir -p dist
           fallback_args=()
@@ -653,6 +662,7 @@ jobs:
           name: tcia-metadata-v2-diagnostics-${{ github.run_id }}-${{ github.run_attempt }}
           path: |
             dist/metadata_diagnostic_status.json
+            dist/tcia_source_preflight.json
             dist/dicom_source_scope_diagnostics.json
             dist/metadata_change_report.md
             dist/metadata_change_report.json

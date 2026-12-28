@@ -67,7 +67,7 @@
     "references/histology_hsi_participant_links_v1.csv": "d5b63960a3c3e5078c35bc2393daabc7cb6417515daadfaf71f55e2b1b9de464",
     "references/histology_hsi_participant_links_v1.json": "53e4451fc3e71a85c9817799084c3d639824e166d8ec1500777f4a8b65af2015",
     "references/idc-public-dicom.md": "54e694a43e48007271af54355f0c808d5bbacac0dbf38066a01a9a099fdf9df3",
-    "references/maintainer-operations.md": "cf717a6be79afb6a1e13bf8a3efd80a00f99a0fb9e2cff88305d4b4c23f18620",
+    "references/maintainer-operations.md": "316537a065151cae8eafc9d5540a96abe857dd571418ac2da0cbbaf1017213f2",
     "references/missing-participant-inventory-review-2026-10-25.md": "bd0142db99a05e7226138d1e1c07e49b30b6ce271baf7203fb5053e773a1bc67",
     "references/missing_participant_inventory_manual_qc_v1.json": "86655ced1411599b53851f4c2bbf0f0efb74eb85d12410f912cca0924b63e168",
     "references/nbia-public-dicom-fallback.md": "530de4e4e6f0cf804cf5dbdd460483aedc5b3a8f9c294736afa63ff3ee2dcdd6",
@@ -164,7 +164,8 @@
     "scripts/tcia_reviewed_identity.py": "827a64343bf003045b8cf1b00e0ea01182e80a292223361c47a96af48b006149",
     "scripts/tcia_selective_release.py": "4c485d888064262ddf985adf20f6d79e46e5b3fed9b40ef06135b0516c25ce77",
     "scripts/tcia_skill_version.py": "0906debce4bd061f404ae473eaaf8adbaa44f89e17d4603788616beec526484b",
-    "scripts/tcia_snapshot.py": "52632672792ac15bbda6dc7f85801005d87f202db9e03fe79f0f3408925d21e7",
+    "scripts/tcia_snapshot.py": "df61ce142785092d10c3e53e6b31309045c94ef9d74c036ef43a48c9daf742f8",
+    "scripts/tcia_source_preflight.py": "0f8a94af45f67b7af886690b52f8fd313bb1ec9f7cc7fdd4c41188376ce00b83",
     "scripts/tcia_v2_audit.py": "abc81147c390924a8921862260ff20acc7a246f617ecd548f9758e992130c62f",
     "scripts/tcia_v2_bundle.py": "47d5f99207dc6105480322d1d5b5c5790bd1dd6faa912bc1e6f3a5fa2c258a81",
     "scripts/tcia_v2_checkpoint.py": "a25c2e0b7c88aa44d227fe11523bf16a822f8ac52259703fd4483b1efa375bda",
@@ -205,6 +206,7 @@
     "scripts/tests/test_tcia_selective_release.py": "fbd09b3b84b016bc540e3d18ae1b121f8708ec770fef45dddd7732b2689f7b53",
     "scripts/tests/test_tcia_skill_version.py": "4e3deee4d08f065f67805d5fe782b1ffce22d5688be269e8a0492c3a42bb6b7f",
     "scripts/tests/test_tcia_snapshot.py": "d2ae614f2938ba58295d56f2d6f05fd0acbd3ff9577ac7ad9fa93a1cf63ef1f9",
+    "scripts/tests/test_tcia_source_preflight.py": "075faab3c8e6de0df263799e59e398470df7cb2b4a74df30ae783f06e8708673",
     "scripts/tests/test_tcia_v2_audit.py": "e4348fd06f2c6bce13e6c31ce7f284b5948b900acb4a355d70d3273b3ce69e8a",
     "scripts/tests/test_tcia_v2_bundle.py": "7427c09c065af757593d38f60674e42d08b3cbaf090e2094e792331a4347246d",
     "scripts/tests/test_tcia_v2_checkpoint.py": "4553d2bb4688966bdc8af5cc05aac654a4687a79d8e1f2c1a9e5c64748fc7d28",
@@ -213,6 +215,6 @@
     "scripts/tests/test_tcia_vital_status.py": "009a59148b0333ad47fd58874caa6ce13ac3ee460de7b6839c86e34ff6975356"
   },
   "schema_version": 1,
-  "skill_version": "2026.12.23.1",
-  "updated_at_utc": "2026-12-23T14:15:13.339138+00:00"
+  "skill_version": "2026.12.28.1",
+  "updated_at_utc": "2026-12-28T14:13:31.049071+00:00"
 }

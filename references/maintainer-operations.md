@@ -382,10 +382,22 @@ Change reports canonicalize JSON values before comparison and record the exact
 prior bundle fingerprint, so serialization order and overlapping pipeline runs
 cannot be mistaken for new metadata changes.
 
+The source workflow samples the public WordPress, PathDB, and EndNote endpoints
+on the build runner before snapshot acquisition. When a verified prior snapshot
+is available, it also samples one previously published IDC-routed DICOM manifest.
+Probes run concurrently, read up to 4 KiB each, and retry transient network
+and HTTP failures after 15, 45 and 90 seconds. Persistent outages or unexpected
+responses from fixed endpoints stop the job before the snapshot build. A missing,
+retired or malformed prior manifest sample alone does not block current discovery.
+The full build still requires exact IDC scope resolution. The diagnostics artifact
+includes source labels, statuses and attempt counts in `tcia_source_preflight.json`.
+Snapshot acquisition also uses longer retry delays (10, 20 and 30 seconds).
+
 When that gate fails, the source workflow uploads a non-release, run-specific
 `tcia-metadata-v2-diagnostics-<run-id>-<run-attempt>` Actions artifact under
 `always()`, retained for 30 days. It contains the diagnostics-only status
-sentinel, the complete hash-based JSON/Markdown change report when reporting was
+sentinel, the source preflight results, the complete hash-based JSON/Markdown
+change report when reporting was
 reached, the registry validation summary, and, when present, the
 initial-registry bootstrap evidence. It deliberately excludes raw SQLite/gzip
 payloads, component manifests, dependency lock inventories, credentials, and
