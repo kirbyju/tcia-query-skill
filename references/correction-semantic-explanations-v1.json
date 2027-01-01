@@ -114919,6 +114919,70 @@
           "entity_table": "participant_assets"
         }
       ]
+    },
+    {
+      "batch_id": "utsw-glioma-v2-ethnicity-case-2027-01-01",
+      "reviewer": "TCIA maintainer, recorded by Codex with explicit approval",
+      "approved_at": "2027-01-01T14:58:36+00:00",
+      "rationale": "The maintainer confirmed the UTSW-Glioma v2 update agrees with the version notes. Two Ethnicity entries changed from Hispanic or latino to Hispanic or Latino with identical normalized values. Approve only the two old fact removals and two replacement additions.",
+      "evidence_id": "github-actions:52988928050:metadata_change_report",
+      "evidence": "Report SHA-256 eee4ab7a6a57ac518de840073d1c3dd66dd153356247d9caa52462c0be9dbd1a. https://www.cancerimagingarchive.net/collection/utsw-glioma/ published both TSVs. Same 625 subjects. Reproduced all four fact IDs from the source rows. UTSW_Glioma_Clinical_Data_2.tsv SHA-256 04b261a6292f7026f8035d2bc5282d6b3f3da3b8c96279f6ab136bdf752e3c47. UTSW_Glioma_Metadata-2-1.tsv SHA-256 f7ff889fa7d197b2f589695d3e7ea8a2d1d198c4f9c0044fc71898a08aa24ed0.",
+      "change_count": 4,
+      "changes_sha256": "08355946c1f52b9b50edd4fa13dffc735e6725ff4185cd8c5b4fe14d70419dd2",
+      "changes": [
+        {
+          "after_sha256": "552aff5deaf42dcb9e227381c5b3a6943f5729fc5a65dd4ba580d1406c4be63c",
+          "artifact": "clinical",
+          "before_sha256": "",
+          "change_kind": "added",
+          "primary_key": [
+            [
+              "fact_id",
+              "2ff4957381e85ebc178ff681bbebaa83c1d55ae942d0d76cbe308e171658865c"
+            ]
+          ],
+          "entity_table": "clinical_facts"
+        },
+        {
+          "after_sha256": "",
+          "artifact": "clinical",
+          "before_sha256": "9f128b9faa2dab45a629b755a010ba3370f0ec742a3730ebca4b66807e4a547e",
+          "change_kind": "removed",
+          "primary_key": [
+            [
+              "fact_id",
+              "705defd16b1a0f44cbd30a97921b566c48604d420166cf4eb9c9f17c08c5269a"
+            ]
+          ],
+          "entity_table": "clinical_facts"
+        },
+        {
+          "after_sha256": "",
+          "artifact": "clinical",
+          "before_sha256": "ee7646966c5344b0922de84d588f315620b8394ea87a963efb037280cbacc413",
+          "change_kind": "removed",
+          "primary_key": [
+            [
+              "fact_id",
+              "8daa1a322f0030699666a832a3e12f7d0ece609a2d24818001cb522855b25ad1"
+            ]
+          ],
+          "entity_table": "clinical_facts"
+        },
+        {
+          "after_sha256": "7c0bed123d4fbc66339a0c40b21d8c5ba20c60b501a1d106af7f6e18657414b8",
+          "artifact": "clinical",
+          "before_sha256": "",
+          "change_kind": "added",
+          "primary_key": [
+            [
+              "fact_id",
+              "9458f02ce2293b636a1be2fbbed34096e6c73351ae0b96275767c235db222703"
+            ]
+          ],
+          "entity_table": "clinical_facts"
+        }
+      ]
     }
   ],
   "migration_batches": [
