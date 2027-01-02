@@ -145,6 +145,9 @@ jobs:
             --manifest previous-fast/tcia_metadata_v2_bundle_manifest.json \
             --source-release-json previous-fast/release.json \
             "${validation_args[@]}"
+          python scripts/tcia_registry_history.py check \
+            --manifest previous-fast/tcia_metadata_v2_bundle_manifest.json \
+            --db cache/tcia_correction_registry.sqlite
           python scripts/tcia_v2_bundle.py materialize-reuse-manifests \
             --manifest previous-fast/tcia_metadata_v2_bundle_manifest.json \
             --out-dir previous-fast \
@@ -211,6 +214,9 @@ jobs:
             --asset public_non_dicom_audit.sqlite.gz \
             --asset participant_inventory.sqlite.gz \
             --asset participant_inventory_audit.sqlite.gz
+          python scripts/tcia_registry_history.py check \
+            --manifest dist/tcia_metadata_v2_bundle_manifest.json \
+            --db cache/tcia_correction_registry.sqlite
           gzip -dc dist/public_non_dicom_metadata.sqlite.gz \
             > cache/public_non_dicom_baseline.sqlite
           gzip -dc dist/public_non_dicom_audit.sqlite.gz \

@@ -372,6 +372,21 @@ approvals are excluded from the durable correction decision-set digest to avoid
 self-reference, but remain fully hash-pinned inside the published registry
 SQLite/gzip and therefore inside the top bundle fingerprint.
 
+The source plan, source comparison report, and downstream baseline must
+identify the same published release. If another build publishes between
+stages, restart at the source workflow. Replaying only the downstream job
+would reuse the stale registry. Replay checks unused approvals for every
+compared artifact even if it recorded zero changes.
+
+The December 27, 2026 registry inherited 2,607 consumed effects as pending
+from overlapping December 23 builds. After verified staging and before
+importing new declarations, `scripts/tcia_registry_history.py` restores only
+that baseline's exact set. It verifies a digest over all ordered effect
+columns against the first December 23 release, including the original
+consumption report fingerprint. Subsequent releases verify the restored
+history without rewriting it. A mismatch requires investigation against
+the pinned immutable release. Do not regenerate the digest from a candidate.
+
 Machine-extracted WordPress findings use a stable observation identity derived
 from the source record, field, normalized excerpt, detector, and clue class.
 Changing an unrelated field in the same WordPress record therefore does not

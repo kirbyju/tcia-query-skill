@@ -113,6 +113,12 @@ jobs:
               raise SystemExit(f'Candidate baseline {baseline} differs from stable latest {latest}; start a fresh build.')
           PY
 
+      - name: Verify retained source registry and release lineage
+        run: |
+          python scripts/tcia_registry_history.py check \
+            --manifest dist/tcia_metadata_v2_bundle_manifest.json \
+            --db cache/tcia_correction_registry.sqlite
+
       - name: Import optional append-only exact semantic review
         if: inputs.semantic_review_commit != ''
         env:

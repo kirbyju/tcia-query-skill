@@ -490,6 +490,9 @@ jobs:
                 --replace
               python scripts/tcia_correction_registry.py validate \
                 --db dist/tcia_correction_registry.sqlite
+              python scripts/tcia_registry_history.py restore \
+                --manifest previous/tcia_metadata_v2_bundle_manifest.json \
+                --db dist/tcia_correction_registry.sqlite
               prior_health="$(jq -r '.decision_sets.correction_registry.status' previous/tcia_metadata_v2_bundle_manifest.json)"
               python scripts/tcia_correction_registry.py link-release \
                 --db dist/tcia_correction_registry.sqlite \

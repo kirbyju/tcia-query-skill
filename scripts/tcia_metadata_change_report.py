@@ -1651,6 +1651,11 @@ def main() -> int:
             summary = json.loads(Path(args.existing_report).read_text(encoding="utf-8"))
             high_changes = list(summary.get("semantic_changes") or [])
             allowed_artifacts = {str(item["artifact"]) for item in high_changes}
+            # A compared artifact with no changes must still reject unused approvals.
+            allowed_artifacts.update(
+                ARTIFACT_IDS[row["asset"]] for row in summary.get("comparisons", [])
+                if row.get("asset") in ARTIFACT_IDS
+            )
             explanations, aggregate_explanations, malformed = load_explanations(
                 Path(args.explanations_db), allowed_artifacts=allowed_artifacts,
             )
