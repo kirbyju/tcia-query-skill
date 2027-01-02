@@ -51,7 +51,7 @@
     "references/correction-assertions-v1.json": "bc18f600242fcecb8e046930fad6418db294d96871ed67450eee2cb8c6b758ba",
     "references/correction-lifecycle.md": "acbb74f68822f3ece08d701a0759a967b325787f694cf5a32df41812f6a64264",
     "references/correction-registry-v1.schema.json": "c9c3b967a3c90a99f7aaf828590a87678744a110aef95b762ef72464b59f91af",
-    "references/correction-semantic-explanations-v1.json": "3f0800f341d7828c7dbce4fb5ac0c7802a8346ffb7a19c4ce12046afcb274a9c",
+    "references/correction-semantic-explanations-v1.json": "694260610b062966998e5ec10a1dbc5d5aa30d46bc18d660ed7f689bf415e5f3",
     "references/cptac-death-intervals.json": "27458930971a8db9ae2af051d0f468aa72b4d988f283c056d294cdec02420b22",
     "references/cptac-single-repository.json": "6350c73647b6a5774d43d863aa891eb6d5017a659ab45ccd54ae538d2c7572be",
     "references/cptac-vital-status.csv": "0876026ff236308e73900760faa1fd5983d1a0a971b51dc130023c27d06b8438",
@@ -215,6 +215,6 @@
     "scripts/tests/test_tcia_vital_status.py": "009a59148b0333ad47fd58874caa6ce13ac3ee460de7b6839c86e34ff6975356"
   },
   "schema_version": 1,
-  "skill_version": "2027.01.01.1",
-  "updated_at_utc": "2027-01-01T14:59:10.957538+00:00"
+  "skill_version": "2027.01.02.1",
+  "updated_at_utc": "2027-01-02T13:49:53.763408+00:00"
 }

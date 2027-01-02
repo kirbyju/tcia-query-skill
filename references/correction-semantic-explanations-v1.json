@@ -89,6 +89,24 @@
       "rationale": "This exact review-severity correction case records an authoritative unavailability clue for Prostate Fused-MRI-Pathology. Following a helpdesk inquiry, the submitter confirmed that the original registration transforms, landmarks, and annotation records cannot be recovered or provided. The case remains proposal-only and does not change derived values, assert that missing assets exist, alter date_updated, or approve any unrelated correction case.",
       "evidence_id": "github-actions:45464267137:metadata_change_report",
       "evidence": "Exact report SHA-256 c69687ff8d6e4a786859fd60bcaa73f2888fa05017c12e97dbb7d759c7b47ca9. Official WordPress record 42305 contains the November 2026 unavailability note; its rendered text is 'The original registration transforms, landmarks, and annotation records are not available.' The apparent 'T he' spacing is introduced when HTML-to-text conversion crosses an inline span boundary, not by the rendered WordPress page. The TCIA maintainer supplied the helpdesk provenance and direct submitter confirmation and approved leaving date_updated unchanged."
+    },
+    {
+      "after_sha256": "379b5b79a24323b3d6a49612fd386fdb74bc30f74b8262399e9ea163200f98e2",
+      "artifact": "public_non_dicom",
+      "before_sha256": "2096b81add1d565a843474b12afe2201801494655f8a7e36f21f0962190b827e",
+      "change_kind": "modified",
+      "primary_key": [
+        [
+          "asset_id",
+          "asset_dedcffe975fd52803a96c813"
+        ]
+      ],
+      "entity_table": "public_non_dicom_assets",
+      "reviewer": "TCIA maintainer, recorded by Codex with explicit approval",
+      "approved_at": "2027-01-02T13:49:53+00:00",
+      "rationale": "Approve only the UTSW-Glioma Images and Segmentations download 54318 source_url replacement. TCIA version 2 replaces the package to correct manually refined tumor segmentations. This approval does not certify image contents or carry forward geometry assessments.",
+      "evidence_id": "github-actions:53165820467:metadata_change_report_final",
+      "evidence": "Report SHA-256 a8613ae366fdd60a6091e49aaeb3a64162d814b1308b6de4dab5136488438ac3. Verified both row digests against the December 27 baseline and January 1 candidate. Old and new URLs exactly match the version 1 and 2 links at https://www.cancerimagingarchive.net/collection/utsw-glioma/. Unchanged inventory of 6349 files and 625 subjects includes manual segmentation paths for all 121 listed cases."
     }
   ],
   "aggregate_explanation_batches": [
